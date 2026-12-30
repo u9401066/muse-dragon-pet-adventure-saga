@@ -226,7 +226,7 @@ export class Survey {
     const [i, j] = key.split('/').map(Number) as [number, number];
     return this.layout.get(key, () => {
       const nearby = fixtures.filter(f => Math.abs(f.x-(i+.5)*TILE) < TILE/2 + 540 && Math.abs(f.y-(j+.5)*TILE) < TILE/2 + 330);
-      return this.ground.scatter(i, j).filter(g => {
+      return this.ground.scatter(i, j, g => {
         if (nearby.some(f => obscures(g,f))) return false;
         // 避免遠方的樹根貼在塔尖。城牆左右已經有原畫的樟樹。
         if (Math.abs(g.x - this.realm.k.center.at[0]*S) < 226 && Math.abs(g.y - this.realm.k.center.at[1]*S + 458) < 165) return false;

@@ -160,7 +160,7 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
   const dir = flipX ? 1 : -1;
   const speed = key === 'dipper' ? 6 : key === 'leopard-cat' ? .85 : key === 'night-heron' ? .6 : 1.9;
   let ready = false, observed=false, retry = 0, fade = 0, t = phase, seen = 0, shadow = .8;
-  let fed=1, check=0;
+  let fed=1, check=0, alert=0;
   return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}, clock?:number, rough=false) => {
     // 下雪、大風時鳥都躲起來，和城裡一樣（docs/sky.md「畫面」）。山羌和石虎照常
     const near=x > view.x-96 && x < view.right+96 && y > view.y-96 && y < view.bottom+96;
@@ -220,8 +220,13 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
       return;
     }
     // 河烏頻頻屈膝，黑冠麻鷺靜立，石虎偶爾低頭嗅聞。
+    // 林間山羌、帝雉聽到近處的腳步會停下來張望。人退開後慢慢回去覓食，腳不離地。
+    if(key==='muntjac' || key==='mikado'){
+      const watch=Math.max(0,Math.min(1,(2.3*SCALE-Math.hypot(x-party.x,g.y-party.y))/SCALE));
+      alert+=(watch-alert)*Math.min(1,Math.max(0,dt)/(watch>alert ? 135 : 820));
+    }
     const nod = Math.max(0,Math.cos(t*speed))**8;
     const graze=g.food && (key==='muntjac'||key==='mikado'||key==='night-heron') ? fed*.09 : 0;
-    img.rotation = (img.flipX ? 1 : -1)*(.012*Math.sin(t*3) + nod*(hops ? .14 : .046+graze) - leap*.12);
+    img.rotation = (img.flipX ? 1 : -1)*(.012*Math.sin(t*3) + nod*(hops ? .14 : .046+graze)*(1-alert)-alert*.062 - leap*.12);
   };
 }

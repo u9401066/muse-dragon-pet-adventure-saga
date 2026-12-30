@@ -154,6 +154,8 @@
 
 | 文件 | 內容 |
 |---|---|
+| [0.8.3 森林更新時間軸](forest083.md) 🔒 | 進場、林下觀察、帶路、尋古和折返的實景驗收 |
+| [四季林間通行巡檢](../assets/ref/resolution083/forest/routes.md) | 大道、小徑、見聞和密林的雙向試走 |
 | [world-map.md](world-map.md) | 大地圖設計 |
 | [寫實樹木分件](../assets/ref/resolution083/forest/anatomy.md) | 九種樹的畫法、連接位置和禁配 |
 | [樹形合成與手機預算](../assets/ref/resolution083/forest/mobile.md) | 圖集、分區載入及快取規劃 |

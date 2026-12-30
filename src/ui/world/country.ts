@@ -1,4 +1,5 @@
 import { SceneryPassage } from '../../../assets/maps/turns/passage.ts';
+import { banyanAt, Banyans } from './banyan.ts';
 import { bedding, alternative, formRoot, fitForm, formsFor } from '../../../assets/maps/grounding/community.ts';
 import { forestFoot, lowSize, mountForest, mountLow, rootOf, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
 import { deckLayout, deckScale } from '../../../assets/map/crossings070/deck.ts';
@@ -120,6 +121,8 @@ export class Country {
   private pending = new Set<Fixture>();
   private gone = false;
   private readonly local = new MapTextures();
+  private readonly banyans = new Banyans(loadImage);
+  private readonly changing = new Map<Image,{before:Image; progress:number}>();
 
   private own(id: string, fixture = false) {
     const textures = this.scene.textures;
@@ -144,7 +147,8 @@ export class Country {
     // 地面烘焙只用原圖，樹石也等真正出現在視野附近才上傳。
     const untrack = trackKingdom(()=>({
       ...this.local.snapshot(), soilTiles:this.tiles.size, groves:this.groves.size,
-      pending:this.pending.size, rawRGBA:Object.values(art).reduce((sum,img)=>sum+img.naturalWidth*img.naturalHeight*4,0),
+      pending:this.pending.size, banyans:this.banyans.snapshot(),
+      rawRGBA:Object.values(art).reduce((sum,img)=>sum+img.naturalWidth*img.naturalHeight*4,0)+this.banyans.snapshot().rawRGBA,
     }));
     if (untrack) scene.events.once('shutdown', untrack);
     // 橋面沒有先備好的現在補上
@@ -219,13 +223,13 @@ export class Country {
     return true;
   }
   /** 林地排好才確定哪些樹石真的站得住。每次種下來只查一次，樹腳跟著立牌越過磚邊。 */
-  private root(key: string, x: number, y: number, groundY: number, w: number, h: number, flip: boolean, foot = .97, base?: number, form?: string, column?: number) {
+  private root(key: string, x: number, y: number, groundY: number, w: number, h: number, flip: boolean, foot = .97, base?: number, form?: string, column?: number, measuredRoot?:readonly [number,number,number]) {
     if (!this.scene.textures.exists(ROOTS)) {
       for (const _ of mountForest(this.scene.textures, this.art['ground-litter'])) { /* 直接讀檔時沒有預備畫面 */ }
       this.own(ROOTS);
     }
     const [kind,...original] = rootOf(key);
-    const [width, center, bottom] = form ? formRoot(form) ?? original : original;
+    const [width, center, bottom] = measuredRoot ?? (form ? formRoot(form) ?? original : original);
     const u = x/S, v = groundY/S;
     const snow = snowOn(sun, u, v, habitatElevation(u,v)) >= .5;
     const at = snow ? 'snow' : habitatAt(this.realm, u, v).id;
@@ -245,6 +249,14 @@ export class Country {
     const shades:Image[] = [];
     const used = new Set<string>(), release:(()=>void)[]=[];
     const missing = new Set<string>();
+    const borrow=(id:string)=>{
+      if(!used.has(id)){
+        const leave=this.local.use(id);
+        if(leave)release.push(leave);
+        used.add(id);
+      }
+      return id;
+    };
     const texture = (sprite: string, x: number, y: number, low = false) => {
       const season = sprite === 'rain-tree' && sun.term && sun.term !== 'first' ? sun.term : undefined;
       const crown = winterCrown(sprite, x, y);
@@ -264,9 +276,7 @@ export class Country {
           else mount(scene.textures,id,img);
           this.own(id,true);
         }
-        const leave = this.local.use(id);
-        if (leave) release.push(leave);
-        used.add(id);
+        borrow(id);
       }
       return id;
     };
@@ -295,19 +305,42 @@ export class Country {
         return animal;
       }
       const choice = forms.get(g);
-      const form = choice ? alternative(g.key,sun.term,winterCrown(g.key,g.x,g.y),choice.slot) : undefined;
+      const plan=g.key==='banyan' ? banyanAt(g) : undefined;
+      const free=plan && this.banyans.reserve(plan);
+      if(free)release.push(free);
+      const banyan=free ? plan : undefined;
+      const cached=banyan && scene.textures.exists(banyan.id) ? banyan : undefined;
+      // 先用現成的完整榕樹。避免依序換上另一款整株圖、合成圖，折返時直接借回成圖。
+      const form = choice && !banyan ? alternative(g.key,sun.term,winterCrown(g.key,g.x,g.y),choice.slot) : undefined;
       const variant = form && this.art[form]?.naturalWidth ? this.art[form] : undefined;
       if(form && !variant){
         missing.add(form);
         void landArt.tree(form);
       }
-      const low = lowPlant(g.key), id = texture(variant && form ? form : g.key, g.x, g.y, low);
+      const low = lowPlant(g.key), id = cached ? borrow(cached.id) : texture(variant && form ? form : g.key, g.x, g.y, low);
       if (!id) return;
-      const shown = choice ? (variant ? form! : id.slice('land-'.length)) : undefined;
-      const {x,w,h,foot:origin} = shown ? fitForm(g,variant ?? this.art[shown] ?? this.art[g.key]!,shown) : {x:g.x,w:g.w,h:g.h,foot:.97};
+      const shown = choice && !cached ? (variant ? form! : id.slice('land-'.length)) : undefined;
+      const {x,w,h,foot:origin} = cached ?? (shown ? fitForm(g,variant ?? this.art[shown] ?? this.art[g.key]!,shown) : {x:g.x,w:g.w,h:g.h,foot:.97});
       const tree = scene.add.image(x, y, id).setOrigin(0.5, origin).setDepth(g.y).setFlipX(g.flip).setDisplaySize(w,h);
       if (low) return lowSize(tree, g.h, this.art[g.key]!);
-      shades.push(this.root(g.key, x, y, g.y, w, h, g.flip,origin,undefined,shown,choice?.col).setAlpha(.8));
+      if(banyan){
+        shades.push(this.root(g.key,banyan.x,y,g.y,banyan.w,banyan.h,g.flip,banyan.foot,undefined,undefined,choice?.col,banyan.root).setAlpha(.8));
+        if(!cached)release.push(this.banyans.wait(banyan,draw=>{
+          if(!tree.active || this.gone)return;
+          if(!scene.textures.exists(banyan.id)){
+            const canvas=draw();
+            if(!canvas)return;
+            fixedCanvas(scene.textures,banyan.id,canvas);
+            if(!scene.textures.exists(banyan.id))return;
+            this.own(banyan.id,true);
+          }
+          if(!this.still && tree.visible){
+            const before=scene.add.image(x,y,id).setOrigin(.5,origin).setDisplaySize(w,h).setFlipX(g.flip).setDepth(g.y);
+            this.changing.set(tree,{before,progress:0});
+          }
+          tree.setTexture(borrow(banyan.id)).setX(banyan.x).setOrigin(.5,banyan.foot).setDisplaySize(banyan.w,banyan.h);
+        }));
+      } else shades.push(this.root(g.key, x, y, g.y, w, h, g.flip,origin,undefined,shown,choice?.col).setAlpha(.8));
       tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
@@ -320,7 +353,11 @@ export class Country {
   private uproot(key:string) {
     const trees=this.groves.get(key);
     if (!trees) return;
-    trees.images.forEach(g => g.destroy());
+    trees.images.forEach(g => {
+      this.changing.get(g)?.before.destroy();
+      this.changing.delete(g);
+      g.destroy();
+    });
     for (const leave of trees.release) leave();
     this.seasonalTrees.delete(key);
     this.passage.drop(key);
@@ -526,6 +563,7 @@ export class Country {
   /** halted：在時間停住的地方待了多久。樹從停住的那一刻接著晃。gust：強風，0 到 1，樹晃得大。rough：下雪或大風，鳥躲起來 */
   update(time: number, party: Party, halted = 0, gust = 0, rough = false): void {
     this.edge.step(this.plant, this.draft.start, this.resumeTile);
+    this.banyans.step();
     const cam = this.scene.cameras.main, view = cam.worldView;
     this.tides.update(time,view);
     const px = cam.zoom / this.density, boxes = [...jots.values(), ...panels.values()], ease = Math.min(1, this.scene.game.loop.delta / 160);
@@ -576,7 +614,14 @@ export class Country {
         this.sight.check(g);
         continue;
       }
-      const clear=alpha*this.glade.of(g);
+      let clear=alpha*this.glade.of(g);
+      const change=this.changing.size && this.changing.get(g);
+      if(change){
+        change.progress=Math.min(1,change.progress+dt/240);
+        change.before.setAlpha(clear*(1-change.progress)).setRotation(g.rotation).setVisible(g.visible);
+        clear*=change.progress;
+        if(change.progress===1){change.before.destroy();this.changing.delete(g);}
+      }
       if(g.alpha!==clear)g.setAlpha(clear);
       this.sight.check(g);
       if (this.still || !g.visible) continue;
@@ -590,5 +635,5 @@ export class Country {
     }
     this.sight.paint();
   }
-  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.groves.clear(); this.passage.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
+  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.banyans.clear(); this.changing.clear(); this.groves.clear(); this.passage.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
 }

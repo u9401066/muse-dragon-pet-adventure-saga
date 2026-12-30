@@ -89,7 +89,7 @@
 | 戰鬥題庫 | 6,103 題，另有現場出題 |
 | 可以走進去的地方 | 32 處 |
 
-0.8.2 版的數字，由 `bun run stats` 更新。完整統計見 [docs/stats.md](docs/stats.md)。
+0.8.3 版的數字，由 `bun run stats` 更新。完整統計見 [docs/stats.md](docs/stats.md)。
 <!-- 統計結束 -->
 
 **已經完成**：三年級到國一的五卷主線，和五個年級的支線。

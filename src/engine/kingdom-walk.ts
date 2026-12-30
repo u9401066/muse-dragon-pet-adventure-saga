@@ -12,6 +12,14 @@ import type { Point, TownPaths } from './walls.ts';
 
 const { PI, cos, sin } = Math;
 
+/** 野地尋路可能停在目標前 1.1 格。抵達路旁見聞要再靠近一點，避免提早 0.55 格停下而錯過觸發圈。 */
+export function finalRadius(goal:Pt,end:Pt,marks:readonly {at:Pt;reach?:number|undefined}[]):number {
+  const mark=marks.find(m=>m.at[0]===goal[0]&&m.at[1]===goal[1]);
+  if(!mark)return .55;
+  const room=(mark.reach??1.5)-Math.hypot(goal[0]-end[0],goal[1]-end[1]);
+  return room>0?Math.min(.55,Math.max(.18,room-.1)):.55;
+}
+
 export interface Step {
   /** 走到的地方，王國座標 */
   x: number; y: number;

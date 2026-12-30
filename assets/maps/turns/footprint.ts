@@ -18,7 +18,7 @@ export function footprint({key,x,y,w,h}:Growth):Footprint|null {
 }
 
 // 把橢圓換算成單位圓，找整段最早進入內部的時間。只碰到邊緣可以通行。
-function firstHit(feet:readonly Footprint[],x:number,y:number,dx:number,dy:number) {
+export function firstHit(feet:readonly Footprint[],x:number,y:number,dx:number,dy:number) {
   const l=Math.min(x,x+dx), r=Math.max(x,x+dx), t=Math.min(y,y+dy), b=Math.max(y,y+dy);
   let first:Footprint|undefined, time=1;
   for (const f of feet) {

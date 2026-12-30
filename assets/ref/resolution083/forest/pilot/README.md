@@ -1,6 +1,12 @@
-# 榕樹千株試作
+# 榕樹千株製作與沿路配置
 
-一條路上的兩株樹，先看樹冠和主枝能否分辨。玩家折返到同一棵樹，仍可憑它認路。本目錄供開發試走，正式版繼續使用原有整株圖，不增加首載。
+一條路上的兩株樹，先看樹冠和主枝能否分辨。玩家折返到同一棵樹，仍可憑它認路。正式遊戲依照勘地座標選用同一株，這裡保留原始畫單和開發用的圖鑑。
+
+## 遊戲如何載入
+
+[正式圖冊](../../../../maps/banyan/sheet.ts)只登錄分件網址和畫布位置。[載入器](../../../../../src/ui/world/banyan.ts)在附近地磚需要榕樹時才借這株的五件圖，最多三件一起下載，最後一塊使用的地磚退場就放開原圖。畫布依所需解析度分成 312 × 271、468 × 407、624 × 542 三級，每幀最多合成一株。已在場的合成樹預留上限為 20 MiB，折返緩衝另用大地圖共用的 6 MiB 閒置貼圖額度。數字按一份 RGBA 估算，裝置可能另存副本。
+
+[大地圖](../../../../../src/ui/world/country.ts)先以整株圖保底。五件到齊才接上合成樹，沿用原本的落腳點、立體投影、林下植被、風擺、遮擋和通行判斷。缺圖或未取得畫布額度時仍能行走。開發時加上 `assetStats` 查詢參數，可從 `window.museAssetStats().kingdom.banyans` 查看分件用量、排隊情況和失敗次數。
 
 ![沿路樹形](proof/atlas.webp)
 
@@ -33,8 +39,9 @@ P=assets/ref/resolution083/forest/pilot
 OUT=$(mktemp -d)
 bun "$P/select.ts"
 bun "$P/survey.ts" "$OUT"
+bun "$P/publish.ts" "$OUT"
 bun "$P/build.ts" "$OUT"
-bun test "./$P/tree.smoke.ts"
+bun test "./$P/tree.smoke.ts" "./$P/live.smoke.ts"
 ```
 
-輸出目錄裡的 banyan.html 可離線開啟。試走只在本機開發分支套用 [scene.patch](scene.patch) 後建置，進入遊戲前由測試頁載入同目錄的 trial.js 並等待 window.readyForTrees。不載入時走原流程。試走補丁沿用落腳、林下、影子、風擺和地磚釋放流程。正式整合前需再驗分區載入、低記憶體回收與換季。
+只重排道路時，沿用千株清冊，從 survey.ts 開始。publish.ts 會重建正式圖冊、34 件分圖和 [配方與樹位](../../../../../src/ui/world/banyan-stock.ts)。請連同 routes.tsv 一起查核。build.ts 另產生可離線開啟的 banyan.html。scene.patch 與 trial.js 是舊版試走紀錄，現行遊戲直接載入正式圖冊，不需套補丁。

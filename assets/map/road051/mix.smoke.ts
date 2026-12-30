@@ -242,3 +242,31 @@ test('林緣的黑冠麻鷺只在鏡頭內有食物時取圖，雨勢轉大或�
     if(was.weather)sun.weather=was.weather;else delete sun.weather;
   }
 });
+
+test('低語林兩個尋古點可以回頭找線索，記下來才在地圖出現',async()=>{
+  const before=world.mistStep;
+  try {
+    world.retreat(4);
+    const {progress}=defaultSave('旅人',7);
+    for(const id of ['field-relic-wood','field-relic-carving']){
+      const entry=fieldNote(world,id)!, choices=entry.study!.choices;
+      const miss=choices.find(c=>c.retry)!, right=choices.find(c=>!c.retry)!;
+      const sheet=createElement(Lookout,{id,flags:progress.flags,onClose:(seen=id)=>progress.flags.push(lookedAt(seen)),onSkip:()=>{}});
+      expect(placeIndex(progress,[]).some(p=>p.id===id)).toBeFalse();
+      await onPage(sheet,async(doc,step)=>{
+        await step(()=>click(doc,entry.inspect));
+        expect(doc.querySelector('svg[role="img"]')?.getAttribute('aria-label')).toBeTruthy();
+        await step(()=>click(doc,miss.label));
+        expect(doc.body.textContent).toContain(miss.retry!);
+        expect(progress.flags).not.toContain(lookedAt(id));
+        await step(()=>click(doc,right.label));
+        expect(doc.body.textContent).toContain(entry.note);
+        await step(()=>click(doc,'記進手札'));
+      });
+      expect(placeIndex(progress,[]).filter(p=>p.id===id)).toHaveLength(1);
+      await onPage(createElement(WaysideBook,{flags:progress.flags}),async(doc)=>{
+        expect(doc.body.textContent).toContain(entry.name);
+      });
+    }
+  }finally{world.retreat(before);}
+});

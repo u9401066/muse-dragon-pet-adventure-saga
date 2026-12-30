@@ -44,6 +44,8 @@ function crosses(h: House, a: Point, b: Point): boolean {
 /** 與屋牆共用世界像素，物件不需要知道角色或渲染器的狀態。 */
 export interface ObjectPassage {
   avoid(from: Readonly<Point>, to: Point, allowed: (p: Point) => boolean): Point;
+  ahead?(from: Point, to: Point, allowed: (p: Point) => boolean): Point | undefined;
+  release?(): void;
 }
 
 export class TownPaths {
@@ -91,6 +93,12 @@ export class TownPaths {
     return this.objects?.avoid(from, to, this.canStand) ?? to;
   }
 
+  /** 只改帶路這一步瞄準的位置。原路點、到站判定和橋頭喚名都留給原本的路線。 */
+  ahead(from: Pt, to: Pt): Pt {
+    const bend = this.objects?.ahead?.(pixels(from), pixels(to), this.canStand);
+    return bend ? units(bend) : to;
+  }
+
   private walkable(p: Point) {
     return !this.inside(p) && paceOf(this.realm.ground(p.x / S, p.y / S)) > 0;
   }
@@ -129,7 +137,7 @@ export class TownPaths {
 
   private guide: { direction: Point; way: Pt[] } | null = null;
   private skipped: House | undefined;
-  release() { this.guide = null; this.skipped = undefined; }
+  release() { this.guide = null; this.skipped = undefined; this.objects?.release?.(); }
 
   // 靠牆朝內推才帶路。沿牆經過不接管，持續推住原方向就能繞過轉角。
   // 放手、改向或切到選單立刻解除。已站在門前時，推住同方向不會再穿過去。

@@ -28,13 +28,14 @@ import { Halo } from './halo.ts';
 import { Clouds } from './fx/clouds.ts';
 import { pace } from './fx/level.ts';
 import { Motes } from './fx/motes.ts';
+import { Leaflight } from './fx/leaflight.ts';
 import Phaser from 'phaser';
 import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { groundDensity, lens } from '../../../assets/maps/expedition/scale.ts';
 import { onBridge } from '../../engine/bridges.ts';
 import { Boarding } from '../../engine/ferry.ts';
-import { follow, leftRoute, leftStick, ontoDeck, walk } from '../../engine/kingdom-walk.ts';
+import { finalRadius, follow, leftRoute, leftStick, ontoDeck, walk } from '../../engine/kingdom-walk.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { latLon } from '../../engine/map.ts';
 import { offRoad, wayfinding, wayHint, type Way } from '../../engine/foot.ts';
@@ -176,6 +177,8 @@ export class KingdomScene extends Phaser.Scene {
   private aired = 0;
   private framed = new Framed();
   private motes = new Motes();
+  private sunflecks = new Leaflight();
+  private litter!: Phaser.GameObjects.Graphics;
   private river!: RiverLayer;
   private ripples = new Ripples();
   private terrainAudio = new TerrainAudio();
@@ -198,6 +201,8 @@ export class KingdomScene extends Phaser.Scene {
   private tick = 0;
   private stuck = 0;
   private stalled = 0;
+  private arrival = .55;
+  private progress: {target:Pt; closest:number; waited:number}|undefined;
   private corners = 0;
   /** 沿路走：還沒走完的路點 */
   private path: Pt[] = [];
@@ -242,6 +247,8 @@ export class KingdomScene extends Phaser.Scene {
     this.lastRipple = -Infinity;
     this.shimmer = this.add.graphics().setDepth(-8);
     this.river = new RiverLayer(this.shimmer,sun,this.party,still);
+    this.sunflecks = new Leaflight();
+    this.litter = this.add.graphics().setDepth(-4);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
     this.skies = new Skies(this, still, LAYER.kingdom);
     this.ridges = ridgeline(this,realm,data.art,still);
@@ -310,6 +317,8 @@ export class KingdomScene extends Phaser.Scene {
     // 腳邊的故事已經看見了，不必一出發就停
     realm.spots.forEach((s, i) => { if (Math.hypot(s.mouth[0] - here[0], s.mouth[1] - here[1]) < 3) this.greeted.add(i); });
     this.goal = this.path.length ? to : null; this.detour.drop(); this.left = this.path.length ? this.remaining(...here) : Infinity;
+    this.arrival = this.path.length ? finalRadius(to, this.path.at(-1)!, this.d.marks) : .55;
+    this.progress = undefined;
     emit('guiding', this.path.length > 0);
     return this.path.length > 0;
   }
@@ -332,9 +341,9 @@ export class KingdomScene extends Phaser.Scene {
   relabel(): void { this.country.relabel(); }
   halt(): void { if (this.path.length || this.plan || this.detour.on) { this.path = []; this.plan = null; this.detour.drop(); emit('guiding', false); } }
 
-  private steer(): { x: number; y: number } {
+  private steer(dt:number): { x: number; y: number } {
     const here = [this.party.x / S, this.party.y / S] as const;
-    while (this.path.length && Math.hypot(this.path[0]![0] - here[0], this.path[0]![1] - here[1]) < (this.corners > 0 ? .18 : .55)) { this.path.shift(); if (this.corners > 0) this.corners--; }
+    while (this.path.length && Math.hypot(this.path[0]![0] - here[0], this.path[0]![1] - here[1]) < (this.corners > 0 ? .18 : this.path.length === 1 ? this.arrival : .55)) { this.path.shift(); if (this.corners > 0) this.corners--; }
     const to = this.path[0];
     if (!to) { emit('guiding', false); emit('came'); return { x: 0, y: 0 }; }
     const { realm, tales } = this.d, i = realm.spots.findIndex((s, n) => !this.greeted.has(n) && Math.hypot(s.mouth[0] - here[0], s.mouth[1] - here[1]) < 1.1);
@@ -342,7 +351,20 @@ export class KingdomScene extends Phaser.Scene {
       this.greeted.add(i); const s = realm.spots[i]!, tale = tales().find((t) => t.region === s.region && t.fork === s.fork);
       if (tale && !tale.done) { this.halt(); emit('hint', '小路那頭好像有人。要過去看看，還是繼續趕路？'); return { x: 0, y: 0 }; }
     }
-    const d = Math.hypot(to[0] - here[0], to[1] - here[1]) || 1; return { x: (to[0] - here[0]) / d, y: (to[1] - here[1]) / d };
+    // 遇到死巷，左右滑動仍有步幅。持續繞行卻沒有靠近原路點時也要停下。
+    const distance = Math.hypot(to[0]-here[0],to[1]-here[1]);
+    if (this.progress?.target !== to) {
+      this.progress = {target:to, closest:distance, waited:0};
+    } else if (distance < this.progress.closest-.03) {
+      this.progress.closest = distance; this.progress.waited = 0;
+    } else if ((this.progress.waited += dt) > 4500) {
+      this.halt(); this.country.paths.release();
+      emit('hint', '前面繞不過去，往旁邊走幾步，再按「沿路走」。');
+      return {x:0,y:0};
+    }
+    const [x, y] = this.country.paths.ahead(here, to);
+    const d = Math.hypot(x - here[0], y - here[1]) || 1;
+    return { x: (x - here[0]) / d, y: (y - here[1]) / d };
   }
   /** 一直往走不過去的地方推，就說明被什麼擋住 */
   private feel(dt: number, went: number, want: number, x: number, y: number): void {
@@ -362,7 +384,7 @@ export class KingdomScene extends Phaser.Scene {
     if (hold.on) paths.release();
     const assist = hold.on || this.path.length ? null : paths.assist(x, y, stick);
     if (assist) this.pace.stop();
-    const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick;
+    const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer(dt) : stick;
     const direction = !hold.on && !this.path.length && !assist && pushed ? leftStick(realm, paths, x, y, want) : want;
     const go = assist ?? (still || this.path.length ? direction : this.pace.toward(direction.x, direction.y, dt));
     const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S;
@@ -475,6 +497,7 @@ export class KingdomScene extends Phaser.Scene {
         g.lineStyle(1.6, 0xeafffb, 0.44 * wave).beginPath().arc(x, y, w, Math.PI * 1.27, Math.PI * 1.73).strokePath();
       }, this.river.crest, this.river);
       if (!still && !this.sky.still) spray(g,realm,view,t);
+      if (!still) this.sunflecks.draw(this.litter.clear(), t-this.halted/1000, this.daylight.light, this.sky, (sun.term??'first')==='first', this.country.feet);
     }
     if (still) return;
     this.motes.draw(this.air.clear(), view, t - this.halted / 1000, AIR[this.biome]!, this.sky.rain <= .01 && this.sky.snow <= .01);

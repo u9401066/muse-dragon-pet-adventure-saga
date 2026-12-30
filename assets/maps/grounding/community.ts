@@ -1,5 +1,5 @@
 import { sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
-import { terrainSlope } from '../../map/road051/mix.ts';
+import { habitatMix, terrainSlope } from '../../map/road051/mix.ts';
 import { annualRain, type Habitat } from '../../../src/engine/landform/ecology.ts';
 import type { Growth } from '../../../src/ui/world/land.ts';
 import type { Term } from '../../map/daylight/calendar.ts';
@@ -164,17 +164,27 @@ export function humus(cover:readonly number[],belt:number) {
 
 export function forestSoil(ctx:CanvasRenderingContext2D,litter:HTMLImageElement,
   wash:(x:number,y:number,w:number,h:number,color:string,alpha:number)=>void,
-  x:number,y:number,t:(n:number)=>number,strength:number,z:number) {
+  x:number,y:number,t:(n:number)=>number,strength:number,r:Realm) {
   if(strength<=.01)return;
-  wash(x,y,75+t(8)*43,40+t(9)*30,t(5)<.62?'#453522':'#243922',strength*.55);
-  if(t(3)>strength*.44)return;
-  const row=z>2050?2:t(11)<strength?0:1;
+  wash(x,y,75+t(8)*43,40+t(9)*30,t(5)<.62?'#453522':'#243922',strength*.5);
+  if(t(3)>strength*.68)return;
+  // 路和水稍後才蓋上來。用整片枝葉的外接圓量退距，避免碎枝切在路邊。
+  const u=x/SCALE,v=y/SCALE;
+  const span=Math.min(38+60*t(4),(r.verge(u,v,2)*SCALE-10)/.56);
+  if(span<30)return;
+  const room=.56*span/SCALE;
+  if(!r.dryLand(u,v,room)||inCreek(u,v,room)||r.isLake(u,v))return;
+  // 取常年棲地。積雪已計入上面的地表遮罩，換季不會把溪畔的石頭換成落枝。
+  const {weights:w,elevation:z}=habitatMix(r,u,v,'summer');
+  if(Math.max(w.海岸,w.沙丘,w.外海,w.岩坡)>.72||z>3400)return;
+  const bank=Math.max(w.河岸,w.溪谷,w.溼地);
+  const row=t(12)<bank ? 3 : t(14)<w.冷杉林 ? 2 : t(11)<strength ? 0 : 1;
+  if(row===3)wash(x,y,span*.65,span*.28,'#354821',strength*.48);
   ctx.save();
-  ctx.globalAlpha=strength*.66;
+  ctx.globalAlpha=.27+strength*.50;
   // 斷續的落枝順坡錯開。大樹腳下的立葉另畫，不把同一片樹影印在地磚上。
   ctx.translate(x,y);ctx.rotate((t(6)-.5)*.55);
   if(t(7)<.5)ctx.scale(-1,1);
-  const span=36+56*t(4);
-  ctx.drawImage(litter,Math.floor(t(13)*3)*256,row*128+10,256,117,-span/2,-span*.16,span,span*.32);
+  ctx.drawImage(litter,Math.floor(t(13)*3)*256,row*128+10,256,117,-span/2,-span*.18,span,span*.36);
   ctx.restore();
 }

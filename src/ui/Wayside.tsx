@@ -1,3 +1,4 @@
+import { FieldSketch } from './nature/FieldSketch.tsx';
 import { observations } from './nature/observations.ts';
 import { RoadProfile } from './nature/RoadProfile.tsx';
 import { fieldNote, topics, type Note } from './nature/field-notes.ts';
@@ -36,10 +37,15 @@ function Footsteps({point}:{point?:(i:number)=>void}) {
   </div>;
 }
 
+function FieldPicture({entry}:{entry:Note}) {
+  if(entry.group==="field-relic-wood" || entry.group==="field-relic-carving")return <FieldSketch wood={entry.group==="field-relic-wood"}/>;
+  return entry.url ? <div className="looking short"><Plate src={entry.url}/></div> : null;
+}
+
 export function FieldText({entry,open,reading=false}:{entry:Note;open:boolean;reading?:boolean}) {
   const clue=entry.kind==='沿路生態' || entry.kind==='尋古';
   return <>
-    {entry.url && (open || !clue) && <div className="looking short"><Plate src={entry.url}/></div>}
+    {(open || !clue) && <FieldPicture entry={entry}/>}
     {(!open || (reading && entry.kind==='路上的故事') || (clue && (reading || !entry.study))) && <p className="sample">{entry.look}</p>}
     {reading && entry.group==='field-relic-track' && <Footsteps/>}
     {reading && entry.study && <p>{entry.study.prompt}</p>}
@@ -67,7 +73,7 @@ function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly stri
           }}/>
         </> :
         phase==='study' && entry.study ? <>
-          {entry.group==='field-relic-track'?<Footsteps/>:entry.url && <div className="looking short"><Plate src={entry.url}/></div>}
+          {entry.group==='field-relic-track'?<Footsteps/>:<FieldPicture entry={entry}/>}
           <p className="sample">{entry.study.prompt}</p>
           <div style={{display:'grid',gap:8}}>
             {entry.study.choices.map(c=><button key={c.label} type="button" className="quiet" onClick={()=>{

@@ -190,3 +190,24 @@ test('原地入夜，鳥影淡去、石虎現身；畫外、霧中、暫停時�
     off(); sun.now = hour; hold.on = paused;
   }
 });
+
+test('林裡的山羌和帝雉會抬頭聽腳步，人走遠才繼續低頭，腳影留在原地',async()=>{
+  const hour=sun.now, paused=hold.on;
+  try{
+    hold.on=false;sun.now=7.5;
+    for(const key of ['muntjac','mikado']){
+      const g={key,x:400,y:500,w:24,h:20,flip:true};
+      const pose=()=>({x:g.x,y:g.y,flipX:g.flip,visible:false,rotation:0,alpha:0});
+      const body=pose(),shade=pose(),watch=watchAnimal(body,shade,g,false,async()=>true);
+      const view={x:190,y:300,right:610,bottom:700};
+      const run=(x:number)=>{for(let i=0;i<100;i++)watch(40*i,40,1,view,{x,y:500},40*i);};
+      run(400);await Promise.resolve();
+      run(400);
+      expect(body.visible).toBeTrue();
+      expect(body.rotation).toBeLessThan(-.04);
+      expect([body.x,body.y,shade.x,shade.y]).toEqual([400,500,400,500]);
+      run(590);
+      expect(body.rotation).toBeGreaterThan(-.02);
+    }
+  }finally{sun.now=hour;hold.on=paused;}
+});
