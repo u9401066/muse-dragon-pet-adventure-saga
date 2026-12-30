@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>榕樹千株｜洛恩王國林野誌</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#213e32;--leaf:#275540;--gold:#a77234;--paper:#faf6ea;--line:#d9d0b9}
+body{background:#f4f0e3;color:var(--ink);margin:0;font:16px/1.55 system-ui,sans-serif}
+header{background:radial-gradient(ellipse at 86% 100%,#47664b,transparent 60%),#163c31;color:var(--paper);border-bottom:4px solid #b89459}
+main,header>div{max-width:1120px;margin:auto;padding:24px clamp(16px,4vw,45px)}
+header>div{position:relative;overflow:hidden;padding-bottom:26px}
+#specimen{position:absolute;right:2%;bottom:-12%;height:121%;width:auto;filter:drop-shadow(0 7px 9px #092e1b66)}
+h1,h2{font-family:Georgia,"Noto Serif TC",serif;margin:0;letter-spacing:.08em}
+h1{font-size:clamp(28px,5.6vw,52px);margin:6px 0}
+small{color:#e3cb92;font-size:13px;letter-spacing:.14em}
+header p{margin:0;color:#f7ecd4;font-size:15px;max-width:62%}
+nav,.line,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,select{appearance:none;background:var(--paper);color:var(--ink);border:1px solid #b7b296;border-radius:7px;min-height:44px;font:inherit;font-weight:600;padding:8px 15px;cursor:pointer}
+select{background:linear-gradient(45deg,transparent 50%,#275540 50%) calc(100% - 19px) 50% /6px 6px no-repeat,linear-gradient(135deg,#275540 50%,transparent 50%) calc(100% - 13px) 50% /6px 6px no-repeat,var(--paper);padding-right:34px;max-width:100%}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true]{background:var(--leaf);color:#fffaec;border-color:var(--leaf)}
+#route{margin-left:auto}
+#summary{padding:12px 0 8px;font-size:15px}
+#summary strong{color:#91481f;padding:0 3px}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+figure{margin:0}
+#grid button{position:relative;display:block;padding:8px 0;background:linear-gradient(168deg,#fffdf5,#eee6ce);border:1px solid var(--line)}
+#grid button:hover{border-color:var(--gold)}
+canvas{width:100%;height:auto;display:block}
+.id{font:13px/1.5 ui-monospace,monospace;letter-spacing:.04em}
+#grid span{display:block;margin-top:4px}
+.actions{justify-content:center;margin:22px 0}
+#page{font-variant-numeric:tabular-nums;min-width:82px;text-align:center}
+footer{font-size:14px;color:#646d55;border-top:1px solid var(--line);padding:14px 0}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--paper);max-width:min(96vw,890px);padding:18px;color:inherit}
+dialog::backdrop{background:#112f27bc}
+dialog .line{justify-content:space-between}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figcaption{text-align:center;font-size:14px}
+#detail{font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:720px){
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#specimen{height:auto;width:48%;right:-5%;bottom:4%}
+nav button{flex:1;padding:8px 4px;font-size:15px}
+#route{margin:4px 0 0;width:100%}
+main{padding-top:16px}
+header p{font-size:14px}
+}
+</style></head>
+<body>
+<header><div><small>洛恩王國　／　林野誌　01</small><h1>榕樹千株</h1>
+<p>沿著林道認樹。點一棵榕樹，比比看哪一棵最像它。</p></div></header>
+<main>
+<nav aria-label="檢視方式"><button id="current">沿路看樹</button><button id="old">原版對照</button><button id="all">千株圖鑑</button>
+<select aria-label="選擇路線" id="route"></select></nav>
+<div id="summary" aria-live="polite">正在準備榕樹分件…</div>
+<div id="grid"></div>
+<div class="actions"><button id="prev">上一頁</button><span id="page"></span><button id="next">下一頁</button></div>
+<footer>開發試作。路線依樹冠或幹根可能入鏡的先後排列，同一樹位只列一次。圖鑑保留樹形，統一畫布方便比較。實景另有坡度、前後遮蔽和林下植物。</footer>
+</main>
+<dialog><div class="line"><h2 id="title">樹形比較</h2><button id="close">關閉</button></div><div id="pair"></div><p id="detail"></p></dialog>
+<script>/*展開*/</script>
+</body></html>

@@ -1,0 +1,50 @@
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index f6d1c3de..7d7af538 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -216,13 +216,13 @@ export class Country {
+     return true;
+   }
+   /** 林地排好才確定哪些樹石真的站得住。每次種下來只查一次，樹腳跟著立牌越過磚邊。 */
+-  private root(key: string, x: number, y: number, groundY: number, w: number, h: number, flip: boolean, foot = .97, base?: number, form?: string, column?: number) {
++  private root(key: string, x: number, y: number, groundY: number, w: number, h: number, flip: boolean, foot = .97, base?: number, form?: string, column?: number, trialRoot?: readonly [number,number,number]) {
+     if (!this.scene.textures.exists(ROOTS)) {
+       for (const _ of mountForest(this.scene.textures, this.art['ground-litter'])) { /* 直接讀檔時沒有預備畫面 */ }
+       this.own(ROOTS);
+     }
+     const [kind,...original] = rootOf(key);
+-    const [width, center, bottom] = form ? formRoot(form) ?? original : original;
++    const [width, center, bottom] = trialRoot ?? (form ? formRoot(form) ?? original : original);
+     const u = x/S, v = groundY/S;
+     const snow = snowOn(sun, u, v, habitatElevation(u,v)) >= .5;
+     const at = snow ? 'snow' : habitatAt(this.realm, u, v).id;
+@@ -292,6 +292,29 @@ export class Country {
+         return animal;
+       }
+       const choice = forms.get(g);
++      // 只給本機試看。沿用既有地磚釋放、遮蔽、樹影和林下層。
++      if (g.key === 'banyan') {
++        const trial = (globalThis as typeof globalThis & { banyanTrial?: (g:typeof layout[number]) => {
++          id:string; x:number; w:number; h:number; foot:number; root:readonly [number,number,number]; draw:()=>HTMLCanvasElement;
++        }}).banyanTrial?.(g);
++        if (trial) {
++          const {id,x,w,h,foot,root}=trial;
++          if (!used.has(id)) {
++            if (!scene.textures.exists(id)) {
++              fixedCanvas(scene.textures,id,trial.draw());
++              this.own(id,true);
++            }
++            const leave=this.local.use(id);
++            if(leave)release.push(leave);
++            used.add(id);
++          }
++          const tree=scene.add.image(x,y,id).setOrigin(.5,foot).setDepth(g.y).setFlipX(g.flip).setDisplaySize(w,h);
++          shades.push(this.root(g.key,x,y,g.y,w,h,g.flip,foot,undefined,undefined,choice?.col,root).setAlpha(.8));
++          tree.setData('sway',sample(Math.round(g.x),Math.round(g.y),3)*6);
++          if(g.h>52&&reliefWeight(this.realm,g.x,g.y)>.1)this.shadows.track(tree,'tree');
++          return tree;
++        }
++      }
+       const form = choice ? alternative(g.key,sun.term,winterCrown(g.key,g.x,g.y),choice.slot) : undefined;
+       const variant = form && this.art[form]?.naturalWidth ? this.art[form] : undefined;
+       if(form && !variant){
