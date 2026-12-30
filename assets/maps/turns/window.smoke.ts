@@ -1,3 +1,5 @@
+import type Phaser from 'phaser';
+import { clipScenery } from './frustum.ts';
 import { expect, test } from 'bun:test';
 import { canopy, caption, nearby, sweep } from './window.ts';
 import { framing } from '../station-fit/frame.ts';
@@ -42,4 +44,31 @@ test('屋頂先預取，短程折返不拆屋，名牌離開視野會退去', ()
   expect(caption(view, -270, 60, 620).alpha).toBeGreaterThan(0);
   expect(caption(view, -270, 60, 620).alpha).toBeLessThan(1);
   expect(caption(view, 320, 60, 620)).toEqual({x:260,alpha:1});
+});
+
+test('轉身、斜橋、偏心樹冠和離場，只有完全在畫面外的地景可以少畫',()=>{
+  // 模擬相機已完成跟隨，再分兩輪將同一批物件交給畫面。驗證不寫回 visible 或改掉原本順序。
+  const image=(x:number,y:number)=>({type:'Image',x,y,displayWidth:180,displayHeight:264,
+    scaleX:1,scaleY:1,originX:.5,originY:.97,scrollFactorX:1,scrollFactorY:1,rotation:0,visible:true});
+  const tree=image(110,1060),bridge={...image(520,390),rotation:Math.PI/2};
+  const away=image(1200,410),sign={...image(1500,90),scrollFactorX:0};
+  const part={...image(1000,220),originY:-.86};
+  const things=[away,tree,bridge,sign,part];
+  const original=()=>things.slice();
+  const main={worldView:{x:0,y:0,width:390,height:844},originX:.5,originY:.5,rotation:0,shakeEffect:{isRunning:false}};
+  const cameras={getVisibleChildren:original,main};
+  let done=()=>{};
+  const scene={cameras,events:{once:(_:string,f:()=>void)=>{done=f;}}} as unknown as Phaser.Scene;
+  clipScenery(scene);
+  const render=()=>scene.cameras.getVisibleChildren([],scene.cameras.main) as unknown as typeof things;
+  expect(render()).toEqual([tree,bridge,sign,part]);
+  main.worldView.x=1040;
+  expect(render()).toEqual([away,sign,part]);
+  expect(things.every(img=>img.visible)).toBe(true);
+  main.shakeEffect.isRunning=true;
+  expect(render()).toEqual(things);
+  main.shakeEffect.isRunning=false;main.rotation=.02;
+  expect(render()).toEqual(things);
+  done();
+  expect(cameras.getVisibleChildren).toBe(original);
 });

@@ -1,6 +1,7 @@
+import { Nursery, treeSeed, landmarkSeed } from '../../../assets/maps/grounding/nursery.ts';
 import { SceneryPassage } from '../../../assets/maps/turns/passage.ts';
 import { banyanAt, Banyans } from './banyan.ts';
-import { bedding, alternative, formRoot, fitForm, formsFor } from '../../../assets/maps/grounding/community.ts';
+import { bedding, crowns, species, alternative, formRoot, fitForm, formsFor } from '../../../assets/maps/grounding/community.ts';
 import { forestFoot, lowSize, mountForest, mountLow, rootOf, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
 import { deckLayout, deckScale } from '../../../assets/map/crossings070/deck.ts';
 import { fieldAt } from './exploration.ts';
@@ -121,6 +122,7 @@ export class Country {
   private pending = new Set<Fixture>();
   private gone = false;
   private readonly local = new MapTextures();
+  private readonly nursery: Nursery;
   private readonly banyans = new Banyans(loadImage);
   private readonly changing = new Map<Image,{before:Image; progress:number}>();
 
@@ -134,6 +136,7 @@ export class Country {
   }
 
   constructor(private scene: Phaser.Scene, private realm: Realm, plan: Survey, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows, private stock: Stock) {
+    this.nursery = new Nursery(scene);
     this.plan = plan;
     const art = this.art = plan.art;
     // 白霧又退了一步、換了大區或換了季節，先畫好的就不算數
@@ -147,7 +150,7 @@ export class Country {
     // 地面烘焙只用原圖，樹石也等真正出現在視野附近才上傳。
     const untrack = trackKingdom(()=>({
       ...this.local.snapshot(), soilTiles:this.tiles.size, groves:this.groves.size,
-      pending:this.pending.size, banyans:this.banyans.snapshot(),
+      pending:this.pending.size, banyans:this.banyans.snapshot(), growth:this.nursery.snapshot(),
       rawRGBA:Object.values(art).reduce((sum,img)=>sum+img.naturalWidth*img.naturalHeight*4,0)+this.banyans.snapshot().rawRGBA,
     }));
     if (untrack) scene.events.once('shutdown', untrack);
@@ -311,7 +314,7 @@ export class Country {
       const banyan=free ? plan : undefined;
       const cached=banyan && scene.textures.exists(banyan.id) ? banyan : undefined;
       // 先用現成的完整榕樹。避免依序換上另一款整株圖、合成圖，折返時直接借回成圖。
-      const form = choice && !banyan ? alternative(g.key,sun.term,winterCrown(g.key,g.x,g.y),choice.slot) : undefined;
+      const form = choice && !plan ? alternative(g.key,sun.term,winterCrown(g.key,g.x,g.y),choice.slot) : undefined;
       const variant = form && this.art[form]?.naturalWidth ? this.art[form] : undefined;
       if(form && !variant){
         missing.add(form);
@@ -323,15 +326,20 @@ export class Country {
       const {x,w,h,foot:origin} = cached ?? (shown ? fitForm(g,variant ?? this.art[shown] ?? this.art[g.key]!,shown) : {x:g.x,w:g.w,h:g.h,foot:.97});
       const tree = scene.add.image(x, y, id).setOrigin(0.5, origin).setDepth(g.y).setFlipX(g.flip).setDisplaySize(w,h);
       if (low) return lowSize(tree, g.h, this.art[g.key]!);
+      const individual=()=>{
+        if(!choice||!tree.active)return;
+        const root=shown && formRoot(shown);
+        this.nursery.register(tree,species(g.key),treeSeed(g.x,g.y),root?root[1]:.5,origin);
+      };
       if(banyan){
         shades.push(this.root(g.key,banyan.x,y,g.y,banyan.w,banyan.h,g.flip,banyan.foot,undefined,undefined,choice?.col,banyan.root).setAlpha(.8));
-        if(!cached)release.push(this.banyans.wait(banyan,draw=>{
+        if(!cached)release.push(this.banyans.approach(banyan,y,draw=>{
           if(!tree.active || this.gone)return;
           if(!scene.textures.exists(banyan.id)){
             const canvas=draw();
-            if(!canvas)return;
+            if(!canvas)return individual();
             fixedCanvas(scene.textures,banyan.id,canvas);
-            if(!scene.textures.exists(banyan.id))return;
+            if(!scene.textures.exists(banyan.id))return individual();
             this.own(banyan.id,true);
           }
           if(!this.still && tree.visible){
@@ -339,8 +347,11 @@ export class Country {
             this.changing.set(tree,{before,progress:0});
           }
           tree.setTexture(borrow(banyan.id)).setX(banyan.x).setOrigin(.5,banyan.foot).setDisplaySize(banyan.w,banyan.h);
-        }));
-      } else shades.push(this.root(g.key, x, y, g.y, w, h, g.flip,origin,undefined,shown,choice?.col).setAlpha(.8));
+        },individual));
+      } else {
+        individual();
+        shades.push(this.root(g.key, x, y, g.y, w, h, g.flip,origin,undefined,shown,choice?.col).setAlpha(.8));
+      }
       tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (g.h > 52 && reliefWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
@@ -529,6 +540,11 @@ export class Country {
         f.y + 64 >= view.y && f.y - img.displayHeight - 64 <= view.bottom;
       const item: Landmark = { img, parts, rise: late ? 0 : 1 };
       img.setAlpha(item.rise);
+      const kind=species(f.key);
+      if(crowns[kind]){
+        const root=formRoot(f.key);
+        this.nursery.register(img,kind,landmarkSeed(f.x,f.y),root?.[1]??.5,foot);
+      }
       const giant = !!way && (f.key === 'taiwania' || f.key === 'camphor') && img.displayHeight >= 300;
       if (!grounded && way && !f.resident && !giant) {
         item.shade = this.root(f.key, f.x, y, f.y, img.displayWidth, img.displayHeight, false, foot, way.shade).setAlpha(item.rise);
@@ -563,8 +579,8 @@ export class Country {
   /** halted：在時間停住的地方待了多久。樹從停住的那一刻接著晃。gust：強風，0 到 1，樹晃得大。rough：下雪或大風，鳥躲起來 */
   update(time: number, party: Party, halted = 0, gust = 0, rough = false): void {
     this.edge.step(this.plant, this.draft.start, this.resumeTile);
-    this.banyans.step();
     const cam = this.scene.cameras.main, view = cam.worldView;
+    if(!this.banyans.step(view))this.nursery.step(view);
     this.tides.update(time,view);
     const px = cam.zoom / this.density, boxes = [...jots.values(), ...panels.values()], ease = Math.min(1, this.scene.game.loop.delta / 160);
     for (const [f, item] of this.built) {
@@ -635,5 +651,5 @@ export class Country {
     }
     this.sight.paint();
   }
-  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.banyans.clear(); this.changing.clear(); this.groves.clear(); this.passage.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
+  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.nursery.clear(); this.banyans.clear(); this.changing.clear(); this.groves.clear(); this.passage.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
 }

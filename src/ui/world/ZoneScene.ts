@@ -1,3 +1,6 @@
+import { clipScenery } from '../../../assets/maps/turns/frustum.ts';
+import { townRoot, townSeed, townSpecies } from '../../../assets/map/horizon/grove.ts';
+import { Nursery } from '../../../assets/maps/grounding/nursery.ts';
 import { rooms } from '../../../assets/map/rooms069/rooms.ts';
 import { borrowFire, indoorOffsets } from '../../../assets/map/interior/sheet.ts';
 import { stairDX } from '../../../assets/map/quarters090/a/sheet.ts';
@@ -113,6 +116,7 @@ const CLEAR = Phaser.Display.Color.ValueToColor(0xe4edff), MILD = Phaser.Display
 
 export class ZoneScene extends Phaser.Scene {
   private d!: ZoneInit;
+  private nursery: Nursery | null = null;
   /** 目前踩著的這張圖：整座鎮，或一間房 */
   private map!: Zone;
   party!: Party;
@@ -257,6 +261,8 @@ export class ZoneScene extends Phaser.Scene {
 
   create(data: ZoneInit): void {
     const room = data.room ?? null;
+    this.nursery=room ? null : new Nursery(this);
+    if(!room)clipScenery(this);
     this.inspection.clear(); this.seen.clear();
     this.names = new ResidentLabels(this, data.dpr);
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
@@ -365,6 +371,7 @@ export class ZoneScene extends Phaser.Scene {
     this.scale.on('resize', resize);
     this.events.once('shutdown', () => {
       const { wanted } = this;
+      this.nursery?.clear(); this.nursery=null;
       this.stopWalk();
       this.wanted = wanted;
       this.ready = false;
@@ -417,11 +424,16 @@ export class ZoneScene extends Phaser.Scene {
         const source = this.textures.get(plain).getSourceImage() as HTMLImageElement;
         // 積了雪的城，樹石也積著雪
         const key = map.ground === 'snow' && frosty(map.id, shape.id) ? this.props.make(plain + '~frost', () => frosted(source)) : plain;
-        this.stand(key, shape.x, shape.y, shape.width/source.width, .96, front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6, true).setFlipX(shape.flip);
+        const img=this.stand(key, shape.x, shape.y, shape.width/source.width, .96, front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6, true).setFlipX(shape.flip);
+        const kind=townSpecies(shape.id);
+        if(kind)this.nursery?.register(img,kind,townSeed(map.id,'street',c,r),.5,.96);
         continue;
       }
       const look = this.props.look(t === '#' ? `rock-${n}` : `tree-${TREES[(c * 5 + r * 3) % 7]}-${n}`);
-      this.stand(look.key, (c + 0.5) * TILE + (t === 'T' ? (h % 5) * 3 - 6 : 0), (r + 1) * TILE - 2, look.scale, look.foot, 6);
+      const img=this.stand(look.key, (c + 0.5) * TILE + (t === 'T' ? (h % 5) * 3 - 6 : 0), (r + 1) * TILE - 2, look.scale, look.foot, 6);
+      // 載入失敗改用舊樹圖時沿用原樹位，不能每棵都長一樣。
+      const kind=townSpecies(look.key);
+      if(kind && towns[map.id])this.nursery?.register(img,kind,townSeed(map.id,'street',c,r),.5,look.foot);
     }
   }
   /** 立起一張圖，並登記色調與遮擋 */
@@ -473,7 +485,9 @@ export class ZoneScene extends Phaser.Scene {
     const facade = face === 'tideTower' && towerLit(done) ? 'tide-awake'
       : face === 'qf-pears' && pearDoorOpen(done) ? 'qf-pears-open' : face;
     const key = facade && townKey('town-' + facade, zone.ground === 'snow');
-    return key && this.textures.exists(key) ? key : detailOf(o, this.d?.completed) ?? spriteOf(o);
+    if(key && this.textures.exists(key))return key;
+    // 市集榕樹佔用建築的地格。缺圖時沿用樹形備援，避免回退成房子。
+    return face==='banyan-square' ? 'tree-oak-1' : detailOf(o, this.d?.completed) ?? spriteOf(o);
   }
   private place(o: ZoneObject, lights: Lights): void {
     const [w, h] = o.size ?? [1, 1], x = (o.at[0] + w / 2) * TILE, y = (o.at[1] + h) * TILE;
@@ -497,8 +511,11 @@ export class ZoneScene extends Phaser.Scene {
     const look = this.props.look(changed || (key.startsWith('detail-') && !this.textures.exists(key)) ? settle(o.sprite) : key, o.wall, cold);
     // 磨坊的側門格是人站的位置，門框貼在左側牆上。保留門前落腳和選取圈。
     const [dx, dy] = (this.d.room && indoorOffsets[o.id]) || [0,0];
-    const wallX = key === 'town-qf-mill-side' ? x - 34 : x + dx;
+    const name=key.replace(/^town-/,'').split('~')[0]!, root=townRoot(name);
+    const wallX = key === 'town-qf-mill-side' ? x - 34 : x + dx + (root===.5 ? 0 : (.5-root)*this.textures.get(look.key).getSourceImage().width*look.scale);
     const img = this.stand(look.key, wallX, y + dy + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
+    const kind=townSpecies(name);
+    if(kind)this.nursery?.register(img,kind,townSeed(this.map.id,'clue',o.at[0],o.at[1]),root,look.foot);
     if (key === 'town-qa-wind-stair' && this.textures.exists('town-qa-wind-wing')) {
       const wing = this.props.look('town-qa-wind-wing', undefined, cold);
       this.stand(wing.key, x + stairDX, y + 2, wing.scale, wing.foot, 8);
@@ -1040,6 +1057,7 @@ export class ZoneScene extends Phaser.Scene {
       if (!held && !this.d.calmed.includes(a.o.id)) { if (a.o.kind === 'npc') this.stroll(a, dt, time, flow); else this.roam(a, dt); }
       a.shade?.setPosition(a.img.x, a.img.y).setDepth(a.img.depth - 1).setVisible(a.img.visible).setAlpha(a.img.alpha);
     }
+    this.nursery?.step(this.cameras.main.worldView);
     this.passers?.update(dt, sun.now, held, flow, this.cameras.main.worldView);
     this.pin(time); this.glow(time);
     this.clues.hear(p.x, p.y, dt, held);

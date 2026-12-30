@@ -50,6 +50,7 @@ import tideline from './tideline.webp';
 import jetty from './jetty.webp';
 import jettyPlanks from './jetty-planks.webp';
 import camphor from './camphor.webp';
+import banyan from './banyan.webp';
 import shale from '../horizon/shale.webp';
 import pine from '../horizon/pine.webp';
 import marble from '../horizon/marble.webp';
@@ -125,8 +126,8 @@ const files = {
   'night-heron': nightHeron,
   otter,
   roots,
-  // 長明城三個城區的地標（docs/town-renewal.md 第六節）：城門、長棚是正式圖；榕樹、矮屋還沒畫好，先放大現有的圖頂著
-  'great-gate': gateArt.url, 'market-hall': hallArt.url, 'banyan-square': camphor, 'wall-houses': cityFiles.wall,
+  // 長明城三個城區的地標（docs/town-renewal.md 第六節）：市場用榕樹原圖，保持原先樹冠寬度。
+  'great-gate': gateArt.url, 'market-hall': hallArt.url, 'banyan-square': banyan, 'wall-houses': cityFiles.wall,
 };
 type Art = keyof typeof files;
 type Town = {
@@ -291,7 +292,7 @@ const points: Partial<Record<Art, Partial<Sheet>>> = {
   rose: { foot:.942, chimney:[-37,136], windows:[[-37,43],[38,43],[3,89]] },
   vacant: { foot:.94 }, lodge: fits['empty-lodge'], school: { foot:.938, windows:[[-39,37],[39,37]] },
   ...cityPoints,
-  'great-gate': { scale:gateArt.scale, foot:gateArt.foot, windows:gateArt.windows }, 'market-hall': { scale:hallArt.scale, foot:hallArt.foot }, 'banyan-square': { scale:.45, foot:.97 }, 'wall-houses': { scale:.68, foot:.985 },
+  'great-gate': { scale:gateArt.scale, foot:gateArt.foot, windows:gateArt.windows }, 'market-hall': { scale:hallArt.scale, foot:hallArt.foot }, 'banyan-square': { scale:291.6/624, foot:.914 }, 'wall-houses': { scale:.68, foot:.985 },
   fisher: { scale:.45 },
   shipyard: { scale:.44 }, quayinn: { scale:.2, windows:[[-46,27],[48,27]], chimney:[-28,114] },
   cottage: { scale:.46, windows:[[-35,35]] }, dome: { scale:.45,windows:[[-44,30]] },

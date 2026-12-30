@@ -5,6 +5,7 @@ import type { Growth } from '../../../src/ui/world/land.ts';
 import type { Term } from '../../map/daylight/calendar.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
 
+import { roadCrowns } from './road-crowns.ts';
 import { footprints, shapes } from './variants.ts';
 
 // 圖鍵、季節圖與根盤由同一份製圖表產生。生態規則始終用樹種鍵。
@@ -52,7 +53,8 @@ export const habitatBed={
 
 // 相鄰地磚不用等彼此載入。邊緣的第一株依樹種和所在區域挑樹形，隔壁從另一張起頭。
 // 四乘四地磚換一次起頭圖，不讓整片山林共用同一套排列。離開接縫保留原有的取樣。
-const seeds=new Map(Object.keys(crowns).map((k,i)=>[k,718+i]));
+const treeKinds=Object.keys(crowns);
+const seeds=new Map(treeKinds.map((k,i)=>[k,718+i]));
 function firstForm(g:Growth,span:number) {
   const i=Math.floor(g.x/span),j=Math.floor(g.y/span);
   const edge=Math.min(g.x-i*span,(i+1)*span-g.x,g.y-j*span,(j+1)*span-g.y);
@@ -63,7 +65,7 @@ function firstForm(g:Growth,span:number) {
 
 // 同一塊地的樹先過路寬、遮擋與間距檢查，再按座標順序配樹形。只在現有空間內縮放。
 // 跨磚不依載入順序，首棵依世界座標抽取。相鄰磚邊界的重複也交給離線巡檢量。
-export function formsFor(tile:readonly Growth[],term:Term|undefined,span:number) {
+export function localForms(tile:readonly Growth[],term:Term|undefined,span:number) {
   const batch=tile.filter(g=>formKey(g.key,term))
     .sort((a,b)=>a.y-b.y||a.x-b.x);
   const picked=new Map<Growth,{slot:number;col:number}>();
@@ -111,6 +113,19 @@ export function formsFor(tile:readonly Growth[],term:Term|undefined,span:number)
       if(cost[option]!<cost[col]!)col=option;
     }
     picked.set(g,{slot,col});
+  }
+  return picked;
+}
+
+// 先完成整塊林地的取樣，再換掉沿路會撞形的樹。遠處換了一株，不能連帶改變同磚的其他樹。
+// 同一個路口從哪邊來都只有一副幹冠，換季仍由原本的樹種選擇葉相。
+export function formsFor(tile:readonly Growth[],term:Term|undefined,span:number) {
+  const picked=localForms(tile,term,span);
+  for(const [tree,choice] of picked){
+    const entry=roadCrowns.get(Math.round(tree.y)*100000+Math.round(tree.x));
+    if(entry===undefined)continue;
+    const key=species(tree.key), slot=entry%10;
+    if(treeKinds[Math.floor(entry/10)]===key && shapes[key]?.[slot])choice.slot=slot;
   }
   return picked;
 }

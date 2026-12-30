@@ -1,3 +1,6 @@
+import { growthProfile } from './growth.ts';
+import { treeSeed, landmarkSeed } from './nursery.ts';
+import { roadCrowns } from './road-crowns.ts';
 import { LandImages, landPack } from '../../../src/ui/world/district.ts';
 import { footprints, shapes } from './variants.ts';
 import { rootOf } from './forest.ts';
@@ -92,7 +95,7 @@ test('霧林雪線上的撞月樹過冬仍是同一棵，落雪不把它換成�
       sun.term=term;
       expect(trees()).toEqual(autumn);
     }
-    // 道路東側兩種樹同時跨第 48、49 塊地磚。逐塊獨立配置，從山上走下來也要錯開。
+    // 改過林隙後用還在原地的兩對鄰株。臺灣杉跨東西接縫，紅檜跨四塊地的交角。
     for(const term of ['first','winter'] as const){
       sun.term=term;
       const across=(tile:string,x:number,y:number)=>{
@@ -101,7 +104,7 @@ test('霧林雪線上的撞月樹過冬仍是同一棵，落雪不把它換成�
         return shapes[tree.key]![formsFor(plants,term,TILE).get(tree)!.slot]!.family;
       };
       expect(across('48/47',25042,24196)).not.toBe(across('49/47',25108,24091));
-      expect(across('49/47',25139,24194)).not.toBe(across('48/47',25078,24386));
+      expect(across('49/48',25570,24631)).not.toBe(across('50/47',25644,24563));
     }
   }finally{sun.term=original;}
 });
@@ -174,4 +177,36 @@ test('額外樹形依實際需求才下載，兩塊地共用一次，走遠會�
   expect(cache.art[id]).toBeDefined();
   await cache.enter(r,[420,709]).all;
   expect(cache.art[id]).toBeUndefined();
+});
+
+test('穿過地磚與雪線，原有樹位不跳號，換葉或反向載入不影響主幹',()=>{
+  const {plan,fixtures}=inspect(),was=sun.term;
+  const roots=new Map<number,[string,number]>();
+  try{
+    for(const term of ['first','winter','second','summer'] as const){
+      sun.term=term;
+      plan.resetPlants();
+      for(const cell of ['50/53','51/53','50/19','51/19','51/20','50/20','46/72','46/73']){
+        const trees=plan.sow(cell,fixtures);
+        for(const [tree,choice] of formsFor(trees,term,TILE)){
+          const key=tree.key.replace(/-(snow|winter)$/,''),seed=treeSeed(tree.x,tree.y);
+          const same=roots.get(seed);
+          if(same)expect([key,choice.slot]).toEqual(same);
+          else roots.set(seed,[key,choice.slot]);
+        }
+      }
+    }
+    expect(roots.size).toBeGreaterThan(10);
+    expect(landmarkSeed(512*SCALE,542*SCALE)).toBeGreaterThan(0xcfffffff);
+    const seen=new Set<string>();
+    for(const [id,value] of roadCrowns){
+      const key=Object.keys(crowns)[Math.floor(value/10)]!;
+      expect(shapes[key]?.[value%10]).toBeDefined();
+      const seed=treeSeed(id%100000,Math.floor(id/100000));
+      const profile=key+'/'+growthProfile(key,seed).join('/');
+      expect(seen.has(profile)).toBeFalse();
+      seen.add(profile);
+    }
+    expect(seen.size).toBeGreaterThan(0);
+  }finally{sun.term=was}
 });

@@ -49,6 +49,10 @@ export const covered = (x: number, y: number, term = sun.term) => coverAt(x, y, 
 
 /** 欒樹按季換葉，樟樹在樹蕨退去的雪線開始掛雪。座標為世界像素。 */
 const forestSnow = .08;
+// 主樹要能在這道坡上越冬。以同一套雪線和坡向查冬季常態，劇情裡一場雪不會種出另一種樹。
+export function standForWinter(key:string,u:number,v:number,z:number){
+  return key==='fern-tree' && snowCover(u,v,z,'winter')>forestSnow ? 'cypress' : key;
+}
 export const winterCrown = (key: string, x: number, y: number, term = sun.term) =>
   (key === 'rain-tree' && term === 'winter') || (key === 'camphor' && coverAt(x / SCALE, y / SCALE, term) > forestSnow)
     ? key + '-winter' : undefined;
@@ -73,33 +77,31 @@ export function groundCover(r:Realm, x:number, y:number,term?:Term,lying=0) {
 // 只在配置地磚時選一次。水岸、草場和背風乾坡都保留原有的低密度。
 export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:number, mix:number, snow=0) {
   const pick=stand.trees[Math.floor(roll*stand.trees.length)]!;
-  // 雪線底下已經有一點雪的地方，不站樹蕨
-  const base=pick==='fern-tree' && snow>forestSnow ? 'cypress' : pick;
   const level=z+(mix-.5)*340;
   if(stand===vegetation.grove || stand===vegetation.meadow) {
     if(level<620 && roll<.29)return 'banyan';
     if(level>935 && stand===vegetation.grove && roll<.45)return 'cypress';
-    return base;
+    return pick;
   }
   if(stand===vegetation.cloud) {
     if(level<970 && roll<.45)return 'camphor';
     if(level>=2190 && roll<.78)return 'fir';
     if(level>=1380 && roll<.37)return 'red-cypress';
     // 〈哪條路比較近〉的高度題以一千五百公尺為界。混生亂數不能把撞月樹帶下山。
-    // 高處抽到的樹蕨本來就會換成臺灣杉。用原始抽樣判斷，才不會一落雪就換成扁柏。
+    // 高處抽到的樹蕨改用臺灣杉，四季共用同一個結果。
     if(z>=1500)return pick==='cypress'?'cypress':'taiwania';
   }
   if(stand===vegetation.frost || stand===vegetation.alpine)
-    return snow>mix?'snow-rock':base==='snow-rock'?'crag':base;
+    return snow>mix?'snow-rock':pick==='snow-rock'?'crag':pick;
   if(stand===vegetation.scrub) {
     if(level<3200 && roll<.14)return snow>mix*.5?'fir-snow':'fir';
-    return base;
+    return pick;
   }
   if(stand===vegetation.fir) {
     if(level>=2980 && roll<.3)return 'juniper';
-    if(base==='fir' && snow>mix*.5)return 'fir-snow';
+    if(pick==='fir' && snow>mix*.5)return 'fir-snow';
   }
-  return base;
+  return pick;
 }
 
 export function crownHeight(key:string, z:number, h:number) {

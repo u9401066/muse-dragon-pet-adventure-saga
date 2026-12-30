@@ -1,3 +1,4 @@
+import { forestBelt, germination } from '../../../assets/maps/turns/stand.ts';
 import { forestSoil, sourceHeight } from '../../../assets/maps/grounding/community.ts';
 import { forestFloor, undergrowth } from '../../../assets/maps/grounding/understory.ts';
 import { paintContact } from '../../../assets/maps/grounding/contact.ts';
@@ -24,7 +25,7 @@ import { cleftEnds, northLookout, school, schoolGate } from '../../engine/landfo
 import { byDitch, fieldCorner } from './field-corner.ts';
 import { habitatElevation, sedimentAt } from '../../engine/landform/ecology.ts';
 import { snowTerm } from '../../engine/weather.ts';
-import { buried, canopy, crownHeight, groundCover, snowCover, vegetationAt } from './vegetation.ts';
+import { buried, canopy, standForWinter, crownHeight, groundCover, snowCover, vegetationAt } from './vegetation.ts';
 import { raft } from '../../engine/landform/cape-journey.ts';
 import { reefs } from '../../engine/landform/reefs.ts';
 import { paintIsland } from './island.ts';
@@ -95,8 +96,6 @@ export class Ground {
   readonly docks: { x:number; y:number }[] = [];
   constructor(readonly realm: Realm, private art: Art, readonly density = 1) { this.crossings = crossingLayers.has(realm) ? [] : bridgeSites(realm); this.layer.width = this.layer.height = TILE + PAD * 2; }
 
-  /** 林緣疏密：連續的起伏，樹才會成群而不是平均撒開 */
-  private belt(x: number, y: number): number { return 0.54 + 0.22 * sin(x / 156 + y / 227) + 0.15 * cos(x / 81 - y / 62) + 0.1 * sin(x / 314 + y / 410); }
   private grid(X: number, Y: number, step: number, pad: number, draw: (x: number, y: number, t: (n: number) => number, i: number, j: number) => void): void {
     for (let j = floor((Y - pad) / step); j * step <= Y + TILE + pad; j++) for (let i = floor((X - pad) / step); i * step <= X + TILE + pad; i++) {
       const t = (n: number) => sample(i, j, step * 77 + n); draw((i + t(1)) * step, (j + t(2)) * step, t, i, j);
@@ -123,8 +122,11 @@ export class Ground {
          cleftEnds.some(([u,v])=>abs(u-x/S)<3 && abs(y/S-v-.3)<3.6)) return;
       // 雪線上的孤峰圖有平底，改由地磚連續岩脊和風積雪呈現。
       if (/^(snow-rock|crag|basalt)$/.test(key) && habitatElevation(x/S,y/S)>2800 && this.art['range-snow']?.naturalWidth)return;
-      h = nativeSpan(h,sourceHeight(key,img.height));
-      out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
+      // 積雪的樹梢畫得較厚，樹根與鄰株的間隔全年沿用常態圖。換季只換上葉相。
+      const bare=key==='fir-snow'?'fir':key==='rain-tree-winter'?'rain-tree':key;
+      const size=this.art[bare]?.naturalWidth ? this.art[bare]! : img;
+      h = nativeSpan(h,sourceHeight(bare,size.height));
+      out.push({ key, x, y, h, w: (h * size.width) / size.height, flip });
     } };
     const fields = plotsAt(this.realm, X-350, Y-350, TILE+700);
     const yards=hinterland(this.realm,X-350,Y-350,TILE+700);
@@ -142,7 +144,7 @@ export class Ground {
         if (!look.trees.length || inCreek(x/S,y/S,1.2)) continue;
         if (this.realm.ground(x/S,y/S)==='^') continue;
         const z=habitatElevation(x/S,y/S), key=canopy(look,z,t(3),t(7),snowOn(sun,x/S,y/S,z));
-        put(key, x, y, /rock|basalt|crag/.test(key) ? 72 + t(4) * 64 : crownHeight(key,z,110+t(4)*115), side < 0);
+        put(standForWinter(key,x/S,y/S,z), x, y, /rock|basalt|crag/.test(key) ? 72 + t(4) * 64 : crownHeight(key,z,110+t(4)*115), side < 0);
       }
     }
     // 岸邊留給低矮的河岸植被。以世界座標判斷，避免相鄰圖塊對同一棵樹取捨不同。
@@ -169,17 +171,21 @@ export class Ground {
       // 保留榕樹、紅檜、撞月樹和林線針葉的原生樹叢。只混植次生林，再依新樹高檢查淨空。
       let density=look.dense;
       if (!stone && verge>.45 && verge<3 && (key==='camphor'||key==='rain-tree'||key==='fern-tree'||key==='cypress')) {
-        const mix=habitatMix(this.realm,u,v,snowTerm(sun.term,pinsOn(sun)),lyingOn(sun,u,v));
+        // 用無積雪的植被權重選常年主樹，再依當下的天氣掛雪。低草照舊隨季節更新。
+        const mix=habitatMix(this.realm,u,v,'first',0);
         const weight=Math.min(.82,(3-verge)*.62);
         density+=(mix.density-density)*weight;
         if(t(15)<weight){
           const choice=pickPlant(mix,'tree',t(16));
-          if(choice && this.art[choice]?.naturalWidth) key=choice;
+          if(choice && this.art[choice]?.naturalWidth){
+            key=choice==='fir'||choice==='fir-snow' ? (snow>t(7)*.5?'fir-snow':'fir') : choice;
+          }
         }
       }
+      key=standForWinter(key,u,v,z);
       const tall=stone?56+t(9)*74:crownHeight(key,z,132+t(9)*112);
       if (stone && (uphill(this.realm,u,v) || t(12)<.54)) return;
-      if (verge < 0.45 + (tall / S) * 0.22 || t(3) > density * (0.36 + this.belt(x, y)) || !this.realm.dryLand(u, v, 0.55)) return;
+      if (verge < 0.45 + (tall / S) * 0.22 || t(3) > (stone ? density*(.36+forestBelt(x,y)) : germination(x,y,density,forestBelt(x,y))) || !this.realm.dryLand(u, v, 0.55)) return;
       put(key, x, y, tall, t(6) > 0.5);
     });
     // 林地的樹根可能在下一塊地磚，樹冠卻在鳥獸正前方。只多看一圈稀疏的動物候選點。
@@ -268,7 +274,7 @@ export class Ground {
       const look = vegetationAt(this.realm,u,v);
       if (!look.low.length) return;
       const key = look.low[Math.floor(t(5)*look.low.length)]!;
-      if (key === 'lily' || t(3) > .17 + .43*this.belt(x,y)*look.lush) return;
+      if (key === 'lily' || t(3) > .17 + .43*forestBelt(x,y)*look.lush) return;
       const terrain = this.realm.ground(u,v);
       if (terrain !== '.' && terrain !== 't') return;
       const height = (key.startsWith('rock') ? 11 : 19) + t(6)*11;
@@ -407,7 +413,7 @@ export class Ground {
       h.save();h.resetTransform();h.clearRect(0,0,full,full);h.translate(PAD-X,PAD-Y);
       spread((w,k)=>{
         const x=X+(k%N-.5)*step, y=Y+(floor(k/N)-.5)*step;
-        return [0,0,0,.83*forestFloor(w,this.belt(x,y),x,y)];
+        return [0,0,0,.83*forestFloor(w,forestBelt(x,y),x,y)];
       });
       h.globalCompositeOperation='source-over';place(h);
       h.globalCompositeOperation='source-in';h.fillStyle=texture('ground-humus','#604d2f');
@@ -416,7 +422,7 @@ export class Ground {
     }
     const litter=this.art['ground-litter'];
     if(litter?.naturalWidth)this.grid(X,Y,82,122,(x,y,t)=>{
-      const strength=forestFloor(at(x,y),this.belt(x,y),x,y);
+      const strength=forestFloor(at(x,y),forestBelt(x,y),x,y);
       if(strength>.01)forestSoil(g,litter,wash,x,y,t,strength,realm);
     });
 
@@ -760,7 +766,7 @@ export class Ground {
           const soil=sedimentAt(realm,u,v,z);
           if(soil && soil!=='marsh' && t(12)<.89)return;
         }
-        if(t(14)<.94*forestFloor(at(x,y),this.belt(x,y),x,y))return;
+        if(t(14)<.94*forestFloor(at(x,y),forestBelt(x,y),x,y))return;
         const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '62' : l.edge + '4b'; g.lineWidth = 0.9; g.beginPath();
         for (let k = 0; k < 4; k++) { const u = x + k * 1.5, lean = (t(13) - .5) * 9 + (l === LOOK[2] ? 6 : 0);
           g.moveTo(u, y); g.quadraticCurveTo(u + lean * .24, y - a * .53, u + lean + k * 2 - 3, y - a * (.42 + .64*t(6 + k))); }

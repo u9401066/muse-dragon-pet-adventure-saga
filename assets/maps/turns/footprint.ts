@@ -12,7 +12,7 @@ export function footprint({key,x,y,w,h}:Growth):Footprint|null {
   const stone = (key==='crag' || key==='basalt' || key==='snow-rock') && h>=54 && w>=36;
   if (!stone && !Object.prototype.hasOwnProperty.call(roots,key)) return null;
   // 根盤外緣可以踩。幹心和岩腳多留 3 像素，連最寬處也要能走進目標的 26 像素內。
-  const core = stone ? Math.min(w*.29,h*.32) : w*roots[key]![0]*.18;
+  const core = stone ? Math.min(w*.29,h*.32) : w*roots[key==='fir-snow'?'fir':key==='rain-tree-winter'?'rain-tree':key]![0]*.18;
   const rx = Math.min(MAX_FOOTPRINT_RADIUS,Math.max(6,core+3));
   return {x,y,rx,ry:rx*(stone ? .68 : .58)};
 }
