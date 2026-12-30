@@ -1,0 +1,81 @@
+/** 離線試走。只把擬議中的按鈕加入查詢，不改事件、存檔、圖檔或路網。 */
+import { strict as assert } from 'node:assert';
+import { w as r, walls as paths, towns, marks as pages, loadSites, type Site } from './slots12.ts';
+import { SCALE, STROLL, paceOf, type Pt } from '../../../../src/engine/realm.ts';
+import { leftRoute } from '../../../../src/engine/kingdom-walk.ts';
+import { nearestMark, nearestPlace } from '../../../../src/engine/road-interactions.ts';
+import { journeys } from '../journeys.ts';
+
+const candidates: Site[]=loadSites();
+const placed=[...pages,...candidates.map(({id,at,mark,reach})=>({id,at,reach,view:{at:mark}}))];
+assert.equal(new Set(placed.map(s=>s.id)).size,placed.length,'既有與候選點的代號必須各自獨立');
+for(const item of candidates){
+  assert.equal(r.ground(...item.at)==='b',item.sea,item.id+' 水陸錯置');
+  assert.ok(!nearestPlace(towns,...item.at,paths)&&nearestMark(placed,...item.at)?.id===item.id,item.id+' 中心被其他按鈕蓋住');
+}
+const speed=Number(process.argv[2]??1);
+assert(speed>0 && Number.isFinite(speed));
+type Run={id:string;a:number;b:number};
+function sample(line:readonly Pt[],extra:boolean) {
+  const rows:Run[]=[];
+  let total=0, current:Run|undefined;
+  const marks=extra?placed:pages;
+  for(let k=1;k<line.length;k++){
+    const a=line[k-1]!,b=line[k]!,dx=b[0]-a[0],dy=b[1]-a[1];
+    const d=Math.hypot(dx,dy),n=Math.ceil(d/.04);
+    for(let j=0;j<n;j++){
+      const t=(j+.5)/n,x=a[0]+t*dx,y=a[1]+t*dy;
+      const pace=paceOf(r.ground(x,y));
+      assert(pace>0,'路面阻斷 '+x+' '+y);
+      const dt=d/n*SCALE/(pace*STROLL*speed);
+      const id=nearestPlace(towns,x,y,paths)?.name??nearestMark(marks,x,y)?.id;
+      if(!id)current=undefined;
+      else if(id!==current?.id){current={id,a:total,b:total};rows.push(current)}
+      total+=dt;
+      if(current)current.b=total;
+    }
+  }
+  // 曲線可能兩次擦過同一個範圍。按鈕一閃又出現時，不可把它當成新見聞。
+  const distinct=rows.filter((v,i)=>i===0||v.id!==rows[i-1]!.id);
+  const stops=[{id:'起點',a:0,b:0},...distinct,{id:'終點',a:total,b:total}];
+  const gaps=stops.slice(1).map((to,i)=>{
+    const from=stops[i]!;
+    return {from:from.id,to:to.id,mid:(to.a+to.b-from.a-from.b)/2,enter:to.a-from.a,blank:to.a-from.b};
+  });
+  const max=(key:'mid'|'enter')=>Math.max(...gaps.map(g=>g[key]));
+  const blank=Math.max(...rows.map((v,i)=>v.a-(rows[i-1]?.b??0)),total-(rows.at(-1)?.b??0));
+  const newRows=rows.filter(v=>candidates.some(c=>c.id===v.id));
+  const best=new Map<string,number>();
+  for(const row of newRows)best.set(row.id,Math.max(best.get(row.id)??0,row.b-row.a));
+  return {rows:[...best.keys()],brief:[...best].filter(([,d])=>d<1),mid:max('mid'),enter:max('enter'),blank,
+    min:Math.min(...best.values()),late:gaps.filter(g=>g.mid>12||g.enter+.19>12)};
+}
+const f=(n:number)=>Number.isFinite(n)?n.toFixed(2):'—';
+function compare(name:string,lines:readonly (readonly Pt[])[],baseline=false){
+  const reports=lines.map(l=>sample(l,!baseline));
+  const seen=new Set(reports.flatMap(s=>s.rows));
+  const max=(key:'mid'|'enter'|'blank')=>f(Math.max(...reports.map(s=>s[key])));
+  console.log([name,seen.size,max('mid'),max('enter'),max('blank'),f(Math.min(...reports.map(x=>x.min)))].join('\t'));
+  const brief=reports.flatMap(v=>v.brief);
+  if(brief.length)console.log('亮起不到一秒',brief.map(([id,d])=>id+' '+f(d)).join('、'));
+  const late=reports.flatMap(v=>v.late);
+  if(!baseline&&late.length)console.log('含更新間隔超時',late.length,late.slice(0,12));
+  return {seen,late};
+}
+const roads=r.roads.lines;
+console.log('路線\t遇見新點\t亮鈕中點最大間隔\t亮起瞬間最大間隔\t最久無鈕\t新點最短亮鈕');
+compare('原路心',roads,true);
+const runs=[compare('試排路心',roads),compare('正向靠左',roads.map(l=>leftRoute(r,paths,l))),
+  compare('反向靠左',roads.map(l=>leftRoute(r,paths,[...l].reverse())))];
+for(const [from,to] of [['長明城','石磨鎮'],['石磨鎮','三燈港'],['長明城','三燈港'],...Object.values(journeys)] as [string,string][]){
+  const a=towns.find(t=>t.name===from)!.at,b=towns.find(t=>t.name===to)!.at;
+  const route=(u:Pt,v:Pt)=>{
+    paths.release();
+    const l=paths.join(u,[...r.route(u,v).filter((_,i)=>i%2===0),v]);
+    assert(l.length,'帶路失敗 '+from+' '+to);
+    return [u,...leftRoute(r,paths,l,paths.turns)];
+  };
+  runs.push(compare(from+'↔'+to,[route(a,b),route(b,a)]));
+}
+for(const run of runs.slice(0,3))assert.equal(run.seen.size,candidates.length,'漏看候選點');
+if(runs.some(q=>q.late.length))process.exitCode=1;
