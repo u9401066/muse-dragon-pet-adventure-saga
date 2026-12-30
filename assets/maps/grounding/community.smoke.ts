@@ -1,3 +1,5 @@
+import { inspect } from '../../ref/resolution083/wild/survey.ts';
+import { sun } from '../../map/daylight/sun.ts';
 import { expect,test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dimensions } from '../../../scripts/webp.ts';
@@ -69,4 +71,20 @@ test('製圖銳化保留透明邊、明暗極值與透明度',()=>{
   p[47]=0;
   expect(sharpen(p,5,5)[48]).toBe(100);
   expect(sharpen(p,5,5)[47]).toBe(0);
+});
+
+test('霧林雪線上的撞月樹過冬仍是同一棵，落雪不把它換成扁柏',()=>{
+  const original=sun.term;
+  try{
+    const {plan,fixtures}=inspect();
+    // 大道一旁，海拔約 1557 公尺。用實際樹位比對四季，包含從鄰磚伸進畫面的樹。
+    const trees=()=>plan.sow('49/47',fixtures).filter(t=>t.key==='taiwania').map(t=>[t.x,t.y]);
+    sun.term='first';
+    const autumn=trees();
+    expect(autumn.length).toBeGreaterThan(0);
+    for(const term of ['winter','second','summer'] as const){
+      sun.term=term;
+      expect(trees()).toEqual(autumn);
+    }
+  }finally{sun.term=original;}
 });

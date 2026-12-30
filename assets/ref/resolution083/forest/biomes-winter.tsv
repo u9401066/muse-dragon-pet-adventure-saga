@@ -47,14 +47,14 @@
 高寒岩坡	708,279	4025	山地100、岩坡100、雪地100	—	—	rock-a、rock-b	—
 高寒岩坡	669,292	4533	山地100、岩坡100、雪地100	—	—	rock-a、rock-b	—
 高寒岩坡	695,292	4795	山地100、岩坡100、雪地100	—	—	rock-a、rock-b	—
-冷杉林	591,214	2503	森林23、霧林17、冷杉林98、山地100、岩坡100、雪地100	fir、fir-snow、form-fir、form-red-cypress、form-snow	—	reed、rock-a、rock-b	mikado
+冷杉林	591,214	2503	森林23、霧林17、冷杉林98、山地100、岩坡100、雪地100	fir、fir-snow、form-fir、form-red-cypress、form-snow、taiwania	—	reed、rock-a、rock-b	mikado
 冷杉林	578,227	2791	森林66、冷杉林92、草原22、山地100、岩坡29、雪地100	fir-snow、form-snow	—	reed、rock-a	mikado、muntjac
 冷杉林	604,227	2573	森林24、冷杉林100、山地100、岩坡100、雪地100	fir-snow、form-snow	—	reed、rock-b	mikado、muntjac
 冷杉林	591,240	2765	森林38、冷杉林100、草原11、山地100、岩坡81、雪地100	fir、fir-snow、form-snow	—	reed、rock-a、rock-b	mikado、muntjac
 山地霧林	565,201	1343	森林22、霧林91、山地90、岩坡100、雪地100	cypress、form-cypress、form-red-cypress、form-winter、red-cypress	—	—	muntjac
-山地霧林	591,201	1610	森林18、霧林76、山地100、岩坡100、雪地100	camphor-winter、cypress、form-cypress	—	—	muntjac
+山地霧林	591,201	1610	森林18、霧林76、山地100、岩坡100、雪地100	camphor-winter、cypress、form-cypress、form-taiwania、taiwania	—	—	muntjac
 山地霧林	539,214	980	森林15、霧林21、草原48、山地44、岩坡39、雪地59	camphor-winter、cypress、form-cypress、rain-tree-winter	向陽林緣1、向陽林緣3、闊葉林下1	—	muntjac
-山地霧林	578,214	2485	森林31、霧林21、冷杉林96、山地100、岩坡89、雪地100	cypress、fir-snow、form-fir、form-red-cypress、form-snow、red-cypress	—	reed、rock-a	muntjac
+山地霧林	578,214	2485	森林31、霧林21、冷杉林96、山地100、岩坡89、雪地100	fir-snow、form-fir、form-red-cypress、form-snow、red-cypress、taiwania	—	reed、rock-a	muntjac
 高原草坡	760,266	1050	山地54、岩坡97、乾坡98、雪地85	cypress、form-cypress	向陽林緣1、向陽林緣2	reed、rock-a	—
 高原草坡	773,279	1050	山地54、岩坡91、乾坡100、雪地85	cypress	向陽林緣1	reed、rock-b	—
 高原草坡	786,292	1260	山地81、岩坡94、乾坡99、雪地100	cypress、form-cypress	—	reed、rock-a	—

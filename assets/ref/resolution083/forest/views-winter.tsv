@@ -60,20 +60,20 @@
 大道1	480.69,505.95	背風石坡	1196	2	2	0	17	0	0	0		cypress、form-cypress	—	reed、rock-a、rock-b	—
 大道1	487.44,504.09	背風石坡	1252	0	0	0	19	0	0	0		—	—	reed、rock-a、rock-b	—
 大道1	494.18,502.20	背風石坡	1351	2	2	0	17	1	0	0		cypress、form-cypress	—	reed、rock-a、rock-b	—
-大道1	501.09,501.15	背風石坡	1405	3	3	0	15	0	0	0		cypress、form-cypress、red-cypress	—	reed、rock-a、rock-b	muntjac
-大道1	508.01,500.11	背風石坡	1402	2	2	0	11	0	0	0		form-cypress、form-red-cypress	—	reed、rock-a、rock-b	muntjac
-大道1	514.62,497.83	背風石坡	1432	1	1	0	4	0	0	0		form-cypress	—	reed、rock-a	muntjac
-大道1	520.83,494.62	背風石坡	1470	1	1	0	9	0	0	0		cypress	—	reed、rock-a	—
-大道1	527.19,491.70	背風石坡	1470	1	1	0	17	0	0	0		form-red-cypress	—	reed、rock-a、rock-b	—
+大道1	501.09,501.15	背風石坡	1405	3	3	0	15	0	0	0		form-cypress、red-cypress、taiwania	—	reed、rock-a、rock-b	muntjac
+大道1	508.01,500.11	背風石坡	1402	4	4	0	11	1	0	0		cypress、form-cypress、form-red-cypress、form-taiwania	—	reed、rock-a、rock-b	muntjac
+大道1	514.62,497.83	背風石坡	1432	2	1	0	4	0	0	0		form-cypress	—	reed、rock-a	muntjac
+大道1	520.83,494.62	背風石坡	1470	1	1	0	9	0	0	0		taiwania	—	reed、rock-a	—
+大道1	527.19,491.70	背風石坡	1470	2	2	0	17	0	0	0		form-red-cypress、form-taiwania	—	reed、rock-a、rock-b	—
 大道1	533.97,490.00	背風石坡	1470	2	2	0	10	0	0	0		cypress、red-cypress	—	reed、rock-a、rock-b	—
 大道1	540.85,488.71	背風石坡	1473	3	3	0	15	1	0	0		cypress、form-red-cypress、red-cypress	—	reed、rock-a、rock-b	—
 大道1	547.52,486.60	背風石坡	1446	2	2	0	7	0	0	0		cypress、form-cypress	—	reed、rock-a、rock-b	muntjac
-大道1	553.98,483.93	背風石坡	1399	1	1	0	7	0	0	0		cypress	—	reed、rock-a	muntjac
+大道1	553.98,483.93	背風石坡	1399	1	1	0	7	0	0	0		taiwania	—	reed、rock-a	muntjac
 大道1	560.72,482.04	背風石坡	1372	0	0	0	18	0	0	0		—	—	reed、rock-a、rock-b	muntjac
-大道1	567.67,481.24	背風石坡	1373	4	2	0	18	2	0	0		cypress、form-cypress	—	reed、rock-a、rock-b	muntjac
-大道1	574.57,480.13	背風石坡	1336	3	3	0	15	1	0	0		cypress、form-red-cypress、red-cypress	—	reed、rock-a、rock-b	—
+大道1	567.67,481.24	背風石坡	1373	4	3	0	18	1	0	0		cypress、form-cypress、form-taiwania	—	reed、rock-a、rock-b	muntjac
+大道1	574.57,480.13	背風石坡	1336	4	4	0	15	1	0	0		cypress、form-red-cypress、red-cypress、taiwania	—	reed、rock-a、rock-b	—
 大道1	581.08,477.59	背風石坡	1288	4	3	0	11	0	0	0		cypress、form-cypress、red-cypress	—	reed、rock-a、rock-b	—
-大道1	587.23,474.25	背風石坡	1260	2	1	0	5	0	0	0		form-cypress	—	reed、rock-a、rock-b	—
+大道1	587.23,474.25	背風石坡	1260	2	2	0	5	0	0	0		cypress、form-cypress	—	reed、rock-a、rock-b	—
 大道1	593.63,471.43	山地霧林	1270	4	3	0	6	1	0	0		cypress、form-cypress、form-red-cypress	—	reed、rock-a、rock-b	muntjac
 大道1	600.33,469.41	背風石坡	1299	2	1	0	23	0	0	0		cypress	—	reed、rock-a、rock-b	—
 大道1	606.89,466.99	背風石坡	1194	1	1	0	17	0	0	0		form-cypress	—	reed、rock-a、rock-b	—
@@ -89,7 +89,7 @@
 大道1	651.41,427.54	背風石坡	1740	0	0	0	12	0	0	0		—	—	reed、rock-a、rock-b	—
 大道1	650.81,420.56	背風石坡	1729	1	1	0	16	0	0	0		form-cypress	—	reed、rock-a、rock-b	—
 大道1	646.87,414.80	背風石坡	1645	0	0	0	25	0	0	0		—	—	reed、rock-a、rock-b	—
-大道1	642.85,409.07	背風石坡	1590	3	3	0	18	1	0	0		cypress、fir-snow、form-snow	—	reed、rock-a、rock-b	—
+大道1	642.85,409.07	背風石坡	1590	3	3	0	19	1	0	0		cypress、fir-snow、form-snow	—	reed、rock-a、rock-b	—
 大道1	638.67,403.47	背風石坡	1546	0	0	0	16	0	0	0		—	—	reed、rock-a、rock-b	—
 大道1	634.04,398.22	背風石坡	1521	0	0	0	15	0	0	0		—	—	reed、rock-a、rock-b	—
 大道1	630.06,392.79	背風石坡	1470	1	1	0	18	0	0	0		form-cypress	—	reed、rock-a、rock-b	—
@@ -795,7 +795,7 @@
 小徑4	459.15,510.00	背風石坡	1008	3	2	1	13	1	0	0	林下偏空	cypress、form-cypress	向陽林緣3	reed、rock-a、rock-b	—
 小徑4	462.30,516.25	背風石坡	980	1	1	1	17	0	0	0		form-cypress	向陽林緣2	reed、rock-a、rock-b	—
 小徑4	463.78,519.25	背風石坡	980	2	2	2	20	1	0	0		cypress、form-cypress	向陽林緣2、向陽林緣3	reed、rock-a、rock-b	—
-小徑5	521.37,494.33	背風石坡	1470	1	1	0	9	0	0	0		cypress	—	reed、rock-a	—
+小徑5	521.37,494.33	背風石坡	1470	1	1	0	9	0	0	0		taiwania	—	reed、rock-a	—
 小徑5	521.36,487.34	背風石坡	1482	1	1	0	16	0	0	0		cypress	—	reed、rock-a、rock-b	—
 小徑5	521.37,486.00	背風石坡	1505	1	1	0	14	0	0	0		cypress	—	reed、rock-a、rock-b	—
 小徑6	584.65,475.66	背風石坡	1260	2	2	0	11	0	0	0		form-cypress、form-red-cypress	—	reed、rock-a、rock-b	—

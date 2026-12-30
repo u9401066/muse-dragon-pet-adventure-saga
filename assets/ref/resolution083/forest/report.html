@@ -33,9 +33,12 @@ figure{margin:0;flex:1;text-align:center}figure img{width:100%;height:140px;obje
 <section><div class="stats" id="stats" aria-live="polite"></div>
 <p class="note">每個樣本依遊戲的配置規則，以 390 × 844 視窗估算落在畫面內的根部。相鄰樣本可能看見同一棵樹，統計含整個視窗的景物，不代表全境植株數或最終可見像素。</p></section>
 <details><summary>看行走實景與秋冬對照</summary><img id="proof" style="width:100%" alt="闊葉林路肩、低語林與同一條大道秋冬兩個季節的景象"></details>
-<h2>樹形圖鑑</h2><p class="note">原畫（甲）與第二樹形（乙）並排，另列季節圖。出現次數按上方篩選後的陸路樣本計算。翻面、調色與縮放不增加樹形數。</p>
+<h2>樹形圖鑑</h2><p class="note">原畫（甲）與第二樹形（乙）並排，另列季節圖。各種樹分別列出篩選後的陸路和棲地補樣，計算看得到該樹種的視窗數。翻面、調色與縮放不增加樹形數。</p>
 <section id="cards" class="gallery"></section>
 <details><summary>看林下四種組合，每種三幅</summary><p>由上往下依序為闊葉林下、向陽林緣、針葉林下、溪畔苔石。海面、沙丘與積雪區會留白。</p><img class="bottom" id="litter" alt="四種林下景物，每種有三種不同搭配"></details>
+<details open><summary>換季檢查</summary>
+<p class="note">每格依序列出陸路與棲地補樣的視窗數。此表只套用棲地和樹種篩選，對照全年。積雪可能遮住樹蕨，常綠大樹若整季消失則值得追查。末欄最多列出三處秋天有、冬天找不到該樹種的座標。</p>
+<section id="year"></section></details>
 <h2>陸路巡檢</h2>
 <p>橘底的路段優先複看。同種、同形、同景三欄依序縮小範圍，計算相隔 245 個世界像素內的配對。同景也包含兩棵都沒有林下圖的情況。</p>
 <section id="road"></section>
@@ -83,9 +86,19 @@ function show(){
   el('cards').replaceChildren();
   for(const t of chosen){
     const card=document.createElement('article');
-    card.innerHTML='<h3>'+t[0]+' · '+t[2]+' 種樹形</h3><div class="plates">'+plates(t).map(([key,title])=>'<figure><img src="'+pictures[key]+'" alt="'+t[0]+title+'"><figcaption>'+title+'</figcaption></figure>').join('')+'</div><p>'+roads.filter(r=>has(r[12],t)).length+' 個陸路樣本看得到 · '+t[6].replace('，積雪有 form-snow','，另有積雪圖').replace('另有秋果 form-autumn、落葉 form-winter','春夏綠葉，秋果冬枝')+'</p>';
+    card.innerHTML='<h3>'+t[0]+' · '+t[2]+' 種樹形</h3><div class="plates">'+plates(t).map(([key,title])=>'<figure><img src="'+pictures[key]+'" alt="'+t[0]+title+'"><figcaption>'+title+'</figcaption></figure>').join('')+'</div><p>'+roads.filter(r=>has(r[12],t)).length+' 個陸路樣本，'+land.filter(r=>has(r[4],t)).length+' 個棲地補樣<br>'+t[6].replace('，積雪有 form-snow','，另有積雪圖').replace('另有秋果 form-autumn、落葉 form-winter','春夏綠葉，秋果冬枝')+'</p>';
     el('cards').append(card);
   }
+  const yearly=chosen.map(t=>{
+    const terms=samples.map(s=>{
+      const road=s.road.filter(r=>(!place||r[2]===place)&&has(r[12],t));
+      const wild=s.wild.filter(r=>(!place||r[0]===place)&&has(r[4],t));
+      return {pair:road.length+' / '+wild.length,locations:new Set([...road,...wild].map(r=>r[0]+'（'+r[1]+'）'))};
+    });
+    const lost=[...terms[0].locations].filter(loc=>!terms[1].locations.has(loc));
+    return [t[0],...terms.map(t=>t.pair),String(lost.length),lost.slice(0,3).join('、')];
+  });
+  table('year','樹種 '+samples.map(s=>s.name).join(' ')+' 入冬消失 入冬消失的位置',yearly);
   table('road','複查原因 路段 座標 棲地 海拔(m) 樹 樹形 林下 草石 同種 同形 同景 樹圖 林下組合 草石圖 動物',
     roads.sort((a,b)=>Number(!!b[11])-Number(!!a[11])).map(r=>[r[11],...r.slice(0,11),names(r[12]),...r.slice(13)]));
   table('wild','棲地 座標 海拔(m) 地表混合 樹圖 林下組合 草石圖 動物',land.map(r=>[...r.slice(0,4),names(r[4]),...r.slice(5)]));

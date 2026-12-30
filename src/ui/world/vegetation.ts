@@ -86,7 +86,8 @@ export function canopy(stand:ReturnType<typeof vegetationAt>, z:number, roll:num
     if(level>=2190 && roll<.78)return 'fir';
     if(level>=1380 && roll<.37)return 'red-cypress';
     // 〈哪條路比較近〉的高度題以一千五百公尺為界。混生亂數不能把撞月樹帶下山。
-    if(z>=1500)return base==='cypress'?'cypress':'taiwania';
+    // 高處抽到的樹蕨本來就會換成臺灣杉。用原始抽樣判斷，才不會一落雪就換成扁柏。
+    if(z>=1500)return pick==='cypress'?'cypress':'taiwania';
   }
   if(stand===vegetation.frost || stand===vegetation.alpine)
     return snow>mix?'snow-rock':base==='snow-rock'?'crag':base;
