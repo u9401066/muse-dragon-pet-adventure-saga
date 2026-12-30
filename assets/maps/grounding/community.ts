@@ -1,11 +1,14 @@
 import { sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
+import { approaches } from '../../../src/engine/creeks.ts';
+import { tarnBank, tarnCenter } from '../../../src/engine/landform/alpine.ts';
 import { habitatMix, terrainSlope } from '../../map/road051/mix.ts';
-import { annualRain, type Habitat } from '../../../src/engine/landform/ecology.ts';
+import { annualRain, sedimentAt, type Habitat } from '../../../src/engine/landform/ecology.ts';
 import type { Growth } from '../../../src/ui/world/land.ts';
 import type { Term } from '../../map/daylight/calendar.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
 
 import { roadCrowns } from './road-crowns.ts';
+import { contour } from './soil.ts';
 import { footprints, shapes } from './variants.ts';
 
 // 圖鍵、季節圖與根盤由同一份製圖表產生。生態規則始終用樹種鍵。
@@ -139,35 +142,81 @@ export function fitForm(g:Growth, img:{width:number;height:number}, key?:string)
   return {w,h,x:g.x-dx*w,foot};
 }
 
-// 北半球，濕潤的背陽坡比較能留住蕨葉。平地不論坡向，針葉林、裸岩和水濱各自保留原來的限制。
+// 北半球，溼潤的背陽坡比較能留住蕨葉。平地不論坡向，針葉林、裸岩和水濱各自保留原來的限制。
 // 數值只調林下圖的混生機率與範圍，樹的位置、樹高、季節和碰撞不變。
-export function hillside(r:Realm,u:number,v:number){
+const unit=(n:number)=>Math.max(0,Math.min(1,n));
+export function hillside(r:Realm,u:number,v:number,rain=annualRain(u,v)){
   const {slope,south}=terrainSlope(r,u,v);
   const steep=Math.min(1,slope/.22);
   const exposure=steep*south;
-  const wet=Math.max(0,Math.min(1,(annualRain(u,v)-850)/1200-exposure*.32));
+  const wet=unit((rain-850)/1200-exposure*.32);
   return {steep,exposure,wet};
 }
+
+// 根盤、落枝、伴生草共用一份常年環境。大坡向控制日照，小窪地沿著地表明暗的起伏保水。
+// 地貌混合可以跨過泥灘和沙丘的邊緣，真正落腳時仍以這一點的土質為準。
+export function forestPatch(r:Realm,x:number,y:number,canopy?:number){
+  const u=x/SCALE,v=y/SCALE;
+  const mix=habitatMix(r,u,v,'summer'),w=mix.weights;
+  const soil=sedimentAt(r,u,v,mix.elevation);
+  if(soil&&soil!=='marsh')return;
+  const {steep,wet,exposure}=hillside(r,u,v,mix.rain);
+  const bank=Math.max(w.河岸,w.溼地);
+  const hollow=.5-contour(x,y)/19.5;
+  const shade=unit(.16+.52*(canopy??w.森林)+.23*w.森林-.4*exposure);
+  const damp=unit(.78*wet+.28*shade+.17*w.霧林+.58*bank+.52*hollow);
+  return {mix,bank,shade,damp,steep,exposure};
+}
+
+// 闊葉林裡的天窗留枯葉，檜木與臺灣杉腳下則交雜針葉和陰生蕨。溪畔苔石順河岸往林內漸稀。
+function litterRow(p:NonNullable<ReturnType<typeof forestPatch>>,roll:number,key?:string):Bed {
+  const {bank,shade,damp,mix}=p,w=mix.weights;
+  const conifer=key==='taiwania'||key==='red-cypress'||key==='cypress';
+  const shore=bank*(.55+.45*damp);
+  const moss=damp*damp*(.17+.24*w.霧林);
+  const needle=Math.max(w.冷杉林,conifer ? (key==='cypress' ? .46 : .83)*(1-.55*damp) : 0);
+  const fern=unit(.08+.45*shade+.62*damp-.55*w.乾坡);
+  if(roll<shore)return 3;
+  const inland=(roll-shore)/(1-shore);
+  if(inland<needle)return 2;
+  const leaf=(inland-needle)/(1-needle);
+  if(leaf>=1-moss)return 3;
+  return leaf<(1-moss)*fern?0:1;
+}
+
+// 除了主河和支流，冰斗湖與故事水面也要讓開整幅枝葉。故事河床沿用已算好的圓盤，
+// 依 landUse 的海灣、池溪範圍略過遠處的地標，避免每株都掃過全圖的水線。
+export function dryForest(r:Realm,x:number,y:number,radius:number){
+  const u=x/SCALE,v=y/SCALE,room=radius/SCALE;
+  if(!r.dryLand(u,v,room)||inCreek(u,v,room))return false;
+  // 冰斗湖岸相鄰取樣點相距不到 .4 格，向外多留半個間距。
+  if(Math.abs(u-tarnCenter[0])<6&&Math.abs(v-tarnCenter[1])<5&&
+    tarnBank.some(([a,b])=>(u-a)**2+(v-b)**2<(room+.2)**2))return false;
+  for(const {site,bed,ditch,inlet} of approaches(r)){
+    if(ditch||!bed.length)continue;
+    const reach=inlet?2100:1100;
+    if(Math.abs(x-site.x)>reach||Math.abs(y-site.y)>reach)continue;
+    for(const p of bed)if((x-p.x)**2+(y-p.y)**2<(radius+p.radius+4)**2)return false;
+  }
+  return true;
+}
+
 export function bedding(r:Realm,key:string,at:Habitat['id']|'snow',x:number,y:number,w:number,h:number,col?:number) {
   if(at==='snow'||key==='fir-snow'||key.endsWith('-winter')||!crowns[key])return;
-  let row:Bed|null=habitatBed[at];
-  if(row===null)return;
-  if(row!==3 && (key==='fir'||key==='juniper'||key==='taiwania'||key==='red-cypress'))row=2;
+  if(habitatBed[at]===null)return;
   const a=Math.round(x),b=Math.round(y),u=x/SCALE,v=y/SCALE;
-  // 繪圖用實際樹根中心。連同蕨葉及碎石末端一起退到路肩與水線外。
-  const {steep,wet,exposure}=hillside(r,u,v);
-  const roll=sample(a,b,716);
-  // 向陽的闊葉林緣混入乾落葉，水足的背陰坡留蕨叢，溪邊保留苔石。
-  if(row===0&&roll<steep*(.16+.28*Math.max(0,exposure))*(1-wet))row=1;
-  else if(row===1&&at!=='dry'&&roll<steep*wet*.52)row=0;
-  else if(row===2&&at==='cloud'&&roll<steep*wet*.3)row=0;
-  const spread=1-steep*(.22-.17*wet);
-  const desired=Math.min(104,spread*Math.max(w*.82,h*.54)*(1+.27*sample(a,b,711)));
   const room=r.verge(u,v,2)*SCALE-10;
-  const span=Math.min(desired,room*1.64);
+  // 圖幅高是寬的一半，腳點在高度的四分之三，最遠的角距根心 5/8 幅寬。
+  const limit=Math.min(104,room/.625,Math.max(w*.9,h*.62));
+  if(limit<32)return;
+  const patch=forestPatch(r,x,y);
+  if(!patch)return;
+  const {damp,steep}=patch;
+  // 先限制圖幅再變化覆蓋，避免大樹一律長出同寬的根盤。
+  const span=limit*(.66+.22*sample(a,b,711)+.12*damp)*(1-steep*(.2-.15*damp));
   if(span<32)return;
-  const radius=.61*span/SCALE;
-  if(!r.dryLand(u,v,radius)||inCreek(u,v,radius))return;
+  if(!dryForest(r,x,y,.625*span))return;
+  const row=key==='fir'||key==='juniper'||at==='scrub'?2:litterRow(patch,sample(a,b,716),key);
   return {row,col:col??Math.floor(sample(a,b,714)*3),span};
 }
 
@@ -187,19 +236,20 @@ export function forestSoil(ctx:CanvasRenderingContext2D,litter:HTMLImageElement,
   const u=x/SCALE,v=y/SCALE;
   const span=Math.min(38+60*t(4),(r.verge(u,v,2)*SCALE-10)/.56);
   if(span<30)return;
-  const room=.56*span/SCALE;
-  if(!r.dryLand(u,v,room)||inCreek(u,v,room)||r.isLake(u,v))return;
+  if(!dryForest(r,x,y,.56*span)||r.isLake(u,v))return;
   // 取常年棲地。積雪已計入上面的地表遮罩，換季不會把溪畔的石頭換成落枝。
-  const {weights:w,elevation:z}=habitatMix(r,u,v,'summer');
+  const patch=forestPatch(r,x,y);
+  if(!patch)return;
+  const {mix:{weights:w,elevation:z},damp,exposure}=patch;
   if(Math.max(w.海岸,w.沙丘,w.外海,w.岩坡)>.72||z>3400)return;
-  const bank=Math.max(w.河岸,w.溪谷,w.溼地);
-  const row=t(12)<bank ? 3 : t(14)<w.冷杉林 ? 2 : t(11)<strength ? 0 : 1;
+  const row=litterRow(patch,t(12));
   if(row===3)wash(x,y,span*.65,span*.28,'#354821',strength*.48);
   ctx.save();
   ctx.globalAlpha=.27+strength*.50;
   // 斷續的落枝順坡錯開。大樹腳下的立葉另畫，不把同一片樹影印在地磚上。
-  ctx.translate(x,y);ctx.rotate((t(6)-.5)*.55);
+  ctx.translate(x,y);ctx.rotate((t(6)-.5)*.45+.23*exposure);
   if(t(7)<.5)ctx.scale(-1,1);
-  ctx.drawImage(litter,Math.floor(t(13)*3)*256,row*128+10,256,117,-span/2,-span*.18,span,span*.36);
+  const height=span*(.27+.12*damp+.05*t(11));
+  ctx.drawImage(litter,Math.floor(t(13)*3)*256,row*128+10,256,117,-span/2,-height/2,span,height);
   ctx.restore();
 }

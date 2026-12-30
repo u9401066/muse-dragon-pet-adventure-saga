@@ -6,6 +6,7 @@ type Image = Phaser.GameObjects.Image;
 type View = {x:number;y:number;width:number;height:number};
 type Task = {
   image:Image; base:string; species:string; seed:number; rootX:number; foot:number;
+  decorate?: (canvas:HTMLCanvasElement)=>void;
   lease?:{id:string;bytes:number}; failed?:boolean;
 };
 
@@ -31,8 +32,9 @@ export class Nursery {
 
   constructor(private scene:Phaser.Scene, private limit=20*1024*1024){}
 
-  register(image:Image,species:string,seed:number,rootX=.5,foot=.95) {
+  register(image:Image,species:string,seed:number,rootX=.5,foot=.95,decorate?:Task["decorate"]) {
     const task:Task={image,base:image.texture.key,species,seed,rootX,foot};
+    if(decorate)task.decorate=decorate;
     this.trees.add(task);
     const leave=()=>{
       if(!this.trees.delete(task))return;
@@ -87,6 +89,7 @@ export class Nursery {
     }
     const canvas=growTree(src,w,h,species,seed,rootX,foot);
     if(!canvas){first.failed=true;return;}
+    first.decorate?.(canvas);
     const id=first.base+'-tree-'+this.group+'-'+(++this.serial);
     fixedCanvas(this.scene.textures,id,canvas);
     if(!this.scene.textures.exists(id)){first.failed=true;return;}

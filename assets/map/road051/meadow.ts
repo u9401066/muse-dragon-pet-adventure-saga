@@ -5,7 +5,7 @@ import { inCreek } from '../../../src/engine/landform/streams.ts';
 import type { Term } from '../../../src/engine/weather.ts';
 import type { LandUse } from './land-use.ts';
 import { nearSediment, sedimentMix } from './mix.ts';
-import { terrainTones } from './transition.ts';
+import { driftAt, pickHerb, terrainTones } from './transition.ts';
 import type { Art } from '../../../src/ui/world/land.ts';
 import { forestBelt } from '../../maps/turns/stand.ts';
 import { forestFloor } from '../../maps/grounding/understory.ts';
@@ -13,20 +13,46 @@ import { sun } from '../daylight/sun.ts';
 import { lyingOn } from '../daylight/weather.ts';
 
 type Brush = CanvasRenderingContext2D;
-const { min, max, floor, sin, cos } = Math;
+const { min, max, floor } = Math;
 function rise(start: number, end: number, value: number) {
   const t = min(1,max(0,(value-start)/(end-start)));
   return t*t*(3-2*t);
 }
 
-// 低地的青葉、乾坡的芒草和林下的短葉。根隙、背光、葉面、受光葉緣、枯莖。
+// 低地青葉、乾坡芒草、林下短葉與高山箭竹型草叢。根隙、背光、葉面、受光葉緣、枯莖。
 const inks = [
   ['#1a2211', '#30431c', '#758e32', '#eced83', '#c89848'],
   ['#30200d', '#584619', '#9c8236', '#ffe693', '#e7bd70'],
   ['#101908', '#142e1b', '#476c29', '#c5d65a', '#ae7935'],
+  ['#111f16', '#203b23', '#587b39', '#cbd87b', '#bea15c'],
 ] as const;
 const width = 80, height = 52, variants = 8;
 let sheet: HTMLCanvasElement | undefined;
+
+// 取箭竹的節竿與披針葉輪廓。細竿隨坡風偏斜，側葉由兩節交替向外伸，葉尖向下彎。
+function bamboo(g:Brush,x:number,y:number,h:number,wind:number,roll:()=>number) {
+  const bend=h*(wind+roll()*.52-.26);
+  g.strokeStyle='#304628';
+  g.lineWidth=1.65;
+  g.beginPath(); g.moveTo(x,y); g.lineTo(x+bend*.35,y-h*.52); g.lineTo(x+bend,y-h); g.stroke();
+  g.lineWidth=.72; g.strokeStyle='#b7b66a'; g.stroke();
+  const side=roll()<.5 ? -1 : 1;
+  for (let i=0;i<2;i++) {
+    const a=x+bend*(i ? 1 : .35), b=y-h*(i ? 1 : .52);
+    g.fillStyle='#33472a'; g.fillRect(a-1.3,b,2.6,1.1);
+    for (let k=0;k<3;k++) {
+      const sign=(i ? -side : side)*(k===2 ? -1 : 1);
+      const dx=sign*(5+roll()*6)+wind*4, dy=roll()*4-4+k*2;
+      const u=a+dx*.45, v=b+dy*.5-2.6, tip=a+dx;
+      const w=.9+roll()*1.3;
+      g.fillStyle=k===0 ? '#304f28' : roll()<.35 ? '#8fa74d' : '#5e8436';
+      g.beginPath(); g.moveTo(a,b); g.quadraticCurveTo(u,v-w,tip,b+dy);
+      g.quadraticCurveTo(u,v+w,a,b); g.fill();
+      g.strokeStyle='#d1dc7fc0'; g.lineWidth=.55;
+      g.beginPath(); g.moveTo(a,b); g.quadraticCurveTo(u,v-w*.5,tip,b+dy); g.stroke();
+    }
+  }
+}
 
 // 同一筆裡有幾處密生的根、旁逸的小叢和落在地上的乾葉。每叢先壓出右下的影，
 // 再由後往前疊上曲葉。連最細的亮面都只在建圖集時畫一次。
@@ -60,6 +86,10 @@ function dab(g: Brush, row: number, col: number) {
     g.fillStyle = shadow;
     g.fillRect(-1, -1, 2, 2);
     g.restore();
+    if (row===3 && (h>10 || roll()<.4)) {
+      bamboo(g,x,y,h,wind,roll);
+      continue;
+    }
     const blades = 4 + floor(h * .62);
     for (let k = 0; k < blades; ++k) {
       const splay = roll() * 2 - 1, a = x + splay * h * .38;
@@ -103,7 +133,7 @@ function dab(g: Brush, row: number, col: number) {
   }
 }
 
-// 同時只留目前地面解析度的一張。低記憶體 390 KiB，其他裝置最高 878 KiB。
+// 同時只留目前地面解析度的一張。低記憶體 520 KiB，其他裝置最高 1170 KiB。
 function brushes(density: number) {
   if (sheet?.width === width * variants * density) return sheet;
   const el = document.createElement('canvas');
@@ -132,6 +162,7 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
   const fringes=nearSediment(X/SCALE-edge,Y/SCALE-edge,(X+tile)/SCALE+edge,(Y+tile)/SCALE+edge);
   const exposed=({badland,mudflat,silt}:ReturnType<typeof sedimentMix>)=>min(1,badland+mudflat+silt);
   const bank=(u:number,v:number)=>exposed(sedimentMix(r,u,v));
+  const site={reed:0,fern:0,tea:0,lily:0,bank:0,sea:0};
   let brush: HTMLCanvasElement | undefined;
   g.save();
   for (let j = floor((Y-pad)/step); j*step < Y+tile+pad; ++j) {
@@ -160,12 +191,13 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
       const ground = r.ground(u,v);
       if (ground !== '.' && ground !== 't') continue;
       // 用積雪前的林蔭決定長在哪裡、長多高。下雪時仍然是原來那叢蕨、那顆石頭。
-      const cover = terrainTones(r,u,v), belt = forestBelt(x,y), shade = forestFloor(cover,belt,x,y);
+      const cover = terrainTones(r,u,v,site), belt = forestBelt(x,y), shade = forestFloor(cover,belt,x,y);
       // 林帶以下的風痕是斜向的。長草集在背風窪地，短葉穿插在乾草之間。
-      const drift = .5 + .22*sin(x/91+y/55) + .17*cos(y/28-x/53) + .11*sin(x/23+y/17);
+      const drift = driftAt(x,y);
       const open = use.wild(x,y);
       const rain = annualRain(u,v);
-      const wet = min(1,max(soil.marsh,(rain-850)/650+shade*.28+.32*(drift-.5)));
+      const water = max(soil.marsh,site.bank);
+      const wet = min(1,max(water,(rain-850)/650+shade*.28+.32*(drift-.5)));
       // 城外田埂也會積水；常修剪的路旁仍有低矮草皮，朝林緣逐漸長高。
       const growth = min(1,(.08+drift*.78+belt*.31+wet*.26)*(.81+.19*open));
       if (chance > (.43 + growth*.91)*sparse) continue;
@@ -176,15 +208,21 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
       const autumn = seasonal*(term === 'winter' ? .42 : term === 'first' ? .19 : 0);
       const dry = .04 + cover[2]!*.36 + cover[4]!*.35 + coast*.24 + bare*.53 + autumn + .2*(1-growth)
         + min(.24,max(-.2,(1080-rain)/1100));
-      const row = t(21)<min(1,snow*1.9) ? 1 : t(6) < max(shade,.55*wet)*(1-bare) ? 2 : t(7) < dry ? 1 : 0;
-      const col = floor(t(8)*variants), tall = span*(.49 + t(9)*.22);
+      // 冷杉林的林隙向上接到低伏竹叢。沿用林帶、風痕及當地林線，背風坡成片，風口露出短草。
+      const cane = z>2100 && z<3600 && t(25)<rise(2100,2680,z)*(1-rise(3230,3600,z))*
+        rise(.23,.79,.48*belt+.38*drift+.14*wet)*(.48+.35*wet)*(1-.38*high);
+      const row = t(21)<min(1,snow*1.9) ? 1 : cane ? 3 : t(6) < max(shade,.55*wet)*(1-bare) ? 2 : t(7) < dry ? 1 : 0;
+      // 青葉筆刷的兩款小花順著向陽風痕開，林內及裸露的泥灘留給短葉。
+      let col = floor(t(8)*variants);
+      if (row===0 && col%4===1 && t(24)>(1-bare)*(1-shade)*(1.3-drift)) col--;
+      const tall = span*(.49 + t(9)*.22)*(cane ? 1-.26*high : 1);
       brush ??= brushes(density);
       const alpha = (.73 + t(10)*.25) * (1-snow) * (1-.2*shade);
       g.globalAlpha = alpha;
       g.drawImage(brush, col*width*density, row*height*density, width*density, height*density,
         x-span/2, y-tall*.56, span, tall);
       if (t(22)<snow*2 || span<39 || t(11)>=(.08+.45*growth)*(1-high) || use.nearMarker(u,v)) continue;
-      const inland = 1-max(coast,soil.dune,cover[4]!,bare);
+      const sea = max(coast,site.sea,soil.dune,cover[4]!,bare), inland = 1-sea;
       const damp = t(12)<(wet*.73+shade*.27)*inland*(1-rise(2000,2600,z));
       const litter = art['ground-litter'];
       if (litter?.naturalWidth && snow<.1 && t(13)<(.34+shade*.42)*inland) {
@@ -193,10 +231,14 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
         g.drawImage(litter,floor(t(15)*3)*256,bed*128,256,128,x-span*.44,y-span*.19,span*.88,span*.42);
         if (snow>0) g.globalAlpha = alpha;
       }
-      const accent = damp ? art.fern : t(16)<.4 ? art[t(17)<.48?'rock-a':'rock-b']
-        : t(18)<.45*(1-rise(1700,2400,z)) ? art.lily : art.reed;
+      // 每叢仍只加一筆。溪岸的芒草和蕨交錯，離水後才漸漸露出乾坡碎石。
+      const key = !damp && t(16)<.4 ? (t(17)<.48?'rock-a':'rock-b') :
+        pickHerb(art,site,z,rain,water,sea,belt,drift,t(18));
+      if (!key) continue;
+      const accent = art[key];
       if (!accent?.naturalWidth || !accent.naturalHeight) continue;
-      const w = span*(damp ? .31+.24*t(19) : .13+.17*t(19)), h = w*accent.naturalHeight/accent.naturalWidth;
+      const w = span*(key==='fern'||key==='tea' ? .31+.24*t(19) : .13+.17*t(19));
+      const h = w*accent.naturalHeight/accent.naturalWidth;
       g.drawImage(accent,x-w*.5,y-h*.73,w,h);
     }
   }

@@ -2,11 +2,11 @@ import { SCALE, sample, type Realm } from '../../../src/engine/realm.ts';
 import type { Art, Growth } from '../../../src/ui/world/land.ts';
 import { buried } from '../../../src/ui/world/vegetation.ts';
 import { lowPlant, nativeSpan } from '../../maps/turns/roadside.ts';
+import { forestBelt } from '../../maps/turns/stand.ts';
 import { habitatMix } from './mix.ts';
+import { driftAt, pickHerb } from './transition.ts';
 
-// 芒草、蕨草、山茶及兩種小石均已在常駐的地表圖中，腳點與地圖立牌相同。
-// 花、樹、動物和巨木旁的指路石另有規則，這裡不把草叢換成石頭。
-const herbs = ['reed', 'fern', 'tea'] as const;
+const { max, sin, cos } = Math;
 const stones = ['rock-a', 'rock-b'] as const;
 
 /**
@@ -29,20 +29,22 @@ export function routeFlora(
     if (margin <= 0 || chance >= (4 - margin) * .52) continue;
     // 用無雪的棲地挑一次。雪埋住蕨類和山茶時，空出來的位置不補種芒草。
     const mix = habitatMix(realm, u, v, 'summer');
-    const pool = key.startsWith('rock-') ? stones : herbs;
-
-    // 草叢和露岩沿坡分群。用世界座標起伏，跨過地磚時不換整片的顏色。
-    const patch = .54 * Math.sin(x / 141 + y / 211) + .46 * Math.cos(y / 97 - x / 286);
-    let selected = key, total = 0;
-    for (const [j, candidate] of pool.entries()) {
-      const score = mix.plants[candidate] ?? 0;
-      if (score < .1) continue;
-      const image = art[candidate];
-      if (!image?.naturalWidth || !image.naturalHeight) continue;
-      const local = candidate === 'tea' ? 1 - Math.abs(patch) : (j ? -patch : patch);
-      const weight = score * (1 + .68 * local);
-      total += weight;
-      if (sample(a, b, 2092 + j) * total < weight) selected = candidate;
+    let selected = key;
+    // 露岩沿坡分群，不把草株與石頭互換。獨立繪製的花叢和手札地標保留原樣。
+    if (key.startsWith('rock-')) {
+      const patch = .54*sin(x/141+y/211) + .46*cos(y/97-x/286);
+      let total = 0;
+      for (const [j, candidate] of stones.entries()) {
+        const score = mix.plants[candidate], image = art[candidate];
+        if (score<.1 || !image?.naturalWidth || !image.naturalHeight) continue;
+        const weight = score * (1 + .68 * (j ? -patch : patch));
+        total += weight;
+        if (sample(a,b,2092+j)*total < weight) selected = candidate;
+      }
+    } else {
+      const w = mix.weights;
+      selected = pickHerb(art,mix.plants,mix.elevation,mix.rain,max(w.河岸,w.溼地),max(w.海岸,w.沙丘),
+        forestBelt(x,y),driftAt(x,y),sample(a,b,2092)) ?? key;
     }
     if (selected === key) continue;
     // 只縮小，不移動根部。保持已通過路肩、石堆、田界和樹冠檢查的外框。

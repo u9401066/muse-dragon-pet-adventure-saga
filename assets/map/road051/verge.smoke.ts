@@ -16,6 +16,7 @@ import { roadSurface } from './surface.ts';
 import { storyBend } from './bends.ts';
 import { sun } from '../daylight/sun.ts';
 import { shoulders } from './shoulder.ts';
+import { vergePlants } from './verge.ts';
 
 const r = realm();
 const art = Object.fromEntries(['reed','tea','fern','lily','rock-a','rock-b','ground-litter'].map(key => {
@@ -72,6 +73,24 @@ test('沿大路走到林間與三燈灣，路肩長出在地草石，跨磚與�
     count += left.length;
   }
   expect(count).toBeGreaterThan(0);
+});
+
+test('沿路逐叢看主株和伴生草，林緣蕨與山茶混生，向陽草坡有芒草配百合', () => {
+  const pairs = (u:number,v:number) => {
+    const X=u*S-TILE/2, Y=v*S-TILE/2;
+    const view={X,Y,tile:TILE,art,road,trail,white:'first' as const,use:tileUse(r,X,Y)};
+    const found=new Set<string>();
+    for (const line of [road,trail]) ground['along'](line,X,Y,10,(x,y,n,angle)=>{
+      if (!view.use.near(x,y,104)) return;
+      const point=[{x,y,n,nx:-Math.sin(angle),ny:Math.cos(angle)}];
+      const plants=vergePlants(r,view,line===road?point:[],line===trail?point:[]);
+      const herbs=plants.filter(p=>p.frame===undefined && !p.key.startsWith('rock-'));
+      if (herbs.length===2) found.add(herbs.map(p=>p.key).sort().join('+'));
+    });
+    return found;
+  };
+  expect(pairs(485.13,778.28)).toContain('fern+tea');
+  expect(pairs(748.99,701.23)).toContain('lily+reed');
 });
 
 test('路緣只留低芽細石，避開車轍、橋臺、田埂、故事圈與水面', () => {

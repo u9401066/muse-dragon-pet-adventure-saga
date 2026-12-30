@@ -13,6 +13,7 @@ import { lyingOn } from '../daylight/weather.ts';
 import { storyBend } from './bends.ts';
 import { habitatMix } from './mix.ts';
 import { relicsOf, sitesOf, walkOf } from './observations.ts';
+import { driftAt, pickHerb } from './transition.ts';
 
 export type SamplePoint = { x: number; y: number; nx: number; ny: number; n: number };
 export interface Verge {
@@ -71,7 +72,7 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
       if (!open) continue;
       const center = (n-4.5)/10, i = floor(center), blend = smooth(center-i);
       const moisture = (1-blend)*sample(i,side,9251)+blend*sample(i+1,side,9251);
-      const patch = .64*moisture+.36*forestBelt(a,b);
+      const belt = forestBelt(a,b), patch = .64*moisture+.36*belt;
       // 城門和田埂內部維持淨空。才離開田界的地方先長一段短草，離城遠才有高芒。
       const fringe = smooth(min(1,open*4));
       if (t(0) >= (.28+.87*patch)*(.68+.32*open)*fringe*(small ? 1.2 : 1)) continue;
@@ -86,14 +87,12 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
       const stone = max(sea,wet*.72,weights.岩坡,weights.乾坡,weights.雪地);
       const shade = max(weights.森林,weights.霧林);
       const pebble = t(1)<.5 ? 'rock-a' : 'rock-b';
-      // 雨水足的低地，背風的草叢裡也留得住蕨。海砂與林線以上只用原本的棲地權重。
+      // 雨水足的低地，背風的草叢裡也留得住落葉。海砂與林線以上只用原本的棲地權重。
       const damp = min(1,max(0,(rain-870)/600),max(0,(2400-elevation)/600))*(1-sea)*patch;
-      const reed = plants.reed*(1+.5*sea), fern = plants.fern*(1-.88*sea)*(1+.7*wet)+plants.lily*damp*4;
-      const tea = plants.tea*(1-sea)*1.45;
-      const sum = reed+fern+tea+(view.art.lily?.naturalWidth ? plants.lily*.58 : 0);
-      const pick = t(2)*sum;
-      const herb = pick<reed ? 'reed' : pick<reed+fern ? 'fern' : pick<reed+fern+tea ? 'tea' : 'lily';
+      const sum = plants.reed+plants.fern+plants.tea+plants.lily;
       const green = t(3)<(.36+.48*lush)*(1-.55*stone)*min(1,sum/.18);
+      const drift = green ? driftAt(a,b) : 0;
+      const herb = green ? pickHerb(view.art,plants,elevation,rain,wet,sea,belt,drift,t(2)) : undefined;
       const slip = (t(4)-.5)*17;
       const place = (key: string, height: number, gap: number, along: number, flip: boolean, frame?: number) => {
         const image = view.art[key];
@@ -122,12 +121,14 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
         const row = t(6)<wet ? 3 : t(7)<weights.冷杉林 ? 2 : t(8)<max(shade,damp) ? 0 : 1;
         place('ground-litter',14+t(9)*9,1+t(10)*6,slip,t(11)<.5,row*3+floor(t(12)*3));
       }
-      const size = green ? (herb==='tea' ? 20 : herb==='fern' ? 16 : 10)+t(13)*(7+6*open) : 7+t(13)*10;
-      place(green ? herb : pebble,size,2+15*t(14),slip,t(15)<.5);
-      // 同叢高低錯落，一小撮矮草或礫石順著土邊探向路內。
+      const size = herb ? (herb==='tea' ? 20 : herb==='fern' ? 16 : 10)+t(13)*(7+6*open) : 7+t(13)*10;
+      place(herb ?? pebble,size,2+15*t(14),slip,t(15)<.5);
+      // 土邊只留碎石。靠草坡的一側用同一叢的適性另挑一株矮草，避免成對複製主株。
       if (t(16)<.42+.57*patch) {
         const edge = t(17)<(small ? .62 : .37);
-        const key = !edge && green && t(18)>.26+stone*.4 ? herb : t(19)<.5 ? 'rock-a' : 'rock-b';
+        const key = !edge && herb && t(18)>.26+stone*.4 ?
+          pickHerb(view.art,plants,elevation,rain,wet,sea,belt,drift,t(26),herb) ?? herb :
+          t(19)<.5 ? 'rock-a' : 'rock-b';
         place(key,5+8*t(20),edge ? -1-(small ? 5 : 7)*t(21) : 1+8*t(21),slip+(t(22)<.5?-1:1)*(9+8*t(23)),t(15)>=.5);
       }
     }

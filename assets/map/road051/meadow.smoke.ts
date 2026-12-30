@@ -19,7 +19,7 @@ function canvas() {
 test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積雪埋住草葉', () => {
   canvas();
   const r = realm(), tile = 512;
-  const draw = (X: number, Y: number, density: number, term: 'first'|'winter' = 'first') => {
+  const draw = (X: number, Y: number, density: number, term: 'first'|'winter'|'summer' = 'first') => {
     const fields = plotsAt(r,X,Y,tile).concat(hinterland(r,X,Y,tile));
     const marks: number[][] = [];
     const g = {
@@ -57,6 +57,17 @@ test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積�
     return widths.reduce((a,b)=>a+b)/widths.length;
   };
   expect(Math.abs(meanSpan(3100)-meanSpan(3150))).toBeLessThan(10);
+  // 箭竹型筆刷與短草混生，換畫質或積雪時不重抽生長位置。低地仍用原有三列草葉。
+  const cane=(marks:number[][])=>marks.filter(row=>row[3]===3*52);
+  const alpine=(density:number,term:'summer'|'winter')=>draw(735*S-256,470*S-256,density,term);
+  const summer=alpine(1,'summer'), bamboo=cane(summer);
+  expect(cane(coast)).toHaveLength(0);
+  expect(bamboo.length).toBeGreaterThan(10);
+  expect(bamboo.length).toBeLessThan(summer.length);
+  expect(cane(alpine(1.5,'summer'))).toEqual(bamboo);
+  const winter=cane(alpine(1,'winter'));
+  expect(winter.length).toBeLessThan(bamboo.length);
+  for (const plant of winter) expect(bamboo).toContainEqual(plant);
   const yard = hinterland(r,0,0,80000)[0]!;
   expect(draw(yard.x-256,yard.y-256,1).length).toBeGreaterThan(0);
   expect(draw(575*S-256,425*S-256,1,'winter')).toHaveLength(0);
@@ -85,10 +96,46 @@ test('三燈灣與田邊草叢在兩種畫質下同址，跨磚仍接續，積�
   expect(fork(1.5)).toEqual(slope);
 });
 
+test('溪岸和乾坡的草叢隨水分變化，霧林邊緣四種草木跨磚相接', () => {
+  canvas();
+  const r = realm(), tile = 512;
+  const art = Object.fromEntries(['reed','fern','tea','lily','rock-a','rock-b']
+    .map(key=>[key,{key,naturalWidth:170,naturalHeight:129} as unknown as HTMLImageElement]));
+  const patch = (u:number,v:number,density=1) => {
+    const X=u*S-tile/2,Y=v*S-tile/2;
+    const plants:{key:string;x:number;y:number}[]=[];
+    const g = {
+      save() {},restore() {},
+      drawImage(image:{key?:string},a:number,b:number,w:number,h:number) {
+        if (!image.key || image.key.startsWith('rock-')) return;
+        const x=a+w/2, y=b+h*.73, z=habitatElevation(x/S,y/S);
+        if (image.key==='tea') expect(z>120 && z<2310).toBeTrue();
+        if (image.key==='fern') expect(z).toBeLessThan(2600);
+        if (image.key==='lily') expect(z).toBeLessThan(2400);
+        plants.push({key:image.key,x,y});
+      },
+    } as unknown as CanvasRenderingContext2D;
+    paintMeadow(g,r,X,Y,tile,art,density,'summer','summer',tileUse(r,X,Y));
+    return plants;
+  };
+  const bank=patch(340,702),dry=patch(600,353),grass=patch(780,790),cloud=patch(505.71,534.9);
+  const count=(plants:typeof bank,key:string)=>plants.filter(p=>p.key===key).length;
+  expect(count(bank,'reed')).toBeGreaterThan(0);
+  expect(count(bank,'fern')).toBeGreaterThan(count(dry,'fern'));
+  expect(count(dry,'reed')).toBeGreaterThan(count(dry,'lily'));
+  expect(count(grass,'lily')).toBeGreaterThan(count(dry,'lily'));
+  expect(count(grass,'reed')).toBeGreaterThan(count(grass,'fern'));
+  expect(new Set(cloud.map(p=>p.key))).toEqual(new Set(['tea','fern','reed','lily']));
+  expect(count(cloud,'tea')).toBeGreaterThan(count(grass,'tea'));
+  const seam=(plants:typeof bank)=>plants.filter(p=>Math.abs(p.x-(505.71*S+tile/2))<20);
+  expect(seam(cloud).length).toBeGreaterThan(0);
+  expect(seam(patch(505.71+tile/S,534.9,1.5))).toEqual(seam(cloud));
+});
+
 test('霧林雪緣只埋住原有草石，海風漸強時蕨葉與落葉分批退去', () => {
   canvas();
   const r = realm(), X = 505.71*S-256, Y = 534.9*S-256;
-  const art = Object.fromEntries(['reed','fern','rock-a','rock-b','lily','ground-litter']
+  const art = Object.fromEntries(['reed','fern','tea','rock-a','rock-b','lily','ground-litter']
     .map(key=>[key,{key,naturalWidth:170,naturalHeight:129} as unknown as HTMLImageElement]));
   const draw = (coast:number) => {
     const marks = new Set<string>();
@@ -105,7 +152,7 @@ test('霧林雪緣只埋住原有草石，海風漸強時蕨葉與落葉分批�
   try {
     sun.story = [];
     const dry = draw(0);
-    const leaves = (n:number) => [...draw(n)].filter(k=>k.startsWith('fern/')||k.startsWith('ground-litter/')).length;
+    const leaves = (n:number) => [...draw(n)].filter(k=>k.startsWith('fern/')||k.startsWith('tea/')||k.startsWith('ground-litter/')).length;
     expect(draw(.000001)).toEqual(dry);
     expect(leaves(0)).toBeGreaterThan(leaves(.5));
     expect(leaves(.5)).toBeGreaterThan(0);
