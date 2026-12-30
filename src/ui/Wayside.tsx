@@ -1,3 +1,4 @@
+import { glimpses } from './road/glimpses.ts';
 import { FieldSketch } from './nature/FieldSketch.tsx';
 import { observations } from './nature/observations.ts';
 import { RoadProfile } from './nature/RoadProfile.tsx';
@@ -96,9 +97,10 @@ function FieldVisit({entry,flags,onClose,onSkip}:{entry:Note;flags:readonly stri
 }
 
 export function Lookout({ id, onClose, onSkip=onClose, flags=[] }: { id: string; onClose: SaveNote; onSkip?:()=>void; flags?:readonly string[] }) {
-  const [open, setOpen] = useState(false), w = pageAt.get(id)!;
+  const [open, setOpen] = useState(false), w = pageAt.get(id) ?? glimpses.get(id);
   const field=id.startsWith('field-') && fieldNote(realm(),id);
   if(field) return <FieldVisit entry={field} flags={flags} onClose={onClose} onSkip={onSkip}/>;
+  if (!w) return <section className="sheet low"><button type="button" className="go" data-back onClick={onSkip}>繼續走</button></section>;
   return <section className="sheet low">
     <h2>{w.name}</h2>
     <div className="scroll"><Leaf of={w} open={open} short />
@@ -109,7 +111,8 @@ export function Lookout({ id, onClose, onSkip=onClose, flags=[] }: { id: string;
 }
 
 export function WaysideBook({ flags }: { flags: readonly string[] }) {
-  const [open, setOpen] = useState(''), seen = (w: { id: string }) => flags.includes(lookedAt(w.id)), old = pastPages.filter(seen), found = [...roadPages.filter(seen), ...old];
+  const [open, setOpen] = useState(''), read = new Set(flags), seen = (w: { id: string }) => read.has(lookedAt(w.id));
+  const old = pastPages.filter(seen), found = [...roadPages.filter(seen), ...Array.from(glimpses.values()).filter(seen), ...old];
   const fields=observations(flags);
   if (!found.length && !fields.length) return null;
   return <>{topics.map(kind=>{
@@ -126,5 +129,5 @@ export function WaysideBook({ flags }: { flags: readonly string[] }) {
     {found.map((w) => <article key={w.id}>
       <button type="button" className="found" aria-expanded={open === w.id} onClick={() => setOpen(open === w.id ? '' : w.id)}><span><b>{w.name}</b><small>{open === w.id ? '收起' : '翻開'}</small></span></button>
       {open === w.id && <Leaf of={w} open />}</article>)}
-    <p className="soft">看過 {found.length} 處。沿途一共有 {roadPages.length + old.length} 處。</p></>}</>;
+    <p className="soft">看過 {found.length} 處。沿途一共有 {roadPages.length + glimpses.size + old.length} 處。</p></>}</>;
 }

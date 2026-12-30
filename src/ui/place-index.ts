@@ -27,6 +27,7 @@ import { more } from './nature/more.ts';
 import { pictures } from './nature/pictures.ts';
 import { natureId } from './nature/trail.ts';
 import { lookedAt, pageAt, realm, roadPages, stampOf, taleAt } from './realm.ts';
+import { glimpseId, glimpses } from './road/glimpses.ts';
 import { landmarkOf, roadFile } from './road/art.ts';
 import { mapHint } from './terrain-notes.ts';
 
@@ -150,6 +151,9 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
       note:p.look+(p.note?' '+p.note:''),keyword:p.topic??''});
   }
   for(const spot of r.spots){
+    const glimpse=glimpses.get(glimpseId(spot));
+    if(glimpse && seen(glimpse.id) && visible(spot.at))add({kind:'沿途見聞',id:'page:'+glimpse.id,at:spot.at,
+      name:glimpse.name,note:glimpse.look+' '+glimpse.note,keyword:glimpse.topic,image:glimpse.url});
     const tale=taleAt(spot);
     if(tale && progress.story[tale.id]?.ending)add({kind:'沿途見聞',id:'tale:'+tale.id,name:tale.title,at:spot.at,note:tale.note,
       image:roadFile(landmarkOf(spot.region,spot.fork))});

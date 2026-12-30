@@ -150,12 +150,14 @@ function OnRoad({ play, save, offer }: { play: Play; save: SaveData; offer: Road
   const camp = place && stations.find((s) => s.name === place.name), here = zoneNamed(place?.name);
   // 沿路走時也能主動停下來看。經過城門與小站時，入口優先。
   const readable = offer && offer.kind !== 'hidden';
-  const tale = !readable && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
+  // 半格外先觀察。進入故事範圍後仍沿用故事的開放條件，不能用觀察跳過任務。
+  const glimpse = readable && offer.id.startsWith('glimpse-');
+  const tale = (!readable || glimpse) && !place && !guiding && !chasing && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
   // 旅伴不在身邊的時候，還沒讀完的路邊故事先不開口
   const hush = !told?.ending && apart(save.progress);
   return <>
     {friend && !chasing && <Act up onClick={() => { if (play.events.available) { trip.mark(); battle.befriend(friend); } }}>和{gentleName(friend, foeById(friend).friend)}練習</Act>}
-    {readable && <Roadside offer={offer} show={show} />}
+    {readable && (!tale || hush) && <Roadside offer={offer} show={show} />}
     {camp && <AtCamp play={play} camp={camp} save={save} />}
     {place && !camp && (here
       ? closedTo(here, save.progress)
