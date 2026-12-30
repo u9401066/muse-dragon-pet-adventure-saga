@@ -1,3 +1,5 @@
+import { forestSoil, sourceHeight } from '../../../assets/maps/grounding/community.ts';
+import { forestFloor, undergrowth } from '../../../assets/maps/grounding/understory.ts';
 import { paintContact } from '../../../assets/maps/grounding/contact.ts';
 import { rootOf } from '../../../assets/maps/grounding/forest.ts';
 import { fieldScenery, relicsOf, walkOf } from '../../../assets/map/road051/observations.ts';
@@ -81,7 +83,7 @@ function strokes(lines: Lines, X: number, Y: number, pad: number, closed = false
 }
 const outline = (lines: Lines): Path2D => { const p = new Path2D(); for (const l of lines.lines) { l.forEach((q, i) => (i ? p.lineTo(q[0] * S, q[1] * S) : p.moveTo(q[0] * S, q[1] * S))); p.closePath(); } return p; };
 
-export interface Growth { key: string; x: number; y: number; w: number; h: number; flip: boolean }
+export interface Growth { key: string; x: number; y: number; w: number; h: number; flip: boolean; under?: true }
 
 export class Ground {
   private shore: Path2D | null = null;
@@ -91,7 +93,7 @@ export class Ground {
   readonly crossings: ReturnType<typeof bridgeSites>;
   readonly entries: Entrance[] = [];
   readonly docks: { x:number; y:number }[] = [];
-  constructor(readonly realm: Realm, private art: Art) { this.crossings = crossingLayers.has(realm) ? [] : bridgeSites(realm); this.layer.width = this.layer.height = TILE + PAD * 2; }
+  constructor(readonly realm: Realm, private art: Art, readonly density = 1) { this.crossings = crossingLayers.has(realm) ? [] : bridgeSites(realm); this.layer.width = this.layer.height = TILE + PAD * 2; }
 
   /** 林緣疏密：連續的起伏，樹才會成群而不是平均撒開 */
   private belt(x: number, y: number): number { return 0.54 + 0.22 * sin(x / 156 + y / 227) + 0.15 * cos(x / 81 - y / 62) + 0.1 * sin(x / 314 + y / 410); }
@@ -105,7 +107,7 @@ export class Ground {
     return !this.realm.stops.some((s) => abs(s.at[0] - u) < 7 + room && v - s.at[1] > -6.5 && v - s.at[1] < 3.5 + room) && !this.realm.spots.some((s) => abs(s.at[0] - u) < 2.6 + room && abs(s.at[1] - 0.8 - v) < 2.4 + room) && !this.realm.stations.some((s) => abs(s.at[0] - u) < 4.6 + room && v - s.at[1] > -5.2 && v - s.at[1] < 1.4 + room);
   }
   /** 腳印在這一塊裡的樹、岩與動物。會遮住人，所以不畫進地面 */
-  scatter(i: number, j: number): Growth[] {
+  scatter(i: number, j: number, keep?: (g: Growth) => boolean): Growth[] {
     const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) {
       // 積雪過半，嫩的花草就不長了（docs/sky.md「積雪」）
       if (buried(key,x,y)) return;
@@ -121,7 +123,7 @@ export class Ground {
          cleftEnds.some(([u,v])=>abs(u-x/S)<3 && abs(y/S-v-.3)<3.6)) return;
       // 雪線上的孤峰圖有平底，改由地磚連續岩脊和風積雪呈現。
       if (/^(snow-rock|crag|basalt)$/.test(key) && habitatElevation(x/S,y/S)>2800 && this.art['range-snow']?.naturalWidth)return;
-      h = nativeSpan(h,img.height);
+      h = nativeSpan(h,sourceHeight(key,img.height));
       out.push({ key, x, y, h, w: (h * img.width) / img.height, flip });
     } };
     const fields = plotsAt(this.realm, X-350, Y-350, TILE+700);
@@ -295,9 +297,15 @@ export class Ground {
       (!trail || clearOfTrees(tree.x,tree.y,tree.h,tree.key)) && (!yards.length || clearsYard(yards,tree))) : candidates,X,Y,TILE),observed.length ? props.concat(observed) : props);
     const clear = crossingLayers.get(this.realm)?.clearance(X,Y,TILE);
     const visible = clear ? plants.filter(clear) : plants;
-    if (!clearing.length) return visible;
-    return visible.filter(tree=>tree.h<42 || !clearing.some(a=>
+    const spacedOut = !clearing.length ? visible : visible.filter(tree=>tree.h<42 || !clearing.some(a=>
       tree.y>=a.y && tree.y-a.y<tree.h+12 && abs(tree.x-a.x)<(tree.w+a.w)*.5+7));
+    // 屋舍與任務地標先挑出畫面上能保留的樹，再替這些樹配蕨葉、茶叢和芒草。
+    const stand = keep ? spacedOut.filter(keep) : spacedOut;
+    const low=undergrowth(this.realm,this.art,stand,out,X,Y,TILE,(x,y,room)=>
+      !byDitch(x,y) && !cultivated(fields,x,y) && this.open(x/S,y/S,room/S) &&
+      (!trail || clearOfTrees(x,y,room,'fern')) &&
+      (!clear || clear({x,y,w:room*2,h:Math.max(35,room)})));
+    return low.length ? stand.concat(keep ? low.filter(keep) : low) : stand;
   }
 
   /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
@@ -312,8 +320,10 @@ export class Ground {
    * 這樣縮放或轉向時就能插隊製作另一塊前景地磚。
    * term：照哪一季畫作物。平常就是現在這一季；開存檔以前先備地磚時，故事的季節還沒換上，要另外給。 */
   *layers(i: number, j: number, background = false, term = sun.term): Generator<void, HTMLCanvasElement> {
-    const el = document.createElement('canvas'); el.width = el.height = TILE + PAD * 2;
+    // 道路、田埂、石縫直接在高密度畫布落筆。柔邊遮罩仍共用原尺寸的暫存畫布。
+    const el = document.createElement('canvas'); el.width = el.height = (TILE + PAD * 2) * this.density;
     const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
+    g.scale(this.density, this.density);
     g.translate(PAD - X, PAD - Y); g.lineJoin = g.lineCap = 'round';
     const x0 = X - PAD, y0 = Y - PAD, full = TILE + PAD * 2, rect = () => g.fillRect(x0, y0, full, full);
     const texture = (key: string, base: string): string | CanvasPattern => { let p = this.patterns.get(key); if (!p && this.art[key]?.naturalWidth) { p = g.createPattern(this.art[key]!, 'repeat')!; this.patterns.set(key, p); } return p ?? base; };
@@ -391,6 +401,24 @@ export class Ground {
     if (background) flush(el);
     yield;
     slopes(g, this.mask, X, Y, TILE);
+    // 林地的腐植土從樹間一直延伸到路肩。與地形同一遮罩，路、水和耕田在這一層上開出去。
+    if(this.art['ground-humus']?.naturalWidth && near.some(w=>w[1]!>.06)){
+      const h=this.layer.getContext('2d')!;
+      h.save();h.resetTransform();h.clearRect(0,0,full,full);h.translate(PAD-X,PAD-Y);
+      spread((w,k)=>{
+        const x=X+(k%N-.5)*step, y=Y+(floor(k/N)-.5)*step;
+        return [0,0,0,.83*forestFloor(w,this.belt(x,y),x,y)];
+      });
+      h.globalCompositeOperation='source-over';place(h);
+      h.globalCompositeOperation='source-in';h.fillStyle=texture('ground-humus','#604d2f');
+      h.fillRect(x0,y0,full,full);h.restore();
+      g.drawImage(this.layer,x0,y0);
+    }
+    const litter=this.art['ground-litter'];
+    if(litter?.naturalWidth)this.grid(X,Y,82,122,(x,y,t)=>{
+      const strength=forestFloor(at(x,y),this.belt(x,y),x,y);
+      if(strength>.01)forestSoil(g,litter,wash,x,y,t,strength,realm);
+    });
 
     if (nearRoute(realm, X, Y, TILE, 164)) this.grid(X, Y, 134, 164, (x, y) => hill(realm, x, y, lookAt(x, y, .5), wash));
     const fields = plotsAt(realm, X, Y, TILE);
@@ -732,6 +760,7 @@ export class Ground {
           const soil=sedimentAt(realm,u,v,z);
           if(soil && soil!=='marsh' && t(12)<.89)return;
         }
+        if(t(14)<.94*forestFloor(at(x,y),this.belt(x,y),x,y))return;
         const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '62' : l.edge + '4b'; g.lineWidth = 0.9; g.beginPath();
         for (let k = 0; k < 4; k++) { const u = x + k * 1.5, lean = (t(13) - .5) * 9 + (l === LOOK[2] ? 6 : 0);
           g.moveTo(u, y); g.quadraticCurveTo(u + lean * .24, y - a * .53, u + lean + k * 2 - 3, y - a * (.42 + .64*t(6 + k))); }

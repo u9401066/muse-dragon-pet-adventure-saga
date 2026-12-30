@@ -1,19 +1,24 @@
 import { PER_METER } from '../../map/scale.ts';
 import { size, geo } from '../../../src/content/maps/kingdom.json';
 
-// 縮放只有鏡頭一處。解析度只決定畫布取樣數，不改變腳程、屋門或尺標。
+// 離開城門時最多回到城鎮的 1:1 尺標，寬螢幕多看一段路。小螢幕仍能拉遠。
 export const lens = (width:number,height:number) =>
-  Math.max(.66,Math.min(1.28,width/340,(height-150)/545));
+  Math.max(.66,Math.min(1,width/340,(height-150)/545));
+
+// 只提高地面筆畫的取樣數。保留兩個世界像素的出血，1.5 倍時正好是三個實體像素。
+// 不跟著鏡頭縮放重做。低記憶體裝置沿用原圖量，其餘最多 774²，避免整批改畫 1032²。
+export const groundDensity = (dpr: number, memoryGB?: number) =>
+  dpr >= 1.5 && (memoryGB === undefined || memoryGB > 2) ? 1.5 : 1;
 export const span = (meters:number) => meters * PER_METER;
 export const atlasFraction = (km:number) => km / (size[0]! * geo.kmPerUnit);
 
 // 量到門拱內緣的原圖高度。一般門約二公尺，倉門、船廠及坑口留給推車出入。
 const portals:Record<string, [number,number]> = {
-  mill:[214,1.9], stores:[131,2.65], ivyinn:[93,1.96], binder:[95,1.98], academy:[72,2.1],
+  mill:[214,1.9], stores:[131,2.65], ivyinn:[186,1.96], binder:[190,1.98], academy:[72,2.1],
   beacon:[87,2], 'bld-stable':[261,2.65], dome:[104,1.98], 'bld-old-beacon':[230,1.96],
-  quayinn:[94,2], fisher:[100,2], shipyard:[194,3.85], mine:[205,3.65],
+  quayinn:[188,2], fisher:[100,2], shipyard:[194,3.85], mine:[205,3.65],
   'tower-scale':[116,2.16], 'tower-book':[100,2.02], 'tower-star':[101,2.04],
-  'tower-road':[88,1.94], 'tower-tide':[93,1.96],
+  'tower-road':[132,1.94], 'tower-tide':[139.5,1.96],
 };
 // 其餘按外框高度標定，原圖長寬比保持不變。
 const heights:Record<string,number> = {

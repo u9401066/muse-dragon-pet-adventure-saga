@@ -20,7 +20,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export class Relief {
   private shade?: HTMLCanvasElement;
   private samples = new Map<number, number>();
-  constructor(private realm: Realm, private tile: number, private weight: (r: Realm, x: number, y: number) => number) {}
+  constructor(private realm: Realm, private tile: number, private weight: (r: Realm, x: number, y: number) => number, private density = 1) {}
 
   private height(x: number, y: number) {
     if (y % this.tile === 0) return 0;
@@ -57,7 +57,9 @@ export class Relief {
 
   /** 建立圖塊時按高度一次製版。合併投影相同的直條，無起伏時沿用原底圖。 */
   project(source: HTMLCanvasElement, i: number, j: number) {
-    const size = this.tile, pad = (source.width - size) / 2;
+    // 高程仍用世界座標查詢。直條兩端在同一張像素格上取整，避免相鄰列留下縫隙。
+    const size = this.tile, scale = this.density, pad = (source.width - size * scale) / 2;
+    const rows = step * scale;
     const x = i * size, y = j * size;
     // 路彎有時只擦過圖塊邊緣，中心和四角都在範圍外。
     let flat = true;
@@ -68,7 +70,7 @@ export class Relief {
     for (let v = 0; v < size; v += step) {
       let start = 0, top = 0, bottom = 0;
       for (let u = 0; u <= size; u += 4) {
-        const a = Math.round(this.row(x + u + 2, y + v)), b = Math.round(this.row(x + u + 2, y + v + step));
+        const a = Math.round(this.row(x + u + 2, y + v) * scale), b = Math.round(this.row(x + u + 2, y + v + step) * scale);
         if (!u || a !== top || b !== bottom || u === size) {
           if ((top || bottom) && u > start) {
             if (!g) {
@@ -77,8 +79,9 @@ export class Relief {
               g = el.getContext('2d', { alpha: false })!;
               g.drawImage(source, 0, 0);
             }
-            const left = start ? start + pad : 0, width = (u === size ? source.width : u + pad) - left;
-            g.drawImage(source, left, v + pad, width, step, left, v + pad - top, width, step + top - bottom);
+            const left = start ? start * scale + pad : 0, width = (u === size ? source.width : u * scale + pad) - left;
+            const row = v * scale + pad;
+            g.drawImage(source, left, row, width, rows, left, row - top, width, rows + top - bottom);
           }
           start = u; top = a; bottom = b;
         }
@@ -102,7 +105,7 @@ export class Relief {
       ink.globalAlpha = Math.min(.16, Math.abs(slope) * .009);
       ink.fillRect(i, j, 1, 1);
     }
-    g.drawImage(this.shade, pad - step/2, pad - step/2, count * step, count * step);
+    g.drawImage(this.shade, pad - rows/2, pad - rows/2, count * rows, count * rows);
     return g.canvas;
   }
 }

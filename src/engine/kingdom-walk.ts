@@ -1,5 +1,5 @@
 /**
- * 王國地圖上能走到哪裡，只在這裡決定：白霧、水與斷崖（realm.ts）→ 屋牆（walls.ts）→ 橋（bridges.ts）→ 上船（ferry.ts）。
+ * 王國地圖上能走到哪裡，只在這裡決定：白霧、水與斷崖（realm.ts）→ 屋牆與樹石（walls.ts）→ 橋（bridges.ts）→ 上船（ferry.ts）。
  * 只算位置，不碰畫面。一步從 walk 進出；畫面照回報停步、說話或問要不要搭船。
  * 之後有新的窄路，也是在這條路上加一段，不要在場景裡另外攔。
  */
@@ -11,6 +11,14 @@ import { HALF, Lines, paceOf, SCALE as S, type Pt, type Realm } from './realm.ts
 import type { Point, TownPaths } from './walls.ts';
 
 const { PI, cos, sin } = Math;
+
+/** 野地尋路可能停在目標前 1.1 格。抵達路旁見聞要再靠近一點，避免提早 0.55 格停下而錯過觸發圈。 */
+export function finalRadius(goal:Pt,end:Pt,marks:readonly {at:Pt;reach?:number|undefined}[]):number {
+  const mark=marks.find(m=>m.at[0]===goal[0]&&m.at[1]===goal[1]);
+  if(!mark)return .55;
+  const room=(mark.reach??1.5)-Math.hypot(goal[0]-end[0],goal[1]-end[1]);
+  return room>0?Math.min(.55,Math.max(.18,room-.1)):.55;
+}
 
 export interface Step {
   /** 走到的地方，王國座標 */
@@ -60,7 +68,13 @@ export function follow(realm: Realm, walls: TownPaths, leader: Readonly<Point>):
     }
     p.x = leader.x; p.y = leader.y;
   };
-  return (p) => { walls.constrain(p); dodge(p); ontoDeck(realm, p); };
+  return (p) => {
+    walls.constrain(p);
+    dodge(p);
+    const end = walls.avoidScenery(leader, p);
+    if (end !== p) { p.x = end.x; p.y = end.y; dodge(p); }
+    ontoDeck(realm, p);
+  };
 }
 
 // 螢幕座標往下是南，向東走的左側便是北。偏移量只占半個路面的一部分，讓出路肩給夥伴。

@@ -68,6 +68,14 @@ function field(r: Realm, x: number, y: number) {
   return (k: keyof Node) => (a[k] * (1-u) + b[k] * u) * (1-v) + (c[k] * (1-u) + d[k] * u) * v;
 }
 
+/** 中央差分與地貌圖使用同一尺度。地圖 y 往南增大，南向下坡時 south 為正。 */
+export function terrainSlope(r:Realm,x:number,y:number){
+  const east=habitatElevation(x-4,y)-habitatElevation(x+4,y);
+  const south=habitatElevation(x,y-4)-habitatElevation(x,y+4);
+  const length=hypot(east,south);
+  return {slope:length/(8000*r.k.geo.kmPerUnit),south:length?south/length:0};
+}
+
 /**
  * 在地磚布景時以地圖格取樣，一格 250 公尺。可傳入同地點算好的季節與故事雪量。
  * 例如溪岸林下先問 const bank = habitatMix(realm, 340, 702, 'first')，
@@ -75,8 +83,7 @@ function field(r: Realm, x: number, y: number) {
  */
 export function habitatMix(r: Realm, x: number, y: number, term?: Term, lying = 0): HabitatMix {
   const sample = field(r, x, y), z = habitatElevation(x, y), rain = annualRain(x, y);
-  const slope = hypot(habitatElevation(x+4, y) - habitatElevation(x-4, y),
-    habitatElevation(x, y+4) - habitatElevation(x, y-4)) / (8000 * r.k.geo.kmPerUnit);
+  const {slope} = terrainSlope(r,x,y);
   const flat = fall(.025, .10, slope), humid = rise(800, 1550, rain);
   const steep = rise(.05, .23, slope), high = rise(500, 1550, z);
   const limit = forestLimit(x, y), alpine = rise(limit - 230, limit + 180, z);

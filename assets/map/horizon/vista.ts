@@ -9,25 +9,16 @@ import { vistas } from './vistas.ts';
 
 /** 霧帶順著林冠高低消散。只在進城時畫一次。 */
 function soften(img: HTMLImageElement) {
-  // 山腳現在另有一層林帶。保留山形的坡度，讓遠方屋脊從林冠上方露出。
-  const extra = 44;
-  const el=document.createElement('canvas'), w=el.width=img.width, h=el.height=img.height+extra;
+  // 長卷按原畫貼上，避開逐行放大造成的橫紋。下緣等到街道底圖接上來才淡出。
+  const el=document.createElement('canvas'), w=el.width=img.width, h=el.height=img.height;
   const g=el.getContext('2d')!;
-  // 任務欄後的天色從原畫上緣延展，底下的地標維持比例。
-  const sky = 110;
-  let y = 0;
-  for (let i=0; i<sky; i++) {
-    const next = i+1 + Math.round(extra*(1-(1-(i+1)/sky)**2));
-    g.drawImage(img,0,i,w,1,0,y,w,next-y);
-    y=next;
-  }
-  g.drawImage(img,0,sky,w,img.height-sky,0,y,w,img.height-sky);
+  g.drawImage(img,0,0);
   g.globalCompositeOperation='destination-out';
   const mist=g.createLinearGradient(0,0,0,h);
-  mist.addColorStop(0,'#ffffff00'); mist.addColorStop(.68,'#ffffff00');
-  mist.addColorStop(.81,'#ffffff52'); mist.addColorStop(.95,'white');
+  mist.addColorStop(0,'#ffffff00'); mist.addColorStop(.84,'#ffffff00');
+  mist.addColorStop(.91,'#ffffff52'); mist.addColorStop(.982,'white');
   for(let x=0;x<w;x+=3) {
-    const y=h*(.024*Math.sin(x*.017)+.018*Math.sin(x*.031)+.007*Math.cos(x*.11));
+    const y=h*(.008*Math.sin(x*.017)+.006*Math.sin(x*.031)+.003*Math.cos(x*.11));
     g.save(); g.translate(0,y); g.fillStyle=mist; g.fillRect(x,-h,3,h*3); g.restore();
   }
   return el;
@@ -61,7 +52,7 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
   for (const _ of paintVista(scene.textures, zone, dpr, props)) { /* 還沒備好的現在補上 */ }
   if (!scene.textures.exists(key)) return;
   if (scene.textures.exists(source)) scene.textures.remove(source);
-  // 遠景只佔北側場外最上面的五格，落腳在地圖以北三格；中間那三格蓋得到背景房屋。
+  // 遠景貼齊場外北緣，原畫高 354 像素，按兩倍密度顯示 177，比距離地面起點的三格多 33。
   // 地板在 -10，山林、屋頂和所有人都在遠景之前。
   // 水平方向保留緩慢的視差，垂直方向交給相機，沿側邊或南門走時不會再浮上來。
   const foot=-SKYLINE*TILE, height=(NORTH-SKYLINE)*TILE;
@@ -78,7 +69,7 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
   const update=()=>{
     const w=scene.scale.width/dpr;
     if (lastWidth === w && (still || lastX === cam.worldView.centerX)) return;
-    if (lastWidth !== w) img.setDisplaySize(Math.max(w+2,height*img.width/img.height), height);
+    if (lastWidth !== w) img.setScale(Math.max(.5,(w+2)/img.width));
     lastWidth = w;
     lastX = cam.worldView.centerX;
     const span=img.displayWidth;

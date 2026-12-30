@@ -1,0 +1,10 @@
+樹種	鍵	樹形組合	第二樹形	季節原畫	其他季節圖	使用限制	主輪廓
+榕樹	banyan	7	form-banyan	—	—	依棲地與雪量	5
+樟樹	camphor	5	form-camphor	camphor-winter	camphor-winter、form-camphor-3-winter、form-camphor-4-winter、form-camphor-5-winter、form-camphor-winter	依棲地與雪量	5
+臺灣欒樹	rain-tree	5	form-rain-tree	rain-tree-winter	form-leaf、form-rain-tree、form-rain-tree-3-leaf、form-rain-tree-3-winter、form-rain-tree-4-leaf、form-rain-tree-4-winter、form-rain-tree-5-leaf、form-rain-tree-5-winter、form-winter、rain-tree-winter	依棲地與雪量	5
+樹蕨	fern-tree	6	form-fern-tree	—	—	依棲地與雪量	4
+扁柏	cypress	6	form-cypress	—	—	依棲地與雪量	4
+紅檜	red-cypress	4	form-red-cypress	—	—	山區分包	2
+臺灣杉	taiwania	4	form-taiwania	—	—	山區分包	2
+冷杉	fir	8	form-fir	fir-snow	fir-snow、form-fir-3-snow、form-fir-4-snow、form-fir-5-snow、form-fir-6-snow、form-fir-7-snow、form-fir-8-snow、form-snow	山區分包	6
+圓柏	juniper	8	form-juniper	—	—	山區分包	6

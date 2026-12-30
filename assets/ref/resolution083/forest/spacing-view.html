@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>林地疏密巡檢｜洛恩王國</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.6 system-ui,sans-serif;color:#173d32;background:#f5f1e7;margin:0}
+header{background:#173d32;color:#fff6df;border-bottom:4px solid #c29f5c}
+header div,main{max-width:1120px;margin:auto;padding:20px clamp(14px,4vw,40px)}
+header small{letter-spacing:.12em;color:#f3d18d}
+h1,h2,p{margin:0}
+h1,h2{font-family:serif;letter-spacing:.04em}
+h1{font-size:30px}
+h2{font-size:21px}
+nav,aside,.caption{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+nav{margin-bottom:15px}
+select,button{font:inherit;min-height:44px;cursor:pointer;border:1px solid #a99e7b;background:#fffaf0;color:#194331;border-radius:6px;padding:6px 10px;max-width:100%}
+#sample{flex:1;min-width:220px}
+button:hover{background:#d9e3d1}
+.caption{justify-content:space-between;padding:12px 16px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 18px}
+article{background:#fffaf0;border:1px solid #d9ccb3;border-radius:10px;overflow:hidden}
+svg{width:100%;display:block;background:#efe7d2}
+article:last-child .caption{background:#265942;color:#fff9e6}
+aside{font-size:15px;justify-content:space-between}
+footer{color:#5f6453;font-size:14px;border-top:1px solid #bcb598;padding-top:12px}
+strong{font-weight:650}
+#note{color:#874a24}
+@media(max-width:700px){
+section{grid-template-columns:1fr;gap:8px}
+#sample{flex:1 0 100%}
+select:first-child{flex:1}
+.caption{padding:7px 10px}
+h2{font-size:18px}
+svg{max-height:38vh}
+}
+</style>
+<header><div><small>洛恩王國　／　林野誌　02</small><h1>林地疏密巡檢</h1></div></header>
+<main>
+<nav>
+<select id="filter" aria-label="檢查項目"><option>林木聚集</option><option>林隙變大</option><option>株距偏整齊</option><option>樹冠交疊</option><option>根部或樹冠過近</option><option>全部樣區</option></select>
+<button id="prev">前一處</button><button id="next">下一處</button>
+<select id="sample" aria-label="樣區"></select>
+</nav>
+<aside><strong id="where"></strong><label><input type="checkbox" id="show" checked> 顯示樹冠</label><span id="note"></span></aside>
+<section><article></article><article></article></section>
+<footer>秋季樣區示意圖。每格為 80 個遊戲世界像素，兩側採同一比例。深褐點是落腳處，線段是幹，綠色橢圓是估算的冠幅。樹冠在坡地上的位置已計入地形投影。這裡省略道路、其他景物與實際葉片，方便逐株對照。<br>「株距偏整齊」表示至少六棵樹的最近鄰距離變異係數低於 0.13，列為複查線索。</footer>
+</main>
+<script>
+const [old,now]=/*樣區*/;
+const get=id=>document.getElementById(id);
+const filter=get('filter'),sample=get('sample');
+const all=now.map((s,i)=>({i,s,delta:s.trees.length-old[i].trees.length,more:s.touch-old[i].touch}));
+const modes=[r=>r.delta>=2,r=>r.delta<=-2,r=>r.s.regular,r=>r.s.touch>0,r=>r.s.roots+r.s.over>0,()=>true];
+let items=[];
+function plot(tree,after,box){
+ const lines=Array.from({length:9},(_,i)=>'<path d="M'+i*80+' 0v640 M0 '+i*80+'h640" stroke="#cbbd99" stroke-width="1"/>').join('');
+ const plants=tree.trees.slice().sort((a,b)=>a[1]-b[1]).map(([x,y,foot,w,h])=>{
+   const u=x+320,v=foot+320,cy=v-h*.62;
+   return '<path d="M'+u+' '+v+'V'+cy+'" stroke="#845734" stroke-width="4"/>'+
+    (get('show').checked?'<ellipse cx="'+u+'" cy="'+cy+'" rx="'+w*.37+'" ry="'+h*.29+'" fill="#457e4b" fill-opacity=".42" stroke="#2a5b36" stroke-width="2"/>':'')+
+    '<circle cx="'+u+'" cy="'+v+'" r="7" fill="#61361e" stroke="#fff9dc" stroke-width="2"/>';
+ }).join('');
+ box.innerHTML='<div class="caption"><h2>'+(after?'調整後':'調整前')+'</h2><span>'+tree.trees.length+' 株　冠幅交疊 '+tree.touch+' 對</span></div><svg role="img" aria-label="樹冠與樹根位置" viewBox="-115 -276 870 998">'+lines+plants+'</svg>';
+}
+function draw(){
+ if(!items.length)return;
+ const {i,s,delta}=items[sample.selectedIndex];
+ get('where').textContent=s.area+'　（'+s.x+'，'+s.y+'）';
+ get('note').textContent=(delta>0?'多留 '+delta+' 株':delta<0?'少了 '+(-delta)+' 株':'株數相同')+'　根部疑點 '+s.roots+' 對';
+ document.querySelectorAll('article').forEach((a,j)=>plot(j?s:old[i],j,a));
+}
+function refresh(){
+ const k=filter.selectedIndex;
+ items=all.filter(modes[k]).sort((a,b)=>k===1?a.delta-b.delta:k===3?b.s.touch-a.s.touch:k===0?b.more-a.more:0);
+ sample.replaceChildren(...items.map(({s},i)=>new Option((i+1)+' / '+items.length+'　'+s.area+'　'+s.x+'，'+s.y)));
+ draw();
+}
+for(const [i,option] of Array.from(filter.options).entries()){
+ const n=all.filter(modes[i]).length;option.disabled=!n;option.textContent+='（'+n+'）';
+}
+filter.selectedIndex=Array.from(filter.options).findIndex(o=>!o.disabled);
+get('prev').onclick=()=>{sample.selectedIndex=(sample.selectedIndex+items.length-1)%items.length;draw()};
+get('next').onclick=()=>{sample.selectedIndex=(sample.selectedIndex+1)%items.length;draw()};
+get('show').onchange=sample.onchange=draw;filter.onchange=refresh;refresh();
+</script></html>

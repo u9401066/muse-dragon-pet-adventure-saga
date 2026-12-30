@@ -1,3 +1,4 @@
+import { texture } from '../terrain048/terrain.ts';
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
@@ -33,7 +34,9 @@ export function drawCourts(g:CanvasRenderingContext2D,zone:Zone,textures:Phaser.
     g.beginPath();g.rect(0,0,width,height);g.clip();
     if(textures.exists('ground-flag')) {
       const stone=textures.get('ground-flag').getSourceImage() as HTMLImageElement;
-      g.drawImage(stone,0,0,width,height);
+      // 沿用街上的石板尺度和透視，寬敞的宮殿院落也不把一張石紋橫向拉長。
+      g.fillStyle=texture(g,{img:stone,unit:4},1,.84);
+      g.fillRect(0,0,width,height);
     }
     for(const side of [1,-1]){
       g.save();

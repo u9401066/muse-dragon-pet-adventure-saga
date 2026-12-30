@@ -1,3 +1,5 @@
+import wood from '../../../assets/map/rock-a.webp';
+import carving from '../../../assets/map/traces/map-carved.webp';
 import shell from '../../../assets/maps/stations/seashell-pass.webp';
 import bank from '../../../assets/map/relief080/cut-bank.webp';
 import dog from '../../../assets/map/traces/yellow-dog.webp';
@@ -7,6 +9,28 @@ import type { Note } from './field-notes.ts';
 // 借用山口、河岸和狗的原畫。畫的是看線索的地方，不拿猜出來的古獸當圖鑑。
 type Page=Omit<Note,'id'|'group'|'kind'>;
 const sites:Record<string,Page>={
+  'field-relic-wood':{
+    name:'劈不開的柴',url:wood,action:'看看樹下那塊石頭',
+    look:'一個砍柴的叔叔坐在樹下磨斧頭。「我爺爺在這裡劈過一回柴，斧頭缺了個角。瞧，柴還在。」他用鞋尖撥開落葉，露出半截褐色的石頭。',
+    inspect:'蹲下來看斷面',
+    study:{prompt:'斷面上一圈又一圈，看起來像木頭。你還想看哪裡？',
+      choices:[{label:'看看側面有沒有順著樹幹長的紋路'},
+        {label:'借斧頭劈劈看',retry:'叔叔一把將斧頭收到身後。「家裡剩這一把了！」'}]},
+    note:'側面有一條條細紋，繞過一個小小的枝節。叔叔拍拍身旁的石頭。「爺爺常說，這是林子裡最老的一截柴。」你把枝節和斷面畫在同一頁，旁邊寫了個問號。',
+    remark:{title:'木頭也能變成化石嗎？',text:'樹幹埋進泥沙裡，水把礦物質帶進木頭的細縫。時間久了，礦物質慢慢填進去，還可能取代原來的木頭。這樣留下來的木化石，有時連細小的構造都看得見。光看石頭上的圈圈，還不能斷定它是木化石。',
+      sources:['https://www.nps.gov/pefo/learn/nature/petrified-wood.htm']},
+  },
+  'field-relic-carving':{
+    name:'少了一截的鹿角',url:carving,action:'看看岩角的刻痕',
+    look:'一隻鹿從石頭上探出頭來。你眨眨眼，原來是刻在岩面上的。牠左邊的角缺了一截，旁邊正好有一塊碎石。',
+    inspect:'順著鹿角找過去',
+    study:{prompt:'碎石上也有一道淺淺的線。它原本接在鹿角上嗎？',
+      choices:[{label:'看兩道線是不是一樣白',retry:'岩石上新崩掉的一角也白白的。再靠近一點，線是怎麼刻出來的？'},
+        {label:'側著頭，看看線裡的小凹點'}]},
+    note:'鹿角是好多個小凹點排成的。碎石上那一道摸起來平平的，白紋一路通到石頭背面。日頭往西斜，樹影爬上岩面，剛好替鹿添了一大叢角。',
+    remark:{title:'石頭上的畫',text:'有人拿硬石頭在岩面上一下一下敲，敲出一排淺坑，連起來就成了線。岩刻有好多種做法。想把圖案帶回家，可以畫在手札裡，別在原來的線上補刻喔。故事裡的鹿是低語林的傳說。',
+      sources:['https://www.nps.gov/petr/learn/historyculture/what.htm']},
+  },
   'field-relic-shell':{
     name:'石板背面的小扇子',url:shell,action:'看石匠翻石板',
     look:'石匠翻過一塊舊鋪路石，背面有一把小扇子，扇骨從殼頂一路排到邊上。「還有海的味道呢。」他一笑，從斗篷裡拿出半條鹹魚。',

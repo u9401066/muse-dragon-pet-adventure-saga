@@ -72,8 +72,10 @@ export function atVisit(id:string,clock:Clock) {
   return id+'-'+watch;
 }
 
-// 四處只借用原地的路肩。新舊地圖的路心不同，連同退霧一起重找可停步的地方。
+// 尋古只借用原地的路肩。新舊地圖的路心不同，連同退霧一起重找可停步的地方。
 export const antiquities=[
+  {id:'field-relic-wood',road:'inn-east',at:[481.3,773.8],key:'rock-a',h:45},
+  {id:'field-relic-carving',road:'inn-west-1',at:[411.3,761.6],key:'rock-b',h:61},
   {id:'field-relic-shell',road:'pass-west',at:[602,466],key:'rock-a',h:49},
   {id:'field-relic-tooth',road:'pass-bridge',at:[870.6,1012],key:'range-cut',h:12},
   {id:'field-relic-track',road:'dry-road-2',at:[738,1063],key:'range-slate',h:19},

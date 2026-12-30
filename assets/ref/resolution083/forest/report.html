@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洛恩王國｜地景與林下植物巡檢</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4e9;color:#263931;font:16px/1.55 system-ui,sans-serif}
+main,header div{max-width:1170px;margin:auto;padding:20px}header{background:#183b32;color:#fff7dd;border-bottom:4px solid #b48443}
+small{letter-spacing:.13em;color:#e1c388}h1,h2,h3{font-family:serif;line-height:1.25;margin:.35em 0}h1{font-size:clamp(27px,4vw,45px)}p{margin:.4em 0}
+section,details{margin:18px 0}summary{cursor:pointer;font-weight:bold;color:#315646;padding:10px 0}
+.filters,.stats{display:flex;gap:12px;flex-wrap:wrap;align-items:center}label{font-weight:600}
+select,input{font:inherit;border:1px solid #918665;border-radius:6px;color:inherit;background:#fffdf5;padding:6px}
+.stats{margin:18px 0;gap:6px}.stats div{padding:8px 12px;background:#ede7d6;flex:1;min-width:135px}
+b{font-size:1.45em;display:block;font-variant-numeric:tabular-nums;color:#195441}
+.scroll{overflow:auto;max-height:510px;border:1px solid #d8cfb8}
+table{border-collapse:collapse;min-width:100%;font-size:14px;background:#fffef7}
+th,td{border-bottom:1px solid #e1dac7;padding:7px 10px;text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#305348;color:#fffef7;z-index:1}td:first-child{position:sticky;left:0;background:inherit}
+tr{background:#fffdf5}tr:nth-child(even){background:#f0eee4}tr.warn{background:#f5dfc3;color:#7e341c}tr:hover{background:#dfead8}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:12px}
+article{border:1px solid #d8cfb8;border-radius:8px;padding:12px;background:#fffdf5;font-size:14px}
+figure{margin:0;flex:1 0 95px;text-align:center}figure img{width:100%;height:140px;object-fit:contain}figcaption{font-size:13px}
+.plates{display:flex;flex-wrap:wrap;background:#ebe8d8;border-radius:4px;padding:6px;gap:3px}
+.note{font-size:14px;color:#5b5d46}.bottom{max-width:100%;width:600px;background:#e8e0cb}
+</style>
+<header><div><small>洛恩王國　／　開發用自然誌</small><h1>路過一片森林</h1>
+<p>選一種樹，沿路找它的樹形、樹下的植物與相鄰的景物。地點採用王國地圖格座標。</p></div></header>
+<main>
+<div class="filters">
+<label>季節 <select id="season"></select></label>
+<label>棲地 <select id="place"><option value="">全部棲地</option></select></label>
+<label>樹木 <select id="species"><option value="">全部樹種</option></select></label>
+<label><input type="checkbox" id="warn"> 陸路只看待複查</label>
+</div>
+<section><div class="stats" id="stats" aria-live="polite"></div>
+<p class="note">每個樣本依遊戲的配置規則，以 390 × 844 視窗估算落在畫面內的根部。相鄰樣本可能看見同一棵樹，統計含整個視窗的景物，不代表全境植株數或最終可見像素。</p></section>
+<details><summary>看行走實景與秋冬對照</summary><img id="proof" style="width:100%" alt="闊葉林、霧林和長明城外大道的秋冬對照"></details>
+<details open><summary>每種樹要畫多少種輪廓</summary>
+<p>先按全年同框數與沿路出現率，安排常用的整樹輪廓。再另外規劃分件，讓同一片林子裡的老樹、幼樹、缺枝和偏冠各有差異。</p>
+<p class="note">下表只套用樹種篩選。各季只統計有該樹種的視窗，取第 90 百分位的最大值。沿路出現率達 5% 多留一種，達 20% 多留兩種。首批先抓 2 至 6 種，屬於製作建議。近鄰欄含道路與補樣。</p>
+<section id="goals"></section>
+<p><strong>分件試算</strong>　每種樹先規劃 6 組連根樹幹、5 組頂冠、左右各 5 組側枝和 6 組前景枝層。各組用相同的接點和光向。不能靠鏡射、縮放、調色、下雪或地面配景湊數。</p>
+<p>4,500 個排列 → 排除兩側相同、合併左右對調的組合 → 1,800 組 → 再排除不相容的冠幅、枝層和露幹條件。下方可逐筆看首批選出的配方，編號代表待畫的組合。樹蕨的 1,362 組候選，最多能淘汰 362 組。若淘汰三成，約剩 953 組，須按撞形原因補畫。</p>
+<p><label>試算樹種 <select id="kit"></select></label>　<label>配方編號 <input type="number" id="number" min="1" max="1000" value="1"></label></p>
+<section id="combination" aria-live="polite"></section>
+<p class="note">每種要有至少 1,000 組完成驗收。下方圖鑑是現行整株，五部位分件另行製作，原畫接點、縮小後的輪廓、樹根接地與場景審查都通過才能列入成品。</p>
+</details>
+<h2>樹形圖鑑</h2><p class="note">同一個字代表同一株樹，換葉或覆雪仍算一株。各種樹分別列出篩選後的陸路和棲地補樣，計算看得到該樹種的視窗數。翻面、調色與縮放不增加樹形數。</p>
+<section id="cards" class="gallery"></section>
+<details><summary>看林下四種組合，每種三幅</summary><p>由上往下依序為闊葉林下、向陽林緣、針葉林下、溪畔苔石。海面、沙丘與積雪區會留白。</p><img class="bottom" id="litter" alt="四種林下景物，每種有三種不同搭配"></details>
+<details open><summary>換季檢查</summary>
+<p class="note">每格依序列出陸路與棲地補樣的視窗數。此表只套用棲地和樹種篩選，對照全年。積雪可能遮住樹蕨，常綠大樹若整季消失則值得追查。末欄最多列出三處秋天有、冬天找不到該樹種的座標。</p>
+<section id="year"></section></details>
+<h2>陸路巡檢</h2>
+<p>橘底的路段優先複看。同種、同冠、同形、同景四欄依序縮小範圍，計算相隔 245 個世界像素內的配對。同冠含樹冠相同但幹根不同的組合。同景也包含兩棵都沒有林下圖的情況。</p>
+<section id="road"></section>
+<h2>各棲地補樣</h2><p>沿路看不到的棲地另外選點。地表混合顯示超過一成的成分及強度，各自以 100 為滿值，可相互重疊。</p>
+<section id="wild"></section>
+<h2>棲地配置表</h2><p>手札是世界觀中的見聞。基礎圖庫列出可選素材，密度是配置參數。樣本樹圖是所選季節中，以該棲地為中心的所有畫面，會看見鄰區混生。上方的樹木篩選只影響圖鑑和取樣。</p>
+<section id="catalog"></section>
+</main>
+<script id="data" type="application/json"><!-- 清冊資料 --></script>
+<script>
+const el=id=>document.getElementById(id);
+const {samples,trees,habitats,pictures,proof,plan,drafts,guides,shapes}=JSON.parse(el('data').textContent);
+samples.forEach(({name},i)=>el('season').add(new Option(name,i)));
+habitats.forEach(h=>el('place').add(new Option(h[1],h[1])));
+trees.forEach(t=>el('species').add(new Option(t[0],t[1])));
+el('proof').src=proof;
+trees.forEach(t=>el('kit').add(new Option(t[0],t[1])));
+function kitSample(){
+  const i=el('number').valueAsNumber,k=el('kit').value;
+  if(!Number.isInteger(i)||i<1||i>1000){el('combination').textContent='請輸入 1 到 1000 的整數。';return}
+  const guide=guides[k];
+  const pieces=[guide.stem,guide.top,guide.side,guide.side,guide.front];
+  const labels=Array.from(drafts[k][i-1],(s,j)=>s+' '+pieces[j][Number(s)-1]);
+  table('combination','幹根 頂冠 左側枝 右側枝 前景枝層 狀態',[[...labels,'待繪製與驗收']]);
+  const tip=document.createElement('p');
+  tip.textContent='畫師複核　'+guide.note;
+  el('combination').append(tip);
+}
+el('kit').addEventListener('change',kitSample);
+el('number').addEventListener('input',kitSample);
+kitSample();
+el('litter').src=pictures['ground-litter'];
+const plates=t=>shapes[t[1]].flatMap(({art,green,winter},i)=>{
+  const label='甲乙丙丁戊己庚辛'[i]||String(i+1);
+  return [[art,label+(green?'・秋果':'')],[green,label+'・綠葉'],[winter,label+(green?'・冬枝':'・覆雪')]].filter(([k])=>k);
+});
+const labels=new Map(trees.flatMap(t=>plates(t).map(([k,title])=>[k,t[0]+title])));
+const names=s=>s.split('、').map(k=>labels.get(k)||k).join('、');
+function table(id,header,rows){
+  const box=el(id);box.replaceChildren();
+  if(!rows.length){box.textContent='這組條件沒有取樣紀錄。';return}
+  const div=document.createElement('div'),tab=document.createElement('table');
+  div.className='scroll';div.tabIndex=0;div.append(tab);box.append(div);
+  const tr=tab.createTHead().insertRow();
+  for(const col of header.split(' ')){const h=document.createElement('th');h.textContent=col;tr.append(h)}
+  const body=tab.createTBody();
+  for(const row of rows){
+    const r=body.insertRow();if(id==='road'&&row[0])r.className='warn';
+    for(const field of row)r.insertCell().textContent=field||'—';
+  }
+}
+function show(){
+  const current=samples[+el('season').value],place=el('place').value,species=el('species').value;
+  const chosen=trees.filter(t=>!species||species===t[1]);
+  if(species){el('kit').value=species;kitSample()}
+  table('goals','樹種 現有組合 主輪廓 首批建議 待補 同框九成值 同框最高 同形／近鄰 分件候選 五部位已驗收',plan.filter(t=>!species||t[1]===species).map(t=>[t[0],t[13],t[2],t[7],t[8],t[5],t[6],t[10]+' / '+t[9],t[11],t[12]]));
+  const has=(s,t)=>plates(t).some(([key])=>s.split('、').includes(key));
+  const match=(h,s)=>(!place||h===place)&&(!species||has(s,chosen[0]));
+  const roads=current.road.filter(r=>match(r[2],r[12])&&(!el('warn').checked||r[11]));
+  const land=current.wild.filter(r=>match(r[0],r[4]));
+  const sum=n=>roads.reduce((a,r)=>a+Number(r[n]),0);
+  const flagged=roads.filter(r=>r[11]).length;
+  el('stats').innerHTML=[[roads.length,'陸路樣本'],[land.length,'棲地補樣'],[sum(4),'樹木出現次數'],[sum(6),'樹下有配景'],[sum(10)+' / '+sum(8),'同景 / 同種近鄰'],[flagged,'待複查樣本']].map(([n,title])=>'<div><b>'+n+'</b>'+title+'</div>').join('');
+  el('cards').replaceChildren();
+  for(const t of chosen){
+    const card=document.createElement('article');
+    card.innerHTML='<h3>'+t[0]+' · '+t[2]+' 種組合，'+t[7]+' 種主輪廓</h3><div class="plates">'+plates(t).map(([key,title])=>'<figure><img src="'+pictures[key]+'" alt="'+t[0]+title+'"><figcaption>'+title+'</figcaption></figure>').join('')+'</div><p>'+roads.filter(r=>has(r[12],t)).length+' 個陸路樣本，'+land.filter(r=>has(r[4],t)).length+' 個棲地補樣<br>'+t[6].replace('，積雪有 form-snow','，另有積雪圖').replace('另有秋果 form-autumn、落葉 form-winter','春夏綠葉，秋果冬枝')+'</p>';
+    el('cards').append(card);
+  }
+  const yearly=chosen.map(t=>{
+    const terms=samples.map(s=>{
+      const road=s.road.filter(r=>(!place||r[2]===place)&&has(r[12],t));
+      const wild=s.wild.filter(r=>(!place||r[0]===place)&&has(r[4],t));
+      return {pair:road.length+' / '+wild.length,locations:new Set([...road,...wild].map(r=>r[0]+'（'+r[1]+'）'))};
+    });
+    const lost=[...terms[0].locations].filter(loc=>!terms[1].locations.has(loc));
+    return [t[0],...terms.map(t=>t.pair),String(lost.length),lost.slice(0,3).join('、')];
+  });
+  table('year','樹種 '+samples.map(s=>s.name).join(' ')+' 入冬消失 入冬消失的位置',yearly);
+  table('road','複查原因 路段 座標 棲地 海拔(m) 樹 樹形 林下 草石 同種 同冠 同形 同景 樹圖 林下組合 草石圖 動物',
+    roads.sort((a,b)=>Number(!!b[11])-Number(!!a[11])).map(r=>[r[11],...r.slice(0,9),r[16],r[9],r[10],names(r[12]),...r.slice(13,16)]));
+  table('wild','棲地 座標 海拔(m) 地表混合 樹圖 林下組合 草石圖 動物',land.map(r=>[...r.slice(0,4),names(r[4]),...r.slice(5)]));
+  const observed=new Map(habitats.map(h=>[h[1],new Set()]));
+  const add=(h,s)=>s.split('、').forEach(key=>{if(key!=='—')observed.get(h).add(key)});
+  current.road.forEach(r=>add(r[2],r[12]));current.wild.forEach(r=>add(r[0],r[4]));
+  table('catalog','棲地 林下優先 樹岩密度 低草石密度 手札植物 基礎樹岩 樣本樹圖 基礎低草石 手札動物 基礎動物',habitats.filter(h=>!place||place===h[1]).map(h=>
+    [h[1],h[7],h[8],h[9],h[2],names(h[3]),names([...observed.get(h[1])].join('、')),...h.slice(4,7)]));
+}
+document.querySelectorAll('.filters input,.filters select').forEach(control=>control.addEventListener('change',show));show();
+</script></html>

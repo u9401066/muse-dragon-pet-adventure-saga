@@ -41,10 +41,17 @@ function crosses(h: House, a: Point, b: Point): boolean {
   return true;
 }
 
+/** 與屋牆共用世界像素，物件不需要知道角色或渲染器的狀態。 */
+export interface ObjectPassage {
+  avoid(from: Readonly<Point>, to: Point, allowed: (p: Point) => boolean): Point;
+  ahead?(from: Point, to: Point, allowed: (p: Point) => boolean): Point | undefined;
+  release?(): void;
+}
+
 export class TownPaths {
   private houses: House[] = [];
   private doors = new Map<number, Map<number, House>>();
-  constructor(private realm: Realm) {}
+  constructor(private realm: Realm, private objects?: ObjectPassage) {}
 
   add(gate: Gate, dx = 0) {
     const corners = outline(gate, 0);
@@ -79,6 +86,19 @@ export class TownPaths {
     p.y += edge.ny * move;
   };
 
+  private canStand = (p: Point) => this.walkable(p);
+
+  /** 玩家和夥伴都沿著幹心繞。切線落點不能走上山壁、海面或屋牆。 */
+  avoidScenery(from: Readonly<Point>, to: Point): Point {
+    return this.objects?.avoid(from, to, this.canStand) ?? to;
+  }
+
+  /** 只改帶路這一步瞄準的位置。原路點、到站判定和橋頭喚名都留給原本的路線。 */
+  ahead(from: Pt, to: Pt): Pt {
+    const bend = this.objects?.ahead?.(pixels(from), pixels(to), this.canStand);
+    return bend ? units(bend) : to;
+  }
+
   private walkable(p: Point) {
     return !this.inside(p) && paceOf(this.realm.ground(p.x / S, p.y / S)) > 0;
   }
@@ -97,8 +117,10 @@ export class TownPaths {
     const next = this.realm.step(x, y, dx, dy);
     const p = { x: next.x * S, y: next.y * S };
     this.constrain(p);
-    if (p.x === next.x * S && p.y === next.y * S) return next;
-    return this.walkable(p) ? { x: p.x / S, y: p.y / S } : { x, y };
+    const shifted = p.x !== next.x * S || p.y !== next.y * S;
+    if (shifted && !this.walkable(p)) return { x, y };
+    const end = this.avoidScenery({ x: x * S, y: y * S }, p);
+    return !shifted && end === p ? next : { x: end.x / S, y: end.y / S };
   }
 
   // 原本路口的觸發距離不變。門檻與鋪面另開較窄的互動範圍，屋後不能隔牆進鎮。
@@ -115,7 +137,7 @@ export class TownPaths {
 
   private guide: { direction: Point; way: Pt[] } | null = null;
   private skipped: House | undefined;
-  release() { this.guide = null; this.skipped = undefined; }
+  release() { this.guide = null; this.skipped = undefined; this.objects?.release?.(); }
 
   // 靠牆朝內推才帶路。沿牆經過不接管，持續推住原方向就能繞過轉角。
   // 放手、改向或切到選單立刻解除。已站在門前時，推住同方向不會再穿過去。

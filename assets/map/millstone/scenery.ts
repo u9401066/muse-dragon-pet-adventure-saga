@@ -282,21 +282,21 @@ const points: Partial<Record<Art, Partial<Sheet>>> = {
   coldRoom: {scale:.355,foot:.97},
   northBarn: { foot:.968, windows:[[105,47]], words:{text:'六百袋',x:332,y:346,size:92} },
   // 五塔沿用大地圖的外觀，按入口拱高取尺，不擴張街上的佔地。
-  bookTower: { scale:.50, foot:496/500 }, roadTower: { scale:.68, foot:507/520 },
+  bookTower: { scale:.50, foot:496/500 }, roadTower: { scale:.68/1.5, foot:507/520 },
   scaleTower: { scale:.54, foot:495/500 }, starTower: { scale:.61, foot:499/502 },
-  tideTower: { scale:.66, foot:510/522, fire:[0,264,56] },
+  tideTower: { scale:.44, foot:510/522, fire:[0,264,56] },
   mine: { scale:.268, foot:493/500 }, stable: { scale:.207 }, store: { scale:.225, foot:397/410 }, smithy: { foot:.966 },
   granary: { foot: .954, words: {text:'一百二十日', x:292, y:364, size:84}, windows:[[108,45]] },
   mill: { foot:.943, chimney:[16,156], windows:[[-56,40],[8,40],[-15,109]] },
   rose: { foot:.942, chimney:[-37,136], windows:[[-37,43],[38,43],[3,89]] },
   vacant: { foot:.94 }, lodge: fits['empty-lodge'], school: { foot:.938, windows:[[-39,37],[39,37]] },
   ...cityPoints,
-  'great-gate': { scale:gateArt.scale, foot:gateArt.foot, windows:gateArt.windows }, 'market-hall': { scale:hallArt.scale, foot:hallArt.foot }, 'banyan-square': { scale:.9, foot:.97 }, 'wall-houses': { scale:.68, foot:.985 },
+  'great-gate': { scale:gateArt.scale, foot:gateArt.foot, windows:gateArt.windows }, 'market-hall': { scale:hallArt.scale, foot:hallArt.foot }, 'banyan-square': { scale:.45, foot:.97 }, 'wall-houses': { scale:.68, foot:.985 },
   fisher: { scale:.45 },
-  shipyard: { scale:.44 }, quayinn: { scale:.4, windows:[[-46,27],[48,27]], chimney:[-28,114] },
+  shipyard: { scale:.44 }, quayinn: { scale:.2, windows:[[-46,27],[48,27]], chimney:[-28,114] },
   cottage: { scale:.46, windows:[[-35,35]] }, dome: { scale:.45,windows:[[-44,30]] },
-  stores: { scale:.39 }, binder: { scale:.51,windows:[[-38,41]] },
-  ivyinn: { scale:.45,windows:[[-42,30],[40,30]],chimney:[46,127] },
+  stores: { scale:.39 }, binder: { scale:.255,windows:[[-38,41]] },
+  ivyinn: { scale:.225,windows:[[-42,30],[40,30]],chimney:[46,127] },
 };
 export const scenerySheets: Record<string, Sheet> = Object.fromEntries(
   Object.entries(files).map(([id, url]) => ['town-' + id, { url, ...points[id as Art] }])

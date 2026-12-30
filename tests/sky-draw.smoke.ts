@@ -1,6 +1,7 @@
 /** Smoke：霧、雪、大風和積雪，畫面照天氣畫（docs/sky.md「畫面」） */
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { sun } from '../assets/map/daylight/sun.ts';
+import { daylight, sun } from '../assets/map/daylight/sun.ts';
+import { Leaflight } from '../src/ui/world/fx/leaflight.ts';
 import { lyingOn, skyAt } from '../assets/map/daylight/weather.ts';
 import { storyWeather } from '../scripts/story-weather.ts';
 import type { StoryWeather } from '../src/content/schema.ts';
@@ -239,4 +240,27 @@ test('沒有 WebGL 或雲海還沒畫出來時，說雲海是 0，黃昏的天�
   expect(skies.sea).toBe(0);
   skies.update({ rain: 0, snow: 0, fog: .9, cloud: 0, ground: 'dry', wind: { dx: 1, dy: 0, force: .2 }, still: false, why: '' }, 16, 16, false, { ...look(s.view), shore });
   expect([skies.sea, s.fog().length]).toEqual([0, 1]);
+});
+
+test('林下的光和落葉跟著樹位，夜晚、下雨與卸磚都收起來',()=>{
+  const flecks=new Leaflight(), dots:number[]=[];
+  const pen={fillStyle(){return this;},fillTriangle(){dots.push(1);},fillEllipse(){dots.push(2);}} as never;
+  const tree={x:120,y:180,displayHeight:120,displayWidth:170,alpha:1,visible:true,active:true,
+    getData:()=>.2,texture:{key:'land-banyan-24-312'}};
+  const sky={rain:0,snow:0,cloud:0,fog:0,wind:{force:.3,dx:1,dy:0}};
+  let samples=0;
+  const feet=()=>{samples++;return [tree] as never;};
+  flecks.draw(pen,0,daylight(12),sky,true,feet);
+  expect(dots.filter(n=>n===1)).toHaveLength(3);
+  dots.length=0;
+  tree.active=false;
+  flecks.draw(pen,.1,daylight(12),sky,true,feet);
+  expect(samples).toBe(1);
+  tree.active=true;
+  flecks.draw(pen,1,daylight(23),sky,true,feet);
+  flecks.draw(pen,2,daylight(12),{...sky,rain:.1},true,feet);
+  flecks.draw(pen,3,daylight(12),{...sky,snow:.1},true,feet);
+  expect(dots).toHaveLength(0);
+  flecks.draw(pen,4,daylight(12),sky,true,()=>[]);
+  expect(dots).toHaveLength(0);
 });
