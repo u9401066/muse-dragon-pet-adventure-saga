@@ -1,4 +1,7 @@
 import { clipScenery } from '../../../assets/maps/turns/frustum.ts';
+import { stopOf } from '../flow.ts';
+import { townCompanions } from '../../../assets/maps/grounding/companions.ts';
+import { paintClimbers, trunkFor } from '../../../assets/maps/grounding/climbers.ts';
 import { townRoot, townSeed, townSpecies } from '../../../assets/map/horizon/grove.ts';
 import { Nursery } from '../../../assets/maps/grounding/nursery.ts';
 import { rooms } from '../../../assets/map/rooms069/rooms.ts';
@@ -413,6 +416,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 場外林帶已畫進地面，只為場內會遮擋角色的山壁與樹建立立牌 */
   private wilds(): void {
     const map = cleared(this.map), { rows } = map, cols = rows[0]!.length;
+    const site = stopOf(this.d.zone)?.at ?? this.d.gate;
     // 靠著山壁的東西（封起來的坑口、廢石堆）要站在同一格的岩石前面
     const front = new Set([...map.objects.flatMap((o) => { const [w, d] = o.size ?? [1, 1]; return Array.from({ length: w * d }, (_, i) => `${o.at[0] + i % w},${o.at[1] + Math.floor(i / w)}`); }), ...(heaps[map.id] ?? []).flatMap((h) => h.cells.map((at) => at.join()))]);
     for (let r = 0; r < rows.length; r++) for (let c = 0; c < cols; c++) {
@@ -426,7 +430,15 @@ export class ZoneScene extends Phaser.Scene {
         const key = map.ground === 'snow' && frosty(map.id, shape.id) ? this.props.make(plain + '~frost', () => frosted(source)) : plain;
         const img=this.stand(key, shape.x, shape.y, shape.width/source.width, .96, front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6, true).setFlipX(shape.flip);
         const kind=townSpecies(shape.id);
-        if(kind)this.nursery?.register(img,kind,townSeed(map.id,'street',c,r),.5,.96);
+        if(kind){
+          const seed=townSeed(map.id,'street',c,r), axis=trunkFor(shape.id);
+          this.nursery?.register(img,kind,seed,.5,.96,axis ? canvas=>{
+            const group=townCompanions(map,site,kind,c,r,seed);
+            if(!group)return;
+            const brush=canvas.getContext('2d');
+            if(brush)paintClimbers(brush,axis,group);
+          } : undefined);
+        }
         continue;
       }
       const look = this.props.look(t === '#' ? `rock-${n}` : `tree-${TREES[(c * 5 + r * 3) % 7]}-${n}`);

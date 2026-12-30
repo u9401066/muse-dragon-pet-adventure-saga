@@ -18,7 +18,7 @@ const routes = roads.filter(r => r.openKey !== 'NEVER' && r.level !== '水路').
 const world = Object.create(realm()) as Realm;
 const lines = (trail: boolean) => new Lines(routes.filter(r => (r.level === '小徑') === trail).map(r => r.pts));
 Object.assign(world, { roads: lines(false), trails: lines(true) });
-const art = Object.fromEntries(['reed', 'fern', 'tea', 'rock-a', 'rock-b'].map(k => {
+const art = Object.fromEntries(['reed', 'fern', 'tea', 'lily', 'rock-a', 'rock-b'].map(k => {
   const [width, height] = dimensions(readFileSync(roadFile(k)))!;
   return [k, { width, height, naturalWidth: width, naturalHeight: height }];
 })) as Art;
@@ -36,6 +36,7 @@ test('全路網沿路抽查草叢，折返與換磚不換位置，草株不超�
   }
   const display = routeFlora(world, art, plants);
   expect(display).toHaveLength(plants.length);
+  expect(new Set(display.map(p=>p.key))).toEqual(new Set(['reed','fern','tea','lily']));
   expect(routeFlora(world, art, [...plants].reverse()).reverse()).toEqual(display);
   let changes = 0;
   for (const [i, before] of plants.entries()) {

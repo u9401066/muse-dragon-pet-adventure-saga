@@ -1,4 +1,5 @@
 import { Scatter } from '../../../assets/maps/grounding/scatter.ts';
+import { dressTree } from '../../../assets/maps/grounding/climbers.ts';
 import { Nursery, treeSeed, landmarkSeed } from '../../../assets/maps/grounding/nursery.ts';
 import { SceneryPassage } from '../../../assets/maps/turns/passage.ts';
 import { banyanAt, Banyans } from './banyan.ts';
@@ -335,7 +336,9 @@ export class Country {
       const individual=()=>{
         if(!choice||!tree.active)return;
         const root=shown && formRoot(shown);
-        this.nursery.register(tree,species(g.key),treeSeed(g.x,g.y),root?root[1]:.5,origin);
+        const kind=species(g.key);
+        this.nursery.register(tree,kind,treeSeed(g.x,g.y),root?root[1]:.5,origin,
+          canvas=>dressTree(canvas,this.realm,kind,g.x,g.y,shown||g.key));
       };
       if(banyan){
         shades.push(this.root(g.key,banyan.x,y,g.y,banyan.w,banyan.h,g.flip,banyan.foot,undefined,undefined,choice?.col,banyan.root).setAlpha(.8));
@@ -344,6 +347,7 @@ export class Country {
           if(!scene.textures.exists(banyan.id)){
             const canvas=draw();
             if(!canvas)return individual();
+            dressTree(canvas,this.realm,'banyan',g.x,g.y,banyan.parts[0]!.file);
             fixedCanvas(scene.textures,banyan.id,canvas);
             if(!scene.textures.exists(banyan.id))return individual();
             this.own(banyan.id,true);
