@@ -19,5 +19,7 @@ export function snowCover(x: number, y: number, z: number, term: Term = 'first',
   if (story === 1 || z < Math.max(lowestSnow, from - SHADE)) return story;
   const north = habitatElevation(x, y + 3) - habitatElevation(x, y - 3);
   const t = Math.max(0, Math.min(1, (z - from + Math.max(-SHADE, Math.min(SHADE, north * .6))) / over));
-  return Math.max(story, t * t * (3 - 2 * t));
+  // 背陽的山腳也從薄霜起步，剛跨過最低雪線時不能一次鋪上整段坡向加成。
+  const foot = Math.min(1, (z - lowestSnow) / 125);
+  return Math.max(story, t * t * (3 - 2 * t) * foot * foot * (3 - 2 * foot));
 }

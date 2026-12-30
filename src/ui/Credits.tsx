@@ -1,6 +1,7 @@
 /** 製作群、來源與致謝，還有整本電子小說的入口。設定與首頁的選單共用 */
 import { useState } from 'react';
 import { GAME } from './game.ts';
+import { Studies } from './Studies.tsx';
 
 /** 名字與致敬的話由作者親自指定（2026-12-27），要改先問作者（AGENTS.md） */
 export const CREDITS: readonly (readonly [string, string])[] = [
@@ -18,6 +19,7 @@ export function Credits({ finished, onNovel, onTruth }: { /** 讀完全書了 */
   const [ask, setAsk] = useState(false);
   return <>
     <div className="grow credits"><h3>製作群</h3><ul>{CREDITS.map(([who, what]) => <li key={who}><b>{who}</b><span>{what}</span></li>)}</ul><p className="tribute">{TRIBUTE}<small>高子平</small></p></div>
+    <Studies />
     <div className="grow"><h3>《{GAME.name}》電子小說</h3>
       <p className="soft">{finished ? '你走過的整個故事，從頭排成一本書。支線和路上的事收在外傳裡。' : '整個故事排成一本書，支線和路上的事收在外傳裡。讀完全部的故事以後，首頁也會出現這一本。'}</p>
       {ask ? <><p className="note">書裡會從頭寫到結局。還沒走到的地方，也會先知道。要現在翻開嗎？</p>

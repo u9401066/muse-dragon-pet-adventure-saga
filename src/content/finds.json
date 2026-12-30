@@ -37,7 +37,21 @@
     "absent-slip": "blank-slip-margin",
     "door-keeper": "stiff-hinge-pin",
     "nodding-gavel": "gavel-worn-pad",
-    "leaning-wall": "two-house-mortar"
+    "leaning-wall": "two-house-mortar",
+    "decoy-duck": "duck-feather",
+    "weathercock": "roof-patina",
+    "boundary-stone": "boundary-pebble",
+    "curl-fern": "fern-scale",
+    "sled-deer": "sled-lashing",
+    "snow-gauge": "snow-notch",
+    "lost-punt": "punt-pitch",
+    "bell-wether": "wether-clapper",
+    "stray-chart": "sandbar-scrap",
+    "lone-plough": "plough-wedge",
+    "cape-watcher": "cape-shell",
+    "blank-signpost": "signpost-pin",
+    "still-well": "well-rim",
+    "loose-paver": "paver-slate"
   },
   "endings": {
     "q3-afraid-of-dark": ["green-dot"],

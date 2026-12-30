@@ -11,7 +11,10 @@ import { sun } from '../../map/daylight/sun.ts';
 import { expect,test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dimensions } from '../../../scripts/webp.ts';
-import { habitats } from '../../../src/engine/landform/ecology.ts';
+import { habitatAt, habitats } from '../../../src/engine/landform/ecology.ts';
+import { approaches } from '../../../src/engine/creeks.ts';
+import { tarnCenter } from '../../../src/engine/landform/alpine.ts';
+import { inCreek } from '../../../src/engine/landform/streams.ts';
 import { realm } from '../../../src/ui/realm.ts';
 import { SCALE } from '../../../src/engine/realm.ts';
 import { roadFile } from '../../../src/ui/road/art.ts';
@@ -120,6 +123,53 @@ test('林下混生和大地圖讀同一套坡度，平地、向陽和背陽都�
     else if(Math.abs(exposure)>.15)faces.add(exposure<0?'背陽':'向陽');
   }
   expect(faces.size).toBe(3);
+});
+
+test('低地、霧林、河畔與林線沿用實際樹位混生，整片林床都在路肩和水線外',()=>{
+  const mist=realm().mistStep,term=sun.term;
+  try{
+    const {world,plan,fixtures}=inspect();
+    sun.term='first';
+    const pools=approaches(world).filter(p=>!p.ditch).flatMap(p=>p.bed);
+    const visit=(i:number,j:number)=>{
+      const rows=[0,0,0,0],widths=new Set<number>();
+      for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++){
+        const stand=plan.sow(a+'/'+b,fixtures);
+        for(const [tree,{slot,col}] of formsFor(stand,sun.term,TILE)){
+          const id=formKey(tree.key,sun.term,slot)!;
+          const {w,h}=fitForm(tree,plan.art[id]!,id);
+          const u=tree.x/SCALE,v=tree.y/SCALE;
+          const bed=bedding(world,tree.key,habitatAt(world,u,v).id,tree.x,tree.y,w,h,col);
+          if(!bed)continue;
+          const radius=Math.hypot(bed.span/2,bed.span*.375)/SCALE;
+          expect(world.verge(u,v)).toBeGreaterThanOrEqual(radius+10/SCALE);
+          expect(world.dryLand(u,v,radius)&&!inCreek(u,v,radius)).toBeTrue();
+          expect(pools.some(p=>(tree.x-p.x)**2+(tree.y-p.y)**2<(radius*SCALE+p.radius)**2)).toBeFalse();
+          expect(bed.span).toBeLessThanOrEqual(104);
+          widths.add(Math.round(bed.span));
+          rows[bed.row]!++;
+        }
+      }
+      expect(widths.size).toBeGreaterThan(8);
+      return rows;
+    };
+    const plain=visit(34,66);
+    expect(plain[0]!).toBeGreaterThan(plain[1]!);
+    expect(plain[1]!).toBeGreaterThan(0);
+    expect(plain[2]).toBe(0);
+    expect(visit(47,50).every(n=>n>0)).toBeTrue();
+    expect(visit(75,62)[3]!).toBeGreaterThan(0);
+    visit(79,86); // 故事溪汊的水線在主河之外。
+    const high=visit(55,21);
+    expect(high[2]!).toBeGreaterThan(high[0]!+high[1]!+high[3]!);
+    // 西岸出湖口有溪流，另取東岸剛離開湖面的一點。
+    const u=tarnCenter[0]+4.2,v=tarnCenter[1];
+    expect(world.isLake(u,v)).toBeFalse();
+    expect(bedding(world,'juniper','scrub',u*SCALE,v*SCALE,113,118)).toBeUndefined();
+  }finally{
+    realm().retreat(mist);
+    sun.term=term;
+  }
 });
 
 test('九種新樹的同株不同季共用幹型，根盤、分包和原圖逐一對得上',()=>{

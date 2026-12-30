@@ -19,7 +19,9 @@ const season=process.argv[2]??'first';
 if(season!=='first'&&season!=='summer'&&season!=='winter'&&season!=='second')throw Error('請指定季節');
 sun.term=season;
 const unique=(s:string[])=>[...new Set(s)].sort().join('、')||'—';
-const write=(file:string,rows:unknown[][])=>writeFileSync(import.meta.dir+'/'+file+'.tsv',rows.map(row=>row.join('\t')).join('\n')+'\n');
+// --mix 只印出當季同框組合，避免改寫入冊的四季樣本。
+const report=process.argv.includes('--mix');
+const write=(file:string,rows:unknown[][])=>!report&&writeFileSync(import.meta.dir+'/'+file+'.tsv',rows.map(row=>row.join('\t')).join('\n')+'\n');
 const atlas=Object.values(habitats).map(({id,name,plants,animals})=>{
   const v=vegetation[id],bed=habitatBed[id];
   return [id,name,unique([...plants]),unique(v.trees),unique(v.low),unique([...animals]),unique(v.wildlife),bed===null?'留白':beds[bed],v.dense,v.lush];
@@ -139,11 +141,22 @@ write('biomes-'+season,wildRows);
 const rows:unknown[][]=[['路段','格座標','棲地','海拔','樹','原畫樹形','林下叢','低草石','近鄰同種','近鄰同樹形','近鄰同樹形同林下','優先複看','樹圖','林下','草石','動物','同冠近鄰']];
 let same=0,identical=0,twins=0,similar=0,trees=0,planted=0,review=0;
 const forest=new Set<string>();
+const layers=new Map<string,number[]>();
+function record(habitat:string,trees:Plant[],low:string[]){
+  const canopy=new Set(trees.map(p=>species(p.g.key))).size;
+  const herb=new Set(low.filter(k=>k==='tea'||k==='fern'||k==='reed'||k==='lily')).size;
+  for(const label of [habitat,'合計']){
+    const stats=layers.get(label)??[0,0,0,0,0];
+    const values=[true,canopy>=2,herb>=2,canopy>=2&&herb>=2,herb===0];
+    layers.set(label,stats.map((n,i)=>n+Number(values[i])));
+  }
+}
 for(const [kind,lines] of [['大道',r.roads.lines],['小徑',r.trails.lines]] as const){
   for(const [id,line] of lines.entries())for(const [u,v] of points(line)){
     if(!r.isLand(u,v))continue;
     const at=habitatAt(r,u,v);
     const p=screen(u,v,true),t=p.seen.length,b=p.seen.filter(a=>a.bed).length;
+    if(report)record(at.name,p.seen,p.low);
     const shapes=p.seen.map(s=>s.shape),litter=p.seen.map(s=>s.bed).filter(Boolean);
     const flags=[];
     if(t>=4&&new Set(shapes).size===1)flags.push('單一樹形');
@@ -163,4 +176,9 @@ write('usage-'+season,[['樹種','鍵','陸路視窗','補樣視窗','同框九�
    return [crowns[key]!.name,key,s.road,s.wild,s.groups[Math.ceil(s.groups.length*.9)-1]??0,
      s.groups.at(-1)??0,s.pairs,s.same,s.twins,unique([...s.slopes]),unique([...s.under]),rows.length-1,s.similar];
  })]);
-console.log({season,windows:rows.length-1,offRoad:wildRows.length-1,tiles:cache.size,trees,planted,same,identical,twins,similar,review,forest:[...forest]});
+if(report){
+  console.log('棲地\t視野\t兩類以上主樹\t兩類以上低矮植物\t兩層各兩類以上\t無獨立低矮植物');
+  const print=(name:string)=>console.log([name,...layers.get(name)!].join('\t'));
+  for(const h of Object.values(habitats))if(layers.has(h.name))print(h.name);
+  print('合計');
+}else console.log({season,windows:rows.length-1,offRoad:wildRows.length-1,tiles:cache.size,trees,planted,same,identical,twins,similar,review,forest:[...forest]});

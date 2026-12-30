@@ -16,7 +16,7 @@ function seed(edit = () => {}) {
 let bad = 0, good = 0;
 
 async function run(id, edit, near, act) {
-  const browser = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']});
+  const browser = await chromium.launch({executablePath: process.env.CHROMIUM, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']});
   const c = await browser.newContext({viewport: PHONE, hasTouch: true, isMobile: true}), p = await c.newPage(); p.setDefaultTimeout(12000);
   p.on('pageerror', e => { bad++; console.log('ERR', e.stack.slice(0, 500)); });
   let shots = 0; const begun = Date.now();

@@ -1,3 +1,4 @@
+import { stampDetail } from '../../../assets/maps/grounding/scatter.ts';
 import { SCALE, sample, type Realm } from '../../engine/realm.ts';
 import { annualRain, habitatElevation } from '../../engine/landform/ecology.ts';
 import { inCreek } from '../../engine/landform/streams.ts';
@@ -299,7 +300,7 @@ export function drawHinterland(g:Paint,layer:HTMLCanvasElement,yards:Yard[],art:
         if (key==='prop-cart'||!img?.naturalWidth) continue;
         const h=meters*PER_METER, w=h*img.width/img.height;
         patch(g,a+2,b-2,w*.68,h*.26,'#301d0b');
-        g.drawImage(img,a-w/2,b-h,w,h);
+        g.save();g.translate(a,b);stampDetail(g,img,key,x+side*a,y+b,w,h);g.restore();
       }
     }
     // 田邊擋土的小石與雜草。貼圖缺張時仍保留地面及可走範圍。

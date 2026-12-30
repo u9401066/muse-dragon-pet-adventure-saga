@@ -6,6 +6,7 @@ import { gapOf, lucky, mid, outdone, outline, runsOf } from '../scripts/pace-rep
 import { RIVAL } from '../src/engine/growth.ts';
 import { told } from '../scripts/volume.ts';
 import { foes, quests, scriptOf, towns } from '../src/ui/content.ts';
+import { born, kinds } from '../src/ui/wild.ts';
 
 const stops = stopsOf();
 
@@ -68,13 +69,16 @@ describe('smoke：全書步調', () => {
     expect(grey.filter(foe).map((s) => s.leaf.id)).toEqual([]);
   });
 
-  test('沒有一種對手連續出現三次；每一個年級至少五種新對手，每一種都會出現', () => {
+  test('沒有一種對手連續出現三次；每一個年級至少五種新對手，故事、橋和野外合起來，每一種都會出現', () => {
     const met = stops.flatMap((s) => scenesOf(s).flatMap((e) => (e.t === 'fight' ? [{ foe: e.foe, name: e.foe, script: s.leaf.id, grade: s.volume, main: s.kind === 'main' }] : []))), seen = new Set<string>(), fresh_ = new Map<number, number>();
     expect(runsOf(met).filter((r) => r.times > 2)).toEqual([]);
     expect(runsOf(met.filter((m) => m.main)).filter((r) => r.times > 2)).toEqual([]);
     for (const m of met) if (!seen.has(m.foe)) { seen.add(m.foe); fresh_.set(m.grade, (fresh_.get(m.grade) ?? 0) + 1); }
     expect([3, 4, 5, 6, 7].filter((g) => (fresh_.get(g) ?? 0) < 5)).toEqual([]);
-    expect(foes.filter((f) => !seen.has(f.id) && f.id !== 'bridge-colossus').map((f) => f.id)).toEqual([]);
+    // 只在野外住下的，不能搶先佔去劇本裡的第一次喚名。
+    const wild = kinds.filter((k) => born(k.id)).map((k) => k.id);
+    expect(wild.filter((id) => seen.has(id))).toEqual([]);
+    expect([...new Set([...seen, 'bridge-colossus', ...wild])].sort()).toEqual(foes.map((f) => f.id).sort());
   });
 
   test('商店裡沒有買了會後悔的：不會一上架就輸給更便宜的同類', () => expect(outdone(stops).map((o) => `${o.item.name} 不如 ${o.by.name}`)).toEqual([]));

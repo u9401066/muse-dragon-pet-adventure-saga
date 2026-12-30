@@ -7,8 +7,9 @@ import { realm } from '../../../src/ui/realm.ts';
 import { roadFile } from '../../../src/ui/road/art.ts';
 import type { Art, Growth } from '../../../src/ui/world/land.ts';
 import { buried } from '../../../src/ui/world/vegetation.ts';
+import { sun } from '../daylight/sun.ts';
 import { cluster } from './bank.ts';
-import { routeFlora } from './flora.ts';
+import { routeFlora, aboveSnow } from './flora.ts';
 
 // 只量圖幅，不建畫布。路肩採用新路網，原本的道路與存檔留在原地。
 const routes = roads.filter(r => r.openKey !== 'NEVER' && r.level !== '水路').map(r => ({
@@ -17,7 +18,7 @@ const routes = roads.filter(r => r.openKey !== 'NEVER' && r.level !== '水路').
 const world = Object.create(realm()) as Realm;
 const lines = (trail: boolean) => new Lines(routes.filter(r => (r.level === '小徑') === trail).map(r => r.pts));
 Object.assign(world, { roads: lines(false), trails: lines(true) });
-const art = Object.fromEntries(['reed', 'fern', 'tea', 'rock-a', 'rock-b'].map(k => {
+const art = Object.fromEntries(['reed', 'fern', 'tea', 'lily', 'rock-a', 'rock-b'].map(k => {
   const [width, height] = dimensions(readFileSync(roadFile(k)))!;
   return [k, { width, height, naturalWidth: width, naturalHeight: height }];
 })) as Art;
@@ -35,6 +36,7 @@ test('全路網沿路抽查草叢，折返與換磚不換位置，草株不超�
   }
   const display = routeFlora(world, art, plants);
   expect(display).toHaveLength(plants.length);
+  expect(new Set(display.map(p=>p.key))).toEqual(new Set(['reed','fern','tea','lily']));
   expect(routeFlora(world, art, [...plants].reverse()).reverse()).toEqual(display);
   let changes = 0;
   for (const [i, before] of plants.entries()) {
@@ -50,4 +52,13 @@ test('全路網沿路抽查草叢，折返與換磚不換位置，草株不超�
   expect(changes).toBeGreaterThan(0);
   expect(routeFlora(world, {}, plants)).toEqual(plants);
   expect(routeFlora(world, art, plants, plants)).toEqual(plants);
+  const before = sun.story;
+  try {
+    sun.story = [{id:'g3-mill-snow-ground',lying:true,where:[{name:'全圖',at:[575,632],r:2000}]}];
+    const snow = aboveSnow(routeFlora(world,art,plants));
+    expect(snow.length).toBeLessThan(display.length);
+    expect(snow.length).toBeGreaterThan(0);
+    const roots = new Map(display.map(p=>[p.x+'/'+p.y,p]));
+    for (const plant of snow) expect(plant).toEqual(roots.get(plant.x+'/'+plant.y)!);
+  } finally { sun.story = before; }
 });

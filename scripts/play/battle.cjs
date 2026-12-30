@@ -219,7 +219,7 @@ async function play(browser, id) {
 (async () => {
   const want = process.argv.slice(2), wrong = want.filter(id => !KINDS[id]);
   if (wrong.length) { console.log('沒有這種戰鬥', wrong.join(' '), '；可以選', Object.keys(KINDS).join(' ')); process.exit(1); }
-  const browser = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']});
+  const browser = await chromium.launch({executablePath: process.env.CHROMIUM, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']});
   for (const id of want.length ? want : Object.keys(KINDS)) await play(browser, id);
   await browser.close();
   console.log(`通過 ${marks.ok} 項，失敗 ${marks.bad} 項`); process.exit(marks.bad ? 1 : 0);

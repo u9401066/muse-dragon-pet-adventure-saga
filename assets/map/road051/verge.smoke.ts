@@ -14,7 +14,9 @@ import { cultivated, plotsAt } from '../../maps/route-land/fields.ts';
 import { footprint } from '../../maps/turns/footprint.ts';
 import { roadSurface } from './surface.ts';
 import { storyBend } from './bends.ts';
+import { sun } from '../daylight/sun.ts';
 import { shoulders } from './shoulder.ts';
+import { vergePlants } from './verge.ts';
 
 const r = realm();
 const art = Object.fromEntries(['reed','tea','fern','lily','rock-a','rock-b','ground-litter'].map(key => {
@@ -28,7 +30,7 @@ beforeEach(() => lend('Path2D',class { moveTo() {} lineTo() {} closePath() {} })
 afterEach(giveBack);
 
 // 走實際地磚的全路取樣和圖集裁切流程，記錄新添的低草、礫石和枯枝。
-function draw(X: number, Y: number, images = art) {
+function draw(X: number, Y: number, images = art, open?: number) {
   const plots: Growth[] = [];
   let x = 0, y = 0, flip = false;
   const brush = {
@@ -41,7 +43,9 @@ function draw(X: number, Y: number, images = art) {
   const verge = shoulders(brush,r,() => LOOK[1]!,'',() => {});
   ground['along'](road,X,Y,10,verge.collect);
   ground['along'](trail,X,Y,10,verge.trail);
-  verge.grow({X,Y,tile:TILE,art:images,road,trail,white:'first',use:tileUse(r,X,Y),
+  const use = tileUse(r,X,Y);
+  if (open !== undefined) use.wild=()=>open;
+  verge.grow({X,Y,tile:TILE,art:images,road,trail,white:'first',use,
     stamp(key,x,y,w,h,flip) { plots.push({key,x,y,w,h,flip}); }});
   return plots;
 }
@@ -69,6 +73,24 @@ test('沿大路走到林間與三燈灣，路肩長出在地草石，跨磚與�
     count += left.length;
   }
   expect(count).toBeGreaterThan(0);
+});
+
+test('沿路逐叢看主株和伴生草，林緣蕨與山茶混生，向陽草坡有芒草配百合', () => {
+  const pairs = (u:number,v:number) => {
+    const X=u*S-TILE/2, Y=v*S-TILE/2;
+    const view={X,Y,tile:TILE,art,road,trail,white:'first' as const,use:tileUse(r,X,Y)};
+    const found=new Set<string>();
+    for (const line of [road,trail]) ground['along'](line,X,Y,10,(x,y,n,angle)=>{
+      if (!view.use.near(x,y,104)) return;
+      const point=[{x,y,n,nx:-Math.sin(angle),ny:Math.cos(angle)}];
+      const plants=vergePlants(r,view,line===road?point:[],line===trail?point:[]);
+      const herbs=plants.filter(p=>p.frame===undefined && !p.key.startsWith('rock-'));
+      if (herbs.length===2) found.add(herbs.map(p=>p.key).sort().join('+'));
+    });
+    return found;
+  };
+  expect(pairs(485.13,778.28)).toContain('fern+tea');
+  expect(pairs(748.99,701.23)).toContain('lily+reed');
 });
 
 test('路緣只留低芽細石，避開車轍、橋臺、田埂、故事圈與水面', () => {
@@ -102,4 +124,27 @@ test('路緣只留低芽細石，避開車轍、橋臺、田埂、故事圈與�
     }
   }
   expect(edge).toBeGreaterThan(0);
+});
+
+test('石磨鎮往穀殼橋，雪蓋過草叢不會沿路冒出一排新石頭', () => {
+  const before = sun.story;
+  try {
+    sun.story = [];
+    const clear = around(579.28,647.65);
+    sun.story = [{id:'g3-mill-snow-ground',lying:true,where:[{name:'石磨鎮',at:[575,632],r:14}]}];
+    const snow = around(579.28,647.65);
+    const rocks = (plants:Growth[]) => plants.filter(p=>p.key.startsWith('rock-'));
+    expect(snow.length).toBeGreaterThan(0);
+    expect(snow.length).toBeLessThan(clear.length);
+    expect(rocks(snow).length).toBeGreaterThan(0);
+    for (const plant of snow) expect(clear).toContainEqual(plant);
+  } finally { sun.story = before; }
+});
+
+test('城門外的路肩從淨空漸漸長出草石，不在第一個可種的位置整排冒出來', () => {
+  const count = (open:number) => draw(485.13*S-TILE/2,778.28*S-TILE/2,art,open).length;
+  expect(count(0)).toBe(0);
+  expect(count(.000001)).toBe(0);
+  expect(count(.125)).toBeGreaterThan(0);
+  expect(count(.125)).toBeLessThan(count(.25));
 });

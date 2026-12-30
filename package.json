@@ -36,6 +36,7 @@
     "volume": "bun run scripts/volume.ts",
     "stretches": "bun run scripts/stretches.ts",
     "stats": "bun run scripts/stats.ts",
+    "kit": "bun run scripts/kit/index.ts",
     "modules": "bun run scripts/modules.ts",
     "doctor": "bun run scripts/doctor.ts",
     "release-check": "bun run scripts/release-check.ts",
@@ -56,5 +57,5 @@
     "pre-merge-commit": "[ ! -f scripts/proof.ts ] || bun run scripts/proof.ts check"
   },
   "type": "module",
-  "version": "0.8.5"
+  "version": "0.8.7"
 }

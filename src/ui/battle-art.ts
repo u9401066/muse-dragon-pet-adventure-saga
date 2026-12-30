@@ -11,6 +11,48 @@ import { tokens, wheel } from '../../assets/gentle/art.ts';
 /** 喚名戰的圖片登記。主角、對手與背景缺圖時沿用墨線小人。 */
 import { stageTextures } from '../../assets/dragon/battle.ts';
 import { dragonProfile } from '../../assets/dragon/growth.ts';
+import decoyDuck_blank from '../../assets/foes/decoy-duck-blank.webp';
+import decoyDuck_charge from '../../assets/foes/decoy-duck-charge.webp';
+import decoyDuck_restored from '../../assets/foes/decoy-duck-restored.webp';
+import weathercock_blank from '../../assets/foes/weathercock-blank.webp';
+import weathercock_charge from '../../assets/foes/weathercock-charge.webp';
+import weathercock_restored from '../../assets/foes/weathercock-restored.webp';
+import curlFern_blank from '../../assets/foes/curl-fern-blank.webp';
+import curlFern_charge from '../../assets/foes/curl-fern-charge.webp';
+import curlFern_restored from '../../assets/foes/curl-fern-restored.webp';
+import boundaryStone_blank from '../../assets/foes/boundary-stone-blank.webp';
+import boundaryStone_charge from '../../assets/foes/boundary-stone-charge.webp';
+import boundaryStone_restored from '../../assets/foes/boundary-stone-restored.webp';
+import sledDeer_blank from '../../assets/foes/sled-deer-blank.webp';
+import sledDeer_charge from '../../assets/foes/sled-deer-charge.webp';
+import sledDeer_restored from '../../assets/foes/sled-deer-restored.webp';
+import snowGauge_blank from '../../assets/foes/snow-gauge-blank.webp';
+import snowGauge_charge from '../../assets/foes/snow-gauge-charge.webp';
+import snowGauge_restored from '../../assets/foes/snow-gauge-restored.webp';
+import lostPunt_blank from '../../assets/foes/lost-punt-blank.webp';
+import lostPunt_charge from '../../assets/foes/lost-punt-charge.webp';
+import lostPunt_restored from '../../assets/foes/lost-punt-restored.webp';
+import bellWether_blank from '../../assets/foes/bell-wether-blank.webp';
+import bellWether_charge from '../../assets/foes/bell-wether-charge.webp';
+import bellWether_restored from '../../assets/foes/bell-wether-restored.webp';
+import strayChart_blank from '../../assets/foes/stray-chart-blank.webp';
+import strayChart_charge from '../../assets/foes/stray-chart-charge.webp';
+import strayChart_restored from '../../assets/foes/stray-chart-restored.webp';
+import lonePlough_blank from '../../assets/foes/lone-plough-blank.webp';
+import lonePlough_charge from '../../assets/foes/lone-plough-charge.webp';
+import lonePlough_restored from '../../assets/foes/lone-plough-restored.webp';
+import capeWatcher_blank from '../../assets/foes/cape-watcher-blank.webp';
+import capeWatcher_charge from '../../assets/foes/cape-watcher-charge.webp';
+import capeWatcher_restored from '../../assets/foes/cape-watcher-restored.webp';
+import blankSignpost_blank from '../../assets/foes/blank-signpost-blank.webp';
+import blankSignpost_charge from '../../assets/foes/blank-signpost-charge.webp';
+import blankSignpost_restored from '../../assets/foes/blank-signpost-restored.webp';
+import stillWell_blank from '../../assets/foes/still-well-blank.webp';
+import stillWell_charge from '../../assets/foes/still-well-charge.webp';
+import stillWell_restored from '../../assets/foes/still-well-restored.webp';
+import loosePaver_blank from '../../assets/foes/loose-paver-blank.webp';
+import loosePaver_charge from '../../assets/foes/loose-paver-charge.webp';
+import loosePaver_restored from '../../assets/foes/loose-paver-restored.webp';
 import beamGiant_blank from '../../assets/foes/beam-giant-blank.webp';
 import beamGiant_charge from '../../assets/foes/beam-giant-charge.webp';
 import beamGiant_restored from '../../assets/foes/beam-giant-restored.webp';
@@ -184,6 +226,20 @@ export const juvenileArt = dragonArt;
 
 /** 對手姿勢：blank 失名、charge 蓄力、restored 復原 */
 export const FOES: Record<string, { blank: string; charge: string; restored: string }> = {
+  'decoy-duck': { blank: decoyDuck_blank, charge: decoyDuck_charge, restored: decoyDuck_restored },
+  'weathercock': { blank: weathercock_blank, charge: weathercock_charge, restored: weathercock_restored },
+  'curl-fern': { blank: curlFern_blank, charge: curlFern_charge, restored: curlFern_restored },
+  'boundary-stone': { blank: boundaryStone_blank, charge: boundaryStone_charge, restored: boundaryStone_restored },
+  'sled-deer': { blank: sledDeer_blank, charge: sledDeer_charge, restored: sledDeer_restored },
+  'snow-gauge': { blank: snowGauge_blank, charge: snowGauge_charge, restored: snowGauge_restored },
+  'lost-punt': { blank: lostPunt_blank, charge: lostPunt_charge, restored: lostPunt_restored },
+  'bell-wether': { blank: bellWether_blank, charge: bellWether_charge, restored: bellWether_restored },
+  'stray-chart': { blank: strayChart_blank, charge: strayChart_charge, restored: strayChart_restored },
+  'lone-plough': { blank: lonePlough_blank, charge: lonePlough_charge, restored: lonePlough_restored },
+  'cape-watcher': { blank: capeWatcher_blank, charge: capeWatcher_charge, restored: capeWatcher_restored },
+  'blank-signpost': { blank: blankSignpost_blank, charge: blankSignpost_charge, restored: blankSignpost_restored },
+  'still-well': { blank: stillWell_blank, charge: stillWell_charge, restored: stillWell_restored },
+  'loose-paver': { blank: loosePaver_blank, charge: loosePaver_charge, restored: loosePaver_restored },
   'beam-giant': { blank: beamGiant_blank, charge: beamGiant_charge, restored: beamGiant_restored },
   'lamp-moth': { blank: lampMoth_blank, charge: lampMoth_charge, restored: lampMoth_restored },
   'scraped-sheep': { blank: scrapedSheep_blank, charge: scrapedSheep_charge, restored: scrapedSheep_restored },
@@ -231,6 +287,20 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
  */
 type Frame = readonly [foot: number, height: number, tallest: number, radius: number, widest: number];
 export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
+  'decoy-duck': [980, 805, 805, 455, 481],
+  'weathercock': [980, 909, 909, 376, 472],
+  'curl-fern': [980, 910, 958, 290, 325],
+  'boundary-stone': [979, 909, 909, 447, 481],
+  'sled-deer': [980, 574, 603, 455, 455],
+  'snow-gauge': [980, 910, 938, 252, 329],
+  'lost-punt': [980, 794, 805, 455, 481],
+  'bell-wether': [979, 909, 909, 418, 481],
+  'stray-chart': [980, 666, 682, 455, 475],
+  'lone-plough': [979, 716, 721, 455, 455],
+  'cape-watcher': [980, 911, 953, 388, 388],
+  'blank-signpost': [979, 909, 909, 341, 380],
+  'still-well': [979, 908, 908, 392, 392],
+  'loose-paver': [979, 715, 893, 455, 455],
   'beam-giant': [828, 772, 804, 318, 366],
   'lamp-moth': [828, 567, 567, 274, 404],
   'scraped-sheep': [828, 776, 780, 417, 426],

@@ -1,3 +1,5 @@
+import lumber from '../../crossings070/lumber.webp';
+import masonry from '../../crossings070/masonry.webp';
 import wood from './wood.webp';
 import stone from './stone.webp';
 import causeway from './causeway.webp';
@@ -12,6 +14,7 @@ import ferry from './ferry.webp';
 import type { Reach } from '../sheet.ts';
 
 export const bridgeFiles: Readonly<Record<string,string>> = {
+  'span-lumber':lumber, 'span-masonry':masonry,
   'span-wood':wood, 'span-stone':stone, 'span-causeway':causeway, 'span-arch':arch,
   'span-rope':rope, 'span-wall':wall, 'span-pier':pier, 'span-pile':pile,
   'span-marker':marker, 'span-ford':ford, 'span-ferry':ferry,

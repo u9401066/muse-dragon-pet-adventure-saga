@@ -1,6 +1,6 @@
+import { atSite, type Portrait } from '../../../assets/maps/individual/sheet.ts';
 import camphor from '../../../assets/map/route-depth/old-camphor.webp';
 import { mountForest, mountLow, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
-import type { Pin } from "../../engine/weather.ts";
 import { traces } from './old-shores.ts';
 /** 大地圖的勘地：城鎮、小站、橋和路邊故事蓋在哪裡、樹種在哪裡、鏡頭怎麼擺。只跟地形和白霧退到哪裡有關，
  * 出城再進城都用同一份，不必每次重算。進場以前先備好的地磚和地標圖也放在這裡（Stock）。 */
@@ -50,7 +50,7 @@ const southPost = schoolPosts.find((p) => p.id === 'school-south')!;
 export interface Tale { region: number; fork: number; title: string; done: boolean }
 /** 大道旁走近就能讀的東西。痕跡用 sprite（立牌）；觀察牌用 view，圖擺在路外，at 仍是路上讀得到的位置 */
 export interface Mark { id: string; sea?: boolean | undefined; roadside?: readonly [number, number] | undefined; reach?: number | undefined; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
-export interface Fixture { /** 有實際樹幹的地標，標出圖中樹心的水平位置 */ trunk?: number; bounds?: ArtBounds; /** 路口故事；名字要看讀過沒有，進場時才寫 */ spot?: { region: number; fork: number };  /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌與路旁見聞的落腳點，tall 為 null 時裱在木牌上 */ way?: ReturnType<typeof waysideGround> }
+export interface Fixture { portrait?:Portrait; /** 有實際樹幹的地標，標出圖中樹心的水平位置 */ trunk?: number; bounds?: ArtBounds; /** 路口故事；名字要看讀過沒有，進場時才寫 */ spot?: { region: number; fork: number };  /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌與路旁見聞的落腳點，tall 為 null 時裱在木牌上 */ way?: ReturnType<typeof waysideGround> }
 /** 沒有街景可用的地方，直接用全圖上的那座建築 */
 const LANDMARKS: Readonly<Record<string, readonly [key: string, width: number]>> = { 石磨鎮: ['millstone', 362], 長明城: ['castle', 620], 學徒庭: ['practice', 380], 玻璃匠村: ['glass-lake', 372], 騎士校場: ['knights', 380], 燭匠街: ['lantern-street', 352], 晚鐘號: ['evening-bell', 348], 回頭礁: ['turnback-reef', 390], 東橋遺址: ['east-bridge', 372], 雷痕崖: ['thunder-cliff', 430] };
 
@@ -114,19 +114,19 @@ export class Survey {
       this.fixtures.push({key, url:key==='south-camphor'?camphor:roadFile(key), x:x*S, y:y*S, width, trunk,
         way:{tall:height/PER_METER, foot, inset:3, shade:.42, flatten:true}});
     }
-    // 與附近樹木共用一張原圖。王國圖上以樹冠高度表達相對量級，樹根跟地面起伏。
-    for(const {root:[x,y],size,key,aspect} of giants) if(!realm.fade(x,y)) {
-      this.fixtures.push({key, url:roadFile(key), x:x*S, y:y*S, width:size*aspect,
-        way:{tall:size/PER_METER,foot:.97,inset:3,shade:.65,flatten:true}});
-      for(const [dx,dy,h] of [[-81,7,34],[-61,11,19],[56,7,20],[86,2,38],[40,16,13]] as const)
-        this.fixtures.push({key:'fern',url:roadFile('fern'),x:x*S+dx,y:y*S+dy,width:h,
-          way:{tall:h/PER_METER,foot:.97,inset:1,shade:.73,flatten:true}});
+    // 巨木、樹下五叢蕨及路標都有固定圖號。雪線只換同一株的冬冠。
+    for(const {id,root:[x,y],size,key,aspect} of giants) if(!realm.fade(x,y)) {
+      this.fixtures.push(atSite({key, url:roadFile(key), x:x*S, y:y*S, width:size*aspect,
+        way:{tall:size/PER_METER,foot:.97,inset:3,shade:.65,flatten:true}},id+"/tree"));
+      for(const [i,[dx,dy,h]] of ([[-81,7,34],[-61,11,19],[56,7,20],[86,2,38],[40,16,13]] as const).entries())
+        this.fixtures.push(atSite({key:'fern',url:roadFile('fern'),x:x*S+dx,y:y*S+dy,width:h,
+          way:{tall:h/PER_METER,foot:.97,inset:1,shade:.73,flatten:true}},id+"/fern"+i));
     }
     for(const {id,at:[x,y],width,aspect,url} of traces)if(!realm.fade(x,y))
       this.fixtures.push({key:id,url,x:x*S,y:y*S,width,
         way:{tall:width/aspect/PER_METER,foot:.96,inset:1,shade:.78,flatten:true}});
-    for (const {at:[x,y],key} of guideStones(realm)) this.fixtures.push({key:'forest-cairn-'+key,url:cairn,x:x*S,y:y*S,
-      width:35, way:{tall:.95,foot:.96,inset:2,shade:.85,flatten:true}});
+    for(const {at:[x,y],key,id,step} of guideStones(realm)) this.fixtures.push(atSite({key:'forest-cairn-'+key,url:cairn,x:x*S,y:y*S,
+      width:35, way:{tall:.95,foot:.96,inset:2,shade:.85,flatten:true}},id+"/cairn"+step));
   }
   /** 樹冠最寬多少。樹石的圖全部到了才問 */
   get span(): number {
@@ -161,7 +161,7 @@ export class Survey {
         this.ground.entries.push({ x, y, base: { x: mx, y: my, width }, doorX: mx + dx, doorY: my + (block?.dy ?? -4) });
       }
       taken.push([mx, my, width / 2]);
-      this.fixtures.push({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate });
+      this.fixtures.push(atSite({ key, url: block ? RELIEF[block.id]! : big ? RELIEF[big[0]]! : roadFile(key), x: mx, y: my, width, label: () => s.name, main: true, gate }, s.name+'/'+key));
       // 新聚落圖已包含工坊、木料與樹叢，避免把同一棵樹或攤車再畫到入口。
       if (block || sea || !town) continue;
       // 屋後已按地貌配置防風林，不再疊上舊的第三件樹石。
@@ -173,7 +173,7 @@ export class Survey {
           roomy(x+a,y+b,42) > 0 && realm.dryLand((x+a)/S,(y+b)/S,.3) && [-42,0,42].every(d=>!inCreek((x+a+d)/S,(y+b)/S,.4)) && roomyWithoutRoad(realm,x+a,y+b,84,78));
         if (!seats.length) continue;
         const [px,py] = spot(seats,42);
-        this.fixtures.push({ key, url: roadFile(key), x: px, y: py });
+        this.fixtures.push(atSite({ key, url: roadFile(key), x: px, y: py }, s.name+'/'+key));
       }
     }
   }
@@ -269,13 +269,19 @@ export function wayside(marks: readonly Mark[]): Fixture[] {
     if(bounds)way.foot=bounds[6];
     out.push({key:'way-'+m.id,url,x:at[0]*S,y:at[1]*S,way,...(bounds?{bounds}:{})});
   }
-  for (const m of marks) { const sheet = m.sprite && SHEETS[m.sprite]; if (sheet) out.push({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet }); }
+  for (const m of marks) { const sheet = m.sprite && SHEETS[m.sprite]; if (sheet) out.push(atSite({ key: `mark-${m.sprite}`, url: sheet.url, x: m.at[0] * S, y: m.at[1] * S, sheet },m.id)); }
   return out;
 }
 /** 圖號和網址一起選，快取不會在換季時誤用舊圖。建築與樹的大小、座標仍由勘地決定。 */
 export function fixturePicture(f: Fixture, term = sun.term) {
   const id = f.key.startsWith('relief-') ? f.key : 'land-' + f.key;
   const crown = winterCrown(f.key, f.x, f.y, term);
+  if (f.portrait) {
+    const {name,snow,url}=f.portrait;
+    const winter=snow && (f.key==='camphor' ? !!crown : covered(f.x/S,f.y/S,term));
+    // 不向樹林借用共用圖。預抓與進場兩條路必須讀同一個檔案。
+    return {id:'land-site-'+name+(winter?'~snow':''), url:winter?snow!:url, source:undefined};
+  }
   if (crown) return { id: 'land-' + crown, url: roadFile(crown), source: crown };
   const pair = landmarks[f.key.replace(/^relief-/, '')];
   // 衡塔旁的岩山和其他城鎮旁的倉、杉，與小鎮共用同一組原圖。
@@ -290,12 +296,13 @@ export function fixturePicture(f: Fixture, term = sun.term) {
   return { id, url: f.url, source: f.key };
 }
 export const idOf = (f: Fixture): string => fixturePicture(f).id;
-// 無雪苔石上疊一截指路枝。兩種枝形各烘一張小圖，五處石堆共用。
+// 兩條步道的指路枝各有樹種，底下的石堆照個別形狀等比擺放。
 function branchStone(pic:HTMLImageElement, needles:boolean) {
   const canvas=document.createElement('canvas');
   canvas.width=80; canvas.height=96;
   const g=canvas.getContext('2d')!;
-  g.drawImage(pic,10,13,60,82);
+  const scale=Math.min(72/pic.width,80/pic.height);
+  g.drawImage(pic,40-pic.width*scale/2,93-pic.height*scale,pic.width*scale,pic.height*scale);
   g.translate(24,25); g.rotate(-.35);
   g.strokeStyle='#563c25'; g.lineWidth=3;
   g.beginPath(); g.moveTo(0,0); g.lineTo(42,0); g.stroke();
@@ -336,7 +343,10 @@ export class Stock {
   plan: Survey | null = null;
   /** 地磚照哪一季畫的 */
   term: Term | undefined;
-  story?: readonly Pin[];
+  // 只在動筆時記一次，等候樹石載入途中天氣可能已經變了。
+  private surface?: string;
+  startGround() { this.surface = laidOn(sun); }
+  sameGround() { return this.surface === laidOn(sun); }
   readonly soil = new Map<string, Tile>();
   readonly art = new Map<string, HTMLImageElement>();
   /** 已經搬進顯示卡的貼圖名字 */
@@ -365,7 +375,7 @@ export class Stock {
     }
   }
   /** 場景接手了，這裡不再記著 */
-  forget(): void { this.plan = null; this.soil.clear(); this.art.clear(); this.hung.clear(); }
+  forget(): void { delete this.surface; this.plan = null; this.soil.clear(); this.art.clear(); this.hung.clear(); }
   /** 沒有用到，連貼圖一起收掉 */
   clear(textures: Textures): void {
     for (const id of this.hung) if (textures.exists(id)) textures.remove(id);

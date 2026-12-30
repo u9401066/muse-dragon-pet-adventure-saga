@@ -1,0 +1,119 @@
+diff --git a/scripts/precommit-test.ts b/scripts/precommit-test.ts
+index 185514b..d3fbbd8 100644
+--- a/scripts/precommit-test.ts
++++ b/scripts/precommit-test.ts
+@@ -76,6 +76,7 @@ const RULES: Rule[] = [
+   { pattern: /^src\/dragon\//, label: '養成', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts'] },
+   { pattern: /^(src\/questions|data\/questions|data\/examples)\//, label: '題庫', tests: ['./tests/content.smoke.ts'], validateJson: true },
+   { pattern: /^(src\/save|dev-saves|server\/src\/db)\//, label: '存檔', tests: ['./tests/save.smoke.ts', './tests/save-safety.smoke.ts', './tests/engine.edge.ts'] },
++  { pattern: /^(src\/host\/schedule|src\/save\/(server|actions)|src\/engine\/mastery|tests\/schedule\.edge)/, label: 'Muse 工作排程', tests: ['./tests/schedule.edge.ts'] },
+   { pattern: /^(src\/(save\/|engine\/(retell|quest|trigger)|ui\/(Safe|Sheets|Title|Carry|Take|Record|mishaps|peek|loop-guard|held|vault|storage|useShelf|useStory))|scripts\/legacy-save|tests\/(rescue|save-safety))/, label: '存檔安全與出錯頁', tests: ['./tests/save-safety.smoke.ts', './tests/rescue.smoke.ts', './tests/storage.smoke.ts'] },
+   { pattern: /^src\/ui\/world\/index/, label: '遊戲迴圈的保護', tests: ['./tests/rescue.smoke.ts'] },
+   { pattern: /^(src\/(save\/|ui\/(vault|Carry|Take|storage)|content\/questions)|dev-saves\/midgame|tests\/(carry|keep))/, label: '搬存檔與保險箱', tests: ['./tests/carry.smoke.ts', './tests/keep.smoke.ts'] },
+diff --git a/src/host/schedule.ts b/src/host/schedule.ts
+index 70f2991..088bc8b 100644
+--- a/src/host/schedule.ts
++++ b/src/host/schedule.ts
+@@ -21,18 +21,26 @@ export async function roamJob(db: HostDb, ownerId: string, now = new Date()): Pr
+
+ export interface WorkItem { key: string; source: string; events: WorkEvent[] }
+ export async function workJob(db: HostDb, ownerId: string, items: WorkItem[], seenKeys: Set<string>, now = new Date()): Promise<string[]> {
+-  const fresh = items.filter((i) => !seenKeys.has(i.key));
++  // 同批只採第一筆。前批已入帳的代號，由呼叫端提供並在本次交易提交後才更新。
++  const keys = new Set<string>(), fresh: WorkItem[] = [];
++  for (const item of items) {
++    if (seenKeys.has(item.key) || keys.has(item.key)) continue;
++    keys.add(item.key);
++    fresh.push(item);
++  }
+   if (!fresh.length) return [];
+-  await db.transaction(async (tx) => {
++  const committed = await db.transaction(async (tx) => {
+     const row = await tx.get(ownerId, 0);
+-    if (!row) return;
++    if (!row) return false;
+     let raw: unknown = JSON.parse(row.save);
+     for (const i of fresh) raw = workTick(raw, i.source, i.events, now, content);
+     const save = raw as { sync: { rev: number; updatedAt: string } };
+     await tx.put({ playerId: ownerId, slot: 0, save: JSON.stringify(save), rev: save.sync.rev, updatedAt: save.sync.updatedAt });
++    return true;
+   });
+-  fresh.forEach((i) => seenKeys.add(i.key)); // 呼叫端持久化 seenKeys（space 記下已算過項目）
+-  return fresh.map((i) => i.key);
++  if (!committed) return [];
++  for (const key of keys) seenKeys.add(key);
++  return [...keys];
+ }
+ /** space cron 設定參考：roam 每 30 分鐘、work 每 2 小時 */
+ export const SCHEDULES = { roam: '*/30 * * * *', work: '0 */2 * * *' } as const;
+diff --git a/tests/schedule.edge.ts b/tests/schedule.edge.ts
+new file mode 100644
+index 0000000..b73f1a5
+--- /dev/null
++++ b/tests/schedule.edge.ts
+@@ -0,0 +1,65 @@
++import { expect, test } from 'bun:test';
++import type { HostDb } from '../src/host/actions.ts';
++import { workJob, type WorkItem } from '../src/host/schedule.ts';
++import type { SaveRow } from '../src/host/schema.ts';
++import { defaultSave } from '../src/save/types.ts';
++
++const now = new Date('2026-12-30T00:00:00Z');
++const item = (key: string): WorkItem => ({ key, source: '議事廳', events: ['councilDecision'] });
++
++/** 假資料庫在交易結束後才套用寫入，讓測試能模擬提交失敗。 */
++function schedule() {
++  let row: SaveRow | null = null;
++  const seen = new Set<string>();
++  const run = (items: WorkItem[], fail = false) => {
++    const db: HostDb = {
++      async transaction(fn) {
++        const draft = { row };
++        const result = await fn({
++          get: async () => draft.row,
++          put: async (r) => { draft.row = r; },
++          delete: async () => { throw new Error('工作排程不應刪檔'); },
++        });
++        if (fail) throw new Error('無法提交');
++        row = draft.row;
++        return result;
++      },
++    };
++    return workJob(db, 'demo', items, seen, now);
++  };
++  const open = () => {
++    const save = defaultSave('旅人', 3, now);
++    row = { playerId: 'demo', slot: 0, save: JSON.stringify(save), rev: save.sync.rev, updatedAt: save.sync.updatedAt };
++  };
++  const xp = () => row && JSON.parse(row.save).sylvie.knightXp;
++  return { run, open, xp, seen };
++}
++
++test('同批重複及先前已算的工作各只算一次，不同代號仍依序處理', async () => {
++  const s = schedule();
++  s.open();
++  expect(await s.run([item('甲'), item('甲')])).toEqual(['甲']);
++  expect(s.xp()).toBe(15);
++  expect(await s.run([item('乙'), item('甲'), item('丙'), item('乙')])).toEqual(['乙', '丙']);
++  expect(await s.run([item('丙')])).toEqual([]);
++  expect(s.xp()).toBe(45);
++});
++
++test('第一格尚未建檔的工作不標成已處理，建檔後重送可入帳', async () => {
++  const s = schedule();
++  expect(await s.run([item('甲')])).toEqual([]);
++  expect(s.seen.size).toBe(0);
++  s.open();
++  expect(await s.run([item('甲')])).toEqual(['甲']);
++  expect(s.xp()).toBe(15);
++});
++
++test('交易沒有提交時不保留代號，重試只算一次', async () => {
++  const s = schedule();
++  s.open();
++  await expect(s.run([item('甲')], true)).rejects.toThrow('無法提交');
++  expect(s.seen.size).toBe(0);
++  expect(s.xp()).toBe(0);
++  expect(await s.run([item('甲')])).toEqual(['甲']);
++  expect(s.xp()).toBe(15);
++});

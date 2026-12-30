@@ -1,3 +1,4 @@
+import { guests, isGuest, visiting, stir } from './guests.ts';
 import { edgeAnimal, foodAt, forage } from '../../../assets/map/road051/visitors.ts';
 import { habitatMix } from '../../../assets/map/road051/mix.ts';
 import { lyingOn, skyAt, whiteOn } from '../../../assets/map/daylight/weather.ts';
@@ -22,6 +23,7 @@ import dipper from '../../../assets/map/fauna083/dipper.webp';
 import kingfisher from '../../../assets/map/fauna083/kingfisher.webp';
 
 export const animalArt: Record<string,string> = {
+  ...Object.fromEntries(Object.entries(guests).map(([key,g])=>[key,g.art])),
   muntjac,mikado,magpie,egret,dipper,kingfisher,'leopard-cat':leopardCat,'night-heron':nightHeron,
 };
 
@@ -148,6 +150,11 @@ const birds = new Set(['magpie','mikado','egret','dipper','kingfisher','night-he
 type Image = Pick<Phaser.GameObjects.Image,'x'|'y'|'alpha'|'visible'|'rotation'|'flipX'>;
 type View = Pick<Phaser.Geom.Rectangle,'x'|'y'|'right'|'bottom'>;
 const sightMs = 280;
+function nearHunter(x:number,y:number){
+  for(const [object,key] of visibleWildlife)if(key==='humpback-dolphin' && 'x' in object && 'y' in object &&
+    typeof object.x==='number'&&typeof object.y==='number'&&Math.hypot(object.x-x,object.y-y)<2*SCALE)return true;
+  return false;
+}
 
 /** 不可見的候選點先不取圖。手札只記下近處、已顯影的動物。 */
 export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, load:()=>Promise<boolean>, highlight?:()=>void) {
@@ -156,6 +163,7 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
   const seed = g.flock?.seed ?? sample(Math.round(g.x), Math.round(g.y), 41);
   const appetite = sample(Math.round(g.x),Math.round(g.y),256);
   const phase = g.flock ? 8 + seed*24 - g.flock.delay : (x + y*17) % 29;
+  const guest=isGuest(key)?key:undefined;
   const hops = key === 'magpie' || key === 'dipper';
   const dir = flipX ? 1 : -1;
   const speed = key === 'dipper' ? 6 : key === 'leopard-cat' ? .85 : key === 'night-heron' ? .6 : 1.9;
@@ -164,7 +172,8 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
   return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}, clock?:number, rough=false) => {
     // 下雪、大風時鳥都躲起來，和城裡一樣（docs/sky.md「畫面」）。山羌和石虎照常
     const near=x > view.x-96 && x < view.right+96 && y > view.y-96 && y < view.bottom+96;
-    const up=active(key,sun.now,seed) && !(rough && birds.has(key));
+    const up=guest ? near && visiting(guest,sun.now,sun.term??'first',rough,seed)
+      : active(key,sun.now,seed) && !(rough && birds.has(key));
     // 不在鏡頭附近不問天氣，不合適時照原來的淡出方式躲回林裡，也不先載動物圖。
     if(up && near && g.food && time>=check){
       fed=forage(key,g.food,sun.term??'first',skyAt(sun,g.x/SCALE,g.y/SCALE));
@@ -198,6 +207,14 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
     // 共用扣掉暫停的時間，即使同伴在鄰磚、稍晚才取得圖片，仍依序跟進。
     t = clock === undefined ? t + dt*.001 : phase + clock*.001;
     if (x<view.x-40 || x>view.right+40 || y<view.y-40 || y>view.bottom+40) return;
+    if(guest){
+      // 成群的小魚看見白海豚靠近會加速。只問畫面上已看見的鄰居，不跨整張地圖找。
+      const predator=guest==='milkfish' && nearHunter(x,y);
+      const watch=predator?1:Math.max(0,Math.min(1,2.3-Math.hypot(x-party.x,g.y-party.y)/SCALE));
+      alert+=(watch-alert)*Math.min(1,Math.max(0,dt)/(watch>alert ? 135 : 820));
+      stir(guest,img,shade,x,y,t,flipX,alert);
+      return;
+    }
     // 所有小跳都回到自己的落腳點。腳影沿地移動，起跳後仍留在地上。
     let leap = 0;
     if (hops) {

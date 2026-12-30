@@ -7,8 +7,9 @@
  * 原有的檢查直接拿來跑（scripts/check-quests.ts、assets/ref/scene-check071/scan.ts、各支測試），這裡只補它們沒看的，再把結果翻成白話。
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
 import { faceless, faultOf, idle, MB, registered, root, scanned, sharedFaces, speeches, unnamed, wiring, type Scan } from './assets.ts';
 import { artIndex, bankIndex, catalogIndex, indexOf, LISTS, sizeIndex } from './list-content.ts';
 import { vouch } from './passed.ts';
@@ -61,7 +62,8 @@ async function run(cmd: string[]): Promise<{ out: string; text: string; ok: bool
   return { out: a, text: `${a}\n${b}`, ok: await p.exited === 0 };
 }
 /** 每一支測試，只有 --all 才跑。assets/ref 是一次性的稽核，不算 */
-export const everything = (): string[] => [...readdirSync(`${root}/tests`).filter((f) => /\.(smoke|edge)\.ts$/.test(f)).map((f) => `tests/${f}`), ...[...new Bun.Glob('assets/**/*.{smoke,edge}.ts').scanSync(root)].filter((f) => !f.startsWith('assets/ref/'))].sort();
+export const everything = (): string[] => [...new Bun.Glob('{tests,src,assets}/**/*.{smoke,edge}.ts').scanSync(root)]
+  .filter(f => !f.startsWith('assets/ref/')).sort();
 /** 任務總檢查那一支：下面的 walked 每次都做，不重跑 */
 const WALK = 'tests/check-quests.smoke.ts';
 /** 直接查成品的：缺字、缺臉、分包、開場、錄音、小註、版型。不看改了什麼，每次都跑；提交檢查的規則表漏了一條，還有這裡擋著 */
@@ -108,12 +110,33 @@ export function stale(): Finding[] {
   return out;
 }
 const pages = (dir: string): string[] => [...new Bun.Glob('**/*.{js,css,json}').scanSync(dir)];
-/** 打包好的網站：程式裡寫的每一張圖都真的在 */
+/** 首頁、程式分包、劇本與字型要和出版清單對得上。沒打包過的工作樹仍可先查原始碼。 */
 export function built(dir = 'dist/web'): Finding[] {
-  if (!existsSync(`${root}/${dir}/index.html`)) return [];
+  const base = resolve(root, dir), index = `${base}/index.html`, manifest = `${base}/release.json`;
+  if (!existsSync(index) && !existsSync(manifest)) return [];
+  const bad = (at: string[]): Finding[] => [{ must: true, what: '打包好的網站缺檔或出版清單與成品不符', at, fix: '重跑 bun run web，還是少就先不要出版' }];
+  if (!existsSync(index) || !existsSync(manifest)) return bad(['index.html', 'release.json'].filter(f => !existsSync(`${base}/${f}`)));
+  let files: unknown;
+  try { files = JSON.parse(readFileSync(manifest, 'utf-8'))?.files; }
+  catch { return bad(['release.json 無法讀取']); }
+  if (!Array.isArray(files) || !files.length || files.some(f => typeof f !== 'string' || !/^(?:(?:part|game)-[\w-]+\.(?:css|js)|packs\/[\w-]+\.json|img\/[\w-]+\.(?:woff2|ttf))$/.test(f)) || new Set(files).size !== files.length)
+    return bad(['release.json 的 files 缺漏、重複或格式不符']);
+  const listed = new Set<string>(files), problems: string[] = [];
+  for (const f of listed) {
+    const stat = statSync(`${base}/${f}`, { throwIfNoEntry: false });
+    if (!stat?.isFile() || !stat.size) problems.push(f);
+  }
+  const html = readFileSync(index, 'utf-8');
+  const entries = [...html.matchAll(/\b(?:src|href)=["'](?:\.\/)?(game-[\w-]+\.(?:css|js))["']/g)].map(m => m[1]!);
+  for (const ext of ['.js', '.css']) if (!entries.some(f => f.endsWith(ext))) problems.push('index.html 缺少 ' + ext + ' 入口');
+  for (const f of entries) if (!listed.has(f)) problems.push('首頁引用了清單以外的 ' + f);
+  // 與 build-demo.ts 產生清單時的目錄一致。Bun 的大括號內不能跨目錄。
+  for (const pattern of ['{game,part}-*.{js,css}', 'packs/*.json', 'img/*.{woff2,ttf}'])
+    for (const f of new Bun.Glob(pattern).scanSync(base)) if (!listed.has(f)) problems.push('release.json 漏列 ' + f);
   const lost = new Map<string, string>();
-  for (const f of pages(`${root}/${dir}`)) for (const m of readFileSync(`${root}/${dir}/${f}`, 'utf-8').matchAll(/["'(](?:\.\/)?(img\/[^"'()?\s]+\.(?:webp|mp3|woff2|ttf))/g)) if (!existsSync(`${root}/${dir}/${m[1]!}`)) lost.set(m[1]!, f);
-  return lost.size ? [{ must: true, what: `打包好的網站（${dir}）少了檔案，出版後那張圖會消失`, at: [...lost].map(([to, from]) => `${to}（${from} 要用）`), fix: '重跑 bun run web，還是少就先不要出版' }] : [];
+  for (const f of pages(base)) for (const m of readFileSync(`${base}/${f}`, 'utf-8').matchAll(/["'(](?:\.\/)?(img\/[^"'()?\s]+\.(?:webp|mp3|woff2|ttf))/g)) if (!existsSync(`${base}/${m[1]!}`)) lost.set(m[1]!, f);
+  for (const [to, from] of lost) problems.push(`${to}（${from} 要用）`);
+  return problems.length ? bad(problems) : [];
 }
 
 /** 打開網頁要先下載多少。打包時量好放在 dist/weight.json，沒有打包過就不看 */

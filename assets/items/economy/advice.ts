@@ -5,7 +5,7 @@ import { speedBonus } from '../../../src/engine/foe.ts';
 import { cursed } from '../../../src/engine/gear.ts';
 import type { SaveData } from '../../../src/save/types.ts';
 import { itemById } from '../../../src/ui/content.ts';
-import { teamFor } from '../../../src/ui/useBattle.ts';
+import { teamFor } from '../../../src/ui/battle/team.ts';
 
 export function purse(coins: number, price: number, have: number) {
   return (have ? `有 ${have} 個，` : '') + (price > coins ? `還差 ${price - coins} 枚` : `買後剩 ${coins - price} 枚`);

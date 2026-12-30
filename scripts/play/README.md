@@ -2,6 +2,8 @@
 
 用模擬手機的瀏覽器真的把遊戲走一遍，只靠畫面上的文字與「帶路」。改了劇本、地圖或介面後使用；一般測試不會跑它，因為要好幾分鐘。
 
+所有自動試玩腳本都需要 Node.js 可載入的 Playwright。預設使用 Playwright 配套的 Chromium。若已安裝本機瀏覽器，可在執行指令前加上 `CHROMIUM=/usr/bin/chromium`，請依安裝位置替換路徑。
+
 1. `bun run demo` 打包，再用任何靜態伺服器打開 `dist/game/`。
 2. 在一個空資料夾裡執行（截圖會存在目前的資料夾）：
    - 單一任務：`GAME=http://localhost:4180/ node <repo>/scripts/play/quest.cjs <任務 id>`
@@ -49,6 +51,6 @@ GAME=http://127.0.0.1:4180/ REPORT=/tmp/play READY=5000 node scripts/play/jank.c
 node --test scripts/play/measure.test.cjs
 ```
 
-用 REPORT 指定資料夾，每走一步重寫 play.json 與 play.md。可用 CHROMIUM 指定本機瀏覽器。PROFILE=0 關閉 CPU 採樣，方便量測工具本身造成的負擔。PLAY_WAIT 只調整自動操作找按鈕的逾時毫秒數。READY 是自訂的可操作時間上限，預設不檢查；一旦超過，即使單次工作、貼圖與全黑都合格，仍會回傳失敗。開啟報告時素材請求失敗也會回傳失敗。
+用 REPORT 指定資料夾，每走一步重寫 play.json 與 play.md。PROFILE=0 關閉 CPU 採樣，方便量測工具本身造成的負擔。PLAY_WAIT 只調整自動操作找按鈕的逾時毫秒數。READY 是自訂的可操作時間上限，預設不檢查；一旦超過，即使單次工作、貼圖與全黑都合格，仍會回傳失敗。開啟報告時素材請求失敗也會回傳失敗。
 
 瀏覽器支援時會記下超過 50 毫秒的畫格。每段含畫面出現後 1.5 秒的觀察時間，可操作時間另計。重複網址也可能來自快取。素材以原始請求發起時的階段分類，取消與失敗分列。網址只留圖檔或包名，不含查詢參數。網路失敗不涵蓋圖包內遺漏與解碼錯誤。把 play.json 交給 [場景巡檢](../../assets/ref/scene-check071/README.md) 可以查受影響的場景。

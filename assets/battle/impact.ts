@@ -32,6 +32,11 @@ type Pair = readonly [Material, Material];
 
 /** 主材與伴隨物依造型決定，與出題學科、龍息屬性分開。含製作總表後續的可戰鬥代號。 */
 export const HIT_MATERIALS: Readonly<Partial<Record<string, Pair>>> = {
+  'decoy-duck': ['wood', 'water'], weathercock: ['bronze', 'spark'], 'curl-fern': ['moss', 'water'],
+  'boundary-stone': ['stone', 'moss'], 'sled-deer': ['wood', 'straw'], 'snow-gauge': ['wood', 'cloth'],
+  'lost-punt': ['water', 'wood'], 'bell-wether': ['bronze', 'straw'], 'stray-chart': ['paper', 'ink'],
+  'lone-plough': ['steel', 'wood'], 'cape-watcher': ['slate', 'moss'], 'blank-signpost': ['wood', 'steel'],
+  'still-well': ['water', 'stone'], 'loose-paver': ['stone', 'slate'],
   'stone-ox': ['stone', 'wood'], 'parchment-wyvern': ['paper', 'wax'], 'gate-gargoyle': ['slate', 'stone'],
   'straw-guard': ['straw', 'spark'], 'cairn-hound': ['stone', 'slate'], 'grain-measure': ['stone', 'grain'],
   'loose-page': ['paper', 'ink'], 'fog-bell': ['bronze', 'spark'], 'chest-mimic': ['wood', 'steel'],

@@ -232,7 +232,7 @@ describe('劇本改版後，停在哪裡都讀得下去', () => {
 
 describe('出版過的版本留下來的存檔', () => {
   const files = readdirSync('dev-saves/legacy').filter((f) => /^\d/.test(f)).sort();
-  test('0.4、0.5、0.6 都有樣本', () => { for (const v of ['0.4.', '0.5.', '0.6.']) expect(files.some((f) => f.startsWith(v))).toBe(true); });
+  test('0.4 到 0.8 各系列都有樣本', () => { for (const v of ['0.4.', '0.5.', '0.6.', '0.7.', '0.8.']) expect(files.some((f) => f.startsWith(v))).toBe(true); });
   for (const f of files) test(`${f}：讀得進來，每一項都還在，存回去不變`, async () => {
     const old = JSON.parse(readFileSync(`dev-saves/legacy/${f}`, 'utf-8')) as SaveData, s = parseSave(copy(old)), lost: string[] = [];
     const walk = (was: unknown, is: unknown, at: string): void => {

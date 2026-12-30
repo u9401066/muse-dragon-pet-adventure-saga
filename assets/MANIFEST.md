@@ -6,6 +6,52 @@
 
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
+| `maps/individual/grain-mill.webp` | 大地圖・石磨鎮彎穗 | 231×260 WebP，透明背景 | 27744 | `42d60632e172078185bba234ba135fb2feeabfe0ae35c104b5896d67573b7030` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/grain-north.webp` | 大地圖・北倉鎮三束麥 | 259×235 WebP，透明背景 | 32834 | `97f6edd893588e1a1a5f4651c30cf378e57e8ad6b8cfce5838aab75e7922897e` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/grain-pear.webp` | 大地圖・晚梨村青結麥 | 264×268 WebP，透明背景 | 30320 | `915fea94ef4b3e6e97b67531fc87964972222b034e7107fa7c1cd21c8e7f52d6` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/cart-cape.webp` | 大地圖・路塔藍布車 | 262×209 WebP，透明背景 | 22856 | `e7feea5d3fb2ea646233f96d55028f7a80556889de56c5e8b4dde18158c5519b` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/cart-pear.webp` | 大地圖・晚梨村斗笠車 | 268×215 WebP，透明背景 | 20476 | `3568c9eceda33a0568bcddabd268e52698a43b97fb2d632b3e6b60d13237203b` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/cart-road.webp` | 大地圖・進城的麥車 | 239×231 WebP，透明背景 | 21148 | `84086284f5a741e87657e2d2402c616ecae12b3b27a379fe033925cbb693e846` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/cart-test.webp` | 大地圖・停在路邊的麥車 | 284×229 WebP，透明背景 | 24726 | `2125493b2a64a2fffae47de1f1962c2b892f090eb2e7d61156e509a389058ca6` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/cliff-winter.webp` | 大地圖・雷痕崖積雪稜岩 | 284×250 WebP，透明背景 | 25660 | `237cd2758aee96758540720e45265ca7a1899496e8996d3961a3c84fc0f1cb22` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/lamp-star.webp` | 大地圖・星塔燈柱 | 118×285 WebP，透明背景 | 12906 | `c167b2b7d6c4f34c24038f0c698ed557fb50abde130e4f11095fe9ccf8b638ea` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/wall-pear.webp` | 大地圖・梨坡關蕨牆 | 311×152 WebP，透明背景 | 28138 | `e8044bab89aaf0975368ad19988819bcc5849324d6083df936508b9ed4f0a61b` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/milestone-east.webp` | 大地圖・東橋藤紋里程碑 | 213×262 WebP，透明背景 | 28426 | `f21688d55602bbe2a14b973f813a8a904a81fa154869e4b8a014ed6d108eca33` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/milestone-cape.webp` | 大地圖・路塔界石 | 137×256 WebP，透明背景 | 17314 | `6b6a50278d07a11edb013f29ca41e9026fd87ab057d3e4fed6ca2db3ac170a36` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/barrel-grey.webp` | 大地圖・灰渡纜繩桶 | 215×231 WebP，透明背景 | 22838 | `5fddbcae8de01625a10384f6a9a192418308e68f0e94a90137743b36178a9a71` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/crate-pear.webp` | 大地圖・梨坡關繩箱 | 257×237 WebP，透明背景 | 27864 | `b6a35fbfa7ea852cdae0d53dac2344024e85fdb2173ba3e05c568faae452f103` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/lamp-signal.webp` | 大地圖・會眨眼的燈 | 163×263 WebP，透明背景 | 13402 | `504d231f2ad6e15ffb95167174cff13379881906784fa3c7eba3d064c43d6a97` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/weather.webp` | 大地圖・寫了天氣的單子 | 228×271 WebP，透明背景 | 27022 | `e48ddf7710ac536179f829c88b9545c3ae00d3159b74c4cc2cbccf3d93f92b37` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/flower.webp` | 大地圖・花叢邊的木片 | 242×238 WebP，透明背景 | 21628 | `889056fc1b632242fd0d72a42bb77a45e3a2a7f86482debbdc8bc5ee8bc2fdda` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/sail.webp` | 大地圖・慢下來的船 | 351×282 WebP，透明背景 | 31472 | `4f345f5aadfbf7b0acabde4cd02b43ed7cb76ef61dc8463f9420922909e80d9d` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/camphor.webp` | 大地圖・南嶺巨樟 | 499×490 WebP，透明背景 | 118184 | `2f89472c04e5fe96877dad84a828cd987e2db3cfb61c91b3c605f4f8c04afaa7` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/camphor-winter.webp` | 大地圖・南嶺巨樟覆雪 | 499×490 WebP，透明背景 | 121010 | `33dc309fa8b9a076963372dfd9e13edb88cd4452757339f7b17a9aa1547b6c07` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/cliff.webp` | 大地圖・雷痕崖稜岩 | 493×399 WebP，透明背景 | 63040 | `116fc8a5dfccbc8a9fa2b328ca82c247e3e1bed4700a72fc6e6175c5206e71f2` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/reader.webp` | 大地圖・讀回信的人 | 82×226 WebP，透明背景 | 8216 | `f61ec0e563741dcdc3c9b62d3e3c613427b0e107c3417200da8b4b463408b788` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/low-light.webp` | 大地圖・低低的燈 | 120×154 WebP，透明背景 | 7608 | `265073cd69feb318df890bfd9814f0ec22c294a39bc67672cf1a02a9f28a8af4` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pear.webp` | 大地圖・晚梨村梨樹穀倉 | 639×443 WebP，透明背景 | 97156 | `f7ef1ed5bfcff6505b3b1f57767f1ed011bbf0864a8e008ad3ff0179cd8b7961` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-fern0.webp` | 大地圖・七井東坡林下蕨1 | 97×112 WebP，透明背景 | 7536 | `69c70f8564f494447f56a5bc3456a587f393adc9fa1f6587dd40ce872f89f0c0` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-fern1.webp` | 大地圖・七井東坡林下蕨2 | 112×100 WebP，透明背景 | 8338 | `f0ce27381b0377b39d5e0cf4434708a1e508d723d4603ab7cd2783fec314320b` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-fern2.webp` | 大地圖・七井東坡林下蕨3 | 112×109 WebP，透明背景 | 7278 | `150d0e7af8d12047b58b6327ac8a9aeb92a881937794dbd79e1382f752e07994` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-fern3.webp` | 大地圖・七井東坡林下蕨4 | 112×92 WebP，透明背景 | 8416 | `466eb8eb4ff2d85380f936b299a8dabf2d3358c2415eb0ab0b1838e24900079b` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-fern4.webp` | 大地圖・七井東坡林下蕨5 | 112×97 WebP，透明背景 | 8364 | `9b751975879a790bba7158c9245729c93f55aecbcf2d48fa46d3cacb50ed3f3d` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-fern0.webp` | 大地圖・南嶺霧林林下蕨1 | 112×74 WebP，透明背景 | 7024 | `b766b093e0e472a08ea45a3bee812b47a0d6636652f893f5b63878195a2fc7be` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-fern1.webp` | 大地圖・南嶺霧林林下蕨2 | 112×107 WebP，透明背景 | 8806 | `51afee5c1699f22573a18307f09c9aef9bb0a957ac47aa55d88592d8097414eb` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-fern2.webp` | 大地圖・南嶺霧林林下蕨3 | 112×99 WebP，透明背景 | 7070 | `5ec8bfc9de3dfd39bb2d1b86859421fde814d159c4f88853dd4f2d08b914a250` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-fern3.webp` | 大地圖・南嶺霧林林下蕨4 | 110×112 WebP，透明背景 | 8170 | `2efcd36ef9039b4bf238c37171532e27e25644cfc3a45cff94fc668e42efe815` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-fern4.webp` | 大地圖・南嶺霧林林下蕨5 | 112×88 WebP，透明背景 | 7652 | `78ad01b230337b3e21582cd73e1b1a954a5f928e060f398d898b5d6ea96f15b3` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-cairn0.webp` | 大地圖・七井東坡指路石堆1 | 142×150 WebP，透明背景 | 9654 | `19a299c053c27e9fef7653779dffcad0767b1a063dee05d99e7bd0af968ebf41` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-cairn1.webp` | 大地圖・七井東坡指路石堆2 | 125×150 WebP，透明背景 | 9946 | `1eab9e850f096a67d8a647ab0f23c75c0579291e9a0b23f6ecea15f3b33f5cb2` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-cairn2.webp` | 大地圖・七井東坡指路石堆3 | 129×150 WebP，透明背景 | 10606 | `809d2d4c6738da1ca568084ca38efe32405eaeb6540c1277341a0f88ed9d1e5d` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-cairn3.webp` | 大地圖・七井東坡指路石堆4 | 130×150 WebP，透明背景 | 9390 | `40aa8a85945e61ebc14e490901e507f62fb4469509125726eaac9b055ebb8278` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/mist-cairn4.webp` | 大地圖・七井東坡指路石堆5 | 144×137 WebP，透明背景 | 9330 | `3b1f0bcb42ce28ebb2fd1e18cee0bd954666607455afd8972124964fb64b01f5` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-cairn0.webp` | 大地圖・南嶺霧林指路石堆1 | 138×150 WebP，透明背景 | 10566 | `14cbbbce0a3995eb135762fc7e8c0600ce59ad50c4504ec34d5baf73b2451b4c` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-cairn1.webp` | 大地圖・南嶺霧林指路石堆2 | 106×150 WebP，透明背景 | 9032 | `9a83efb5648ce9aaf743cc29583be1809cf163b68452a1b20f70b3dc1ec4f31b` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-cairn2.webp` | 大地圖・南嶺霧林指路石堆3 | 124×150 WebP，透明背景 | 10428 | `98ca3e12b823f712d80ae3d046dd4259fd7a758a69c90ff52f7817191b32e2c3` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-cairn3.webp` | 大地圖・南嶺霧林指路石堆4 | 129×150 WebP，透明背景 | 10360 | `f3aa6feba4dd5640c572bd64ffaaf57d507169852e5f9e580f8085c1397b85e4` | OpenAI ImageGen 原創，專案使用 |
+| `maps/individual/pass-cairn4.webp` | 大地圖・南嶺霧林指路石堆5 | 135×150 WebP，透明背景 | 11124 | `7e23affc4c3d7b732859b2aa834bacb337e9923e3d262abad27e528c28cdb885` | OpenAI ImageGen 原創，專案使用 |
+| `map/crossings070/lumber.webp` | 大地圖・橋面木板與磨損 | 832×832 WebP | 196218 | `79316f4427fa3bce8cfbfdce47eda5f7fb687a5cb7cf16ff6f70073c4d72efb7` | OpenAI ImageGen 原創，專案使用 |
+| `map/crossings070/masonry.webp` | 大地圖・橋柱與護岸石材 | 624×468 WebP，透明背景 | 145232 | `fef11b028b2401ecd5d55467ee6b017d10078255626bb98408b9006b8e50741d` | OpenAI ImageGen 原創，專案使用 |
 | `map/route-depth/old-camphor.webp` | 長明城外岔路・探向車道的老樟 | 540×720 WebP，透明背景 | 193156 | `9ac3adc0b17f8718e641e0d2593be1f324f916ba18cc79a3dd79677b0ab458cf` | OpenAI ImageGen 原創，專案使用 |
 | `maps/route-land/wheat-terrace.webp` | 大道麥田・四季梯田與竹筒石圳 | 872×872 WebP，透明背景 | 244128 | `55ffc359edccf8895f91bde4e69fa68a29c6de11712015537f8b39369fc5b2fd` | OpenAI ImageGen 原創，專案使用 |
 | `maps/ways085/w085-001.webp` | 沿路見聞・車轍裡的石片 | 268×261 WebP，透明背景 | 38358 | `3dab213c73792d703757c4a7b3a016d46444907de9131cf6a6f8d3fb19e0bba2` | OpenAI ImageGen 原創，專案使用 |
@@ -1644,7 +1690,7 @@
 | `items/item-calf-stone-shoe.webp` | 小石牛的鞋 | 256×256 WebP，透明背景 | 17386 | `3aaf61800e17a292a171e6c9e104ec5293ea1bf5e8486f933e3150391a25f6de` | ImageGen、ImageMagick，石磨鎮物品圖示，石片上刻有牛蹄形凹槽 |
 | `items/item-sill-tapping-spoon.webp` | 窗邊的木匙 | 256×256 WebP，透明背景 | 6062 | `94ebcd8a779e85632cdc19ee4dc1e83e3485c2e1d9ebc1a12017931a6ab9f83a` | ImageGen、ImageMagick，石磨鎮物品圖示，木柄邊緣磨出小溝的湯匙 |
 | `scenes/ch-g3-harbor-bowl--k01.webp` | 章回轉折・解開繩結與發現帳本 | 1080x720 WebP | 210836 | `63afdefef0eb074092e1f87234b4ca83b984e7c86c3f7a527cbe8905e605134a` | ImageGen 依核可的章回風格繪製，ImageMagick 轉檔 |
-| `scenes/ch-g5-silent-granary--n01.webp` | 章回轉折・解開繩結與發現帳本 | 1080x720 WebP | 214222 | `43dfff873bf20440e22cf16b9ef2f6051050c4a1bbf8909b51c2d9e5bc54fe87` | ImageGen 依核可的章回風格繪製，ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--n01.webp` | 章回轉折・解開繩結與發現帳本 | 1080x720 WebP | 148704 | `fd468508d079b9eaebc4257981acc13dd0576925c8cb64c3577d0dfb29dec946` | OpenAI ImageGen 依本作原畫與正文修圖，Sharp 等比轉檔。鏈條繫住厚帳冊，燈火旁的空碗倒扣在布上。後方石格與進門處相連。 |
 | `battle/chime-watch.webp` | 風鈴哨塔戰鬥背景 | 1600×900 WebP | 318904 | `ba845121d6d89fa3c982a12432e698c3f6f7508594c4b3121adf83918ec147c8` | ImageGen、ImageMagick，雲海上的石造塔頂，十二組銅管風鈴靜垂，左端繫布條，下方三分之一留作平地 |
 | `battle/east-post.webp` | 東境哨站戰鬥背景 | 1600×900 WebP | 291544 | `7b8a0c92849f42f326466998559e23f7f76510bd089143f5fb15b49257b6fdfa` | ImageGen、ImageMagick，晨霧中的營地，烽火台旁有拒馬，空旗座立在瞭望台前，下方三分之一留作平地 |
 | `battle/turnback-reef.webp` | 回頭礁戰鬥背景 | 1600×900 WebP | 306236 | `808909df595b1f3c939118451ac5ecd05fc6879995a920bd1ffb82444b309ff0` | ImageGen、ImageMagick，退潮的濕亮礁岸，沉船僅餘半截，桅杆繫著褪色紅緞帶，下方三分之一留作平地 |
@@ -1661,7 +1707,7 @@
 | `ref/npc-thomas.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 124032 | `2c40aed4a4c9251ea54953b490e85ca9305ece2847c1bf5a9990b1eb35ea81d3` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
 | `ref/npc-mira.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 113718 | `69bb67b22288da193a37a0bcc88bad1a7eb11b19823474b9c401d4a2688bfa5c` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
 | `ref/npc-rose.webp` | 石磨鎮與無聲穀窖・人物比例 | 1600x1000 WebP | 133610 | `53c055f6aa9ae61871e93f81b357f0ee52b70f873c23e028eef96ea5f3dbbdec` | ImageGen 依已核准的半身立繪繪製，以希爾薇 1.60 公尺及每公尺 475px 校準 |
-| `scenes/ch-g5-silent-granary--c01.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 198080 | `7d855a411492027ea34299510151adbf9824522dfcb3c193c697ab87bb87a9f6` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--c01.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 161280 | `6dc43815b4ca45e54dde74ad40458b6ed01f57421f63aef2f2e3eb59de6c6c77` | OpenAI ImageGen 依本作原畫與正文修圖，Sharp 等比轉檔。孩子和希爾薇站在燈下，鑿空的石格沿山腹兩側延伸，越遠越暗。 |
 | `scenes/ch-g5-silent-granary--t02.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 191808 | `9af74624a4e2ce693c80775a8d778cdc6e1ac0e1460950d7054f496c465d9130` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
 | `scenes/ch-g5-silent-granary--p02.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 199970 | `1bc42b8c5cbb132fbef0cd94b4b6bc0fc21e8021136ce5b753ff355556fa2408` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
 | `scenes/ch-g5-silent-granary--t04a.webp` | 第四十一頁・熱湯、空倉、燈與重逢 | 1080x720 WebP | 213986 | `22e5d7e73f70a3e5b93e658033eaf7c67c9cd65ed96d361fe38e558176564bcb` | ImageGen 依巴特葛蘭設定與既有插圖繪製、ImageMagick 轉檔 |
@@ -1780,7 +1826,7 @@
 | `items/item-mistbell-patina.webp` | 霧鐘的銅綠 | 256×256 WebP，透明背景 | 15656 | `337cde69ff8e216b1af370d537aec5b26fee63fd41c777c5bc1a073cbdd01fdc` | ImageGen、ImageMagick，三燈港物品圖示，一片曲面銅綠，帶有鐘口葉紋 |
 | `items/item-treant-bud-scales.webp` | 老樹人的芽衣 | 256×256 WebP，透明背景 | 9276 | `b386250ef7810ad1f4d916efe0dcb3f5d035640fcbb9c5ba0ee80640b4595272` | ImageGen、ImageMagick，三燈港物品圖示，褐色薄殼裡還帶了初春的嫩綠 |
 | `items/item-pitch-shaving.webp` | 船棚松脂 | 256×256 WebP，透明背景 | 11970 | `f5c6bf266c238e6e6b3e4e8e5654bd579b6708bb2025437d9137e18fd65429ad` | ImageGen、ImageMagick，三燈港物品圖示，琥珀色松脂裡黏著一點木屑 |
-| `scenes/ch-g5-silent-granary--t03.webp` | 第四十一頁・稻草站過的夜 | 1080x720 WebP | 196852 | `6d3d15da8405706e5c18d3945e58faf2ca61d680b58a7d67a82ef2fed70fb57a` | ImageGen 依寇爾設定、復名稻草騎士和空倉插圖繪製，ImageMagick 轉檔 |
+| `scenes/ch-g5-silent-granary--t03.webp` | 第四十一頁・稻草站過的夜 | 1080x720 WebP | 150586 | `58b312d0024edc28ba33a1db95a676624c0d69612dfd010015562e3eddf5571a` | OpenAI ImageGen 依本作原畫與正文修圖，Sharp 等比轉檔。地縫泛金光，看門人的舊影替木樁上的紅衣塞入稻草。兩側留空石格。 |
 | `portraits/tilly-neutral.webp` | 蒂莉（平常） | 731×1024 WebP，透明背景 | 160920 | `064379fca958cb0db564bae88fa35c8dc72981d5c0f0e22b289a843d82828e97` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，深棕長短辮、寬大圍裙，抱著五只疊起的木碗 |
 | `portraits/ruben-neutral.webp` | 魯本（平常） | 903×1024 WebP，透明背景 | 182098 | `f86162545256fd6cbdee3f3188be8fd281d1d32403cc20cba2336984f5faa31f` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，寬鼻、花白大鬍子，破手套捧著砌牆石 |
 | `portraits/nisha-neutral.webp` | 妮莎（平常） | 743×1024 WebP，透明背景 | 150900 | `4f1016567fc4151a7a6cb34b8f741be5c7ed7c31c9f0b63e2f99e5a039827eb4` | ImageGen、ImageMagick，沿用 C10 人物設定原稿裁成半身立繪，紅毛線綁辮、袖口沾羊毛，雙手捧著一團紅毛線 |
@@ -4345,7 +4391,7 @@
 | `scenes/q4-same-rope--b14.webp` | 〈繩子一樣長的菜圃〉b14 | 1080×720 WebP，不透明 | 178892 | `3074d9d82114c62ba193c3de5bb995d3e3e79ced232ca91ddd3f23ea2930e91f` | ImageGen 原創、ImageMagick 製版。同一圈繩子，兩人一拉，中間就愈來愈窄。 |
 | `scenes/q4-sheep-says-no--c07.webp` | 〈羊說什麼都是「不」〉c07 | 1080×720 WebP，不透明 | 178400 | `e43eccf99c0693bffa9606b2438db1509ee6afaceba72cc4bad965de1719b6cb` | ImageGen 原創、ImageMagick 製版。羊從草堆裡滾出來，頭上多了頂草帽。 |
 | `scenes/q4-sheepdog-words--d09.webp` | 〈牧羊犬為什麼一直坐著〉d09 | 1080×720 WebP，不透明 | 157298 | `5df2cf8c4a6cab31f3612034d8e3d06cd2cffc72f87db45aba1428b75c03861c` | ImageGen 原創、ImageMagick 製版。貝絲把大嬸也圍進羊群裡，大嬸只好把奶桶舉高。 |
-| `scenes/q4-sheepproof-hat--c03.webp` | 〈芬恩做了一頂羊不吃的帽子〉c03 | 1080×720 WebP，不透明 | 149566 | `e4aeccf996de861a8c3531f4238e580ef24760c504619f8c8f6c07fe314f3e4c` | ImageGen 原創、ImageMagick 製版。帶頭的羊聞了聞草帽，一個噴嚏，四隻腳全離了地。 |
+| `scenes/q4-sheepproof-hat--c03.webp` | 〈芬恩做了一頂羊不吃的帽子〉c03 | 1080×720 WebP，不透明 | 170310 | `ba9cfd3e52f59343c0f0685d66ab715265ee7d5d7edb83ef9a36b0b80a569b7b` | OpenAI ImageGen 依本作原畫與正文修圖，Sharp 等比轉檔。帶頭羊聞到帽子，打噴嚏跳起來，四蹄離地。後方四隻羊轉身離開。 |
 | `scenes/q4-shells-for-hens--b02.webp` | 〈女孩不肯敲碎河蚌殼〉b02 | 1080×720 WebP，不透明 | 207510 | `d1e1f3a0203dfde58b80f605612419faa2de5196f8bfdedc72250dc6523b99b3` | ImageGen 原創、ImageMagick 製版。第一排的一號和五號處留空，女孩及披風小龍各拿一枚。石上三排七、九、九枚，加手上兩枚正好二十七枚。 |
 | `scenes/q4-six-one-shoe--b04.webp` | 〈六個人找一隻鞋〉b04 | 1080×720 WebP，不透明 | 88222 | `edd2c36c3207c524f7805b4efee04badc8649f350ae6ac94e54ade961f9d52f0` | ImageGen 原創、ImageMagick 製版。爸爸的鞋裡睡著一個布娃娃，身上還蓋著手帕。 |
 | `scenes/q4-sleepy-ewe--t01.webp` | 〈牧舍那隻羊白天都在睡〉t01 | 1080×720 WebP，不透明 | 113122 | `378847f85924e84afc1f1811ae37ee67ac4bd5afb6e6284b05a1ead575e34844` | ImageGen 原創、ImageMagick 製版。半夜，母羊悄悄用鼻子把乾草推到小羊身上。 |
@@ -5718,7 +5764,7 @@
 | `scenes/q3-hat-bandits--p01.webp` | 〈旅店門口的強盜〉p01 | 1080×720 WebP，不透明 | 150232 | `e52f96771a9f8a44fedcffd251a2e32b50e8d0b1005c3d80ccdcb488b579bcce` | ImageGen 原創、ImageMagick 製版。草帽掉在通往大門的路上，老樹的影子覆住帽沿。 |
 | `scenes/q3-hat-not-lost--p01.webp` | 〈老船工不丟東西了〉p01 | 1080×720 WebP，不透明 | 105400 | `e48857b5e519a9bbc5cde16d7d88bb1d11e5a3a7c9fcf0733cc093a5e8c2dba0` | ImageGen 原創、ImageMagick 製版。招領簿旁擱著手套和木柄印章。 |
 | `scenes/q3-held-hand--p01.webp` | 〈老樹人手上的鳥巢〉p01 | 1080×720 WebP，不透明 | 126568 | `6446f80e96bc3416c2aaed914ba4eedfbba205337feb3257e2bb131157825fa0` | ImageGen 原創、ImageMagick 製版。老樹人彎著背，青苔間露出一個鳥巢。 |
-| `scenes/q3-hide-the-boot--p01.webp` | 〈左靴又不見了〉p01 | 1080×720 WebP，不透明 | 116296 | `9e4c8db0ddd1cbb570ffa152e9d5688a8d91c57b6e43ba11d629ad44a7b1176b` | ImageGen 原創、ImageMagick 製版。鞋刷和鞋油擱在一雙老皮靴旁。 |
+| `scenes/q3-hide-the-boot--p01.webp` | 〈左靴又不見了〉p01 | 1080×720 WebP，不透明 | 190334 | `c9644d457d8b2691a9841d24253e84e135ffff59502a4ce332968e82f9208314` | OpenAI ImageGen 依本作原畫與正文修圖，Sharp 等比轉檔。鐵靴側放，鞋底卡著一顆沒擦掉的紅色石子。刷子和鞋油留在手邊。 |
 | `scenes/q3-high-sill--p01.webp` | 〈膝蓋高的門檻〉p01 | 1080×720 WebP，不透明 | 125920 | `6e629a56fa7bb7300585c88c6bcfe5eb5b82397547cf84802b7d6e9ada286d29` | ImageGen 原創、ImageMagick 製版。木匠在麵包坊門口試裝木門檻。 |
 | `scenes/q3-home-three-times--p01.webp` | 〈回家三次的路隊〉p01 | 1080×720 WebP，不透明 | 136140 | `e4bc7de747cc903d35376c971232ef4a7b4577e0f5918955efb78125b5be22f8` | ImageGen 原創、ImageMagick 製版。小布帶著孩子們排好路隊，走過磨坊。 |
 | `scenes/q3-home-three-times--p02.webp` | 〈回家三次的路隊〉p02 | 1080×720 WebP，不透明 | 123114 | `c0545fb65a38eb4d46af9fab5c8cb1bd4d8cba66ad992d4bb822ad58ca7a9a6f` | ImageGen 原創、ImageMagick 製版。夕陽下，走在隊伍最後的諾亞回頭看了一眼。 |
@@ -7911,3 +7957,96 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `maps/banyan/front-3.webp` | 低地榕樹分件・密葉，依樹位合成 | 140×140 WebP，透明背景 | 10914 | `6c459a0676d8ac88736daf5c26fd8826d56dc2e8a1b832e3d310d5ab2f866e1d` | 本專案原創，OpenAI ImageGen 透明分件 |
 | `maps/banyan/front-4.webp` | 低地榕樹分件・榕果，依樹位合成 | 149×149 WebP，透明背景 | 12304 | `b77bd53e6eddcf81f328bfd758dc6137d496f31e4a3339f2959b0a4cada9fe0d` | 本專案原創，OpenAI ImageGen 透明分件 |
 | `maps/banyan/front-5.webp` | 低地榕樹分件・簾根，依樹位合成 | 174×174 WebP，透明背景 | 16692 | `c06c0da75402e5e51b4256556c736d10ac2c8e5d95bbd15ccb85281f04b625c6` | 本專案原創，OpenAI ImageGen 透明分件 |
+| `foes/bell-wether-blank.webp` | 帶大家繞圈的繫鈴羊・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 135204 | `72ba4c6e6d922ead4320efa27485cd038413bdd6bee9624ae8a4982e158ac216` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/bell-wether-charge.webp` | 帶大家繞圈的繫鈴羊・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 110650 | `651b1316448ac1c9166c786f24eddc79bcbea3fd438022b1ee19f232a0447f58` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/bell-wether-restored.webp` | 帶大家繞圈的繫鈴羊・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 112390 | `33c5d2a2cdec6543f3375d7443e6ae24c056da7d12258e6ba3c44e6b4a704123` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/blank-signpost-blank.webp` | 指著空白的路牌・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 77258 | `4f852ad5b95dfc3722befc5a253f126e0c627d3743a06b435a443de06d0f7483` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/blank-signpost-charge.webp` | 指著空白的路牌・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 82216 | `0e00a579dbf9ad3636f546fcdd57333c45d6aa04c83b914362f09f867f1ca9af` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/blank-signpost-restored.webp` | 指著空白的路牌・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 103920 | `580fe23271d1b7ca7c861755e40e99d64ccb4d386cee213cb4d1a0129da1d4cf` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/boundary-stone-blank.webp` | 越走越遠的田界石・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 128984 | `d688441e1754a22121a0c26c3655fbfe0f0b84014614d5923de45f77d19a65bb` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/boundary-stone-charge.webp` | 越走越遠的田界石・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 127620 | `c0bacf47d3728408eebc20d5837f23683bebcd7d0384bc737304b94c20e5c23e` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/boundary-stone-restored.webp` | 越走越遠的田界石・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 132380 | `d434105582048aea218b5c63a8a57ad05dc312cf1891f4a8dfa8cd2d0c837d6a` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/cape-watcher-blank.webp` | 把人當成船的望海石人・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 128038 | `0914d6be1484102fad84ae2aa32d01a3ad4a443a26189c4c617739b68421c549` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/cape-watcher-charge.webp` | 把人當成船的望海石人・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 123864 | `9adef37ca80fc8bb618c3b894fb8361cea87e6751899c234fdf8d323a2c907f0` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/cape-watcher-restored.webp` | 把人當成船的望海石人・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 120672 | `bb515763e7a864d3e3ec3403a6971a02ae0c7777551146d720b916384db9b1c4` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/curl-fern-blank.webp` | 不肯展開的捲蕨・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 113982 | `6287cff2e51a29fb23c0d403e62fcf6ce3bc4a61a75a27c1c2c6ad694aa6f589` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/curl-fern-charge.webp` | 不肯展開的捲蕨・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 61564 | `05cf4da810aacda1899378610d36fe6cb8e1817265e37e94dbe83310c3b1b4da` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/curl-fern-restored.webp` | 不肯展開的捲蕨・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 94002 | `eb1f12e8cbb7f95c4dd09812cc4a8937c9e197d7c961d34147fe12ec658c4e81` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/decoy-duck-blank.webp` | 跟錯隊伍的木頭鴨・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 102668 | `04b9e6011811bbe9309c4fe29d5da4a4b32abc6b128b6af5bc96db73cd70d942` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/decoy-duck-charge.webp` | 跟錯隊伍的木頭鴨・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 64454 | `b5d8bbc732b0af01c1240c4f3a5d7599ec6efa2918e691a3e3d6eaf01efebf03` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/decoy-duck-restored.webp` | 跟錯隊伍的木頭鴨・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 92752 | `cafd7d24669a89976ef879b1136a8d8dc1c515279345dc928df210961b51ca07` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/lone-plough-blank.webp` | 不會轉彎的舊犁・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 93964 | `a2f908e893e078616cd88922aaedd099701c069fa4c71fb182a458e80a2f46ca` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/lone-plough-charge.webp` | 不會轉彎的舊犁・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 87806 | `e7783ece4b891b018ee12e6db915f0b2368f1b9e88e860684fcc4111d8ed35dd` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/lone-plough-restored.webp` | 不會轉彎的舊犁・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 103194 | `89c2b5b3795285524e9c87d12a7bc8766516e57d18a1c52386688bc8087164b4` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/loose-paver-blank.webp` | 排不回去的鋪路石・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 94456 | `82863d3c8ffd06d0da9a345bbf4a2a9d230efdfc99a04eee74c0c885405532a4` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/loose-paver-charge.webp` | 排不回去的鋪路石・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 138708 | `60933aa10a025e2a166712e1cc6303d870f7d42fcf6b68f67da8e323b163182e` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/loose-paver-restored.webp` | 排不回去的鋪路石・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 77904 | `36f7ff3aff4afcd2fce3c11ac9f33cce855c7c9d4622900a6f0b1276e3ff1ee7` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/lost-punt-blank.webp` | 白跑一趟的渡船・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 84626 | `9d4240e1d01dbae4c59872c63bfa91460e28d8538a971622da69058e53610663` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/lost-punt-charge.webp` | 白跑一趟的渡船・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 70174 | `3f1ec9a27a60b2711724917d90cde62c0532d6b1bf8e1642fb0104fb2f704241` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/lost-punt-restored.webp` | 白跑一趟的渡船・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 67180 | `bc9450b77087a1aec4eea84608f24228a3e0fa458f3629ee7696a5009cf0d328` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/sled-deer-blank.webp` | 拉著空雪橇的馴鹿・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 102512 | `3b46d9333e85b562fde48d21589e838e9c10255b90c82ed65868595f9f802ce3` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/sled-deer-charge.webp` | 拉著空雪橇的馴鹿・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 64296 | `659e71545481709da13268fec92dc884ad34e7d628118f43b0aab83a3e374033` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/sled-deer-restored.webp` | 拉著空雪橇的馴鹿・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 75258 | `f5d8f0429c6556e82152b3d3059bf7b755e8bcf8bfecdd9511bdaf03eff4b138` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/snow-gauge-blank.webp` | 被雪蓋過頭的標桿・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 47858 | `f13faa499a31e4e98e210df3df0bc16a21fafb782743598d931f66d5149d58c6` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/snow-gauge-charge.webp` | 被雪蓋過頭的標桿・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 37022 | `0d5e749e2476dc5ec53cf03ee784bdf0a64fb19af8e6eafcb9f47b7f5ff60990` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/snow-gauge-restored.webp` | 被雪蓋過頭的標桿・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 44550 | `7e73d0df076553f978f23b7d81a2d69691bb1a82c18254e0d2c4d0ca63b3d417` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/still-well-blank.webp` | 亂答名字的水井・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 130148 | `cba16429e40f5de633d064e09afb1fe2d22e8b09aee4132b6423cb79e27da4ed` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/still-well-charge.webp` | 亂答名字的水井・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 145998 | `025a27116e7b14d64e44438be56a7deb425c14a1b5069b00fa34a39cdef07f48` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/still-well-restored.webp` | 亂答名字的水井・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 130766 | `e97333b54ceeebd5a38e05cd0044e63d39f8de9d599f5570bc2eb891c4530ba1` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/stray-chart-blank.webp` | 對不上海岸的舊海圖・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 100846 | `8223f26ecd2b908b1ea4c4e0d7a481c93867bbf5a8bb7c5260527b84b79a9377` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/stray-chart-charge.webp` | 對不上海岸的舊海圖・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 93406 | `fc7d68e0fdb4d49d9bf785216308d2a8458e4ff057f283096d5005e481c3cdd9` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/stray-chart-restored.webp` | 對不上海岸的舊海圖・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 121654 | `1019c45848e91cc3c093c45d85bd103b30db99adc34e5561ee473f1e19e3bbdf` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/weathercock-blank.webp` | 每次都指錯的風信雞・失名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 114976 | `0e0d1e37d2808678b165c7c119cc15ab359c4de4c77e2a29e81eba5dd6d70ce3` | OpenAI ImageGen，沿用 7cb2e044 樣稿，見 docs/living-kingdom.md |
+| `foes/weathercock-charge.webp` | 每次都指錯的風信雞・蓄力。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 85254 | `148a0cf130d7163e6fd80a89725b037f5240e0ccb1f4726d5c47e732f307a27c` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `foes/weathercock-restored.webp` | 每次都指錯的風信雞・復名。三姿勢的腳線、主色與故事道具已核對。 | 1024×1024 WebP，透明背景 | 89814 | `8890cfe76eeca049d7ac41ab82608a2e8d44f588436b076521411701cc2d35fc` | OpenAI ImageGen，依角色圖集切出，Sharp 對齊腳底線，見 docs/living-kingdom.md |
+| `map/fauna087/anemones.webp` | 王國野外 海葵 | 144×112 WebP，透明背景 | 5096 | `4d64d3d53d373f6eed82381486bc72f5746c55e9cbe6bb1cf0c03b86231bba94` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/aquatic-firefly.webp` | 王國野外 黃緣螢 | 144×144 WebP，透明背景 | 5096 | `023bd09d2a8575e52fd14110ac77147b4359aca17aa428d3c089a22fc8ec9c46` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/black-bear.webp` | 王國野外 臺灣黑熊 | 144×106 WebP，透明背景 | 2778 | `bce917cb57a7cda377f66af09882e7fb4d218df2d233c8766eb9faff289d6c1b` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/black-winged-firefly.webp` | 王國野外 黑翅螢 | 144×144 WebP，透明背景 | 5376 | `ea70acf706a8c51088b7ceb440efb9cbd58f109cac97d1d256c0ad4a9aeadc42` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/civet.webp` | 王國野外 白鼻心 | 144×74 WebP，透明背景 | 2468 | `cf5d03377a1f1292706701f00a9a370c1bce19edd0c0f75756f0b2fae3933129` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/dwarf-crow.webp` | 王國野外 小紫斑蝶 | 144×126 WebP，透明背景 | 3800 | `025e04330c16924c193c05797445682941cdd1882d107bd15292ff966b457b49` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/farmland-frog.webp` | 王國野外 諸羅樹蛙 | 144×113 WebP，透明背景 | 4006 | `fe51e6035d6c5484f2543e01e0266f9995bbd3ac400cb011abc14f66e58c33a9` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/fiddler.webp` | 王國野外 臺灣旱招潮 | 144×115 WebP，透明背景 | 4528 | `598f0cd992d90fc72bb0fe44e4b7e03036ea2e4fb9d544a676d962e9bc0ebf19` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/fish-owl.webp` | 王國野外 黃魚鴞 | 144×171 WebP，透明背景 | 5728 | `761fecf688e0e9c6e6e7d524462c69d5a1ee1cbb70a7e9efc45dc6b947fe1ed2` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/green-turtle.webp` | 王國野外 綠蠵龜 | 144×101 WebP，透明背景 | 4518 | `37bb6314d95eec681197a7601f6702b19593285cf43464619ec5cc0ab5f7e5e3` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/grey-faced-buzzard.webp` | 王國野外 灰面鵟鷹 | 144×90 WebP，透明背景 | 3152 | `a7bf932a3d456fb334397b893840505758501e4451e9294a5f01ad993b7eec43` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/hermit-crabs.webp` | 王國野外 寄居蟹 | 144×115 WebP，透明背景 | 4218 | `f3f37490780b6bdac0e6d3a331591935c52b788d7e14f1280c17eacdf021fb45` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/honeybees.webp` | 王國野外 蜜蜂 | 144×122 WebP，透明背景 | 4462 | `c99ea90d9d9ee084259383f8915a87fb96a680c7e9ce5ef830c185c243ce2e63` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/humpback-dolphin.webp` | 王國野外 臺灣白海豚 | 144×68 WebP，透明背景 | 3432 | `f8dd77243b4044dc06b2c6e5fb8aea25f3fc04953b9871eadfebe72e04191d1c` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/milkfish.webp` | 王國野外 虱目魚 | 144×75 WebP，透明背景 | 3596 | `41fe936b26714c19ed9487843e2914c8547ff04aad79e22529b58ae7190d4fee` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/nightjar.webp` | 王國野外 南亞夜鷹 | 144×79 WebP，透明背景 | 2480 | `66556dbbd76074681e59698c312c5fc460256d5af35a6254d58fcce527490839` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/oyster.webp` | 王國野外 牡蠣 | 144×114 WebP，透明背景 | 5468 | `600b7e884fede73438380a6687a0f4b7f8a8c68ee6e7e932280e28047a8c0372` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/salamander.webp` | 王國野外 臺灣山椒魚 | 144×76 WebP，透明背景 | 2926 | `ef06d072fbc33bd430469e287fdfd1d7db79750a12219dfe163ec373346b9133` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/sika.webp` | 王國野外 臺灣梅花鹿 | 144×130 WebP，透明背景 | 4764 | `5fac7ccb74819dd3b3684d784bd118a7d018792de06551af88959bf545ccad11` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/spoonbill.webp` | 王國野外 黑面琵鷺 | 144×114 WebP，透明背景 | 2950 | `323604c37a6183467171388388614679d0558ef4a4594f3998c7774069b9d1a9` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/swallow.webp` | 王國野外 家燕 | 144×98 WebP，透明背景 | 2666 | `17b612f6766c8be70fe3d3085610759ed14cdcb30ff56d72ff83d6850a89454f` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/fauna087/tea-leafhopper.webp` | 王國野外 小綠葉蟬 | 144×108 WebP，透明背景 | 3880 | `7aa2a536da0430dd860eadb021cae3c45084f77d5470b4faf7a8be239fd6a1bd` | 原創向量筆觸，Inkscape 與 ImageMagick 轉檔 |
+| `map/roam/barnacle-knight.webp` | 潮水裡的藤壺騎士・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1512×756 WebP，透明背景 | 65406 | `76311be8470b6a8b65bf62d1a9a64b886582f06ab2c496d80c0620e60f2a745e` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/bell-wether.webp` | 帶大家繞圈的繫鈴羊・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1260×504 WebP，透明背景 | 61780 | `65a0ab6735bb70703fa925ef87b2e365d579378c57742dc9ccb4f9c5536219ac` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/blank-signpost.webp` | 指著空白的路牌・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1380×900 WebP，透明背景 | 49500 | `744fdaf967483c89d2599081c7bcea1261c79641817700001a695241b1949b9f` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/bookworm.webp` | 吃字的書蠹・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1710×648 WebP，透明背景 | 53340 | `d786eff4a7441adc0815176326a45bec574a3176ad057b025692d54e6590a52f` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/boundary-stone.webp` | 越走越遠的田界石・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 852×504 WebP，透明背景 | 48694 | `ef22aa25de0d65cde39398ca819df658ecb3deb07bf3dab2d90fc7d704099692` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/cairn-hound.webp` | 守錯山頭的石堆犬・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1488×540 WebP，透明背景 | 48016 | `d9d1a72ffa58da3e464d36ae6840a98fc927e90344313fc9227f599e46e79822` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/cape-watcher.webp` | 把人當成船的望海石人・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1410×828 WebP，透明背景 | 120800 | `f7004d31d6c379ec755eae6b3e34f253f1438ae989b7c9228edf74e10a5e19f0` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/curl-fern.webp` | 不肯展開的捲蕨・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 888×504 WebP，透明背景 | 36030 | `bf1541c3147357fd5baa42de78ee9775d52559daeda74e77a58e165c0a2feb29` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/decoy-duck.webp` | 跟錯隊伍的木頭鴨・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1320×504 WebP，透明背景 | 44416 | `a4b8977bd2f1366598a9d94fb79327fef45317e0a533538a8c71f09bc9c8b744` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/gate-gargoyle.webp` | 找不到城門的石像鬼・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1590×756 WebP，透明背景 | 94198 | `78fa7dd402cdec7487120d05724d4036ac8d46e5a21fdf42aeda112cb8fb0535` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/hollow-armor.webp` | 等不到主人的空盔甲・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1260×756 WebP，透明背景 | 48142 | `f396b5e77c0395f065dfb8064efd4e0e84ce49088a73454b5795d28efb741f86` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/lone-plough.webp` | 不會轉彎的舊犁・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1620×540 WebP，透明背景 | 41622 | `b0a63cbdff563a1e15ba09158fbb3f162595af66a03ca7164da43fc1cfa8fa9a` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/loose-paver.webp` | 排不回去的鋪路石・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1200×504 WebP，透明背景 | 31012 | `ade551f6478b2eb175472a05c97d8168d30d57836fc81c285e7acd1b1923f68d` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/lost-courier-horse.webp` | 忘記路的信使馬・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1920×720 WebP，透明背景 | 64408 | `a7ab34204b385fa5a74d3aa5ccc948e6a1b71d887700cff6b5d4862019074ec9` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/lost-punt.webp` | 白跑一趟的渡船・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1800×540 WebP，透明背景 | 47102 | `7366b279132f59257efe68e938cf8327813b84505e61611997cc7d0e7763a1bd` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/net-crab.webp` | 解不開結的補網蟹・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1428×504 WebP，透明背景 | 104902 | `4700bd50f87164ac159a3678966b13c25a3e35eb24533a75dfe1677f2518a7a4` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/old-treant.webp` | 忘了春天的老樹人・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1608×864 WebP，透明背景 | 110336 | `fca494b116ba6b28877a87fbdce12a9c9165621d90453a2a794ebc1535af25f6` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/sled-deer.webp` | 拉著空雪橇的馴鹿・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 2040×648 WebP，透明背景 | 54004 | `02aa23ff745d4e9bf0bc11e95bba294205950a61fc81aae41c50c36373721651` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/snow-gauge.webp` | 被雪蓋過頭的標桿・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 660×792 WebP，透明背景 | 33626 | `50a6ecad17c14e142f224160356056bc2b68ea1f0dd146964f7502f039465687` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/still-well.webp` | 亂答名字的水井・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1230×648 WebP，透明背景 | 85228 | `2126d5a9b3e383b9b21669e2feb6f88afb40a9b570775cfe8462cda7b2f4c082` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/stone-ox.webp` | 停不下來的石牛魔像・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1920×648 WebP，透明背景 | 89100 | `05c7042b471f791087f9065e114d559c1a758de46fb9c07bc3d15f82e8855b7c` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/straw-guard.webp` | 不肯卸甲的稻草騎士・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1116×720 WebP，透明背景 | 72094 | `938acf7c763f0d20287e44abbc70e40c0866da603552ecbbf790b3c8935e901f` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/stray-chart.webp` | 對不上海岸的舊海圖・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1344×612 WebP，透明背景 | 82354 | `5c35b6ce571d38ae3361b89e4c95174dc2c24359cfb0194c090194fb60ceae5d` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/tankard-imp.webp` | 數不清帳的酒杯小妖・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 870×504 WebP，透明背景 | 57156 | `c4a66478da1a459b7be5f74df7f7beb6fb17a81cf04c3e79e669270274090352` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/torn-banner.webp` | 沒有軍隊的戰旗・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1320×756 WebP，透明背景 | 26050 | `bf0316a3bee3bf18b636848400e0f900026d70205556b311e98a0283f263f27b` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/weathercock.webp` | 每次都指錯的風信雞・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1236×540 WebP，透明背景 | 40214 | `d88d41ec6938af711bd4a33c9362156fbdc7015a85807600c2445a99d2ea0f3d` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `map/roam/windless-griffin.webp` | 找不到風的獅鷲・野外步態。已檢視側、正、背面，量測六格腳線與邊界。 | 1740×684 WebP，透明背景 | 95234 | `3708a0f25bd665a26e8c45b1ca4023358285dc396e14f154f823e7bcedbaa55a` | 原創關節模型與逐格光照，libwebp 編碼，見 docs/living-kingdom.md |
+| `studies/creek.webp` | 溪橋前的腳步・林間行旅。孩子與希爾薇同行。車轍、木橋和山蘇的高低層次。 | 941×1672 WebP | 485788 | `ee9cd3395c6cd09c8214adeaa137648b8b2e4cd9e35708bd4fdef7f4cc863015` | OpenAI ImageGen 原創，Sharp 轉 WebP，見 docs/living-kingdom.md |
+| `studies/lake.webp` | 鏡湖水下的門・古文明構想。孩子與希爾薇同行。水面反射與水下龍紋分層。 | 941×1671 WebP | 325342 | `b772d00270c6f8353f68b7438456862e8050cc02a0522c7b0757c62c6a628143` | OpenAI ImageGen 原創，Sharp 轉 WebP，見 docs/living-kingdom.md |

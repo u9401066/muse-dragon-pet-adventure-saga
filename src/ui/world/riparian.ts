@@ -6,7 +6,7 @@ import { nativeSpan } from '../../../assets/maps/turns/roadside.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
 import { tributaries } from '../../engine/landform/tributaries.ts';
 import { snowOn } from '../../../assets/map/daylight/weather.ts';
-import { buried, vegetationAt } from './vegetation.ts';
+import { vegetationAt } from './vegetation.ts';
 import { channels, creekHalf, feeders, inCreek } from '../../engine/landform/streams.ts';
 import { HALF, SCALE as S, sample, type Realm } from '../../engine/realm.ts';
 import type { Art, Growth } from './land.ts';
@@ -59,7 +59,9 @@ export function riparian(r: Realm, X: number, Y: number, tile: number, halo: num
             const patch = sample(Math.floor(n/6),id,437);
             if (sample(n,id,438) > .10 + .73*patch*patch) continue;
             const t = sample(n,id,439);
-            const options = vegetationAt(r,px/S,py/S).low;
+            // 河心是水，不能拿來選草。先在同側灘地挑種類，量完圖幅再驗真正的落腳處。
+            const bank=side*(half+26);
+            const options = vegetationAt(r,(px-dy*bank)/S,(py+dx*bank)/S,sample(n,id,446)).low;
             if (!options.length) continue;
             // 陡岸才有伸入谷中的大石，低地彎岸留下草灘。
             const bed=habitatElevation(px/S,py/S);
@@ -68,7 +70,6 @@ export function riparian(r: Realm, X: number, Y: number, tile: number, halo: num
             const key = shelf ? (snowOn(sun,px/S,py/S,bed)>.5?'snow-rock':t<.24?'crag':'basalt') : creek && t < .32 ? (t < .16 ? 'rock-a' : 'rock-b') :
               lake && options.includes('reed') && t < .36 ? 'reed' :
               options[Math.floor(sample(n,id,441)*options.length)]!;
-            if (buried(key,px,py)) continue;
             const img = art[key];
             if (!img?.naturalWidth || !img.naturalHeight) continue;
             const h = nativeSpan(shelf?42+sample(n,id,442)*37:height(key,sample(n,id,442)),sourceHeight(key,img.naturalHeight));

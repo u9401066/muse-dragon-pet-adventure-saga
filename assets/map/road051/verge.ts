@@ -1,6 +1,7 @@
 import { spans } from '../../../src/engine/bridges.ts';
 import type { LandUse } from './land-use.ts';
 import { roped } from '../../../src/engine/laid.ts';
+import { snowCover } from '../../../src/engine/landform/snow.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
 import { HALF, SCALE as S, sample, type Lines, type Realm } from '../../../src/engine/realm.ts';
 import type { Term } from '../../../src/engine/weather.ts';
@@ -12,6 +13,7 @@ import { lyingOn } from '../daylight/weather.ts';
 import { storyBend } from './bends.ts';
 import { habitatMix } from './mix.ts';
 import { relicsOf, sitesOf, walkOf } from './observations.ts';
+import { driftAt, pickHerb } from './transition.ts';
 
 export type SamplePoint = { x: number; y: number; nx: number; ny: number; n: number };
 export interface Verge {
@@ -20,6 +22,7 @@ export interface Verge {
 }
 type Clump = Growth & { frame?: number };
 const { abs, hypot, min, max, floor } = Math;
+const smooth = (t:number) => t*t*(3-2*t);
 function surroundings(r: Realm, { X, Y, tile, road, trail, use }: Verge) {
   const {near,byDitch,nearMarker,clearOfTrees,farms,places,pools,wild,shore}=use;
   const sites = places.filter(q => near(q.site.x,q.site.y,480) && r.spots.includes(q.spot))
@@ -62,35 +65,45 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
   for (const small of [false,true]) {
     const half = (small ? HALF.trail : HALF.road)*S;
     for (const {x,y,n,nx,ny} of small ? trails : roads) {
-      // 兩岸錯開取樣。沿路一段約百像素共用保水程度，留下裸土與成片生長的空間。
+      // 兩側錯開取樣。沿路每百像素取一個保水樣點，在兩點間平滑過渡。
       const side = n%2 ? -1 : 1, t = (k: number) => sample(n,side,(small ? 9270 : 9230)+k);
       const a = x+side*nx*(half+17), b = y+side*ny*(half+17);
       const open = wild(a,b);
       if (!open) continue;
-      const patch = .64*sample(floor(n/10),side,9251)+.36*forestBelt(a,b);
+      const center = (n-4.5)/10, i = floor(center), blend = smooth(center-i);
+      const moisture = (1-blend)*sample(i,side,9251)+blend*sample(i+1,side,9251);
+      const belt = forestBelt(a,b), patch = .64*moisture+.36*belt;
       // 城門和田埂內部維持淨空。才離開田界的地方先長一段短草，離城遠才有高芒。
-      if (t(0) > (.28+.87*patch)*(.68+.32*open)*(small ? 1.2 : 1)) continue;
+      const fringe = smooth(min(1,open*4));
+      if (t(0) >= (.28+.87*patch)*(.68+.32*open)*fringe*(small ? 1.2 : 1)) continue;
       const u = a/S, v = b/S;
       if (!r.dryLand(u,v,.1) || inCreek(u,v,.1)) continue;
-      const { plants, lush, weights, elevation, rain } = habitatMix(r,u,v,view.white,lyingOn(sun,u,v));
+      // 先按夏天的地貌決定長草、露岩的位置，再讓當季積雪蓋住。若直接拿冬天的植被
+      // 機率抽籤，被雪埋住的每叢草都會變成一顆石頭，剛好沿取樣線排成一列。
+      const { plants, lush, weights, elevation, rain } = habitatMix(r,u,v,'summer');
+      const snow = snowCover(u,v,elevation,view.white,lyingOn(sun,u,v));
       const sea = max(shore(a,b),weights.海岸,weights.沙丘);
       const wet = max(weights.河岸,weights.溼地,weights.溪谷);
       const stone = max(sea,wet*.72,weights.岩坡,weights.乾坡,weights.雪地);
       const shade = max(weights.森林,weights.霧林);
       const pebble = t(1)<.5 ? 'rock-a' : 'rock-b';
-      // 雨水足的低地，背風的草叢裡也留得住蕨。海砂與林線以上只用原本的棲地權重。
+      // 雨水足的低地，背風的草叢裡也留得住落葉。海砂與林線以上只用原本的棲地權重。
       const damp = min(1,max(0,(rain-870)/600),max(0,(2400-elevation)/600))*(1-sea)*patch;
-      const reed = plants.reed*(1+.5*sea), fern = plants.fern*(1-.88*sea)*(1+.7*wet)+plants.lily*damp*4;
-      const tea = plants.tea*(1-sea)*1.45;
-      const sum = reed+fern+tea+(view.art.lily?.naturalWidth ? plants.lily*.58 : 0);
-      const pick = t(2)*sum;
-      const herb = pick<reed ? 'reed' : pick<reed+fern ? 'fern' : pick<reed+fern+tea ? 'tea' : 'lily';
-      const green = sum>.09 && t(3)<(.36+.48*lush)*(1-.55*stone);
+      const sum = plants.reed+plants.fern+plants.tea+plants.lily;
+      const green = t(3)<(.36+.48*lush)*(1-.55*stone)*min(1,sum/.18);
+      const drift = green ? driftAt(a,b) : 0;
+      const herb = green ? pickHerb(view.art,plants,elevation,rain,wet,sea,belt,drift,t(2)) : undefined;
       const slip = (t(4)-.5)*17;
       const place = (key: string, height: number, gap: number, along: number, flip: boolean, frame?: number) => {
         const image = view.art[key];
         if (!image?.naturalWidth || !image.naturalHeight) return;
         const h = min(height,image.naturalHeight/2);
+        if (snow>0) {
+          // 草尖比地上的落葉晚埋，矮小的碎石最先被雪蓋住。
+          const tip = frame!==undefined ? .1 : key==='reed' ? 1 : key.startsWith('rock-') ? .88 : .5;
+          const exposed = min(1,h/13)*(.62+.38*t(height<13 ? 24 : 25));
+          if (snow >= tip*exposed) return;
+        }
         const w = h*(frame===undefined ? image.naturalWidth/image.naturalHeight : 2);
         const radius = hypot(w,h)/2;
         // 僅細葉和碎石能進入路緣。最遠的一片葉也須落在沿路取樣預留的 104 像素內。
@@ -103,16 +116,19 @@ export function vergePlants(r: Realm, view: Verge, roads: SamplePoint[], trails:
         if (frame!==undefined) clump.frame = frame;
         out.push(clump);
       };
-      if (t(5)<(.33+.47*max(shade,wet,damp))*(1-.72*sea) && weights.雪地<.1 && elevation<3400) {
+      const litter = (.33+.47*max(shade,wet,damp))*(1-.72*sea)*min(1,max(0,(3400-elevation)/400));
+      if (t(5)<litter && snow<.1) {
         const row = t(6)<wet ? 3 : t(7)<weights.冷杉林 ? 2 : t(8)<max(shade,damp) ? 0 : 1;
         place('ground-litter',14+t(9)*9,1+t(10)*6,slip,t(11)<.5,row*3+floor(t(12)*3));
       }
-      const size = green ? (herb==='tea' ? 20 : herb==='fern' ? 16 : 10)+t(13)*(7+6*open) : 7+t(13)*10;
-      place(green ? herb : pebble,size,2+15*t(14),slip,t(15)<.5);
-      // 同叢高低錯落，一小撮矮草或礫石順著土邊探向路內。
+      const size = herb ? (herb==='tea' ? 20 : herb==='fern' ? 16 : 10)+t(13)*(7+6*open) : 7+t(13)*10;
+      place(herb ?? pebble,size,2+15*t(14),slip,t(15)<.5);
+      // 土邊只留碎石。靠草坡的一側用同一叢的適性另挑一株矮草，避免成對複製主株。
       if (t(16)<.42+.57*patch) {
         const edge = t(17)<(small ? .62 : .37);
-        const key = !edge && green && t(18)>.26+stone*.4 ? herb : t(19)<.5 ? 'rock-a' : 'rock-b';
+        const key = !edge && herb && t(18)>.26+stone*.4 ?
+          pickHerb(view.art,plants,elevation,rain,wet,sea,belt,drift,t(26),herb) ?? herb :
+          t(19)<.5 ? 'rock-a' : 'rock-b';
         place(key,5+8*t(20),edge ? -1-(small ? 5 : 7)*t(21) : 1+8*t(21),slip+(t(22)<.5?-1:1)*(9+8*t(23)),t(15)>=.5);
       }
     }

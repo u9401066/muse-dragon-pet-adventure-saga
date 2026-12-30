@@ -21,7 +21,7 @@ const stones=giants.flatMap(({id,key,root:[a,b],start:[u,v]})=>{
   const d=Math.hypot(a-u,b-v);
   return Array.from({length:5},(_,j)=>{
     const t=(3+j*(d-6.6)/4)/d;
-    return {id,key,at:[u+t*(a-u),v+t*(b-v)] as Pt};
+    return {id,key,step:j,at:[u+t*(a-u),v+t*(b-v)] as Pt};
   });
 });
 

@@ -1,15 +1,17 @@
+import { Scatter } from '../../../assets/maps/grounding/scatter.ts';
+import { dressTree } from '../../../assets/maps/grounding/climbers.ts';
 import { Nursery, treeSeed, landmarkSeed } from '../../../assets/maps/grounding/nursery.ts';
 import { SceneryPassage } from '../../../assets/maps/turns/passage.ts';
 import { banyanAt, Banyans } from './banyan.ts';
 import { bedding, crowns, species, alternative, formRoot, fitForm, formsFor } from '../../../assets/maps/grounding/community.ts';
 import { forestFoot, lowSize, mountForest, mountLow, rootOf, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
-import { deckLayout, deckScale } from '../../../assets/map/crossings070/deck.ts';
+import { BridgeViews } from '../../../assets/map/crossings070/craft.ts';
 import { fieldAt } from './exploration.ts';
 import { lowestSnow, winterCrown } from './vegetation.ts';
 import { seasonalCrown } from './rain-tree.ts';
 import { sedimentTile } from './substrate.ts';
 import { habitatAt, habitatElevation } from '../../engine/landform/ecology.ts';
-import { sun } from '../../../assets/map/daylight/sun.ts';
+import { sun, TURN } from '../../../assets/map/daylight/sun.ts';
 import { laidOn, snowOn } from '../../../assets/map/daylight/weather.ts';
 import { seasonalTile } from './hinterland.ts';
 import { aloft, fading } from './aloft.ts';
@@ -20,6 +22,7 @@ import { outlook } from './ridgeline.ts';
 import { lettered, mapFont } from './lettering.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
+import { SeasonGround, SeasonFoliage, type Foliage } from '../../../assets/map/daylight/thaw.ts';
 import { TileDraft, groundKeys, groundPlan, nextFrame } from '../../../assets/map/kingdom048/draft.ts';
 import { fixedCanvas, EdgeWork } from '../../../assets/map/kingdom048/edge.ts';
 import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
@@ -39,20 +42,20 @@ import { TownPaths } from '../../engine/walls.ts';
 import { figureScale, PER_METER, PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
 import type { Party } from './walker.ts';
 import { BOARD } from '../../../assets/maps/wayside/board.ts';
-import { roadFile } from '../road/art.ts';
+import { landArt } from './land-images.ts';
 import { loadImage } from './figures.ts';
 import { type Ground, TILE, type Art, type Growth } from './land.ts';
 import { loadSheet, mount } from './sheet.ts';
 import { fixturePicture, hangPicture, idOf, nursery, wayside, type Fixture, type Mark, type Stock, type Survey, type Tale } from './survey.ts';
 import { animalArt, watchAnimal } from './fauna.ts';
-import { district, LandImages } from './district.ts';
+import { district } from './district.ts';
 import { footShade } from './walker.ts';
 import { Glade } from './glade.ts';
 
 type Image = Phaser.GameObjects.Image;
 const S = SCALE;
 export type { Mark, Tale } from './survey.ts';
-interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number; /** 地名為了讓開孩子移了多少、讓開了沒有 */ shift?: number; aside?: boolean; /** 地名最高可以寫到畫面的哪裡 */ floor?: number | undefined; /** 為了讓開下面的按鈕移了多少 */ lift?: number }
+interface Landmark { id: string; change?: boolean; previous?: Image; court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number; /** 地名為了讓開孩子移了多少、讓開了沒有 */ shift?: number; aside?: boolean; /** 地名最高可以寫到畫面的哪裡 */ floor?: number | undefined; /** 為了讓開下面的按鈕移了多少 */ lift?: number }
 
 // 在長明城先解碼城門。首次使用或換鎮即放手，沿用地標原有的貼圖回收。
 let outside: { image?: HTMLImageElement; pending: Promise<HTMLImageElement | null> } | undefined;
@@ -65,8 +68,7 @@ export function cityGate(home: boolean) {
   void pending.then(image => { if (image && outside?.pending === pending) outside.image = image; });
 }
 
-/** 地面、樹石與橋的原圖，隨大區增減。只畫進地面的用一般載法；會當立牌的在背景解好，搬進顯示卡那一刻才不必等 */
-export const landArt = new LandImages(k=>lowPlant(k) || /^(ground|range|span|drain|fork080)-|^(otter|footbridge|stone-bridge)$/.test(k) ? loadImage(roadFile(k)) : loadSheet(roadFile(k), CAST));
+export { landArt };
 
 /** 名字的上緣：地標寫在屋頂上方，路口故事寫在圖的下緣 */
 const nameTop = (f: Fixture, img: Phaser.GameObjects.Image): number => f.y + (f.gate || f.key==='relief-knights' ? -img.displayHeight - 32 : 4);
@@ -104,6 +106,8 @@ export class Country {
   private laid=laidOn(sun);
   private seasonalTrees = new Set<string>();
   private stale = new Set<string>();
+  private readonly thaw = new SeasonGround();
+  private readonly leaves = new SeasonFoliage();
   private bare = new Map<string,Set<string>>();
   private sparse = new Map<string,Set<string>>();
   private tiles = new Map<string, Image>();
@@ -112,7 +116,7 @@ export class Country {
   private area?: number;
   private lastView?: { x: number; y: number };
   private resumeTile = () => this.draft.resume();
-  private groves = new Map<string, { rainTree:boolean; images:Image[]; release:(()=>void)[] }>();
+  private groves = new Map<string, { rainTree:boolean; foliage:Foliage; images:Image[]; release:(()=>void)[] }>();
   private span = 0;
   private wanted = new Set<Fixture>();
   readonly paths: TownPaths;
@@ -123,6 +127,7 @@ export class Country {
   private gone = false;
   private readonly local = new MapTextures();
   private readonly nursery: Nursery;
+  private readonly bridges: BridgeViews;
   private readonly banyans = new Banyans(loadImage);
   private readonly changing = new Map<Image,{before:Image; progress:number}>();
 
@@ -140,7 +145,7 @@ export class Country {
     this.plan = plan;
     const art = this.art = plan.art;
     // 白霧又退了一步、換了大區或換了季節，先畫好的就不算數
-    if (stock.plan !== plan || stock.term !== sun.term || laidOn({term:sun.term,story:stock.story??[]})!==laidOn(sun)) stock.clear(scene.textures);
+    if (stock.plan !== plan || stock.term !== sun.term || !stock.sameGround()) stock.clear(scene.textures);
     this.relief = plan.relief; this.ground = plan.ground; this.span = plan.span;
     this.sight = new Sight(scene, party); this.glade = new Glade(still);
     this.passage = new SceneryPassage(TILE, realm, marks);
@@ -160,19 +165,7 @@ export class Country {
     if (!art.footbridge && !art['stone-bridge']) for (const id of ['arch-span','wood-span']) { this.own(id); this.own(id+'-rail'); }
     for (const id of stock.hung) if (!id.startsWith('soil-')) this.own(id, id !== ROOTS);
     if (stock.has('relief-castle')) cityGate(false);
-    // 遠側與橋板壓在腳下，近側欄杆在隊伍前。長短沿河岸量，寬度保持固定。
-    for (const {x,y,angle,span,gate} of this.ground.crossings) {
-      const turn = Math.atan2(Math.sin(angle),Math.cos(angle));
-      const a = Math.abs(turn)>Math.PI/2 ? turn-Math.sign(turn)*Math.PI : turn;
-      const stone = gate.material==='stone', key = stone?'arch-span':'wood-span';
-      const scale = deckScale(stone,span);
-      scene.add.image(x,y,key).setRotation(a).setScale(scale,.5).setDepth(-7);
-      if (Math.abs(a)<1.12) {
-        const { edge, rail } = deckLayout(stone);
-        // 裁掉欄杆上方空白後，仍繞橋面中心旋轉。
-        scene.add.image(x,y,key+'-rail').setOrigin(.5,-edge/rail).setRotation(a).setScale(scale,.5).setDepth(y+span/2+50);
-      }
-    }
+    this.bridges = new BridgeViews(scene,this.ground.crossings,art);
     this.fixtures = [...plan.fixtures, ...wayside(marks)].map((f) => {
       const { spot } = f; if (!spot) return f;
       return { ...f, label: () => { const t = tales().find((t) => t.region === spot.region && t.fork === spot.fork); return t ? `${t.done ? '✓ ' : ''}${t.title}` : ''; } };
@@ -223,6 +216,7 @@ export class Country {
     img.setTexture(id).setOrigin(.5,g.key==='magpie' ? .67 : .97)
       .setFlipX(g.flip).setDisplaySize(g.w,g.h);
     if (release) img.once('destroy',release);
+    const coat=new Scatter();coat.add(img,g,true);coat.finish();
     return true;
   }
   /** 林地排好才確定哪些樹石真的站得住。每次種下來只查一次，樹腳跟著立牌越過磚邊。 */
@@ -285,12 +279,17 @@ export class Country {
     };
     const layout = this.plan.sow(key, this.fixtures);
     const forms = formsFor(layout,sun.term,TILE);
+    const foliage:Foliage=new Map();
+    const scatter=new Scatter();
     const growth = layout.map((g) => {
       const url = animalArt[g.key], y = g.y - this.relief.lift(g.x,g.y);
       if (url) {
         // 鳥落在站石上。共用既有岸石圖與分區回收，缺圖時鳥仍能站在乾岸。
         const perch=(g.key==='dipper'||g.key==='kingfisher') && texture('rock-a', g.x, g.y);
-        if (perch) shades.push(scene.add.image(g.x,y,perch).setOrigin(.5,.97).setDisplaySize(29,12).setDepth(g.y-.2));
+        if (perch) {
+          const rock=scene.add.image(g.x,y,perch).setOrigin(.5,.97).setDisplaySize(29,12).setDepth(g.y-.2);
+          shades.push(rock);scatter.add(rock,{key:'rock-a',x:g.x,y:g.y});
+        }
         const feet=perch?y-8:y;
         const animal = scene.add.image(g.x,feet,'__WHITE').setDepth(g.y).setVisible(false);
         const shade = footShade(scene,g.w*.75).setPosition(g.x,feet).setDepth(perch?g.y-.1:-5).setAlpha(.8).setVisible(false);
@@ -325,11 +324,21 @@ export class Country {
       const shown = choice && !cached ? (variant ? form! : id.slice('land-'.length)) : undefined;
       const {x,w,h,foot:origin} = cached ?? (shown ? fitForm(g,variant ?? this.art[shown] ?? this.art[g.key]!,shown) : {x:g.x,w:g.w,h:g.h,foot:.97});
       const tree = scene.add.image(x, y, id).setOrigin(0.5, origin).setDepth(g.y).setFlipX(g.flip).setDisplaySize(w,h);
-      if (low) return lowSize(tree, g.h, this.art[g.key]!);
+      if (!this.still && !plan && (choice || low || /^(fir|camphor|rain-tree|fern-tree|cypress)/.test(g.key))) {
+        foliage.set(g.x+'/'+g.y,{image:tree,source:id});
+      }
+      if (low) {
+        lowSize(tree,g.h,this.art[g.key]!);
+        scatter.add(tree,g);
+        return tree;
+      }
+      if(!choice && !plan)scatter.add(tree,g);
       const individual=()=>{
         if(!choice||!tree.active)return;
         const root=shown && formRoot(shown);
-        this.nursery.register(tree,species(g.key),treeSeed(g.x,g.y),root?root[1]:.5,origin);
+        const kind=species(g.key);
+        this.nursery.register(tree,kind,treeSeed(g.x,g.y),root?root[1]:.5,origin,
+          canvas=>dressTree(canvas,this.realm,kind,g.x,g.y,shown||g.key));
       };
       if(banyan){
         shades.push(this.root(g.key,banyan.x,y,g.y,banyan.w,banyan.h,g.flip,banyan.foot,undefined,undefined,choice?.col,banyan.root).setAlpha(.8));
@@ -338,6 +347,7 @@ export class Country {
           if(!scene.textures.exists(banyan.id)){
             const canvas=draw();
             if(!canvas)return individual();
+            dressTree(canvas,this.realm,'banyan',g.x,g.y,banyan.parts[0]!.file);
             fixedCanvas(scene.textures,banyan.id,canvas);
             if(!scene.textures.exists(banyan.id))return individual();
             this.own(banyan.id,true);
@@ -356,18 +366,23 @@ export class Country {
       if (g.h > 52 && (choice || plan || reliefWeight(this.realm, g.x, g.y) > .1)) this.shadows.track(tree, 'tree');
       return tree;
     });
-    this.uproot(key);
+    scatter.finish();
+    const prior=this.groves.get(key);
+    const retained=prior && this.seasonalTrees.has(key) && !this.still ?
+      this.leaves.replace(key,prior.foliage,foliage,scene.cameras.main.worldView,id=>this.local.use(id)) : undefined;
+    this.uproot(key,retained);
     this.passage.register(key, layout, growth, this.fixtures);
     if(missing.size) this.sparse.set(key,missing);
-    this.groves.set(key, {rainTree:layout.some(g=>g.key==='rain-tree'||g.key==='rain-tree-winter'),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
+    this.groves.set(key, {foliage,rainTree:layout.some(g=>g.key==='rain-tree'||g.key==='rain-tree-winter'),images:growth.filter((g):g is Image=>!!g).concat(shades),release});
   };
-  private uproot(key:string) {
+  private uproot(key:string,retained?:ReadonlySet<Image>) {
+    if(!retained)this.leaves.drop(key);
     const trees=this.groves.get(key);
     if (!trees) return;
     trees.images.forEach(g => {
       this.changing.get(g)?.before.destroy();
       this.changing.delete(g);
-      g.destroy();
+      if(!retained?.has(g))g.destroy();
     });
     for (const leave of trees.release) leave();
     this.seasonalTrees.delete(key);
@@ -384,6 +399,7 @@ export class Country {
   }
   /** 鏡頭看得到的先畫；外圈一次只補一塊，走路才不會頓 */
   stream(x: number, y: number, w: number, h: number): void {
+    this.bridges.stream(x,y,w,h);
     // 換季只重畫農地、高山和低地沉積帶。先留舊畫面，等分幀完成後再換上新的一張。
     // 每次存檔故事天氣都是一份新的，要比地面真的有沒有變。
     const laid=laidOn(sun), terrainChanged=laid!==this.laid;
@@ -392,11 +408,8 @@ export class Country {
       this.term=sun.term;
       this.draft.keep([]);
       this.plan.resetPlants();
-      // 只撤下確實要換圖的地標，沿用下方的視野與貼圖借還。
-      for (const [f, item] of this.built) if (item.img.texture.key !== idOf(f)) {
-        item.parts.forEach(p => p.destroy());
-        this.built.delete(f);
-      }
+      // 先保留地標，直到新季的圖真的到齊。用原圖的代號辨識，樹冠合成後的紋理名稱會改變。
+      for (const [f,item] of this.built) item.change = item.id !== idOf(f);
       // 舊樹保留到新圖就緒，沿用每幀的林地預算。
       const mountain=(key:string)=>{
         const [i,j]=key.split('/').map(Number) as [number,number];
@@ -410,9 +423,13 @@ export class Country {
         if (terrainChanged || mountain(key) || seasonalTile(this.realm,i*TILE,j*TILE,TILE) ||
           sedimentTile(i*TILE,j*TILE,TILE)) this.stale.add(key);
       }
+      if (!this.still && this.stale.size) {
+        const wait = groundKeys(x,y,w,h,0,TILE).filter(k=>this.stale.has(k));
+        if (wait.length) this.thaw.begin(this.scene,this.tiles,wait,x,y,w,h,this.ground.density);
+      }
     }
     const next = district(x/S,y/S);
-    if (next !== this.area) {
+    if (next !== this.area || terrainChanged) {
       this.area = next;
       landArt.warm(this.realm,x/S,y/S);
     }
@@ -430,7 +447,12 @@ export class Country {
     const keep = this.ground.density > 1 || Math.min(w,h) <= 620 ? TILE : 800;
     const plan = groundPlan(x, y, w, h, TILE, this.tiles, this.lastView, keep);
     this.lastView = { x, y };
-    for(const k of this.stale) if(plan.keep(k)) plan.queue.push(k);
+    if (this.stale.size) {
+      // 先畫眼前正要換季的，再補外圈。
+      const visible = groundKeys(x,y,w,h,0,TILE).filter(k=>this.stale.has(k));
+      plan.queue.unshift(...visible);
+      for (const k of this.stale) if (plan.keep(k) && !visible.includes(k)) plan.queue.push(k);
+    }
     this.edge.plan(
       canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k) || this.seasonalTrees.has(k) || landArt.recovered(this.sparse.get(k))),
       this.draft.keep(plan.queue, plan.buffer),
@@ -439,7 +461,8 @@ export class Country {
     for (const f of this.fixtures) {
       const close = nearby(box, f, this.wanted.has(f));
       if (close) this.wanted.add(f); else this.wanted.delete(f);
-      if (close && !this.built.has(f) && !this.pending.has(f)) void this.raise(f);
+      const current=this.built.get(f);
+      if (close && (!current || current.change) && !this.pending.has(f)) void this.raise(f);
       else if (!close && this.built.has(f)) { this.built.get(f)!.parts.forEach((p) => p.destroy()); this.built.delete(f); }
     }
   }
@@ -521,7 +544,7 @@ export class Country {
       // 路旁見聞與腳影一起隨路肩起伏，前後排序仍和人物一樣使用原地面座標。
       const { way } = f;
       const y = way ? f.y - this.relief.lift(f.x, f.y) : f.y;
-      const foot = way?.foot ?? f.sheet?.foot ?? (f.resident ? PERSON_FOOT : .97);
+      const foot = f.portrait?.foot ?? way?.foot ?? f.sheet?.foot ?? (f.resident ? PERSON_FOOT : .97);
       // 人物立牌的透明區有時佔了三分之二。沿用同一張紋理，比例尺只量實體。
       const img = scene.add.image(f.x, y, id);
       if (f.bounds) {
@@ -532,11 +555,11 @@ export class Country {
         img.setFrame('visible');
       }
       img.setOrigin(.5, foot);
-      const scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? figureScale(f.key) : way ? (way.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height);
+      const scale = f.portrait?.tall ? f.portrait.tall/img.height : f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? figureScale(f.key) : way ? (way.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height);
       const parts: Phaser.GameObjects.GameObject[] = [img];
       const release = this.local.use(id);
       if (release) img.once('destroy', release);
-      if (f.gate && f.key.startsWith('st-')) img.setDisplaySize(f.gate.width, f.gate.height);
+      if (f.gate && (f.portrait || f.key.startsWith('st-'))) img.setDisplaySize(f.gate.width, f.gate.height);
       else img.setScale(scale);
       img.setDepth(f.y - sill(f.key, img.displayHeight));
       // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
@@ -547,7 +570,17 @@ export class Country {
       const late = loading && !warm && !this.still &&
         f.x + img.displayWidth / 2 + 40 >= view.x && f.x - img.displayWidth / 2 - 40 <= view.right &&
         f.y + 64 >= view.y && f.y - img.displayHeight - 64 <= view.bottom;
-      const item: Landmark = { img, parts, rise: late ? 0 : 1 };
+      const old=this.built.get(f);
+      const item: Landmark = { id, img, parts, rise: late ? 0 : 1 };
+      if(old){
+        // 換季也讓地標逐漸覆雪。保留既有圖片的借用，淡出或走遠後才歸還。
+        if (!this.still && old.img.visible && old.img.alpha>0 && f.trunk===undefined) {
+          item.previous=old.img;
+          parts.push(old.img);
+          item.rise=0;
+        }
+        for(const part of old.parts)if(part!==item.previous)part.destroy();
+      }
       img.setAlpha(item.rise);
       const kind=species(f.key);
       if(crowns[kind]){
@@ -576,7 +609,7 @@ export class Country {
       this.write(f, item);
       this.built.set(f, item);
       if (f.key === 'relief-castle') void this.terraceFor(f,item).catch(e=>console.warn('外城沿用原景',e));
-    } catch (e) { console.warn('地標稍後再畫', f.key, e); } finally { if (this.built.has(f) || !this.wanted.has(f) || id !== idOf(f)) this.pending.delete(f); else setTimeout(() => this.pending.delete(f), 5000); }
+    } catch (e) { console.warn('地標稍後再畫', f.key, e); } finally { if (this.built.get(f)?.id === id || !this.wanted.has(f) || id !== idOf(f)) this.pending.delete(f); else setTimeout(() => this.pending.delete(f), 5000); }
   }
   /** 站到樹或屋子後面，輪廓也要看得見的，除了隊伍還有誰 */
   watch = (body: Phaser.GameObjects.Image, reach: number): (() => void) => this.sight.watch(body, reach);
@@ -594,6 +627,8 @@ export class Country {
   /** halted：在時間停住的地方待了多久。樹從停住的那一刻接著晃。gust：強風，0 到 1，樹晃得大。rough：下雪或大風，鳥躲起來 */
   update(time: number, party: Party, halted = 0, gust = 0, rough = false): void {
     this.edge.step(this.plant, this.draft.start, this.resumeTile);
+    this.thaw.step(this.scene.game.loop.delta,this.stale);
+    this.leaves.step(this.scene.game.loop.delta,this.thaw.waiting);
     const cam = this.scene.cameras.main, view = cam.worldView;
     if(!this.banyans.step(view))this.nursery.step(view);
     this.tides.update(time,view);
@@ -601,8 +636,18 @@ export class Country {
     for (const [f, item] of this.built) {
       const { img, name } = item;
       if (item.rise < 1) {
-        item.rise = Math.min(1, item.rise + Math.min(50, this.scene.game.loop.delta) / 280);
-        img.setAlpha(smooth(item.rise)); item.shade?.setAlpha(img.alpha);
+        item.rise = Math.min(1, item.rise + Math.min(75, this.scene.game.loop.delta) / (item.previous ? TURN : 280));
+        img.setAlpha(smooth(item.rise));
+        if (item.previous) {
+          const before=item.previous;
+          before.setAlpha(1-img.alpha);
+          if(item.rise===1){
+            item.parts.splice(item.parts.indexOf(before),1);
+            before.destroy();
+            delete item.previous;
+          }
+        }
+        item.shade?.setAlpha(item.previous ? 1 : img.alpha);
       }
       item.court?.update(this.sight);
       if (!name?.visible) continue;
@@ -645,7 +690,7 @@ export class Country {
         this.sight.check(g);
         continue;
       }
-      let clear=alpha*this.glade.of(g);
+      let clear=alpha*this.glade.of(g)*this.leaves.of(g);
       const change=this.changing.size && this.changing.get(g);
       if(change){
         change.progress=Math.min(1,change.progress+dt/240);
@@ -666,5 +711,5 @@ export class Country {
     }
     this.sight.paint();
   }
-  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.nursery.clear(); this.banyans.clear(); this.changing.clear(); this.groves.clear(); this.passage.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
+  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.thaw.clear(); this.leaves.drop(); this.bridges.clear(); this.nursery.clear(); this.banyans.clear(); this.changing.clear(); this.groves.clear(); this.passage.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
 }

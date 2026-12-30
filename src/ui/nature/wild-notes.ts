@@ -4,8 +4,40 @@ import dipper from '../../../assets/map/fauna083/dipper.webp';
 import heron from '../../../assets/map/millstone/night-heron.webp';
 import { pictures } from './pictures.ts';
 import type { Animal } from './sightings.ts';
+import { entries } from './entries.ts';
+import { more } from './more.ts';
 
-export const notes: Record<Animal, { image: string; fact: string; ask: string }> = {
+// 手札和圖鑑共用同一份自然觀察、圖版與提問。只在打開手札時建索引。
+const guide = new Map([...entries,...more].filter(e=>e.kind==='動物').map(e=>[e.id,e]));
+function field(key: Animal) {
+  const entry = guide.get(key)!;
+  return {image:pictures[key]!,fact:entry.fact,ask:entry.observe,reference:entry};
+}
+
+type Reference = {source:string; publisher:string};
+export const notes: Record<Animal, { image: string; fact: string; ask: string; reference?:Reference }> = {
+  'black-bear':field('black-bear'),
+  'sika':field('sika'),
+  'civet':field('civet'),
+  'farmland-frog':field('farmland-frog'),
+  'salamander':field('salamander'),
+  'fish-owl':field('fish-owl'),
+  'grey-faced-buzzard':field('grey-faced-buzzard'),
+  'nightjar':field('nightjar'),
+  'swallow':field('swallow'),
+  'tea-leafhopper':field('tea-leafhopper'),
+  'honeybees':field('honeybees'),
+  'dwarf-crow':field('dwarf-crow'),
+  'aquatic-firefly':field('aquatic-firefly'),
+  'black-winged-firefly':field('black-winged-firefly'),
+  'spoonbill':field('spoonbill'),
+  'fiddler':field('fiddler'),
+  'hermit-crabs':field('hermit-crabs'),
+  'oyster':field('oyster'),
+  'anemones':field('anemones'),
+  'milkfish':field('milkfish'),
+  'green-turtle':field('green-turtle'),
+  'humpback-dolphin':field('humpback-dolphin'),
   muntjac: {
     image: pictures.muntjac!,
     fact: '山羌又叫「吠鹿」，叫聲很像狗吠。牠頭上的小角是辨認公山羌的線索。',

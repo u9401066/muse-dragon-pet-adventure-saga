@@ -33,7 +33,7 @@ import { content, cropById, FAR, folkAt, foes, heartFoe, heartOf, itemById, king
 import { gateOf, rival, stopOf, versesIn, type Tune, type Wild } from '../src/ui/flow.ts';
 import { shutIn } from '../src/engine/openings.ts';
 import { marksIn, openings, realm, realmFor, roadPages, stations } from '../src/ui/realm.ts';
-import { perksIn, teamFor } from '../src/ui/useBattle.ts';
+import { perksIn, teamFor } from '../src/ui/battle/team.ts';
 import { fight, KIDS, measure, seeded } from './balance.ts';
 import { novel, type Stop } from './novel.ts';
 import { lucky, report } from './pace-report.ts';
@@ -573,7 +573,7 @@ const FILE = new URL('../docs/pace.md', import.meta.url);
 const RULE_FILES = [
   ...['foes', 'gear', 'items', 'mends', 'shops', 'finds', 'sets', 'hearts', 'plots', 'maps/kingdom', 'maps/kingdom-stations', 'maps/kingdom-crossroads', 'maps/kingdom-openings'].map((f) => `src/content/${f}.json`),
   ...['battle', 'breath', 'duel', 'foe', 'gear', 'growth', 'hearts', 'mends', 'reach', 'realm', 'skilltree'].map((f) => `src/engine/${f}.ts`),
-  'src/engine/landform/haul.ts', 'src/save/actions.ts', 'src/ui/flow.ts', 'src/engine/bridges.ts', 'src/content/crossings.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/pace-wild.ts', 'src/content/haunts.json', 'src/ui/wild.ts', ...readdirSync(new URL('../src/engine/roam', import.meta.url)).filter((f) => f.endsWith('.ts')).sort().map((f) => `src/engine/roam/${f}`), 'scripts/balance.ts',
+  'src/ui/battle/team.ts', 'src/engine/landform/haul.ts', 'src/save/actions.ts', 'src/ui/flow.ts', 'src/engine/bridges.ts', 'src/content/crossings.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/pace-wild.ts', 'src/content/haunts.json', 'src/ui/wild.ts', ...readdirSync(new URL('../src/engine/roam', import.meta.url)).filter((f) => f.endsWith('.ts')).sort().map((f) => `src/engine/roam/${f}`), 'scripts/balance.ts',
 ];
 /** 這份報告是用哪一版的規則與劇本算的 */
 export function stamp(stops: readonly Stop[]): string {

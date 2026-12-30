@@ -211,3 +211,62 @@ test('林裡的山羌和帝雉會抬頭聽腳步，人走遠才繼續低頭，�
     }
   }finally{sun.now=hour;hold.on=paused;}
 });
+
+test('王國新增的觀察點在實際地磚能入鏡，走近才載圖，手札有對照圖與線索',async()=>{
+  const { haunts, guests, visiting } = await import('../src/ui/world/guests.ts');
+  const { notes } = await import('../src/ui/nature/wild-notes.ts');
+  const { riddleById } = await import('../src/ui/nature/clues.ts');
+  const {r,ground}=woodland();
+  const old=sun.term,hour=sun.now,paused=hold.on,mist=r.faded,seen:string[]=[];
+  const off=on('sighting',key=>seen.push(key));
+  try{
+    r.retreat(4);hold.on=false;
+    const keys=Object.keys(guests) as (keyof typeof guests)[];
+    expect(keys).toHaveLength(22);
+    for(const key of keys){
+      const {w,h}=guests[key];
+      const [width,height]=dimensions(readFileSync(animalArt[key]!))!;
+      expect(width!).toBeGreaterThanOrEqual(w*3);
+      expect(height!).toBeGreaterThanOrEqual(h*3);
+      expect(notes[key].image).toBeTruthy();
+      expect(riddleById.get(key)?.trace).toBeTruthy();
+      // 每次從適合出沒的季節勘地。花季的草木會擋住個別位置，逐一找到能看清楚的一處。
+      sun.term=key==='salamander'?'summer':key==='spoonbill'?'winter':'second';
+      let g: Growth|undefined;
+      for(const [a,b] of haunts[key]){
+        const candidates=ground.scatter(Math.floor(a*SCALE/TILE),Math.floor(b*SCALE/TILE));
+        g=candidates.find(t=>t.key===key&&Math.hypot(t.x-a*SCALE,t.y-b*SCALE)<1);
+        if(g)break;
+      }
+      expect(g?.key).toBe(key);
+      const {x,y}=g!,u=x/SCALE,v=y/SCALE;
+      expect(r.verge(u,v)).toBeGreaterThan(.9);
+      if(['anemones','hermit-crabs','oyster'].includes(key)){
+        expect(r.isLand(u,v)).toBeFalse();
+        expect(r.coast.near(u,v,.65)).toBeTruthy();
+      }else if(['green-turtle','humpback-dolphin','milkfish'].includes(key)){
+        expect(r.isLand(u,v)).toBeFalse();
+        expect(r.ground(u,v)).toBe('b');
+      }else expect(r.dryLand(u,v,.5)).toBeTrue();
+      const pose=()=>({x,y,visible:false,alpha:0,rotation:0,flipX:false});
+      let loads=0,time=0;
+      const body=pose(),update=watchAnimal(body,pose(),g!,false,async()=>{loads++;return true;});
+      const party={x,y},view={x:x-120,y:y-120,right:x+120,bottom:y+120};
+      for(const t of [12,20,7.25,16.75,10,14,8.5,15.5]){
+        if(!visiting(key,t,sun.term,false,.5))continue;
+        sun.now=t;
+        update(time,50,1,{...view,right:x-150},party);
+        expect(loads).toBe(0);
+        for(let frame=0;frame<30;frame++){
+          update(time+=50,50,1,view,party);
+          await Promise.resolve();
+        }
+        if(loads)break;
+      }
+      expect(loads).toBe(1);
+      expect(seen.at(-1)).toBe(key);
+      expect(body.visible).toBeTrue();
+    }
+    expect(seen).toHaveLength(keys.length);
+  }finally{off();r.retreat(mist);sun.term=old;sun.now=hour;hold.on=paused;}
+});

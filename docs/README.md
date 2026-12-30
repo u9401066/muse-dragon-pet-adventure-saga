@@ -12,6 +12,8 @@
 | [GAME-DESIGN.md](../GAME-DESIGN.md) | 遊戲企劃與雙成長線 |
 | [SPEC.md](../SPEC.md) | 功能規格、數值公式、資料模型 |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | 技術架構與模組邊界 |
+| [developer-kit.md](developer-kit.md) | 開發清冊、模組反查、地景和美術複驗與發版順序 |
+| [muse-schedule.patch](muse-schedule.patch) | Muse 工作排程的獨立修正與測試，未套用 |
 | [ROADMAP.md](../ROADMAP.md) | 先做什麼、做到什麼算完成 |
 | [`terrain-review.md`](terrain-review.md) | 地形複算：故事對群峰、水文、聚落的要求，和 Codex 的分工 |
 | [`roadmap-gap.md`](roadmap-gap.md) | 全作盤點：缺什麼、該重構什麼、哪一版做、不要做什麼、要主人決定的 |
@@ -144,6 +146,8 @@
 | [forge.md](forge.md) | 用材料加強裝備 |
 | [item-plan.md](item-plan.md) | 裝備與物品的長期清單 |
 | [bestiary.md](bestiary.md) 🔒 | 失名者圖鑑 |
+| [活著的王國與製作美術集](living-kingdom.md) | 0.8.7 野外步態、觀察手札與原畫角色比例 |
+| [從原畫走進洛恩](visual-targets.md) | 從溪橋到鏡湖的五階段畫面規劃、分工與驗收條件 |
 | [foe-ecology.md](foe-ecology.md) 🔒 | 0.8.0 野外的失名者：住哪裡、怎麼走過來、怎麼躲、輸了怎樣、局部氣候 |
 | [foe-new14.md](foe-new14.md) 🔒 | 新的 14 種失名者的完整設計（資料：`foe-new14.json`） |
 | [foe-origins.md](foe-origins.md) 🔒 | 現有 38 種的原型、小註和來源（資料：`foe-origins.json`） |
@@ -154,6 +158,7 @@
 
 | 文件 | 內容 |
 |---|---|
+| [臺灣森林裡，哪些植物會長在一起？](forest-mosaic.md) | 藤本、附生蕨、林下伴生、地景巡查與臺灣資料來源 |
 | [0.8.4 林地與城鎮的樹形巡檢](forest084.md) | 全圖株數、樹形複驗、林隙、四季通行與手機繪製 |
 | [0.8.3 森林更新時間軸](forest083.md) 🔒 | 進場、林下觀察、帶路、尋古和折返的實景驗收 |
 | [四季林間通行巡檢](../assets/ref/resolution083/forest/routes.md) | 大道、小徑、見聞和密林的雙向試走 |

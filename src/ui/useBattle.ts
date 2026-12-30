@@ -2,13 +2,11 @@
 import { useRef, useState, type RefObject } from 'react';
 import { REGALIA, regaliaState } from '../engine/regalia.ts';
 import type { Question, Zone } from '../content/schema.ts';
-import { attuned, breathOf, BREATHS, forceOf, vigor, type Breath } from '../engine/breath.ts';
+import { breathOf, vigor, type Breath } from '../engine/breath.ts';
 import { crestOf } from '../engine/crest.ts';
 import { absent } from '../engine/company.ts';
 import { visited } from '../engine/chart.ts';
-import type { Start, Team } from '../engine/duel.ts';
-import { forged, perksOf } from '../engine/gear.ts';
-import { levelOf } from '../engine/growth.ts';
+import type { Start } from '../engine/duel.ts';
 import { trialOf } from '../engine/hearts.ts';
 import { TILE } from '../engine/map.ts';
 import type { GameAction, Result } from '../save/actions.ts';
@@ -18,9 +16,8 @@ import { restAt } from '../engine/roam/camp.ts';
 import type { Arrival } from '../engine/roam/index.ts';
 import { seaStops } from '../engine/ferry.ts';
 import { SCALE } from '../engine/realm.ts';
-import { content, foeById, heartOf, itemById, towns, zoneById } from './content.ts';
+import { heartOf, itemById, towns, zoneById } from './content.ts';
 import { billOf, gradesFor, nextOf, prizeOf, rite, rival, startOf, stopOf, type Close, type Fight, type Overlay, type Wild } from './flow.ts';
-import { skillsOf } from '../engine/skilltree.ts';
 import type { Live } from './crossing.ts';
 import { bankOf, nearGrades, needPacks } from './packs.ts';
 import { realm } from './realm.ts';
@@ -28,8 +25,7 @@ import type { Wilds } from './roaming.ts';
 import type { World } from './world/index.ts';
 import type { Meeting } from './world/link.ts';
 
-export const perksIn = (save: SaveData) => perksOf(save.equipment, (id) => forged(itemById(id), save.progress.tempered), save.progress.lifted, content.sets, save.sylvie);
-export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), arts: [...skillsOf(save, 'sylvie'), ...skillsOf(save, 'dragon')].map((s) => s.id), equipment: save.equipment, stage: save.dragon.stage, sylvieLevel: save.sylvie.level, solo: absent('sylvie', save.progress), level: levelOf(save.dragon.xp), mastery: forceOf(save, breathOf(foeById(id).kind)), force: Object.fromEntries(BREATHS.map((b) => [b, forceOf(save, b)])), attuned: attuned(save) });
+export { perksIn, teamFor } from './battle/team.ts';
 
 type Trip = {
   events: import('../engine/world-events.ts').WorldEvents;

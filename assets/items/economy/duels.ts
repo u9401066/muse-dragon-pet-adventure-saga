@@ -3,7 +3,7 @@ import { answer, canUse, cast, heal, intentOf, newDuel, PLAYER_HP, HEAL } from '
 import { xpAt } from '../../../src/engine/growth.ts';
 import type { SaveData } from '../../../src/save/types.ts';
 import { foes } from '../../../src/ui/content.ts';
-import { teamFor } from '../../../src/ui/useBattle.ts';
+import { teamFor } from '../../../src/ui/battle/team.ts';
 import { rival } from '../../../src/ui/flow.ts';
 import { act, start } from './ledger.ts';
 
