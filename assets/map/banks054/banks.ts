@@ -1,3 +1,4 @@
+import type { RoadProbe } from '../road051/surface.ts';
 import { ferryGround } from './wharf.ts';
 import { sample, type Realm } from '../../../src/engine/realm.ts';
 import { approaches, type Approach, type Bed } from '../../../src/engine/creeks.ts';
@@ -82,14 +83,17 @@ function ribbon(path:readonly StoryStep[],extra:number,reach:number,scale=1) {
   return shape;
 }
 
-function footpath(g:Paint,path:readonly StoryStep[],q:Approach,soil:Ink,tone:TrailTone) {
+function footpath(g:Paint,path:readonly StoryStep[],q:Approach,soil:Ink,tone:TrailTone,probe?:RoadProbe) {
   g.save();
   const {id}=q;
   const bed = ribbon(path, 0, 1);
   // 同色底土分段淡出。接縫只上土色，沒有橫越支路的深色圈。
   g.fillStyle=soil;
   g.globalAlpha=.17; g.fill(ribbon(path,5,1));
-  g.globalAlpha=.23; g.fill(bed);
+  g.globalAlpha=.23;
+  const finish=probe?.beforeBed(g,id,path,bed);
+  g.fill(bed);
+  finish?.();
   g.globalAlpha=.36; g.fill(ribbon(path,0,.9));
   g.globalAlpha=.53; g.fill(ribbon(path,0,.79));
   g.globalAlpha=1; g.fill(ribbon(path,0,.68));
@@ -123,7 +127,7 @@ function footpath(g:Paint,path:readonly StoryStep[],q:Approach,soil:Ink,tone:Tra
   g.restore();
 }
 export function storyGround(g:Paint,r:Realm,X:number,Y:number,tile:number,soil:Ink,stamp:Stamp,
-  lookAt?:(x:number,y:number,t:number)=>TrailTone) {
+  lookAt?:(x:number,y:number,t:number)=>TrailTone,probe?:RoadProbe) {
   const visible=(p:{x:number;y:number},pad:number)=>abs(p.x-X-tile/2)<tile/2+pad && abs(p.y-Y-tile/2)<tile/2+pad;
   for (const q of approaches(r)) {
     const {bed,site,terrain,id}=q;
@@ -141,7 +145,7 @@ export function storyGround(g:Paint,r:Realm,X:number,Y:number,tile:number,soil:I
       }
     }
     const path=storyBend(r,q), start=path[0];
-    if(start)footpath(g,path,q,soil,lookAt?.(start.x,start.y,.5)??{road:'#c89a6a',dust:'#fff0c0'});
+    if(start)footpath(g,path,q,soil,lookAt?.(start.x,start.y,.5)??{road:'#c89a6a',dust:'#fff0c0'},probe);
     if (terrain==='bridge') {
       // 木匠還沒鋪完橋板，對岸只留小段被草蓋住的工徑。
       for (let n=0;n<22;n++) {

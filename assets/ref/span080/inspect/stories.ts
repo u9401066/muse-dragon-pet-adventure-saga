@@ -13,7 +13,7 @@ const dist=(a:XY,b:XY)=>hypot(a.x-b.x,a.y-b.y);
 const pixel=(x:number,y:number)=>floor(y)*131072+floor(x);
 
 // 前後各走半個路寬量一次，以免把原本的尖角細切成很多小段就通過。
-function turns(trail:readonly Pt[],path:readonly Bed[]){
+export function turns(trail:readonly Pt[],path:readonly Bed[]){
   const pts=[...trail.map(([x,y])=>({x:x*S,y:y*S})),...path.slice(1)];
   const join=trail.length-1;
   const reach=(k:number,step:number)=>{
@@ -60,29 +60,30 @@ export function storyReview(r:Realm,current:boolean){
   }
 
   // 在實際的填色前後讀回 RGB；再用同一個 Path2D、變換及裁切區取覆蓋範圍，立即復原。
-  function readBed(g:Paint,id:number,path:readonly Bed[],bed:Path2D,paint:()=>void){
+  function beforeBed(g:Paint,id:number,path:readonly Bed[],bed:Path2D){
     const v=records[id];
-    if(!v){paint();return}
+    if(!v)return undefined;
     const {width,height}=g.canvas,pad=(width-TILE)/2, matrix=g.getTransform();
     const X=pad-matrix.e,Y=pad-matrix.f;
     const read=()=>g.getImageData(0,0,width,height);
     const before=read().data;
-    paint();
-    const after=read();
-    g.save();g.globalAlpha=1;g.fillStyle='#ff00ff';g.fill(bed);g.restore();
-    const mask=read().data;
-    g.putImageData(after,0,0);
-    v.path=path;
-    for(let y=0;y<TILE;y++)for(let x=0;x<TILE;x++){
-      const k=((y+pad)*width+x+pad)*4;
-      if(mask[k]!<210||mask[k+1]!>45||mask[k+2]!<210)continue;
-      const a=X+x+.5,b=Y+y+.5;
-      v.ink.add(pixel(a,b));
-      if(before[k]!==after.data[k]||before[k+1]!==after.data[k+1]||before[k+2]!==after.data[k+2])v.changed++;
-      if(wet(a/S,b/S)||!r.dryGround(a/S,b/S,0))v.water++;
-      // 碎邊容許 3 px，仍限制最大路幅，不能靠同步放大半徑掩蓋突刺。
-      if(!path.some(p=>(a-p.x)**2+(b-p.y)**2<=(min(half+3,p.radius)+3)**2))v.spikes++;
-    }
+    return ()=>{
+      const after=read();
+      g.save();g.globalAlpha=1;g.fillStyle='#ff00ff';g.fill(bed);g.restore();
+      const mask=read().data;
+      g.putImageData(after,0,0);
+      v.path=path;
+      for(let y=0;y<TILE;y++)for(let x=0;x<TILE;x++){
+        const k=((y+pad)*width+x+pad)*4;
+        if(mask[k]!<210||mask[k+1]!>45||mask[k+2]!<210)continue;
+        const a=X+x+.5,b=Y+y+.5;
+        v.ink.add(pixel(a,b));
+        if(before[k]!==after.data[k]||before[k+1]!==after.data[k+1]||before[k+2]!==after.data[k+2])v.changed++;
+        if(wet(a/S,b/S)||!r.dryGround(a/S,b/S,0))v.water++;
+        // 碎邊容許 3 px，仍限制最大路幅，不能靠同步放大半徑掩蓋突刺。
+        if(!path.some(p=>(a-p.x)**2+(b-p.y)**2<=(min(half+3,p.radius)+3)**2))v.spikes++;
+      }
+    };
   }
 
   function report(){
@@ -109,6 +110,6 @@ export function storyReview(r:Realm,current:boolean){
       return {...v,now,center,checks,holes,pixels:ink.size,bad};
     });
   }
-  return {sites,readBed,road,report,
+  return {sites,beforeBed,road,report,
     covered:(id:number,x:number,y:number)=>records[id]?.ink.has(pixel(x,y))};
 }

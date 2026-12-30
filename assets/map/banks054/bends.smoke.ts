@@ -1,3 +1,4 @@
+import { turns } from '../../ref/span080/inspect/stories.ts';
 import { expect, test } from 'bun:test';
 import { realm } from '../../../src/ui/realm.ts';
 import { approaches, waterAt } from '../../../src/engine/creeks.ts';
@@ -56,4 +57,22 @@ test('白霧下仍畫完整支路，封閉海岸路時保留空列，重開後�
       expect(storyBend(r,q).length).toBeGreaterThan(0);
     }
   } finally { r.retreat(step); }
+});
+
+test('巡檢必須攔下維克補石牆的舊折角，也不能用細分線段躲過回折量尺', () => {
+  const r=realm().whole, q=approaches(r).find(s=>s.id===41)!;
+  const old=turns(r.trails.lines[q.id]!, q.path);
+  expect(old.bad).toBe(true);
+  expect(old.bend).toBeGreaterThan(100);
+  const current=turns(roadSurface(r).path.lines[q.id]!, storyBend(r,q));
+  expect(current.bad).toBe(false);
+  expect(current.bend).toBeLessThan(35);
+  // 16 個小轉角，每次 9 度，合起來是一個半徑只有六像素的回頭彎。
+  const hairpin=Array.from({length:17},(_,k)=>({
+    x:6*Math.sin(k*Math.PI/20), y:6*(1-Math.cos(k*Math.PI/20)), radius:24,
+  }));
+  const loop=turns([[-1,0],[0,0]],hairpin);
+  expect(loop.sharp).toBeLessThan(10);
+  expect(loop.bad).toBe(true);
+  expect(loop.bend).toBeGreaterThanOrEqual(70);
 });

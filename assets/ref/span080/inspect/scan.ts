@@ -51,8 +51,9 @@ const pad=2, full=TILE+pad*2;
 const {floor,round,abs,hypot}=Math;
 let ink:Uint8ClampedArray|undefined;
 // 將遊戲本身畫路用的 Path2D 重描到當下同一張已裁切的畫布，讀完立即還原。
-// 只在開發打包器注入呼叫，同時記下送給 strokes 的支路。
-function readRoad(g:CanvasRenderingContext2D, lines:[Path2D,number][],path:Lines){
+// 只有巡檢傳入這組取樣器，記下實際送給 strokes 的支路。
+const probe={readRoad,beforeBed:stories.beforeBed};
+function readRoad(g:CanvasRenderingContext2D, lines:readonly (readonly [Path2D,number])[],path:Lines){
   const original=g.getImageData(0,0,full,full);
   g.save(); g.strokeStyle='#ff00ff';
   for(const [p,width] of lines){g.lineWidth=width;g.stroke(p)}
@@ -85,7 +86,7 @@ async function tile(t:number){
   await scene.all;
   checkProps(i,j);
   ink=undefined;
-  const el=survey.relief.project(ground.tile(i,j),i,j);
+  const el=survey.relief.project(ground.tile(i,j,probe),i,j);
   const data=el.getContext('2d')!.getImageData(0,0,full,full).data;
   let blank=true,black=0;
   for(let k=0;k<data.length;k+=128){
@@ -178,4 +179,4 @@ async function photo(x:number,y:number,w=390,h=390,field?:string){
   }
   return canvas.toDataURL('image/jpeg',.94).split(',')[1];
 }
-Object.assign(window,{readRoad,readBed:stories.readBed,batch,result,photo});
+Object.assign(window,{batch,result,photo});

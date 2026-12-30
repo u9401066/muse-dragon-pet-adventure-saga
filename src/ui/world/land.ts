@@ -7,7 +7,7 @@ import { fieldScenery, relicsOf, walkOf } from '../../../assets/map/road051/obse
 import { pebbleMargin } from '../../../assets/map/road051/tread.ts';
 import { landUse } from '../../../assets/map/road051/land-use.ts';
 import { paintMeadow } from '../../../assets/map/road051/meadow.ts';
-import { roadSurface } from '../../../assets/map/road051/surface.ts';
+import { roadSurface, type RoadProbe } from '../../../assets/map/road051/surface.ts';
 import { routeFlora } from '../../../assets/map/road051/flora.ts';
 import { habitatMix, pickPlant } from '../../../assets/map/road051/mix.ts';
 import { crossingLayers } from '../../../assets/map/crossings070/layer.ts';
@@ -327,8 +327,8 @@ export class Ground {
   }
 
   /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
-  tile(i: number, j: number): HTMLCanvasElement {
-    const draft = this.layers(i, j);
+  tile(i: number, j: number, probe?: RoadProbe): HTMLCanvasElement {
+    const draft = this.layers(i, j, false, sun.term, probe);
     let part = draft.next();
     while (!part.done) part = draft.next();
     return part.value;
@@ -337,7 +337,7 @@ export class Ground {
   /** 只有 el 與 g 隨筆畫跨幀。共用的 mask、layer 必須在同段內建好並貼完，
    * 這樣縮放或轉向時就能插隊製作另一塊前景地磚。
    * term：照哪一季畫作物。平常就是現在這一季；開存檔以前先備地磚時，故事的季節還沒換上，要另外給。 */
-  *layers(i: number, j: number, background = false, term = sun.term): Generator<void, HTMLCanvasElement> {
+  *layers(i: number, j: number, background = false, term = sun.term, probe?: RoadProbe): Generator<void, HTMLCanvasElement> {
     // 道路、田埂、石縫直接在高密度畫布落筆。柔邊遮罩仍共用原尺寸的暫存畫布。
     const el = document.createElement('canvas'); el.width = el.height = (TILE + PAD * 2) * this.density;
     const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
@@ -745,6 +745,7 @@ export class Ground {
       const fringe=tone('edge',17);
       for (const extra of [21, 12, 6]) line(trail, fringe, thin + extra);
       for (const [p, w] of lanes) line(p, soil, w);
+      probe?.readRoad(g, lanes, path);
       const tint=tone('road',68),dust=tone('dust',32);
       for (const [p, w] of lanes) { line(p, tint, w); line(p, dust, w * .8); }
       yield;
@@ -773,7 +774,7 @@ export class Ground {
 
     yield;
     stationPaths(g, realm, X, Y, TILE);
-    storyGround(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'), stamp, lookAt);
+    storyGround(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'), stamp, lookAt, probe);
     // 舊河原霧邊兩處鹽堆、漂流木用棧板托住，避開交岔的道路。
     for (const dock of this.docks) if (abs(dock.x-X-TILE/2)<TILE/2+110 && abs(dock.y-Y-TILE/2)<TILE/2+100) {
       for (let k=-6; k<=6; k++) jetty(g, dock.x+12*k, dock.y-21, k+6, 0);

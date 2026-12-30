@@ -450,3 +450,6 @@
 {"file":"assets/ref/resolution083/forest/density/walk.webp","sha":"3fc40d6cc8fba37c6b4a218abcf6299b0b4efa2491f4dceb89ff4abdbcb1d9e4","use":"文件截圖","note":"王國大道樹幹避讓，帶路出發前後畫面。"}
 {"file":"docs/images/forest083.webp","sha":"9c3aa88e32d6299ba215f4386b856e7f218ed58814a6f951b380f8ee40c95e96","use":"文件截圖","note":"0.8.3 低語林實景與木紋、鹿角兩張觀察圖。來自 708c3bc7 網站版，不隨遊戲下載。"}
 {"file":"docs/images/forest084.webp","sha":"1716f17ec14fc5ee7059c42d6bbcb7ab2d7bf15c9500723e789a0f57fbd5683f","use":"文件截圖","note":"0.8.4 林地間距巡檢十五處，對應 density084-check.tsv 逐行。來自 0.8.4 分支的瀏覽器開發畫面，不隨遊戲下載。"}
+{"file":"docs/images/verge085.webp","sha":"54ad4f70570bc4cde426c15aeb11068c657ebdec9cfe31180261dee0ae68abf1","use":"文件截圖","note":"0.8.5 維克補石牆路尾修正前後。開發分支的瀏覽器實景，不隨遊戲下載。"}
+{"file":"docs/images/verge085-biomes.webp","sha":"905c86673c7c8b7a522bdb155265625c2b329a27c6cbed6c4e570913fcdec95e","use":"文件截圖","note":"0.8.5 林下和田邊草坡修正前後。開發分支的瀏覽器實景，不隨遊戲下載。"}
+{"file":"docs/images/verge085-joins.webp","sha":"8300658eca4e4a851072c733cde9bf29b5d245796a94e54217f78967fc04caf0","use":"文件截圖","note":"0.8.5 十處山路急彎與五十處故事接頭的地磚巡檢。開發分支的瀏覽器實景，不隨遊戲下載。"}
