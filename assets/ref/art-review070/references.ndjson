@@ -449,3 +449,4 @@
 {"file":"assets/ref/resolution083/forest/density/example.webp","sha":"03fd10ebe450d58d839104cf334869f0d04932a4532af2b048ca28760fa45982","use":"文件截圖","note":"野外林木疏密調整，林地巡檢與實景對讀。"}
 {"file":"assets/ref/resolution083/forest/density/walk.webp","sha":"3fc40d6cc8fba37c6b4a218abcf6299b0b4efa2491f4dceb89ff4abdbcb1d9e4","use":"文件截圖","note":"王國大道樹幹避讓，帶路出發前後畫面。"}
 {"file":"docs/images/forest083.webp","sha":"9c3aa88e32d6299ba215f4386b856e7f218ed58814a6f951b380f8ee40c95e96","use":"文件截圖","note":"0.8.3 低語林實景與木紋、鹿角兩張觀察圖。來自 708c3bc7 網站版，不隨遊戲下載。"}
+{"file":"docs/images/forest084.webp","sha":"1716f17ec14fc5ee7059c42d6bbcb7ab2d7bf15c9500723e789a0f57fbd5683f","use":"文件截圖","note":"0.8.4 林地間距巡檢十五處，對應 density084-check.tsv 逐行。來自 0.8.4 分支的瀏覽器開發畫面，不隨遊戲下載。"}
