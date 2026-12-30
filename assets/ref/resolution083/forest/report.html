@@ -33,6 +33,16 @@ figure{margin:0;flex:1;text-align:center}figure img{width:100%;height:140px;obje
 <section><div class="stats" id="stats" aria-live="polite"></div>
 <p class="note">每個樣本依遊戲的配置規則，以 390 × 844 視窗估算落在畫面內的根部。相鄰樣本可能看見同一棵樹，統計含整個視窗的景物，不代表全境植株數或最終可見像素。</p></section>
 <details><summary>看行走實景與秋冬對照</summary><img id="proof" style="width:100%" alt="闊葉林路肩、低語林與同一條大道秋冬兩個季節的景象"></details>
+<details open><summary>每種樹要畫多少種輪廓</summary>
+<p>先按全年同框數與沿路出現率，安排常用的整樹輪廓。再另外規劃分件，讓同一片林子裡的老樹、幼樹、缺枝和偏冠各有差異。</p>
+<p class="note">下表只套用樹種篩選。各季只統計有該樹種的視窗，取第 90 百分位的最大值。沿路出現率達 5% 多留一種，達 20% 多留兩種。首批先抓 2 至 6 種，屬於製作建議。近鄰欄含道路與補樣。</p>
+<section id="goals"></section>
+<p><strong>分件試算</strong>　每種樹先規劃 6 組連根樹幹、5 組頂冠、左右各 5 組側枝和 6 組前景枝層。各組用相同的接點和光向。不能靠鏡射、縮放、調色、下雪或地面配景湊數。</p>
+<p>4,500 個排列 → 排除兩側相同、合併左右對調的組合 → 1,800 組 → 再排除不相容的冠幅、枝層和露幹條件。下方可逐筆看首批選出的配方，編號不是完成的圖片。</p>
+<p><label>試算樹種 <select id="kit"></select></label>　<label>配方編號 <input type="number" id="number" min="1" max="1000" value="1"></label></p>
+<section id="combination" aria-live="polite"></section>
+<p class="note">每種要有至少 1,000 組完成驗收。分件尚待繪製，原畫接點、縮小後的輪廓、樹根接地與場景審查都通過才能列入成品。</p>
+</details>
 <h2>樹形圖鑑</h2><p class="note">原畫（甲）與第二樹形（乙）並排，另列季節圖。各種樹分別列出篩選後的陸路和棲地補樣，計算看得到該樹種的視窗數。翻面、調色與縮放不增加樹形數。</p>
 <section id="cards" class="gallery"></section>
 <details><summary>看林下四種組合，每種三幅</summary><p>由上往下依序為闊葉林下、向陽林緣、針葉林下、溪畔苔石。海面、沙丘與積雪區會留白。</p><img class="bottom" id="litter" alt="四種林下景物，每種有三種不同搭配"></details>
@@ -50,11 +60,21 @@ figure{margin:0;flex:1;text-align:center}figure img{width:100%;height:140px;obje
 <script id="data" type="application/json"><!-- 清冊資料 --></script>
 <script>
 const el=id=>document.getElementById(id);
-const {samples,trees,habitats,pictures,proof}=JSON.parse(el('data').textContent);
+const {samples,trees,habitats,pictures,proof,plan,drafts}=JSON.parse(el('data').textContent);
 samples.forEach(({name},i)=>el('season').add(new Option(name,i)));
 habitats.forEach(h=>el('place').add(new Option(h[1],h[1])));
 trees.forEach(t=>el('species').add(new Option(t[0],t[1])));
 el('proof').src=proof;
+trees.forEach(t=>el('kit').add(new Option(t[0],t[1])));
+function kitSample(){
+  const i=el('number').valueAsNumber,k=el('kit').value;
+  if(!Number.isInteger(i)||i<1||i>1000){el('combination').textContent='請輸入 1 到 1000 的整數。';return}
+  const [stem,top,left,right,front]=drafts[k][i-1].split('');
+  table('combination','幹根 頂冠 左側枝 右側枝 前景枝層 狀態',[[stem,top,left,right,front,'待繪製與驗收']]);
+}
+el('kit').addEventListener('change',kitSample);
+el('number').addEventListener('input',kitSample);
+kitSample();
 el('litter').src=pictures['ground-litter'];
 const extras={'rain-tree':[['form-autumn','秋果'],['form-winter','冬枝']],fir:[['form-snow','積雪乙']]};
 const plates=t=>[[t[1],'原畫'],[t[3],'乙'],[t[4],t[1]==='fir'?'積雪甲':'冬季'],...(extras[t[1]]||[])].filter(([key])=>key!=='—');
@@ -76,6 +96,8 @@ function table(id,header,rows){
 function show(){
   const current=samples[+el('season').value],place=el('place').value,species=el('species').value;
   const chosen=trees.filter(t=>!species||species===t[1]);
+  if(species){el('kit').value=species;kitSample()}
+  table('goals','樹種 現有輪廓 首批建議 待補 同框九成值 同框最高 同形／近鄰 分件候選 已驗收分件組合',plan.filter(t=>!species||t[1]===species).map(t=>[t[0],t[2],t[7],t[8],t[5],t[6],t[10]+' / '+t[9],t[11],t[12]]));
   const has=(s,t)=>plates(t).some(([key])=>s.split('、').includes(key));
   const match=(h,s)=>(!place||h===place)&&(!species||has(s,chosen[0]));
   const roads=current.road.filter(r=>match(r[2],r[12])&&(!el('warn').checked||r[11]));
@@ -108,5 +130,5 @@ function show(){
   table('catalog','棲地 林下優先 樹岩密度 低草石密度 手札植物 基礎樹岩 樣本樹圖 基礎低草石 手札動物 基礎動物',habitats.filter(h=>!place||place===h[1]).map(h=>
     [h[1],h[7],h[8],h[9],h[2],names(h[3]),names([...observed.get(h[1])].join('、')),...h.slice(4,7)]));
 }
-document.querySelectorAll('input,select').forEach(control=>control.addEventListener('change',show));show();
+document.querySelectorAll('.filters input,.filters select').forEach(control=>control.addEventListener('change',show));show();
 </script></html>

@@ -121,7 +121,7 @@ for (const term of ['first','winter','second','summer'] as const) {
   sun.term=term;
   for (const tile of tiles) {
     const plants=plan.sow(tile,fixtures);
-    const forms=formsFor(plants,term);
+    const forms=formsFor(plants,term,TILE);
     for (const g of plants) {
       const pos=at(g), z=habitatElevation(...pos);
       const winter=winterCrown(g.key,g.x,g.y,term);

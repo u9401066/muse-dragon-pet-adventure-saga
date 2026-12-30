@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { roadFile } from '../../../../src/ui/road/art.ts';
 import { seasons } from '../../../map/daylight/calendar.ts';
+import {shortlist,type Key} from './recipes.ts';
 import { forms } from '../../../maps/grounding/community.ts';
 
 const out=process.argv[2];
@@ -14,7 +15,9 @@ const samples=Object.entries(seasons).map(([term,{name}])=>({
 }));
 const keys=[...trees.flatMap(t=>[t[1]!,t[4]!].filter(a=>a!=='—')),...forms,'ground-litter'];
 const pictures=Object.fromEntries(keys.map(k=>[k,'data:image/webp;base64,'+readFileSync(roadFile(k)).toString('base64')]));
+const plan=rows('plan');
+const drafts=Object.fromEntries(plan.map(([,id])=>[id,shortlist(id as Key).map(r=>[r.trunk,r.top,r.left,r.right,r.front].join(''))]));
 const proof='data:image/webp;base64,'+readFileSync(import.meta.dir+'/../../../../docs/images/woodland.webp').toString('base64');
-const data=JSON.stringify({trees,habitats,samples,pictures,proof}).replaceAll('<','\\u003c');
+const data=JSON.stringify({trees,habitats,samples,pictures,proof,plan,drafts}).replaceAll('<','\\u003c');
 writeFileSync(out,read('report.html').replace('<!-- 清冊資料 -->',()=>data));
 console.log('已匯出',out,trees.length,'種樹',habitats.length,'種棲地',samples.reduce((n,s)=>n+s.road.length+s.wild.length,0),'個取樣');

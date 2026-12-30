@@ -155,6 +155,9 @@
 | 文件 | 內容 |
 |---|---|
 | [world-map.md](world-map.md) | 大地圖設計 |
+| [寫實樹木分件](../assets/ref/resolution083/forest/anatomy.md) | 九種樹的畫法、連接位置和禁配 |
+| [樹形合成與手機預算](../assets/ref/resolution083/forest/mobile.md) | 圖集、分區載入及快取規劃 |
+| [樹形組合驗收](../assets/ref/resolution083/forest/acceptance.md) | 去重、盲測、實景驗收與紀錄 |
 | [林地配置與巡檢](../assets/ref/resolution083/README.md) | 棲地、季節、樹形、林下配景與野外及城鎮取樣清冊 |
 | [placing-kit.md](placing-kit.md) 🔒 | 地景物件的尺度、腳點、試放與實景複驗 |
 | [road-contract.md](road-contract.md) 🔒 | 重新鋪路要守的事：公里數、天數、方向、橋與水、路邊故事的地形、要跟著搬的檔 |

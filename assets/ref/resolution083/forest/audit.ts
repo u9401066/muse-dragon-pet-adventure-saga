@@ -6,7 +6,7 @@ import { habitats, habitatAt, habitatElevation } from '../../../../src/engine/la
 import { TILE, type Growth } from '../../../../src/ui/world/land.ts';
 import { animalArt } from '../../../../src/ui/world/fauna.ts';
 import { covered, vegetation, winterCrown } from '../../../../src/ui/world/vegetation.ts';
-import { beds, highForms, bedding, crowns, fitForm, formsFor, alternative, formRoot, habitatBed, species } from '../../../maps/grounding/community.ts';
+import { beds, highForms, bedding, hillside, crowns, fitForm, formsFor, alternative, formRoot, habitatBed, species } from '../../../maps/grounding/community.ts';
 import { rootOf } from '../../../maps/grounding/forest.ts';
 import { sun } from '../../../map/daylight/sun.ts';
 import { habitatMix } from '../../../map/road051/mix.ts';
@@ -38,11 +38,14 @@ function* points(line:readonly Pt[]){
 }
 const cache=new Map<string,ReturnType<typeof plot>>(), packs=new Map<number,Set<string>>();
 function plot(i:number,j:number){
-  const layout=plan.sow(i+'/'+j,fixtures),forms=formsFor(layout,sun.term);
+  const layout=plan.sow(i+'/'+j,fixtures),forms=formsFor(layout,sun.term,TILE);
   return layout.map(g=>({g,choice:forms.get(g)}));
 }
 type Plant={g:Growth; shape:string; bed:string};
-function screen(u:number,v:number){
+const byTree=new Map(Object.keys(crowns).map(key=>[key,{
+  road:0,wild:0,groups:[] as number[],pairs:0,same:0,twins:0,slopes:new Set<string>(),under:new Set<string>()
+}]));
+function screen(u:number,v:number,road=false){
   const x=u*S,y=v*S,{zoom}=plan.camera(x,y,390,844);
   const dx=195/zoom,dy=422/zoom;
   const area=district(u,v);
@@ -75,12 +78,30 @@ function screen(u:number,v:number){
       seen.push({g,shape:alt??winter??g.key,bed:b?beds[b.row]+(b.col+1):''});
     }
   }
+  const counts=new Map<string,number>();
+  for(const a of seen){
+    const key=species(a.g.key), stat=byTree.get(key)!;
+    counts.set(key,(counts.get(key)??0)+1);
+    const slope=hillside(r,a.g.x/S,a.g.y/S);
+    stat.slopes.add(slope.steep<.2?'緩地':slope.exposure>.15?'向陽坡':slope.exposure<-.15?'背陽坡':'側坡');
+    if(a.bed)stat.under.add(a.bed);
+  }
+  for(const [key,count] of counts){
+    const stat=byTree.get(key)!;
+    stat[road?'road':'wild']++;
+    stat.groups.push(count);
+  }
   let same=0,identical=0,twins=0;
   for(let i=0;i<seen.length;i++)for(let j=i+1;j<seen.length;j++){
     const a=seen[i]!,b=seen[j]!;
     if(species(a.g.key)!==species(b.g.key)||Math.hypot(a.g.x-b.g.x,a.g.y-b.g.y)>245)continue;
     same++;
-    if(a.shape===b.shape){identical++;if(a.bed===b.bed)twins++;}
+    const stat=byTree.get(species(a.g.key))!;
+    stat.pairs++;
+    if(a.shape===b.shape){
+      identical++;stat.same++;
+      if(a.bed===b.bed){twins++;stat.twins++;}
+    }
   }
   return {seen,low,animals,same,identical,twins};
 }
@@ -117,7 +138,7 @@ for(const [kind,lines] of [['大道',r.roads.lines],['小徑',r.trails.lines]] a
   for(const [id,line] of lines.entries())for(const [u,v] of points(line)){
     if(!r.isLand(u,v))continue;
     const at=habitatAt(r,u,v);
-    const p=screen(u,v),t=p.seen.length,b=p.seen.filter(a=>a.bed).length;
+    const p=screen(u,v,true),t=p.seen.length,b=p.seen.filter(a=>a.bed).length;
     const shapes=p.seen.map(s=>s.shape),litter=p.seen.map(s=>s.bed).filter(Boolean);
     const flags=[];
     if(t>=4&&new Set(shapes).size===1)flags.push('單一樹形');
@@ -131,4 +152,10 @@ for(const [kind,lines] of [['大道',r.roads.lines],['小徑',r.trails.lines]] a
   }
 }
 write('views-'+season,rows);
+write('usage-'+season,[['樹種','鍵','陸路視窗','補樣視窗','同框九成值','同框最高','同種近鄰','同形近鄰','同景近鄰','坡向','林下圖','陸路總視窗'],
+ ...[...byTree].map(([key,s])=>{
+   s.groups.sort((a,b)=>a-b);
+   return [crowns[key]!.name,key,s.road,s.wild,s.groups[Math.ceil(s.groups.length*.9)-1]??0,
+     s.groups.at(-1)??0,s.pairs,s.same,s.twins,unique([...s.slopes]),unique([...s.under]),rows.length-1];
+ })]);
 console.log({season,windows:rows.length-1,offRoad:wildRows.length-1,tiles:cache.size,trees,planted,same,identical,twins,review,forest:[...forest]});

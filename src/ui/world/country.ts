@@ -268,7 +268,7 @@ export class Country {
       return id;
     };
     const layout = this.plan.sow(key, this.fixtures);
-    const forms = formsFor(layout,sun.term);
+    const forms = formsFor(layout,sun.term,TILE);
     const growth = layout.map((g) => {
       const url = animalArt[g.key], y = g.y - this.relief.lift(g.x,g.y);
       if (url) {

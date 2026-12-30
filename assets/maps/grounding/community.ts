@@ -1,5 +1,6 @@
 import { sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
-import type { Habitat } from '../../../src/engine/landform/ecology.ts';
+import { terrainSlope } from '../../map/road051/mix.ts';
+import { annualRain, type Habitat } from '../../../src/engine/landform/ecology.ts';
 import type { Growth } from '../../../src/ui/world/land.ts';
 import type { Term } from '../../map/daylight/calendar.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
@@ -46,9 +47,20 @@ export const habitatBed={
   scrub:2,alpine:null,frost:null,fir:2,cloud:0,pasture:1,dry:1,grove:0,meadow:1,
 } satisfies Record<Habitat['id'],Bed|null>;
 
+// 相鄰地磚不用等彼此載入。邊緣的第一株依樹種和所在區域挑樹形，隔壁從另一張起頭。
+// 四乘四地磚換一次起頭圖，不讓整片山林共用同一套排列。離開接縫保留原有的取樣。
+const seeds=new Map(Object.keys(crowns).map((k,i)=>[k,718+i]));
+function firstForm(g:Growth,span:number) {
+  const i=Math.floor(g.x/span),j=Math.floor(g.y/span);
+  const edge=Math.min(g.x-i*span,(i+1)*span-g.x,g.y-j*span,(j+1)*span-g.y);
+  if(edge>span/4)return sample(Math.round(g.x),Math.round(g.y),718)<.5;
+  const phase=sample(Math.floor(i/4),Math.floor(j/4),seeds.get(species(g.key))!)<.5;
+  return phase!==Boolean((i+j)&1);
+}
+
 // 同一塊地的樹先過路寬、遮擋與間距檢查，再按座標順序配樹形。只在現有空間內縮放。
 // 跨磚不依載入順序，首棵依世界座標抽取。相鄰磚邊界的重複也交給離線巡檢量。
-export function formsFor(tile:readonly Growth[],term:Term|undefined) {
+export function formsFor(tile:readonly Growth[],term:Term|undefined,span:number) {
   const batch=tile.filter(g=>formKey(g.key,term))
     .sort((a,b)=>a.y-b.y||a.x-b.x);
   const picked=new Map<Growth,{second:boolean;col:number}>();
@@ -62,7 +74,7 @@ export function formsFor(tile:readonly Growth[],term:Term|undefined) {
       if(d<best){near=q;best=d;}
     }
     const a=Math.round(g.x),b=Math.round(g.y);
-    const second=near?!picked.get(near)!.second:sample(a,b,718)<.5;
+    const second=near?!picked.get(near)!.second:firstForm(g,span);
     // 三種林下構圖先避開同樹形的近鄰，再避開別種樹下剛用過的圖。雪地仍由 bedding 留白。
     const cost=[0,0,0];
     for(let j=i-1;j>=0;j--){
@@ -90,6 +102,15 @@ export function fitForm(g:Growth, img:{width:number;height:number}) {
   return {w:img.width*k,h:img.height*k};
 }
 
+// 北半球，濕潤的背陽坡比較能留住蕨葉。平地不論坡向，針葉林、裸岩和水濱各自保留原來的限制。
+// 數值只調林下圖的混生機率與範圍，樹的位置、樹高、季節和碰撞不變。
+export function hillside(r:Realm,u:number,v:number){
+  const {slope,south}=terrainSlope(r,u,v);
+  const steep=Math.min(1,slope/.22);
+  const exposure=steep*south;
+  const wet=Math.max(0,Math.min(1,(annualRain(u,v)-850)/1200-exposure*.32));
+  return {steep,exposure,wet};
+}
 export function bedding(r:Realm,key:string,at:Habitat['id']|'snow',x:number,y:number,w:number,h:number,col?:number) {
   if(at==='snow'||key==='fir-snow'||key.endsWith('-winter')||!crowns[key])return;
   let row:Bed|null=habitatBed[at];
@@ -97,7 +118,14 @@ export function bedding(r:Realm,key:string,at:Habitat['id']|'snow',x:number,y:nu
   if(row!==3 && (key==='fir'||key==='juniper'||key==='taiwania'||key==='red-cypress'))row=2;
   const a=Math.round(x),b=Math.round(y),u=x/SCALE,v=y/SCALE;
   // 繪圖用實際樹根中心。連同蕨葉及碎石末端一起退到路肩與水線外。
-  const desired=Math.min(104,Math.max(w*.82,h*.54)*(1+.27*sample(a,b,711)));
+  const {steep,wet,exposure}=hillside(r,u,v);
+  const roll=sample(a,b,716);
+  // 向陽的闊葉林緣混入乾落葉，水足的背陰坡留蕨叢，溪邊保留苔石。
+  if(row===0&&roll<steep*(.16+.28*Math.max(0,exposure))*(1-wet))row=1;
+  else if(row===1&&at!=='dry'&&roll<steep*wet*.52)row=0;
+  else if(row===2&&at==='cloud'&&roll<steep*wet*.3)row=0;
+  const spread=1-steep*(.22-.17*wet);
+  const desired=Math.min(104,spread*Math.max(w*.82,h*.54)*(1+.27*sample(a,b,711)));
   const room=r.verge(u,v,2)*SCALE-10;
   const span=Math.min(desired,room*1.64);
   if(span<32)return;

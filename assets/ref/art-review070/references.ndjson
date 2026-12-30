@@ -325,6 +325,6 @@
 {"file":"assets/ref/placing-kit/door.jpg","sha":"0d1d7b5f2365aa3c2ea15ad845bc4bf52bb1c58e366439a81963412cdb228a96","use":"開發參考","note":"月牙荒地小站與倒下的城門，原址被主景遮住。候選位置超出保留區，僅供討論。"}
 {"file":"assets/ref/placing-kit/wall.jpg","sha":"54023917c3cb16ec83d970c369292f1037698cbf1ca08f7983533934664dcdc2","use":"開發參考","note":"七井礦場原點與試放老牆。標出占地、站位、雙向試走路徑。灰模待複驗。"}
 {"file":"assets/ref/placing-kit/town-stops.jpg","sha":"afa55c4a723876f256acc601e0cc8ce9ef41d5a6759766b91f92187ac6a4d523","use":"開發參考","note":"城鎮任務與屋簷避讓實走十五趟。情境與試走方式見 docs/placing-kit.md。"}
-{"file":"docs/images/woodland.webp","sha":"88bb7fdb231696a97ad4767a2594de0685e3bba05072c9162a7ed0f16d6ca0d9","use":"文件截圖","note":"林內和路肩有腐植土與林下景物，同一視角依季節顯示欒樹果莢和落葉後的細枝。"}
 {"file":"docs/images/field-focus.webp","sha":"f777f843ba7d789c36603a3103237eb994a719ddd183438d6eac76c90aa4fd9f","use":"文件截圖","note":"長明城南邊麥田，對照行走鏡頭調整前後的視野及田埂。"}
 {"file":"docs/images/actors-233.webp","sha":"37ba29e319c23492c0d2adc2c69c3188c86aec9b8d5751ec94f22409c43317c2","use":"文件截圖","note":"對話頭像與人物名冊對照，同一個人在街頭和室內的位置另驗。"}
+{"file":"docs/images/woodland.webp","sha":"efbe02041e845ccbf5679e20248bac404f4a384b6457c11d7a325c64eb919f10","use":"文件截圖","note":"林內和路肩有腐植土與林下景物，同一視角依季節顯示欒樹果莢和落葉後的細枝。"}

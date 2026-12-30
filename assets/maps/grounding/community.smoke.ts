@@ -1,3 +1,5 @@
+import { habitatMix } from '../../map/road051/mix.ts';
+import { TILE } from '../../../src/ui/world/land.ts';
 import { inspect } from '../../ref/resolution083/wild/survey.ts';
 import { sun } from '../../map/daylight/sun.ts';
 import { expect,test } from 'bun:test';
@@ -11,7 +13,7 @@ import { LAND_ART } from '../../../src/ui/world/land-art.ts';
 import { vegetation } from '../../../src/ui/world/vegetation.ts';
 import { sharpen } from '../../ref/resolution083/material.ts';
 import { woodlandArt } from '../../map/woodland/sheet.ts';
-import { alternative, bedding, crowns, fitForm, formKey, forms, formsFor, habitatBed, humus, species } from './community.ts';
+import { alternative, bedding, crowns, fitForm, formKey, forms, formsFor, habitatBed, hillside, humus, species } from './community.ts';
 
 test('生態清單、手札棲地、樹種與四季圖檔都找得到對應的畫',()=>{
   expect(Object.keys(habitatBed).sort()).toEqual(Object.keys(habitats).sort());
@@ -35,12 +37,12 @@ test('生態清單、手札棲地、樹種與四季圖檔都找得到對應的�
 test('相鄰同種樹交錯長，從另一側回來，樹形與尺寸仍相同',()=>{
   for(const key of Object.keys(crowns)){
     const trees=[0,1,2].map(i=>({x:83+i*126,y:212,key,w:164,h:233,flip:false}));
-    const picked=formsFor(trees,'summer');
-    expect(picked).toEqual(formsFor([...trees].reverse(),'summer'));
+    const picked=formsFor(trees,'summer',TILE);
+    expect(picked).toEqual(formsFor([...trees].reverse(),'summer',TILE));
     expect(picked.get(trees[0]!)!.second).not.toBe(picked.get(trees[1]!)!.second);
     expect(picked.get(trees[0]!)!.second).toBe(picked.get(trees[2]!)!.second);
     expect(picked.get(trees[0]!)!.col).not.toBe(picked.get(trees[1]!)!.col);
-    const trio=formsFor(trees.map((g,i)=>({...g,x:60*i})),'summer');
+    const trio=formsFor(trees.map((g,i)=>({...g,x:60*i})),'summer',TILE);
     expect(new Set([...trio.values()].map(t=>t.col)).size).toBe(3);
     const [width,height]=dimensions(readFileSync(roadFile(formKey(key,'summer')!)))!;
     const draw=fitForm(trees[0]!,{width,height});
@@ -86,5 +88,29 @@ test('霧林雪線上的撞月樹過冬仍是同一棵，落雪不把它換成�
       sun.term=term;
       expect(trees()).toEqual(autumn);
     }
+    // 道路東側兩種樹同時跨第 48、49 塊地磚。逐塊獨立配置，從山上走下來也要錯開。
+    for(const term of ['first','winter'] as const){
+      sun.term=term;
+      const across=(tile:string,x:number,y:number)=>{
+        const plants=plan.sow(tile,fixtures);
+        const tree=plants.find(g=>Math.round(g.x)===x&&Math.round(g.y)===y)!;
+        return formsFor(plants,term,TILE).get(tree)!.second;
+      };
+      expect(across('48/47',25042,24196)).not.toBe(across('49/47',25108,24091));
+      expect(across('49/47',25139,24194)).not.toBe(across('48/47',25078,24386));
+    }
   }finally{sun.term=original;}
+});
+
+test('林下混生和大地圖讀同一套坡度，平地、向陽和背陽都找得到',()=>{
+  const world=realm(), faces=new Set<string>();
+  for(let u=390;u<=640;u+=25)for(let v=300;v<=750;v+=50){
+    const {steep,exposure,wet}=hillside(world,u,v);
+    const mix=habitatMix(world,u,v,'first');
+    expect(steep).toBeCloseTo(Math.min(1,mix.slope/.22));
+    expect(wet>=0&&wet<=1&&Math.abs(exposure)<=steep).toBe(true);
+    if(steep<.2)faces.add('緩坡');
+    else if(Math.abs(exposure)>.15)faces.add(exposure<0?'背陽':'向陽');
+  }
+  expect(faces.size).toBe(3);
 });
