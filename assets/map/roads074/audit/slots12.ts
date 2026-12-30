@@ -10,11 +10,15 @@ import { travelMarks } from '../../../../src/ui/realm.ts';
 import { townsOn } from '../../../../src/ui/useWalk.ts';
 import { fieldAt } from '../../../../src/ui/world/exploration.ts';
 
-export const { world:w, fixtures, marks:allMarks, plan } = inspect();
+export const { world:w, fixtures:actual, marks:all, plan } = inspect();
+// 重算選址時排除這一批本身，才不會每量一次就往外搬一輪。
+export const fixtures=actual.filter(f=>!f.key.startsWith('way-verge-'));
+export const allMarks=all.filter(m=>!m.id.startsWith('verge-'));
 export const walls = new TownPaths(w);
 for (const [gate,dx] of plan.walls) walls.add(gate,dx);
 export const towns = [...townsOn(w), ...FAR.filter(s=>s.step<=w.mistStep)];
-export const marks = travelMarks(w,[],()=>'');
+export const live = travelMarks(w,[],()=>'');
+export const marks = live.filter(m=>!m.id.startsWith('verge-'));
 
 export type Site = {id:string; at:Pt; mark:Pt; sea:boolean; reach:number};
 export type Point = {x:number; y:number; nx:number; ny:number; t:number; id:string|undefined};

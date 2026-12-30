@@ -19,7 +19,8 @@ const paths = new TownPaths(world);
 for (const [gate, dx] of plan.walls) paths.add(gate, dx);
 const sites = [...townsOn(world), ...FAR.filter(s => s.step <= 4)];
 const oldSites = [...world.stops, ...world.stations];
-const marks = travelMarks(world, [], () => '');
+// 保留 0.8.4 基準以便比較，現行落點由 trial12.ts 重播。
+const marks = travelMarks(world, [], () => '').filter(m=>!m.id.startsWith('verge-'));
 const titles = new Map(roadPages.map(m => [m.id,m.name]));
 const save = defaultSave();
 const step = Number(process.argv[2] ?? .1), limit = 12;

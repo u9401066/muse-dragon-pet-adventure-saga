@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import { glimpses } from '../src/ui/road/glimpses.ts';
 /** 用遊戲的判斷走一輪，不讀玩家存檔。主線與委託另有 tests/trigger.smoke.ts 逐幕走。 */
 import { checkPlacements } from './check-placements.ts';
 import { bridgeFlags, flagOf, towns } from '../src/content/crossings.ts';
@@ -85,7 +86,7 @@ export function checkTriggers(query?: string) {
       '初訪可看', records.length > 1 ? '還有其他結果時可再看' : '', '全記完後不提示', ...flags].filter(Boolean).join('　'));
   }
   const save = defaultSave();
-  for (const entry of [...roadPages, ...roadTraces]) {
+  for (const entry of [...roadPages, ...glimpses.values(), ...roadTraces]) {
     const { id } = entry;
     if (known.has(id)) errors.push(id + ' 路旁代號重複');
     known.add(id);
@@ -122,7 +123,7 @@ export function checkTriggers(query?: string) {
   }
   if (query && !detail.length) errors.push(query + ' 不在清冊');
   return { errors, detail, summary: '觀察代號 ' + ids.length + ' 個，農田 ' + farms.length + ' 塊各驗四季，舊田塊與季節組合 ' +
-    old.length + ' 筆，可重讀的牌子 ' + roadPages.length + ' 面，沿路人物與物件 ' + roadTraces.length + ' 處，喚名橋 ' + gates.length + ' 座，旅伴對話 ' + (lines.length + fieldTalks.size) + ' 段' };
+    old.length + ' 筆，可重讀的牌子 ' + roadPages.length + ' 面、小徑觀察 ' + glimpses.size + ' 處，沿路人物與物件 ' + roadTraces.length + ' 處，喚名橋 ' + gates.length + ' 座，旅伴對話 ' + (lines.length + fieldTalks.size) + ' 段' };
 }
 
 if (import.meta.main) {

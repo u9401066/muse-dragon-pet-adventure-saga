@@ -18,7 +18,8 @@ import type { Weather } from '../../engine/weather.ts';
 import { spray } from './gorge.ts';
 import { TerrainAudio } from '../audio-terrain.ts';
 import { ridgeline } from './ridgeline.ts';
-import { nearestMark, nearestPlace, nearestSpot } from '../../engine/road-interactions.ts';
+import { glimpseId } from '../road/glimpses.ts';
+import { nearestMark, nearestPlace, forkRange, indexMarks } from '../../engine/road-interactions.ts';
 import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
 import { FOG } from '../../../assets/map/atlas/Mist.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
@@ -194,6 +195,7 @@ export class KingdomScene extends Phaser.Scene {
   private clouds: Clouds | null = null;
   private biome = 5;
   private near: PlaceMark | null = null;
+  private nearby!: ReturnType<typeof indexMarks<Mark>>;
   private spot = -1;
   private mark: string | null = null;
   /** 能進去、能停下來看的地方 */
@@ -223,6 +225,7 @@ export class KingdomScene extends Phaser.Scene {
     clipScenery(this);
     this.terrainAudio.bind(this.events);
     this.boarding = new Boarding(text=>emit('hint',text));
+    this.nearby = indexMarks(data.marks);
     this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.plan = null; this.goal = null; this.detour.drop(); this.herd = null; this.greeted.clear(); this.stuck = 0; this.tick = 999;
     const { realm, still } = data, [W, H] = realm.k.size, cam = this.cameras.main;
     let [x, y] = realm.settle(...data.at);
@@ -455,12 +458,14 @@ export class KingdomScene extends Phaser.Scene {
     this.biome = realm.biomeAt(p.x, p.y, 0.5);
     const found = nearestPlace(this.d.places, p.x, p.y, this.country.paths);
     if (found !== this.near) emit('place', (this.near = found));
-    const spot = nearestSpot(realm.spots, p.x, p.y);
+    const {spot,near} = forkRange(realm.spots, p.x, p.y);
     if (spot !== this.spot) { this.spot = spot; const s = realm.spots[spot]; emit('spot', s ? ({ region: s.region, fork: s.fork } satisfies SpotMark) : null); }
     // 靠近支線本身就讓出按鈕，避免鐘架的見聞擋住奧拉的故事。
     const fork = realm.spots[spot];
-    const hit = found ? undefined : nearestMark(this.d.marks, p.x, p.y, this.path.length ? undefined : fork?.at);
-    const mark = hit?.id ?? (found || fork || sea ? null : this.country.fieldEvent(p.x,p.y) ?? null), art = hit?.view?.at;
+    const hit = found ? undefined : nearestMark(this.nearby(p.x,p.y,sea), p.x, p.y, this.path.length ? undefined : fork?.at);
+    const site = realm.spots[near];
+    const glance = !found && !sea && site && realm.fade(...site.at)<.55 ? glimpseId(site) : null;
+    const mark = hit?.id ?? glance ?? (found || fork || sea ? null : this.country.fieldEvent(p.x,p.y) ?? null), art = hit?.view?.at;
     this.roadside.update((art?.[0] ?? 0) * S, (art?.[1] ?? 0) * S, (art?.[1] ?? 0) * S - 40, true, !!art, time);
     if (mark !== this.mark) emit('mark', (this.mark = mark));
     emit('travel', { ...latLon(realm.k, [p.x, p.y]), terrain: NAMES[ground] ?? '岸邊', at: [p.x, p.y] });

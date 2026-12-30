@@ -36,8 +36,8 @@ export function nearestMark<T extends Marker>(marks:readonly T[],x:number,y:numb
   return hit;
 }
 
-export function nearestSpot(spots:readonly {at:Pt}[],x:number,y:number){
-  let index=-1, best=4;
+export function nearestSpot(spots:readonly {at:Pt}[],x:number,y:number,radius=2){
+  let index=-1, best=radius*radius;
   for(let i=0;i<spots.length;i++){
     const d=distance2(spots[i]!.at,x,y);
     if(d<best){best=d;index=i;}
@@ -54,4 +54,38 @@ export function nearestPlace<T extends {at:Pt;isle?:Pt|null|undefined}>(places:r
     if(d<best){best=d;found=place;}
   }
   return found;
+}
+
+/** 新見聞的圓心在路上，圖在路旁。分別把兩個圓收進網格，原順序決定同距離時的優先權。 */
+export function indexMarks<T extends Marker & { sea?: boolean | undefined }>(marks: readonly T[]) {
+  const cell = (v: number) => Math.floor(v / 8);
+  const key = (u: number, v: number) => v * 65536 + u;
+  const land = new Map<number,T[]>(), water = new Map<number,T[]>();
+  for (const m of marks) {
+    const add = ([x,y]: Pt, radius: number) => {
+      for (let v=cell(y-radius);v<=cell(y+radius);v++) for (let u=cell(x-radius);u<=cell(x+radius);u++) {
+        const k=key(u,v);
+        const put=(map: Map<number,T[]>)=>{
+          const list=map.get(k);
+          if (!list) map.set(k,[m]);
+          else if (list.at(-1)!==m) list.push(m);
+        };
+        if (m.sea!==true) put(land);
+        if (m.sea!==false) put(water);
+      }
+    };
+    add(m.at,m.reach??1.5);
+    const other=m.view?.at??m.roadside;
+    if (other) add(other,1.5);
+  }
+  const empty: readonly T[]=[];
+  return (x: number, y: number, sea: boolean): readonly T[] =>
+    (sea ? water : land).get(key(cell(x),cell(y))) ?? empty;
+}
+
+/** 路口故事在兩格內才開放。外半格只讓玩家看看地景，不能因此推進故事。 */
+export function forkRange(spots: readonly {at: Pt}[], x: number, y: number) {
+  const near=nearestSpot(spots,x,y,2.5);
+  const spot=near>=0 && distance2(spots[near]!.at,x,y)<4 ? near : -1;
+  return {near,spot};
 }

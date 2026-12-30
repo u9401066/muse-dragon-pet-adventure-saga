@@ -177,7 +177,8 @@ test('城郊、梯田及百塘支渠換季時田界固定，只有走到農田�
   expect(farmAt(r,604,809,'second')?.stage).toBe('麥苗冒出來了');
   expect(farmAt(r,604,809,'first')?.stage).toBe('收麥子');
   expect(farmAt(r,809,837)?.name).toBe('蘿蔔田');
-  expect(farmAt(r,867,965)?.name).toBe('番薯田');
+  expect(farmAt(r,868,969)?.name).toBe('番薯田');
+  expect(fieldNote(r,'field-farm-86700-96500-first')?.id).toBe('field-farm-old-ferry-roots-first');
   expect(farmAt(r,537,589,'first')?.stage).toBe('稻穗成熟');
   expect(fieldNote(r,'field-farm-60400-80900-first')?.name).toBe('長明城的麥田・秋天');
   expect(farmAt(r,604,809+82/SCALE+.74)?.name).toBe('麥田');

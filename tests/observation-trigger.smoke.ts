@@ -138,3 +138,35 @@ test('蚵棚村路邊可以讀潮池圖，也可以問漁人。換回原本長�
   expect(checkPlacements(realm(), undefined, [old]).errors[0]).toContain('潮池');
   expect(checkPlacements(realm(), undefined, [{...item, id:'new-site'}]).errors[0]).toContain('未登錄');
 });
+
+import { forkRange } from '../src/engine/road-interactions.ts';
+import { glimpseId, glimpses } from '../src/ui/road/glimpses.ts';
+
+test('五十個路口各有地景，靠近、帶路、旅伴不在與原故事不能搶同一個按鈕',()=>{
+  const save=defaultSave(), flags:string[]=[];
+  expect(glimpses.size).toBe(50);
+  const {spots}=realm();
+  for(const [i,site] of spots.entries()){
+    const id=glimpseId(site), glance=glimpses.get(id)!;
+    expect(glance.url,id).toBeTruthy();
+    const [x,y]=site.at;
+    expect(forkRange(spots,x+2.25,y)).toEqual({near:i,spot:-1});
+    expect(forkRange(spots,x,y)).toEqual({near:i,spot:i});
+    const at={...walk,wayside:id};
+    const html=(beside:typeof site|null,guiding=false,chasing=false)=>renderToStaticMarkup(createElement(Nearby,{
+      play:{...play,walk:{...at,beside,guiding,chasing}} as unknown as Play,save,
+    }));
+    expect(html(null)).toContain(glance.action);
+    expect(html(site)).toContain('過去看看');
+    expect(html(site)).not.toContain(glance.action);
+    expect(html(site,true)).toContain(glance.action);
+    expect(html(site,false,true)).not.toContain(glance.action);
+    save.progress.story['m6-fold-corner']={ending:'e1',at:null,beat:1,turns:[]};
+    expect(html(site)).toContain(glance.action);
+    delete save.progress.story['m6-fold-corner'];
+    flags.push(newMark(id,flags)!);
+    expect(newMark(id,flags)).toBeUndefined();
+  }
+  const book=renderToStaticMarkup(createElement(WaysideBook,{flags}));
+  for(const g of glimpses.values())expect(book).toContain(g.name);
+});

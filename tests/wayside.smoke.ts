@@ -1,3 +1,4 @@
+import { readRoad } from '../src/ui/road/read.ts';
 import { cleftPosts, cleftWalls } from '../src/ui/cleft-posts.ts';
 import { junctionPosts } from '../src/ui/junction-posts.ts';
 import { schoolPosts } from '../src/ui/school-posts.ts';
@@ -54,7 +55,7 @@ import { visits } from '../assets/maps/ways070/visits.ts';
 import { nearestMark } from '../assets/maps/ways070/near.ts';
 import { bankSurvey } from '../src/ui/bank-survey.ts';
 import { observations } from '../src/ui/nature/marks.ts';
-import { lookedAt, pageAt, originalPages, past, pastPages, roadPages } from '../src/ui/realm.ts';
+import { lookedAt, pageAt, originalPages, past, pastPages, roadPages, vergePages } from '../src/ui/realm.ts';
 
 test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀錄，沒有第二個按鈕', () => {
   const packs = artPacks();
@@ -62,7 +63,7 @@ test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀�
   expect(roadPages.length).toBe(pageAt.size);
   expect(originalPages.length).toBe(waysides.length + 66);
   expect(bankSurvey).toHaveLength(3);
-  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length + borderWildlife.length + schoolPosts.length + cleftPosts.length + junctionPosts.length);
+  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length + borderPosts.length + borderWildlife.length + schoolPosts.length + cleftPosts.length + junctionPosts.length + vergePages.length);
   expect(borderPosts).toHaveLength(4);
   for (const post of borderWildlife) {
     expect(pageAt.get(post.id)).toBe(post);
@@ -76,7 +77,7 @@ test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀�
   }
   for (const mark of bankSurvey) expect(pageAt.get(mark.id)).toBe(mark);
   for (const v of visits) {
-    const w = pageAt.get(v.id)!;
+    const w = readRoad(pageAt.get(v.id)!,true);
     expect(w.url).toBe(v.url);
     expect(w.action).toBe(v.action);
     expect(w.look.length).toBeGreaterThan(0);

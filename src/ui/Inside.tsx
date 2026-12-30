@@ -33,6 +33,7 @@ import { ChoreSheet } from './Folk.tsx';
 import { MendSheet } from './Mend.tsx';
 import { PlotSheet } from './Plot.tsx';
 import { StoneSheet } from './Stones.tsx';
+import { dragonBeside } from './met.ts';
 import { Lookout } from './Wayside.tsx';
 import { Toast } from './Toast.tsx';
 
@@ -48,7 +49,7 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
       <div className="row"><button type="button" data-back className="quiet" onClick={() => { if (play.events.current(o)) close(); }}>先回岸上</button>
         <button type="button" className="go" onClick={() => { if (play.events.current(o)) battle.fight({ bridge:o.bridge, foe:'bridge-colossus', object:null, next:null, script:null }); }}>替橋喚名</button></div>
     </section>;
-    case 'wayside': return <Lookout key={o.id} id={o.id} flags={save.progress.flags} onSkip={() => { if (play.events.current(o)) close(); }} onClose={(record = o.id) => {
+    case 'wayside': return <Lookout withDragon={dragonBeside(save)} key={o.id} id={o.id} flags={save.progress.flags} onSkip={() => { if (play.events.current(o)) close(); }} onClose={(record = o.id) => {
       if (!play.events.current(o) || !book.current) return;
       const flag = newMark(record, book.current.save.progress.flags);
       if (flag) act({ type: 'flag', flag });

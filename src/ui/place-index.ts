@@ -1,3 +1,6 @@
+import { readRoad } from './road/read.ts';
+import { dragonSpeaks } from '../engine/ponder.ts';
+import { metNoOne } from './met.ts';
 import { sitesOf, relicsOf, walkOf } from '../../assets/map/road051/observations.ts';
 import { traces } from './world/old-shores.ts';
 import { giants } from './world/exploration.ts';
@@ -27,6 +30,7 @@ import { more } from './nature/more.ts';
 import { pictures } from './nature/pictures.ts';
 import { natureId } from './nature/trail.ts';
 import { lookedAt, pageAt, realm, roadPages, stampOf, taleAt } from './realm.ts';
+import { glimpseId, glimpses } from './road/glimpses.ts';
 import { landmarkOf, roadFile } from './road/art.ts';
 import { mapHint } from './terrain-notes.ts';
 
@@ -145,11 +149,17 @@ export function placeIndex(progress:SaveData['progress'], shown:readonly string[
       image:note.url,name:note.name,note:note.note,keyword:tree.id==='mist'?'巨木 台灣杉 臺灣杉 撞月樹 石堆':'巨木 老樟樹 石堆',
       ...(found?{profile:[tree.start,tree.root,[2*tree.root[0]-tree.start[0],2*tree.root[1]-tree.start[1]] as Pt]}:{})});
   }
-  for(const p of roadPages){
-    if(seen(p.id)&&visible(p.art)&&r.served(...p.at))add({kind:'沿途見聞',id:'page:'+p.id,name:p.name,at:p.at,image:p.url,
+  const withDragon=!metNoOne(progress) && dragonSpeaks(progress);
+  for(const entry of roadPages){
+    if(!seen(entry.id))continue;
+    const p=readRoad(entry,withDragon);
+    if(visible(p.art)&&r.served(...p.at))add({kind:'沿途見聞',id:'page:'+p.id,name:p.name,at:p.at,image:p.url,
       note:p.look+(p.note?' '+p.note:''),keyword:p.topic??''});
   }
   for(const spot of r.spots){
+    const glimpse=glimpses.get(glimpseId(spot));
+    if(glimpse && seen(glimpse.id) && visible(spot.at))add({kind:'沿途見聞',id:'page:'+glimpse.id,at:spot.at,
+      name:glimpse.name,note:glimpse.look+' '+glimpse.note,keyword:glimpse.topic,image:glimpse.url});
     const tale=taleAt(spot);
     if(tale && progress.story[tale.id]?.ending)add({kind:'沿途見聞',id:'tale:'+tale.id,name:tale.title,at:spot.at,note:tale.note,
       image:roadFile(landmarkOf(spot.region,spot.fork))});

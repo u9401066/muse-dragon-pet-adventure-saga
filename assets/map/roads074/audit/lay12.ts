@@ -8,14 +8,25 @@ import { spans } from '../../../../src/engine/bridges.ts';
 import { waterAt } from '../../../../src/engine/creeks.ts';
 import { habitatAt } from '../../../../src/engine/landform/ecology.ts';
 import { inCreek } from '../../../../src/engine/landform/streams.ts';
-import { SCALE as S, sample, type Pt } from '../../../../src/engine/realm.ts';
+import { Lines, SCALE as S, sample, type Pt } from '../../../../src/engine/realm.ts';
 import { TILE, tileUse } from '../../../../src/ui/world/land.ts';
 import { habitatMix, pickPlant } from '../../../../assets/map/road051/mix.ts';
 import { sitesOf, walkOf, relicsOf } from '../../../../assets/map/road051/observations.ts';
 import { journeys } from '../journeys.ts';
 import { w, walls, towns, fixtures, allMarks, d, f, measure, trip, gaps, windows, active,
   siteFile, loadSites, type Site, type Point, type Path } from './slots12.ts';
+import { hinterland } from '../../../../src/ui/world/hinterland.ts';
+import { roadPages, roadTraces } from '../../../../src/ui/realm.ts';
 
+// 試排時只替舊的見聞留白，避免上次試排的見聞把自己擠走。
+const occupied=new Lines([...roadPages.filter(p=>!p.id.startsWith('verge-')).map(p=>p.art),...roadTraces.map(t=>t.at)].map(p=>[p,p]));
+const yards=hinterland(w,0,0,Math.max(...w.k.size)*S);
+const nearFarm=([x,y]:Pt)=>yards.some(p=>Math.abs(x-p.x/S)<5.25 && Math.abs(y-p.y/S)<4.5);
+// 已放進遊戲的圖腳通過同一套檢查後優先沿用，避免每回調田界都重排整段路。
+const footKey=([x,y]:Pt)=>x.toFixed(5)+"/"+y.toFixed(5);
+const previous=new Map(roadPages.filter(p=>p.id.startsWith("verge-")).map(p=>[footKey(p.at),footKey(p.art)]));
+// 石磨鎮小橋前的里程秒，第一次選址與下方靠左複驗後的微調共用。
+const millApproach=104.49;
 const route=w.roads.lines.map((l,i)=>measure(w.roadIds[i]!,l));
 const trails=w.trails.lines.map((l,i)=>measure('小徑'+i,l));
 const wet=waterAt(w), bridges=spans(w);
@@ -43,7 +54,7 @@ function dry(x:number,y:number){
 // 圖腳和外圈均須是可站立的乾地。地磚提供田界、水圳、故事水域與樹木的留白。
 function footprint(u:number,v:number){
   const x=u*S,y=v*S,use=area(x,y);
-  if(use.byDitch(x,y)||use.nearMarker(u,v)||!w.dryLand(u,v,.8)||inCreek(u,v,.8)||w.verge(u,v)<1)return false;
+  if(use.byDitch(x,y)||occupied.near(u,v,1.2)||!w.dryLand(u,v,.8)||inCreek(u,v,.8)||w.verge(u,v)<1)return false;
   if(!['.','t'].includes(w.ground(u,v))||w.crag(u,v))return false;
   if(use.clearOfTrees&&!use.clearOfTrees(x,y,52,'rock-a'))return false;
   if(use.pools.some(p=>hypot(x-p.x,y-p.y)<p.radius+40))return false;
@@ -56,7 +67,7 @@ function footprint(u:number,v:number){
 // 先挑寬鬆的路肩。窄處只縮短與鄰近物件的距離，兩個觸發範圍仍要分開。
 function candidate(path:Path,p:Point,tight=false):Trial|undefined{
   const {x,y,nx,ny,t}=p,at:Pt=[x,y],sea=w.ground(x,y)==='b';
-  if(p.id||near(at,block,tight?2.91:3.85)||near(at,entrances,tight?5.08:5.6)||active(x,y,true))return;
+  if(p.id||nearFarm(at)||near(at,block,tight?2.91:3.85)||near(at,entrances,tight?5.08:5.6)||active(x,y,true))return;
   if(chosen.some(s=>d(at,s.at)<5.4||d(at,s.mark)<4.4))return;
   if(sea){
     if(w.coast.near(x,y,1.5))return;
@@ -66,10 +77,11 @@ function candidate(path:Path,p:Point,tight=false):Trial|undefined{
       abs((y*S-b.y)*b.c-(x*S-b.x)*b.s)<125))return;
   }
   const seed=sample(Math.round(x*10),Math.round(y*10),84);
+  const preferred=previous.get(footKey(at));
   let best:Trial|undefined;
   for(const side of (seed<.5?[1,-1]:[-1,1]))for(const k of (sea?[2.1,1.8]:[2.18,2.49,1.93])){
     const u=x+nx*k*side,v=y+ny*k*side,mark:Pt=[u,v];
-    if(near(mark,block,tight?3.1:3.4)||near(mark,entrances,5.25))continue;
+    if(nearFarm(mark)||near(mark,block,tight?3.1:3.4)||near(mark,entrances,5.25))continue;
     if(chosen.some(s=>d(mark,s.mark)<4.5||d(mark,s.at)<4.1))continue;
     if(tight&&allMarks.some(m=>d(m.at,at)<(m.reach??1.5)+1.405||d(m.at,mark)<(m.reach??1.5)+1.51))continue;
     if(sea){
@@ -85,10 +97,10 @@ function candidate(path:Path,p:Point,tight=false):Trial|undefined{
     if(!ok)continue;
     const density=sea?0:area(u*S,v*S).wild(u*S,v*S);
     // 圖腳稍偏畫面上方，讓出下方按鈕。固定地點的擾動量讓左右和距離有變化。
-    const score=sample(floor(x*7),floor(y*9),541)*.7+.45*(v<=y?1:.2)+density*.2+
+    const score=(preferred===footKey(mark)?1:0)+sample(floor(x*7),floor(y*9),541)*.7+.45*(v<=y?1:.2)+density*.2+
       .1*sample(floor(x*6),floor(y*7),side)+.12*(k===2.18?1:0);
     if(!best||score>best.score)best={at,mark,sea,side,score,road:path.name,seconds:t};
-    break;
+    if(!preferred||preferred===footKey(mark))break;
   }
   return best;
 }
@@ -104,7 +116,8 @@ function pick(path:Path,a:number,b:number,lim:number,extra=0){
       const p=path.points[z]!,t=p.t;
       if(t<low||t>high||t<.1||t>path.len-.1||b-t<3.3)continue;
       if(z%3&&high-low>.75)continue;
-      const c=candidate(path,p);
+      // 石磨鎮過橋前，兩側有田，先試原有的窄岸條件，仍不可碰到其他互動圈。
+      const c=candidate(path,p)??(path.name==="silver-ridge"&&abs(t-millApproach)<.21?candidate(path,p,true):undefined);
       if(!c)continue;
       let best=-Infinity, prev:typeof states[number]|undefined;
       for(const s of states){
@@ -199,7 +212,7 @@ for(const path of [...pairs,...route]){
 // 實走後微調三處。石磨鎮避開小橋，無聲穀窖在兩個任務痕跡中間，北倉鎮退到岔路另一端。
 // time 沿用這一版的里程秒。offset 沿法線，slide 順著路心微移。仍須通過相同的選址檢查。
 for(const [id,time,offset,slide] of [
-  ['edge-silver-ridge-08',104.49,0,0],
+  ['edge-silver-ridge-08',millApproach,0,0],
   ['edge-silver-ridge-36',340.42,-.45,.025],
   ['edge-silver-ridge-37',455.8,0,0],
 ] as const){

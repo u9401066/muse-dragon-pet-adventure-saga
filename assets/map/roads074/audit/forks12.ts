@@ -4,14 +4,14 @@
 import { strict as assert } from 'node:assert';
 import { writeFileSync } from 'node:fs';
 import { paceOf, SCALE, STROLL, type Pt } from '../../../../src/engine/realm.ts';
-import { nearestMark, nearestPlace, nearestSpot } from '../../../../src/engine/road-interactions.ts';
+import { indexMarks, forkRange, nearestMark, nearestPlace, nearestSpot } from '../../../../src/engine/road-interactions.ts';
 import { defaultSave } from '../../../../src/save/types.ts';
 import { roadTrigger } from '../../../../src/ui/nature/observations.ts';
 import { lookedAt, roadPages, taleAt } from '../../../../src/ui/realm.ts';
-import { w, marks, towns, walls, loadSites, type Site } from './slots12.ts';
+import { w, marks, towns, walls, live } from './slots12.ts';
 
-const added:Site[]=loadSites();
-const placed=[...marks,...added.map(({id,at,mark,reach})=>({id,at,reach,view:{at:mark}}))];
+const placed=live;
+const nearby=indexMarks(placed);
 const labels=new Map(roadPages.map(p=>[p.id,p.name]));
 const modes=['常駐','手動','試放常駐','試放手動','試放觀察'] as const;
 type Mode=typeof modes[number];
@@ -21,13 +21,13 @@ const limit=12, tick=.14, step=.025;
 
 // 先核對看過牌子後還有按鈕。只驗自由走動，不把追逐或旅伴離隊當作可讀故事的狀態。
 const seen=defaultSave();
-seen.progress.flags.push(...marks.map(p=>lookedAt(p.id)));
-for(const m of marks){
+seen.progress.flags.push(...placed.map(p=>lookedAt(p.id)));
+for(const m of placed){
   const offer=roadTrigger({where:'kingdom',wayside:m.id,place:null,chasing:false},seen);
   assert.equal(offer?.kind,'read','已讀見聞無法再開 '+m.id);
 }
 
-// 試放的見聞假設可重讀，與正式點套用同一套距離和優先順序。
+// 保留表格中的試放欄名，資料改用接入後的見聞與現行互動判定。
 // 試放觀察假設故事無法開啟，僅在轉入這條支線後，沿用原故事物件補上觀察。
 function buttons(x:number,y:number,end?:Pt):Record<Mode,string>{
   const town=nearestPlace(towns,x,y,walls);
@@ -36,9 +36,10 @@ function buttons(x:number,y:number,end?:Pt):Record<Mode,string>{
   const tale=spot?taleAt(spot)?.title??'':'';
   const guide=nearestMark(marks,x,y)?.id??'';
   const walk=spot?nearestMark(marks,x,y,spot.at)?.id??tale:guide;
-  const trial=nearestMark(placed,x,y)?.id??'';
-  const manual=spot?nearestMark(placed,x,y,spot.at)?.id??tale:trial;
-  const observe=end&&Math.hypot(end[0]-x,end[1]-y)<2.5?'觀察':'';
+  const current=nearby(x,y,w.ground(x,y)==='b');
+  const trial=nearestMark(current,x,y)?.id??'';
+  const manual=spot?nearestMark(current,x,y,spot.at)?.id??tale:trial;
+  const observe=end&&forkRange([{at:end}],x,y).near>=0?'觀察':'';
   return {常駐:guide,手動:walk,試放常駐:trial,試放手動:manual,試放觀察:trial||observe};
 }
 
@@ -111,7 +112,7 @@ const rows=w.spots.flatMap((s,i)=>{
 });
 
 const f=(v:number)=>v.toFixed(3);
-console.log('退霧後',w.spots.length,'條故事支線，沿主路兩側各查一次，試放候選',added.length,'處。');
+console.log('退霧後',w.spots.length,'條故事支線，沿主路兩側各查一次，新增見聞',placed.length-marks.length,'處。');
 for(const mode of modes)for(const tail of [false,true]){
   const set=rows.filter(p=>p.mode===mode&&(p.to==='無鈕終點')===tail);
   if(!set.length)continue;

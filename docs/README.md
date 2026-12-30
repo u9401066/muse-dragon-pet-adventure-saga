@@ -158,7 +158,7 @@
 | [0.8.3 森林更新時間軸](forest083.md) 🔒 | 進場、林下觀察、帶路、尋古和折返的實景驗收 |
 | [四季林間通行巡檢](../assets/ref/resolution083/forest/routes.md) | 大道、小徑、見聞和密林的雙向試走 |
 | [world-map.md](world-map.md) | 大地圖設計 |
-| [路邊互動間距](../assets/map/roads074/audit/pace12.md) | [十二秒試排與重跑方式](../assets/map/roads074/audit/route-plan12.md)、[可調整速度的互動圖](../assets/map/roads074/audit/pace12.html) |
+| [路邊互動間距](../assets/map/roads074/audit/pace12.md) | [十二秒路網實測與重跑方式](../assets/map/roads074/audit/route-plan12.md)、[見聞與圖片清冊](../assets/map/roads074/audit/ledger12.csv)、[可調整速度的互動圖](../assets/map/roads074/audit/pace12.html) |
 | [寫實樹木分件](../assets/ref/resolution083/forest/anatomy.md) | 九種樹的畫法、連接位置和禁配 |
 | [樹形合成與手機預算](../assets/ref/resolution083/forest/mobile.md) | 圖集、分區載入及快取規劃 |
 | [樹形組合驗收](../assets/ref/resolution083/forest/acceptance.md) | 去重、盲測、實景驗收與紀錄 |

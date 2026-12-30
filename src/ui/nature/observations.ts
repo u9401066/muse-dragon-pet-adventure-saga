@@ -1,4 +1,5 @@
 /** 地圖只報腳邊的地點。按鈕、旅伴讓位、手札和開發面板共用這裡的判斷。 */
+import { glimpses } from '../road/glimpses.ts';
 import { observationState } from '../../engine/trigger.ts';
 import type { SaveData } from '../../save/types.ts';
 import { dragonBeside } from '../met.ts';
@@ -41,7 +42,7 @@ type Spot = Pick<Walk, 'where' | 'wayside' | 'place' | 'chasing'>;
 export function roadTrigger({ where, wayside: id, place, chasing }: Spot, save: SaveData) {
   if (where !== 'kingdom' || !id) return null;
   if (place) return { kind: 'hidden', id, reason: '入口優先' } as const;
-  const page = pageAt.get(id);
+  const page = pageAt.get(id) ?? glimpses.get(id);
   if (chasing && (page || id.startsWith('field-'))) return { kind: 'hidden', id, reason: '躲避中' } as const;
   if (page) return { kind: 'read', id, label: page.action, reason: '可重讀的觀察牌' } as const;
   if (id.startsWith('field-')) {

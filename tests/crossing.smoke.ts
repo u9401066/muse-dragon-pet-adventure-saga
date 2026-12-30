@@ -1,3 +1,4 @@
+import { hinterland } from "../src/ui/world/hinterland.ts";
 /** 換地圖：先備好、再蓋上遮幕、最後才換場。半路改變主意、下載失敗、戰鬥插進來都不留下東西 */
 import { inCreek } from '../src/engine/landform/streams.ts';
 import type { Realm } from '../src/engine/realm.ts';
@@ -324,7 +325,8 @@ test('勘地：同一個大區沿用同一份，換了大區就重來；圖後�
   const second = survey(r, art, 2);
   expect(second).not.toBe(first);
   // 長明城外的農舍：木料的圖還沒到，先排的那一次沒有；到了以後不能沿用舊的
-  const [x, y] = r.k.center.at, keys = [-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy) => `${Math.floor(x * 48 / 512) + dx}/${Math.floor(y * 48 / 512) + dy}`));
+  const yard = hinterland(r,0,0,Math.max(...r.k.size)*48).find(p=>p.town==="長明城" && p.work==="wood")!;
+  const keys = [-1, 0, 1].flatMap(dx => [-1, 0, 1].map(dy => `${Math.floor(yard.x / 512) + dx}/${Math.floor(yard.y / 512) + dy}`));
   const all = () => keys.flatMap((k) => second.sow(k, second.fixtures)).map((g) => g.key);
   expect(all()).not.toContain('logs');
   art.logs = pic;
