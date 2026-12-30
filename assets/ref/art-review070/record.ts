@@ -27,6 +27,7 @@ export function verify(input: string, reviewer: string, entries: Evidence[], mot
 }
 
 export function section(file: string): string {
+  if (file.startsWith('assets/maps/ways085/')) return 'ways085';
   if (file.startsWith('assets/scenes/')) return 'pages';
   if (/^assets\/(avatars\/|portraits\/|map\/npc-|ref\/cast070\/)/.test(file)) return 'cast';
   if (file.startsWith('assets/battle/worn/')) return 'worn';

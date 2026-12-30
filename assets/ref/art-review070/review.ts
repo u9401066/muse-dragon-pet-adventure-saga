@@ -2,6 +2,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { sceneInk } from '../../../src/ui/scene-ink.ts';
 import { indexPage } from './index-page.ts';
 import { dimensions } from '../../../scripts/webp.ts';
+import { roadVisits } from '../../../src/content/road-visits.ts';
+import { roadNotes } from '../../../src/content/road-notes.ts';
+import { choices } from '../../../src/ui/road/Explore.tsx';
+import { imageFor, boundsFor } from '../../maps/ways085/sheet.ts';
 import { motions, motionBoard } from './motion.ts';
 import { apply, section, verify, type Mark } from './record.ts';
 import { coverage } from './coverage.ts';
@@ -61,8 +65,18 @@ for(const p of list(base+'/*.jsonl')){
     known.set(mark.file,mark);origin.set(mark.file,p);
   }
 }
+// 路上的物件、翻開後的圖、手札共用同一張原圖。只重審線索或配置變動的站。
+const wayArt = new Map(roadVisits.map(stop => {
+  const url = imageFor.get(stop.id)!;
+  return [basename(url), {
+    group: 'ways085/' + stop.region,
+    ref: [scale, stop, roadNotes.get(stop.id), choices[stop.id], boundsFor.get(url)],
+  }] as const;
+}));
 function identity(file:string) {
   const id=basename(file).replace(/\.[^.]+$/,'');
+  if(file.startsWith('assets/maps/ways085/'))
+    return wayArt.get(basename(file)) ?? {group:'ways085/未配置',ref:[]};
   if(file.includes('/portraits/')||file.includes('/map/npc-')){
     const actor=file.includes('/portraits/')?id.replace(/-[^-]+$/,''):id.slice(4).replace(/-(side|back|left)$/,'');
     return {group:'cast/'+actor,ref:[scale,actors.get(actor==='ollie-boy'?'ollie':actor)]};

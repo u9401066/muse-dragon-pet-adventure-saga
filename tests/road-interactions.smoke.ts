@@ -81,12 +81,14 @@ test('見聞、圖腳與手札一一對上，航線的見聞只在船上出現',
   expect([...finds].sort()).toEqual(vergePages.filter(p=>p.kind==='探索').map(p=>p.id).sort());
   expect(vergePages.filter(p=>p.sea)).toHaveLength(16);
   expect(imageFor.size).toBe(vergePages.length);
+  expect(new Set(imageFor.values()).size).toBe(vergePages.length);
   expect(new Set(vergePages.map(p=>p.name)).size).toBe(vergePages.length);
   expect(roadNotes.size).toBe(vergePages.length);
   for(const entry of vergePages){
     const p=readRoad(entry,true),solo=readRoad(entry,false);
     expect(solo.look+(solo.again??''),p.id).not.toContain('小龍');
     expect(p.url,p.id).toBeTruthy();
+    expect(imageFor.get(p.id),p.id).toBe(p.url);
     const [x,y,w,h,sw,sh,foot]=boundsFor.get(p.url)!;
     expect(x>=0 && y>=0 && w>0 && h>0 && x+w<=sw && y+h<=sh && foot>0 && foot<=1,p.id).toBeTrue();
     expect(p.note && p.look && p.topic && p.again && p.again!==p.look,p.id).toBeTrue();
