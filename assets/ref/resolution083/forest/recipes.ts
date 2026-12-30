@@ -37,6 +37,10 @@ export function proposals(key:Key) {
     }
   return pool;
 }
+// 工單依原畫方向列出左右欄。只有查重時才將兩側排序。
+export function partsOf(r:Recipe){
+  return [r.trunk,r.top,r.left,r.right,r.front] as const;
+}
 export function signature(r:Recipe) {
   return [r.trunk,r.top,Math.min(r.left,r.right),Math.max(r.left,r.right),r.front].join('-');
 }

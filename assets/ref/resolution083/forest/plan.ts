@@ -1,7 +1,7 @@
 /** 讀四季場景實際配置，產出分件製作建議。可另匯出第一批候選，不將未審的圖寫入主冊。 */
 import { readFileSync,writeFileSync } from 'node:fs';
 import { seasons } from '../../../map/daylight/calendar.ts';
-import { kit,proposals,shortlist,signature,type Key } from './recipes.ts';
+import { kit,partsOf,proposals,shortlist,signature,type Key } from './recipes.ts';
 
 const path=import.meta.dir+'/';
 const rows=(file:string)=>readFileSync(path+file+'.tsv','utf8').trimEnd().split('\n').slice(1).map(line=>line.split('\t'));
@@ -22,7 +22,8 @@ for(const [name,id,art] of rows('trees')){
   if(pool.length!==new Set(pool.map(signature)).size)throw Error('重複配方 '+name);
   production.push([name,id,art,peak(2),peak(3),peak(4),peak(5),target,Math.max(0,target-Number(art)),total(6),total(7),pool.length,0]);
   for(const r of shortlist(key)){
-    draft.push([name,key+'-'+signature(r),r.trunk,r.top,r.left,r.right,r.front,'待分件與實景驗收']);
+    const parts=partsOf(r);
+    draft.push([name,key+'-'+parts.join('-'),...parts,'待分件與實景驗收']);
   }
 }
 writeFileSync(path+'plan.tsv',lines(production));

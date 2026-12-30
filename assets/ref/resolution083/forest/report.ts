@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { roadFile } from '../../../../src/ui/road/art.ts';
 import { seasons } from '../../../map/daylight/calendar.ts';
-import {shortlist,type Key} from './recipes.ts';
+import {partsOf,shortlist,type Key} from './recipes.ts';
 import { forms } from '../../../maps/grounding/community.ts';
 
 const out=process.argv[2];
@@ -31,7 +31,7 @@ const guides=Object.fromEntries(trees.map(([name,key])=>{
   return [key,{note,stem:part('幹根',6),top:part('頂冠',5),side:part('左／右側枝',5),front:part('前景枝層',6)}];
 }));
 const plan=rows('plan');
-const drafts=Object.fromEntries(plan.map(([,id])=>[id,shortlist(id as Key).map(r=>[r.trunk,r.top,r.left,r.right,r.front].join(''))]));
+const drafts=Object.fromEntries(plan.map(([,id])=>[id,shortlist(id as Key).map(r=>partsOf(r).join(''))]));
 const proof='data:image/webp;base64,'+readFileSync(import.meta.dir+'/../../../../docs/images/woodland.webp').toString('base64');
 const data=JSON.stringify({trees,habitats,samples,pictures,proof,plan,drafts,guides}).replaceAll('<','\\u003c');
 writeFileSync(out,read('report.html').replace('<!-- 清冊資料 -->',()=>data));
