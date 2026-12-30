@@ -1654,7 +1654,7 @@ tower-square-sleep-room	map/ground-stone.webp	每次重複	512×512	327.68×327.
 tower~entry	map/prop-tower.webp	裁切	720×164	360×104	0.6341	turnback-reef 前、turnback-reef 後
 town-academy~entry	map/old-city/academy.webp	裁切	762×210	289.56×103.8422	0.4945	everlight-tower 前、everlight-tower 後、everlight 前、everlight 後、tower-square 前、tower-square 後
 town-bakery	map/old-city/bakery.webp	立牌	493×680	276.08×380.8	0.56	everlight-eastgate 前、everlight-eastgate 後、everlight-market 前、everlight-market 後、everlight-tower 前、everlight-tower 後、everlight 前、everlight 後、greyford 前、greyford 後、north-store 前、north-store 後、tower-square 前、tower-square 後
-town-banyan-square	map/millstone/camphor.webp	立牌	648×632	583.2×568.8	0.9	everlight-market 前、everlight-market 後
+town-banyan-square	map/millstone/banyan.webp	立牌	624×542	583.2×506.5615	0.9346	everlight-market 前、everlight-market 後
 town-basalt	map/horizon/basalt.webp	立牌	348×193	110×61.0057	0.3161	lamp-harbor-hill 前、lamp-harbor-hill 後
 town-basalt	map/horizon/basalt.webp	立牌	348×193	120×66.5517	0.3448	lamp-harbor-quay 前、lamp-harbor-quay 後
 town-basalt	map/horizon/basalt.webp	立牌	348×193	150×83.1897	0.431	three-lamps-harbor 前、three-lamps-harbor 後

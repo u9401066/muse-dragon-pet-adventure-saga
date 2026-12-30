@@ -10,6 +10,7 @@ import { layout } from '../town-life/layout.ts';
 import { sheet } from '../town-life/atlas.ts';
 import { vergeOf } from '../../maps/turns/shoulder.ts';
 import { pieces } from '../route-depth/banks.ts';
+import { stampTree } from '../horizon/grove.ts';
 import { canopyShade } from '../horizon/foothills.ts';
 /** 城鎮地貌沿用原始格子。只在建立場景時繪一次，所有道路、門口及任務範圍仍由地圖決定。 */
 import type Phaser from 'phaser';
@@ -72,7 +73,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   const wash = (x: number, y: number, a: number, b: number, color: string) => {
     if (here(x-a, y-b, a*2, b*2)) dab(x,y,a,b,color);
   };
-  const stamp = (key: string, x: number, y: number, width: number, foot=.95, flip=false) => {
+  const stamp = (key: string, x: number, y: number, width: number, foot=.95, flip=false, col?:number, row?:number) => {
     const id = townKey('town-' + key, snow);
     if (!textures.exists(id)) return;
     const plain = textures.get(id).getSourceImage() as HTMLImageElement, img = !snow ? plain : frosty(zone.id, key) ? frosted(plain) : key.startsWith('bank-') ? frosted(plain, 'plot') : plain;
@@ -85,7 +86,9 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
       if (!wet(c,r)) paintContact(g, { x: 0, y: 0, width: width * .74, kind,
         surface: paved(c,r) ? 'stone' : snow ? 'snow' : 'grass', seed: Math.round(x+y), strength: .75 });
     }
-    g.drawImage(img,-width/2,-foot*height,width,height); g.restore();
+    if(col!==undefined && row!==undefined)stampTree(g,img,width,height,foot,key,zone.id,'edge',col,row,scale);
+    else g.drawImage(img,-width/2,-foot*height,width,height);
+    g.restore();
   };
 
   // 門內保留家具與通行空間。在入口放一條窄織毯，石窖沿用石階。

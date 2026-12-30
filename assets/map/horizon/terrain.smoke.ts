@@ -1,4 +1,6 @@
-import { DRIFT, hillsOf, onRoute, openings, passes, PASS, ridgeWidth, RISE, traverse } from './foothills.ts';
+import { townTrees } from '../../ref/resolution083/forest/towns.ts';
+import { readFileSync } from 'node:fs';
+import { DRIFT, hillsOf, onRoute, openings, passes, PASS, ridgeSpacing, ridgeWidth, RISE, traverse } from './foothills.ts';
 import { expect, test } from 'bun:test';
 import { files } from '../../../src/content/maps/index.ts';
 import { zoneSchema } from '../../../src/content/schema.ts';
@@ -165,4 +167,43 @@ test('城邊的高樹和岩壁不連排重複，草地正前方換成矮林和�
       }
     }
   }
+});
+
+test('山稜疏密前後錯開，接縫不動，短長株距都不擠成一團',()=>{
+  for(const file of files){
+    const z=zoneSchema.parse(file),width=ridgeWidth(z);
+    if(!hillsOf(z))continue;
+    for(const front of [false,true]){
+      const x=ridgeSpacing(z,front);
+      expect(x(0)).toBeCloseTo(0,6);
+      expect(x(width)).toBeCloseTo(width,6);
+      let lo=1,hi=1;
+      for(let i=-13;i<width+36;i+=11){
+        for(const gap of front?[24,41]:[14,25]){
+          const ratio=(x(i+gap)-x(i))/gap;
+          lo=Math.min(lo,ratio);
+          hi=Math.max(hi,ratio);
+        }
+      }
+      expect(lo).toBeGreaterThan(.5);
+      expect(lo).toBeLessThan(.8);
+      expect(hi).toBeGreaterThan(1.2);
+      expect(hi).toBeLessThan(1.55);
+    }
+  }
+});
+
+test('走遍城內、屋後、山稜和北口，重複烘圖不多算樹，城鎮配方也不借用野外編號',()=>{
+  const table=readFileSync(import.meta.dir+'/../../ref/resolution083/forest/towns.tsv','utf8').trimEnd().split('\n').slice(1);
+  const recorded:string[]=[];
+  for(const snow of [false,true]){
+    const {rows,trees}=townTrees(snow);
+    expect(rows.length).toBe(files.length);
+    expect(trees.length).toBeGreaterThan(20000);
+    expect(trees.some(([,kind,file,x,foot])=>kind==='banyan' && file.endsWith('/banyan.webp') && x===.48 && foot===.914)).toBe(true);
+    expect(trees.every(([n,,file])=>n>=0x80000000 && n<0xd0000000 && file.startsWith('assets/'))).toBe(true);
+    expect(new Set(trees.map(([n])=>n)).size).toBe(trees.length);
+    recorded.push(...rows.map(r=>r.join('\t')));
+  }
+  expect(recorded).toEqual(table);
 });

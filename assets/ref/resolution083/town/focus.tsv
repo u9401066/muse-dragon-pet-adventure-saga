@@ -1,5 +1,5 @@
 來源	圖層	舊取樣寬高	新取樣寬高	舊兩倍畫布需求	新兩倍畫布需求	舊倍率	新倍率
-map/millstone/camphor.webp	town-banyan-square	324×316	648×632	583.2×568.8	583.2×568.8	1.8	0.9
+map/millstone/banyan.webp	town-banyan-square	324×316	624×542	583.2×568.8	583.2×506.5615	1.8	0.9346
 map/millstone/quayinn.webp	street-bay/front-a-shut	379×65	758×130	304×105	304×104	1.6154	0.8
 map/millstone/ivyinn.webp	street-wood/front-b-shut	338×66	676×133	305×104	305×104	1.5758	0.782
 map/millstone/binder.webp	street-wood/front-a-shut	283×74	566×149	289×103.2137	289×104	1.3948	0.698

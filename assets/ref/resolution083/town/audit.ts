@@ -32,7 +32,7 @@ const pair=(a:number,b:number)=>num(a)+'×'+num(b);
 const shape=(path:string)=>dimensions(readFileSync(path))!;
 // 以改版前的原圖和尺度為基準。重編後連同旅途場景，都不能改變房屋的實際長寬。
 for(const [name,w,h,scale,way,door,meters] of [
-  ['town-banyan-square',324,316,.9], ['street-ridge/shed',192,166,.5],
+  ['town-banyan-square',624,542,291.6/624], ['street-ridge/shed',192,166,.5],
   ['town-quayinn',379,309,.4,'quayinn',94,2],
   ['town-ivyinn',338,321,.45,'ivyinn',93,1.96],
   ['town-binder',283,338,.51,'binder',95,1.98],
@@ -129,7 +129,7 @@ save('town',['圖層\t來源\t取樣方式\t取樣寬高\t兩倍畫布需求\t�
 
 // 舊圖各取一個放大最多的圖層。裁切方式若改變，需回到那間屋子重新確認。
 const samples=[
-  ['town-banyan-square','map/millstone/camphor.webp',324,316],
+  ['town-banyan-square','map/millstone/banyan.webp',324,316,568.8],
   ['street-bay/front-a-shut','map/millstone/quayinn.webp',379,65,105],
   ['street-wood/front-b-shut','map/millstone/ivyinn.webp',338,66],
   ['street-wood/front-a-shut','map/millstone/binder.webp',283,74,103.2137],

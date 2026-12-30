@@ -1,3 +1,4 @@
+import { clipScenery } from '../../../assets/maps/turns/frustum.ts';
 import { alternative, formsFor } from '../../../assets/maps/grounding/community.ts';
 import { UNDER } from '../../../assets/maps/grounding/forest.ts';
 import { lowPlant } from '../../../assets/maps/turns/roadside.ts';
@@ -219,6 +220,7 @@ export class KingdomScene extends Phaser.Scene {
   constructor() { super('kingdom'); }
 
   create(data: KingdomInit): void {
+    clipScenery(this);
     this.terrainAudio.bind(this.events);
     this.boarding = new Boarding(text=>emit('hint',text));
     this.d = data; this.near = null; this.spot = -1; this.mark = null; this.path = []; this.plan = null; this.goal = null; this.detour.drop(); this.herd = null; this.greeted.clear(); this.stuck = 0; this.tick = 999;

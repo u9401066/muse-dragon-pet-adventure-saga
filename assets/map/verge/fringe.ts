@@ -6,7 +6,7 @@ import { SKYLINE } from '../horizon/bounds.ts';
 import { plotsOf, yardsOf } from '../streets/index.ts';
 
 type Wash = (x: number, y: number, a: number, b: number, color: string) => void;
-type Stamp = (key: string, x: number, y: number, width: number, foot: number, flip: boolean) => void;
+type Stamp = (key: string, x: number, y: number, width: number, foot: number, flip: boolean, col?:number, row?:number) => void;
 
 /** 延伸鏡頭邊界，保持原有道路、水面和出口寬度。只在烘製地面時呼叫。 */
 export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, south: number, wash: Wash, stamp: Stamp, side=0) {
@@ -37,7 +37,7 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
       // 樹石之間露出矮蕨與岩層，地面遮色留薄，避免山腳形成整條暗帶。
       if (r >= 0 && r < h && !road(at(c,r-1)) && at(c,r-1) !== '.' && (c*3+r*5)%7 < 4) {
         const bed = snowy ? art.ledges?.at(-1) : edges[(c+r)%edges.length];
-        if (bed) stamp(bed,x-5,y+11,snowy ? 41 : 21+(r+c)%14,.94,!!((r+c)%2));
+        if (bed) stamp(bed,x-5,y+11,snowy ? 41 : 21+(r+c)%14,.94,!!((r+c)%2),c,r);
       }
       continue;
     }
@@ -106,8 +106,8 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
     // 靠近遠山落腳處的樹矮一點，樹梢才不會被山腳的林帶蓋住。
     const room=r<0 && r>=-SKYLINE ? foot+SKYLINE*T+30 : Infinity;
     if (plots.has(c+','+r)) { if (edges.length && rnd()<.51) { pick(edges); rnd(); rnd(); } continue; }
-    if (yard && low) stamp(low,px,py,snowy ? 36 : 22+(c*7+r*3&7),.96,flip);
-    else stamp(under && low ? low : key,px,foot,Math.min(room/1.3,under && low ? (snowy ? 58 : 34) : span),.96,flip);
+    if (yard && low) stamp(low,px,py,snowy ? 36 : 22+(c*7+r*3&7),.96,flip,c,r);
+    else stamp(under && low ? low : key,px,foot,Math.min(room/1.3,under && low ? (snowy ? 58 : 34) : span),.96,flip,c,r);
     if (edges.length && rnd()<.51) stamp(pick(edges),px+17,py+3,20+rnd()*18,.94,rnd()<.5);
   }
   // 以連續的陰影收邊，不在四角疊上直角圖框。

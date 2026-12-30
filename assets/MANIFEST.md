@@ -7224,9 +7224,9 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/span080/bridge-art/wood.webp` | 木板橫鋪、鐵釘固定，順橋軸保留兩側縱木。車路和山徑取不同寬度。 | 768×176 WebP，透明背景 | 37262 | `f905fc92204b2a95938ccd3e6340fa848d210d0763f4709cbb9c311b1b74a38f` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
 | `map/span080/drain/banks.webp` | 四欄三列，每格 96×72。上排四組岸石，中排蕨叢、芒草、山蘇、香蒲，下排漂流木、落葉與兩種野花。重新去背，抽查草尖和空隙均無白框。 | 384×216 WebP，透明背景 | 41652 | `f622d64b48662caa08161e2fc6f72c630de57d8376fc6c558aa29c7b0595dc6a` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
 | `map/span080/drain/basalt.webp` | 深色塊石分層，岩縫有黃綠地衣，兩端是抽穗芒草。岩石側影穩定，水口不被草遮住。 | 256×104 WebP，透明背景 | 12896 | `0bbbaf77730554ccf0a9c85328f3d7e918c93398be70692d74ae0b6fcc4e2e07` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
-| `map/span080/drain/cedar.webp` | 帶樹皮的舊杉樑釘兩枚木栓，左右以石腳承托。遠側木紋沿樑延伸，可在封路處拆成兩截。 | 256×104 WebP，透明背景 | 12960 | `2850acab116ea6c38d0ad07e63daa0f84480c53ab2ae7d7a156a4f2df4999d5e` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
+| `ref/span080/drain/cedar.webp` | 帶樹皮的舊杉樑釘兩枚木栓，左右以石腳承托。遠側木紋沿樑延伸，可在封路處拆成兩截。 | 256×104 WebP，透明背景 | 12960 | `2850acab116ea6c38d0ad07e63daa0f84480c53ab2ae7d7a156a4f2df4999d5e` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
 | `map/span080/drain/cobble.webp` | 淺灰長石板下為圓卵石承托，底部開口左右留完整石腳。背面單片壓頂接得上泥路。 | 256×104 WebP，透明背景 | 12490 | `df4c51ba46a062b2973b52faea5f9105253abb3b06bdfd489f100808ac19e343` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
-| `map/span080/drain/cypress.webp` | 明亮的檜木橫樑架在兩根直柱上，兩端麻繩分得開。背面的繩股、木榫和正面柱腳相應。 | 256×104 WebP，透明背景 | 11734 | `ed2c54a51c6cff5edc024da4c8a501c0bb6d5a7c64dd6698f3c2f5d4a7fea771` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
+| `ref/span080/drain/cypress.webp` | 明亮的檜木橫樑架在兩根直柱上，兩端麻繩分得開。背面的繩股、木榫和正面柱腳相應。 | 256×104 WebP，透明背景 | 11734 | `ed2c54a51c6cff5edc024da4c8a501c0bb6d5a7c64dd6698f3c2f5d4a7fea771` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
 | `map/span080/drain/granite.webp` | 灰白楔石分成兩座低拱，中墩與兩側拱腳都落到水線。壓頂石順著車路延伸，石縫可辨。 | 256×104 WebP，透明背景 | 11642 | `8c7cf77ef416de31fc1a1ce40ca88ed143e74d9909a024326cf96cdf7c58ddf0` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
 | `map/span080/drain/limestone.webp` | 扁拱頂的楔石左右咬合，拱心石較亮。常春藤僅攀附外側，拱下水位留給地圖原有溪流。 | 256×104 WebP，透明背景 | 12756 | `79cb09eb3709ff0a5b33ab0e54cbcbb06aa733fa9a949ff112d1add989014c93` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |
 | `map/span080/drain/sandstone.webp` | 兩片赭色大石板各跨一孔，下方保留中央承重石。兩股溪水可在中墩前匯合，背面見板縫。 | 256×104 WebP，透明背景 | 13320 | `ed6da75946a36b5b4e747bcc0da543177d74ddd3138ef544b5612e8fe1e88c01` | 本專案原創，OpenAI ImageGen 圖集及透明分件 |

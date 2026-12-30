@@ -1,3 +1,4 @@
+import { stampTree } from './grove.ts';
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
@@ -54,6 +55,51 @@ function picture(textures: Phaser.Textures.TextureManager, id: string, zone: Zon
   return zone.ground === 'snow' && frosty(zone.id, id) ? frosted(img) : img;
 }
 
+// 全幅山稜共用座標，兩端不動。兩道起伏的斜率和至多 .49，因此任兩株的
+// 水平間距維持原本的 .51 至 1.49 倍。前排樹和後排樹錯開，留下大小不同的林隙。
+export function ridgeSpacing(zone:Zone,front:boolean){
+  const span=ridgeWidth(zone), turn=2*Math.PI/span;
+  let n=0;
+  for(const ch of zone.id)n=(Math.imul(n,31)+ch.charCodeAt(0))>>>0;
+  const phase=n%631*.01+(front ? 1.86 : 0);
+  const wave=(length:number,strength:number,p:number)=>{
+    const speed=turn*Math.max(1,Math.round(span/length)), origin=Math.sin(p);
+    return (x:number)=>(Math.sin(speed*x+p)-origin)*strength/speed;
+  };
+  const slope=wave(337,.34,phase), hollow=wave(143,.15,2.63*phase);
+  return (x:number)=>x+slope(x)+hollow(x);
+}
+
+type Stamp=(id:string,x:number,y:number,w:number,flip?:boolean)=>void;
+// 實際畫圖和離線巡檢共用這個順序。山村在兩道林帶之間，霧只蓋住後面那道。
+export function ridgeStamps(zone:Zone,palette:NonNullable<ReturnType<typeof hillsOf>>,draw:Stamp,mist:()=>void){
+  const width=ridgeWidth(zone);
+  const roofs = palette.roofs;
+  let seed = 731;
+  if (!onRoute(zone.id)) for (const ch of zone.id) seed = Math.imul(seed, 31) + ch.charCodeAt(0);
+  const rnd = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
+  const at = (x: number) => 68 + 12 * Math.sin(x / 82) + 7 * Math.cos(x / 47);
+  const trees = palette.trees;
+  const rear=ridgeSpacing(zone,false), front=ridgeSpacing(zone,true);
+  for (let x = 0; x <= width; x += 14 + rnd() * 11) {
+    const px=rear(x);
+    draw(trees[Math.floor(rnd() * trees.length)]!, px, at(px), 19 + rnd() * 19, rnd() > .5);
+  }
+  for (const v of palette.villages) {
+    const mid = apron + (width - 2 * apron) * v;
+    for (let j = 0; j < (zone.id === 'everlight' ? 5 : 3); j++) {
+      const x = mid + (j - 1) * 17;
+      draw(roofs[j % roofs.length]!, x, at(x) + 6 + rnd() * 8, 22 + rnd() * 14);
+    }
+  }
+  mist();
+  for (let x = 0; x < width + 36; x += 24 + rnd() * 18) {
+    if (palette.rocks && rnd() > .27) draw(palette.rocks, x, at(x) + 31, 53 + rnd() * 24, rnd() < .5);
+    const px=front(x-13);
+    draw(trees[Math.floor(rnd() * trees.length)]!, px, at(px+13) + 20 + rnd() * 12, 19 + rnd() * 30, rnd() > .5);
+  }
+}
+
 /** 由遠而近畫背光的小聚落、稜線和靠近街道的樹梢。只用這座城已載入的原畫。
  * 整條山脊烘在一張窄帶，底端接地，既不延伸到場內，也不需要逐格重繪。 */
 export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, dpr: number) {
@@ -68,12 +114,9 @@ export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, 
   g.imageSmoothingQuality = 'high';
   const palette = hillsOf(zone);
   if (!palette) return canvas;
-  const roofs = palette.roofs;
-  let seed = 731;
-  if (!onRoute(zone.id)) for (const ch of zone.id) seed = Math.imul(seed, 31) + ch.charCodeAt(0);
-  const rnd = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
-  const at = (x: number) => 68 + 12 * Math.sin(x / 82) + 7 * Math.cos(x / 47);
+  let mark=0;
   function draw(id: string, x: number, y: number, w: number, flip = false) {
+    const site=mark++;
     const img = picture(textures, id, zone);
     if (!img) return;
     w = Math.min(w,(y - 2) * img.width / img.height);
@@ -81,28 +124,15 @@ export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, 
     g.save();
     g.translate(x, y);
     if (flip) g.scale(-1, 1);
-    g.drawImage(img, -w / 2, -h, w, h);
+    stampTree(g,img,w,h,1,id,zone.id,'ridge',site,0,scale);
     g.restore();
   }
-  const trees = palette.trees;
-  for (let x = 0; x <= width; x += 14 + rnd() * 11) {
-    draw(trees[Math.floor(rnd() * trees.length)]!, x, at(x), 19 + rnd() * 19, rnd() > .5);
-  }
-  for (const v of palette.villages) {
-    const mid = apron + (width - 2 * apron) * v;
-    for (let j = 0; j < (zone.id === 'everlight' ? 5 : 3); j++) {
-      const x = mid + (j - 1) * 17;
-      draw(roofs[j % roofs.length]!, x, at(x) + 6 + rnd() * 8, 22 + rnd() * 14);
-    }
-  }
-  g.globalCompositeOperation = 'source-atop';
-  g.fillStyle = palette.fog + '59';
-  g.fillRect(0, 0, width, RISE);
-  g.globalCompositeOperation = 'source-over';
-  for (let x = 0; x < width + 36; x += 24 + rnd() * 18) {
-    if (palette.rocks && rnd() > .27) draw(palette.rocks, x, at(x) + 31, 53 + rnd() * 24, rnd() < .5);
-    draw(trees[Math.floor(rnd() * trees.length)]!, x - 13, at(x) + 20 + rnd() * 12, 19 + rnd() * 30, rnd() > .5);
-  }
+  ridgeStamps(zone,palette,draw,()=>{
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = palette.fog + '59';
+    g.fillRect(0, 0, width, RISE);
+    g.globalCompositeOperation = 'source-over';
+  });
   g.globalCompositeOperation = 'source-atop';
   const haze = g.createLinearGradient(0, 0, 0, RISE);
   haze.addColorStop(0, palette.fog + '52');
@@ -159,7 +189,7 @@ export function canopyShade(g: CanvasRenderingContext2D, town: Zone, textures: P
       ink.save();
       ink.translate(tree.x, tree.y);
       ink.transform(tree.flip ? -1 : 1, 0, -.42, -.19, 0, 0);
-      ink.drawImage(src, -tree.width / 2, -height * .96, tree.width, height);
+      stampTree(ink,src,tree.width,height,.96,tree.id,zone.id,'street',c,r,.25);
       ink.restore();
     }
   }
@@ -177,27 +207,7 @@ export function passes(zone: Zone) {
   return [...zone.rows[0]!.matchAll(/[=:B]+/g)].map(m => (m.index! + m[0].length / 2) * TILE);
 }
 
-/** 從地面取路與路肩共三格，往上收窄轉入屋後或山坳。跟街道對齊，不隨遠山移動。 */
-export const SPUR = 240, PASS = 94;
-export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, centre: number, width: number) {
-  const el = document.createElement('canvas');
-  el.width = SPUR * 2;
-  el.height = PASS * 2;
-  const g = el.getContext('2d')!;
-  g.scale(2, 2);
-  g.imageSmoothingQuality = 'high';
-  g.translate(SPUR / 2, PASS);
-  const stamp = (id: string, x: number, y: number, w: number, flip = false) => {
-    const img = picture(textures, id, zone);
-    if (!img) return;
-    g.save();
-    g.translate(x, y);
-    if (flip) g.scale(-1, 1);
-    w = Math.min(w,(PASS + y - 2) * img.width / img.height);
-    const h = w * img.height / img.width;
-    g.drawImage(img, -w / 2, -h, w, h);
-    g.restore();
-  };
+export function passStamps(zone:Zone,centre:number,width:number,stamp:Stamp,road:(harbour:boolean,bend:number)=>void){
   const art = towns[zone.id]!, harbour = zone.id === 'three-lamps-harbor';
   const rock = art.ledges?.[0] ?? art.rock ?? art.trees[0]!;
   const bank = edgesOf(zone).find(k => k !== 'lily')!;
@@ -210,16 +220,7 @@ export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, c
     stamp(rock, -56, -23, 101);
     stamp(rock, 54, -19, 91, true);
   }
-  const run = harbour ? 47 : 64;
-  // 遠景腳邊往上取一段路面。地面切成幾塊，先抄成一小張再斜著收窄。
-  const { scale: s, parts } = outskirts(zone), foot = (BED - SKYLINE) * TILE;
-  const ground = swatch(parts, i => textures.get(partKey(zone.id, i)).getSourceImage() as HTMLCanvasElement,
-    Math.round((centre + (SIDE - 1.5) * TILE) * s), Math.round((foot - run) * s), Math.round(TILE * 3 * s), Math.ceil((run + 1) * s));
-  for (let i = 0; i < 2 * run; i++) {
-    const t = i / (2 * run), w = TILE * 3 * (.13 + t * .87);
-    const offset = bend * (harbour ? 27 : 44) * (1-t) ** 2;
-    g.drawImage(ground, 0, i / 2 * s, ground.width, s, offset - w / 2, -run + i / 2, w, .5);
-  }
+  road(harbour,bend);
   if (harbour) {
     stamp('camphor', 24, -41, 28);
     stamp('fern', 35, -39, 18);
@@ -243,7 +244,44 @@ export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, c
     stamp(bank, bend*44, -30, 20);
     stamp(bank, -bend*34, -13, 27, true);
   }
-  ground.width = 0;
+}
+
+/** 從地面取路與路肩共三格，往上收窄轉入屋後或山坳。跟街道對齊，不隨遠山移動。 */
+export const SPUR = 240, PASS = 94;
+export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, centre: number, width: number) {
+  const el = document.createElement('canvas');
+  el.width = SPUR * 2;
+  el.height = PASS * 2;
+  const g = el.getContext('2d')!;
+  g.scale(2, 2);
+  g.imageSmoothingQuality = 'high';
+  g.translate(SPUR / 2, PASS);
+  let mark=0;
+  const stamp = (id: string, x: number, y: number, w: number, flip = false) => {
+    const site=mark++;
+    const img = picture(textures, id, zone);
+    if (!img) return;
+    g.save();
+    g.translate(x, y);
+    if (flip) g.scale(-1, 1);
+    w = Math.min(w,(PASS + y - 2) * img.width / img.height);
+    const h = w * img.height / img.width;
+    stampTree(g,img,w,h,1,id,zone.id,'pass',centre,site,2);
+    g.restore();
+  };
+  passStamps(zone,centre,width,stamp,(harbour,bend)=>{
+    const run = harbour ? 47 : 64;
+    // 遠景腳邊往上取一段路面。地面切成幾塊，先抄成一小張再斜著收窄。
+    const { scale: s, parts } = outskirts(zone), foot = (BED - SKYLINE) * TILE;
+    const ground = swatch(parts, i => textures.get(partKey(zone.id, i)).getSourceImage() as HTMLCanvasElement,
+      Math.round((centre + (SIDE - 1.5) * TILE) * s), Math.round((foot - run) * s), Math.round(TILE * 3 * s), Math.ceil((run + 1) * s));
+    for (let i = 0; i < 2 * run; i++) {
+      const t = i / (2 * run), w = TILE * 3 * (.13 + t * .87);
+      const offset = bend * (harbour ? 27 : 44) * (1-t) ** 2;
+      g.drawImage(ground, 0, i / 2 * s, ground.width, s, offset - w / 2, -run + i / 2, w, .5);
+    }
+    ground.width = 0;
+  });
   const light = g.createLinearGradient(0, -PASS, 0, 0);
   const fog = hillsOf(zone)?.fog ?? '#d2ebe9';
   light.addColorStop(0, fog + 'a8');

@@ -91,3 +91,25 @@ test('缺件不掛殘樹，卸下後重試。退場或超出手機畫布額度�
   expect(grove.snapshot().parts).toBe(0);
   expect(grove.snapshot().pending).toBe(0);
 });
+
+test('鏡頭前的榕樹先長出枝冠，折返不用借遠處分件，網路中斷由整株備圖接手',async()=>{
+  const grove=new Banyans(async url=>image(url));
+  const seen:string[]=[];
+  const far=grove.approach({...tree,x:1400},300,()=>seen.push('遠'),()=>seen.push('失敗'));
+  grove.approach({...tree,x:215},320,()=>seen.push('近'),()=>seen.push('失敗'));
+  const view={x:0,y:0,width:390,height:844};
+  expect(grove.snapshot().parts).toBe(0);
+  grove.step(view);
+  await tick();
+  grove.step(view);
+  expect(seen).toEqual(['近']);
+  expect(grove.snapshot().deferred).toBe(1);
+  far();grove.step({...view,x:1200});
+  expect(grove.snapshot().deferred).toBe(0);
+  expect(seen).toEqual(['近']);
+  const failed=new Banyans(async()=>{throw Error('缺圖')});
+  failed.approach({...tree,x:210},300,()=>seen.push('半棵'),()=>seen.push('備圖'));
+  failed.step(view);await tick();
+  failed.step(view);failed.step(view);
+  expect(seen).toEqual(['近','備圖']);
+});
