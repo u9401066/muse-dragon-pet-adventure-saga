@@ -224,6 +224,7 @@
 | [rollback.md](rollback.md) | 新版出錯時怎麼退，出版前會自動擋下什麼 |
 | [standalone-plan.md](standalone-plan.md) | 能不能變成單機版：離線網頁、電腦版、手機 App 的比較與順序 |
 | [save-vault.md](save-vault.md) | 存檔放在哪裡、留幾份舊的、怎麼搬到別的裝置；寫不進去、讀不出來、地圖出錯時怎麼辦；各版樣本存檔 |
+| [module-review085.md](module-review085.md) | 遊戲三個入口的模組分層、繪圖與巡檢界線、下次拆分順序 |
 | [audit-structure.md](audit-structure.md) | 模組與疊床架屋檢查：現況、重複的地方、目標結構、給 Codex 的交件規則 |
 | [audit-assets.md](audit-assets.md) | 素材管理、健康檢查 `bun run doctor`，以及看到怪的地方怎麼回報 |
 | [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單，和怎麼裝進 space |
