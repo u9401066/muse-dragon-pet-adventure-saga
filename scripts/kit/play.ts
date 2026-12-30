@@ -58,8 +58,8 @@ export const play = [
   {
     id: 'encounters', name: '野外遇敵與追逐',
     role: '野外失名者延後載入，依玩家設定、教學進度與休戰狀態判斷能否追逐，交戰前讓世界事件決定是否開場。',
-    entries: ['src/ui/useWild.ts', 'src/ui/roaming.ts', 'src/engine/roam/index.ts', 'src/engine/world-events.ts'],
-    checks: ['tests/wild.smoke.ts', 'tests/roaming.smoke.ts', 'tests/roam.smoke.ts', 'tests/world-events.smoke.ts'],
+    entries: ['src/ui/useWild.ts', 'src/ui/roaming.ts', 'src/ui/world/herd.ts', 'src/ui/world/roam-walk.ts', 'assets/map/roam/sheet.ts', 'src/engine/roam/index.ts', 'src/engine/world-events.ts'],
+    checks: ['tests/wild.smoke.ts', 'assets/map/roam/sheet.smoke.ts', 'tests/roaming.smoke.ts', 'tests/roam.smoke.ts', 'tests/world-events.smoke.ts'],
     tools: [],
     next: '第一次載入失敗要等下次進場才重試，應驗證網路恢復後留在同一張地圖的玩家能否重新遇敵。',
   },

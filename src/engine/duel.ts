@@ -117,7 +117,7 @@ const heavy = (_: Duel, intent: Intent) => intent === 'heavy';
 /** 剛放完大招的那一題 */
 const after = (d: Duel, _: Intent, period: number) => d.turn > 0 && d.turn % period === 0;
 const charging = (_: Duel, intent: Intent) => intent === 'charge';
-const traits: Readonly<Record<string, Trait>> = {
+const rulesByFoe = {
   'stone-ox': { clue: '石牛衝得太快。擋住衝撞，回復 8 點體力。', effect: 'block', amount: 8, when: heavy },
   'parchment-wyvern': { clue: '飛龍盤旋時會掉字。趁牠撿字，答對多打 2 點。', effect: 'slash', amount: 2, when: charging },
   'gate-gargoyle': { clue: '石像鬼撲下後要爬回屋簷。這時龍息多打 8 點。', effect: 'breath', amount: 8, when: after },
@@ -141,6 +141,25 @@ const traits: Readonly<Record<string, Trait>> = {
   'barnacle-knight': { clue: '大潮推過以後，盔甲裡的水會流掉一半。牠每次放完大招，下一題用龍息，多打 8 點。', effect: 'breath', amount: 8, when: after },
   'bridge-colossus': { clue: '牠怕橋掉下來，橫掃以前要先把橋扛穩。蓄力那題答對，橫掃只剩六成力氣。', effect: 'weaken', amount: 40, when: (d, i) => i === 'heavy' && d.streak >= 1 },
   'tankard-imp': { clue: '三個杯子疊不穩。牠搖晃時答對，下一招只剩一半力氣。', effect: 'weaken', amount: 50, when: (d, i) => i === 'heavy' && d.streak >= 1 },
+} satisfies Record<string, Trait>;
+
+// 野外新夥伴沿用已學過的破綻，出招時機和效果共用同一條規則。
+const traits: Readonly<Record<string, Trait>> = {
+  ...rulesByFoe,
+  'decoy-duck': { ...rulesByFoe['stone-ox'], clue: '木頭鴨滑過去就停不下來。擋住貼地滑撞，回復 8 點體力。' },
+  'weathercock': { ...rulesByFoe['windless-griffin'], clue: '風信雞轉圈的時候站不穩。趁牠蓄力答對，多打 4 點。' },
+  'boundary-stone': { ...rulesByFoe['chest-mimic'], clue: '田界石聽見盾牌立好的聲音，也會跟著立正。立著盾答對，多打 3 點。' },
+  'curl-fern': { ...rulesByFoe['old-treant'], clue: '捲蕨喜歡有人看牠。連對兩題後，龍息多打 5 點。' },
+  'sled-deer': { ...rulesByFoe['cairn-hound'], clue: '空雪橇甩出去，要等一下才拉得回來。牠每次放完大招，下一題答對多打 6 點。' },
+  'snow-gauge': { ...rulesByFoe['half-thunderbird'], clue: '標桿彎腰時看得見自己的刻度，會愣一下。蓄力那題答對，大招就會弱三成。' },
+  'lost-punt': { ...rulesByFoe['lost-courier-horse'], clue: '渡船一見有人站穩，就想好好靠岸。擋住靠岸猛撞，回復 9 點體力。' },
+  'bell-wether': { ...rulesByFoe['prow-siren'], clue: '繫鈴羊會跟著你的拍子走。若前兩題都答對，大招傷害減半。' },
+  'stray-chart': { ...rulesByFoe['loose-page'], clue: '海圖捲起來的時候怕風。牠蓄力時，龍息多打 7 點。' },
+  'lone-plough': { ...rulesByFoe['barnacle-knight'], clue: '舊犁一直往前衝，回頭很慢。牠每次放完大招，下一題用龍息，多打 8 點。' },
+  'cape-watcher': { ...rulesByFoe['fog-bell'], clue: '石人每隔一陣子就停下來，回頭看一眼海。每三題有一次，趁牠停下來答對，多打 5 點。' },
+  'blank-signpost': { ...rulesByFoe['hollow-armor'], clue: '路牌轉手臂的時候，中間會露出空隙。牠蓄力或放大招時，合擊多打 10 點。' },
+  'still-well': { ...rulesByFoe['ink-wraith'], clue: '水井想把每一聲聽清楚。從連對第三題起，每劍多打 3 點。' },
+  'loose-paver': { ...rulesByFoe['gate-gargoyle'], clue: '石頭翻起來以後，要一塊一塊躺回去。這時龍息多打 8 點。' },
 };
 
 export function opening(d: Duel, foe: Pick<Rules, 'id' | 'period'>): Trait | undefined {

@@ -35,10 +35,10 @@ export const world = [
   {
     id: 'fauna', name: '野生動物與自然觀察',
     role: '按林帶、河段與時辰選擇動物，用落腳點和覓食範圍控制群聚、移動與手札觀察。',
-    entries: ['src/ui/world/fauna.ts', 'assets/map/road051/visitors.ts', 'src/ui/world/exploration.ts'],
-    checks: ['tests/fauna.smoke.ts', 'tests/ecology.smoke.ts'],
+    entries: ['src/ui/world/fauna.ts', 'src/ui/world/guests.ts', 'assets/map/road051/visitors.ts', 'src/ui/world/exploration.ts'],
+    checks: ['tests/fauna.smoke.ts', 'tests/nature-comparisons.smoke.ts', 'tests/ecology.smoke.ts'],
     tools: [],
-    next: '河烏等五種動物另有固定觀察座標，河道改線後要逐點核對現地河段、林蔭和玩家視野。',
+    next: '河烏與新增二十二種動物都有固定觀察座標，河道改線後要逐點核對現地河段、林蔭和玩家視野。',
   },
   {
     id: 'crossings', name: '道路、橋梁與渡口',

@@ -26,5 +26,9 @@ const ICON: Record<string, string> = {
   food: svg('<path d="M9 26h30q-2 15-15 15T9 26z" fill="#e6d2a2"/><path d="M13 26q2-12 11-12t11 12z" fill="#c98a4a"/>'),
   decor: svg('<path d="M12 42h24l-3-18H15z" fill="#b8674a"/><path d="M24 24q-12-4-9-15 10 2 9 15 0-14 10-15 1 12-10 15z" fill="#7f8f62"/>'),
 };
-export const iconOf = (item: Item): string => ITEM[item.id] ?? ICON[item.kind === 'gear' ? item.slot : item.kind === 'tool' ? item.use : item.kind]!;
+/** 優先用同名專圖。同類材料也可以在內容檔指定已經打包的圖。 */
+export function iconOf(item: Item): string {
+  const shared = item.art?.slice('items/item-'.length, -'.webp'.length);
+  return ITEM[item.id] ?? (shared && ITEM[shared]) ?? ICON[item.kind === 'gear' ? item.slot : item.kind === 'tool' ? item.use : item.kind]!;
+}
 export const slotIcon = (slot: string): string => ICON[slot]!;

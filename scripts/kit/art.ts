@@ -3,7 +3,7 @@ export const art = [
   {
     id: 'art-review', name: '原畫清冊與年代風格',
     role: '劇情依代號選圖、疊加物證，審圖工具另以原圖指紋與用途追蹤簽核。',
-    entries: ['src/ui/art-list.ts', 'src/ui/art.ts', 'src/ui/scene-ink.ts'],
+    entries: ['src/ui/Studies.tsx', 'src/ui/art-list.ts', 'src/ui/art.ts', 'src/ui/scene-ink.ts'],
     checks: ['assets/ref/art-review070/review.smoke.ts', 'tests/scene-ink.smoke.ts', 'tests/left-art.smoke.ts'],
     tools: ['scripts/kit/art-delta.ts', 'assets/ref/art-review070/review.ts', 'assets/ref/art-review070/period.ts', 'assets/ref/art-review070/complete.ts'],
     next: '對缺年代專項紀錄的換圖逐張補看工法、材質與地景，若為古文明特例需另記適用範圍。',

@@ -20,6 +20,28 @@ const waters: Record<Term, string> = {
 };
 
 const hints:Record<Animal,string>={
+  'black-bear':'天亮時走進北邊山林，留意樹下那道白月牙。',
+  'sika':'清早或傍晚，在草坡跟林子交接的地方找白斑。',
+  'civet':'晚上走過淺山的林子，找找尾巴很長的小獸。',
+  'farmland-frog':'春夏入夜，到低地林子邊的小溪找一團嫩綠。',
+  'salamander':'夏夜在冰斗湖外的溼石邊找找，別翻動石頭。',
+  'fish-owl':'天黑後到山溪旁，留意那雙盯著水面的眼睛。',
+  'grey-faced-buzzard':'春秋白天到山稜上，看誰展開翅膀繞圈子。',
+  'nightjar':'日落後往河岸找，碎石裡有一雙亮亮的眼睛。',
+  'swallow':'春夏白天走出城，在田野上找剪刀似的尾巴。',
+  'tea-leafhopper':'春夏白天，看看茶叢裡有沒有會跳的嫩葉。',
+  'honeybees':'暖和的白天，野花邊有幾位穿著條紋衣的小客人。',
+  'dwarf-crow':'白天到山腳的林緣，找拍著紫色翅膀的小蝶。',
+  'aquatic-firefly':'春夏入夜，留心緩流邊閃著黃光的小燈。',
+  'black-winged-firefly':'春夏入夜，低地林子裡哪裡亮起黃綠色的微光？',
+  'spoonbill':'秋冬白天，沿灰河往出海口找嘴像長匙的白鳥。',
+  'fiddler':'白天退潮時，灰河口的泥灘上有誰在揮手？',
+  'hermit-crabs':'趁潮水退去，在南邊的岩岸找一找會走路的螺殼。',
+  'oyster':'退潮後，沿著南岸尋找一層疊一層的硬殼。',
+  'anemones':'趁潮水退去，到南邊的潮池找長在岩縫裡的小紅花。',
+  'milkfish':'白天在近岸的海水裡找一尾銀亮的魚。',
+  'green-turtle':'天亮後乘船往南，看看海裡有沒有一雙大槳。',
+  'humpback-dolphin':'白天搭船離岸不遠，看看船邊有沒有一道粉白的背。',
   muntjac:'清早的山路邊，找找會汪汪叫的小鹿。',
   mikado:'到山上起霧的林子邊找長尾巴的大鳥。',
   magpie:'白天到樹林邊，看長尾巴的鳥一隻跟著一隻跳。',
@@ -30,6 +52,12 @@ const hints:Record<Animal,string>={
   'leopard-cat':'到山腳下的田邊，把天色調成夜晚，就能找牠。',
 };
 const kinds=Object.keys(animals) as Animal[];
+
+function setting(key:Animal, at:Sighting['at']){
+  if(key==='oyster'||key==='anemones'||key==='hermit-crabs')return '這裡是潮間帶，退潮後才看得清楚。';
+  if(key==='milkfish'||key==='green-turtle'||key==='humpback-dolphin')return '這裡是近岸的海面。';
+  return '這裡是'+habitatAt(realm(), ...at).name+'，'+aboveSea(at);
+}
 
 function location(at: Sighting['at']) {
   const distance = (p: typeof places[number]) => Math.hypot(at[0] - p.at[0], at[1] - p.at[1]);
@@ -67,13 +95,14 @@ export function WildJournal({ records }: { records: Sighting[] }) {
           <span aria-hidden="true">{open ? '－' : '＋'}</span>
         </button>
         {open && <div>
-          <p className="soft">這裡是{habitatAt(realm(), ...at).name}，{aboveSea(at)}</p>
+          <p className="soft">{setting(key,at)}</p>
           <h3>在臺灣，牠叫{animals[key]}</h3>
           <p>{note.fact}</p>
           {clue && <details><summary>辨認線索・{clue.trace}</summary>
             <p>{clue.first}{clue.more}</p><p>{clue.mark}</p>
           </details>}
           <p className="ask-field">{note.ask}</p>
+          {note.reference && <a href={note.reference.source} rel="noopener noreferrer" target="_blank">{note.reference.publisher}（另開網頁）</a>}
         </div>}
       </article>;
     })}

@@ -3,13 +3,14 @@
 import type Phaser from 'phaser';
 import { canvas } from '../../src/ui/world/ink.ts';
 
+import { ROAMER_SIGNS } from './roamer-signs.ts';
 import { G4_SIGNS } from './foes-040-g4.ts';
 import { G6_SIGNS } from './foes-040-g6.ts';
 import { G7_SIGNS } from './foes-040-g7.ts';
 
 type Art = readonly [string, string, string]; // 主色、外形、刻線
 export const signatures: Readonly<Partial<Record<string, Art>>> = {
-  ...G4_SIGNS, ...G6_SIGNS, ...G7_SIGNS,
+  ...G4_SIGNS, ...G6_SIGNS, ...G7_SIGNS, ...ROAMER_SIGNS,
   'net-crab': ['#f6b450', 'M32 6L59 31 32 58 5 31Z', 'M19 18L46 45M19 45L46 18M7 31H57M32 7V57'],
   'half-thunderbird': ['#98ddff', 'M39 5L10 36 28 34 22 60 55 24 36 27Z', 'M34 17L23 30H33L28 45'],
   'cairn-hound': ['#de9f61', 'M6 54L14 36 44 34 57 54ZM17 31L23 18 42 17 48 29ZM25 13L30 4 41 12Z', 'M11 49L29 41 47 45M20 28L32 22'],
@@ -39,6 +40,30 @@ export const signatures: Readonly<Partial<Record<string, Art>>> = {
 function castTexture(g: CanvasRenderingContext2D, id: string, [color, shape, line]: Art, rnd: (a: number, b: number) => number) {
   let body = shape, filaments = line;
   switch (id) {
+    case 'decoy-duck':
+      body = 'M0 35Q11 13 25 29Q36 39 60 29L48 39 69 42Q30 58 0 35Z';
+      filaments = 'M2 35Q13 19 26 33T61 34M8 42Q38 49 60 43M7 23L4 18M16 19L15 13'; break;
+    case 'weathercock':
+      body = 'M6 14C-10 63 57 70 62 22L47 33 39 26 33 41Q7 41 6 14Z';
+      filaments = 'M6 14Q0 64 50 45L60 26M4 28Q1 52 23 58M20 6L33 32 43 10'; break;
+    case 'sled-deer':
+      body = 'M-1 17Q10 35 22 29L64 24 66 41 17 48Q-1 46 -1 17Z';
+      filaments = 'M1 28Q10 47 24 42L65 35M17 32L16 45M48 28V42M9 51L54 47'; break;
+    case 'lost-punt':
+      body = 'M-3 24Q12 1 30 26Q44 40 66 17L59 43Q28 63 13 34Q5 21 -3 24Z';
+      filaments = 'M0 23Q12 10 24 27T64 30M14 27Q31 56 52 43M37 55L56 49'; break;
+    case 'bell-wether':
+      body = 'M0 31L18 17 50 26 68 29 54 37 20 46Z';
+      filaments = 'M1 31L27 29 61 31M16 25L47 30M7 16Q33 7 58 20M9 49Q30 53 54 41'; break;
+    case 'cape-watcher':
+      body = 'M0 24L20 12 57 19 63 32 47 45 9 43Z';
+      filaments = 'M1 24L41 31 56 19M41 31L46 44M24 15L23 20 31 24M12 34L30 37'; break;
+    case 'still-well':
+      body = 'M58 8Q-5 28 56 58Q-36 33 58 8ZM60 21Q29 34 59 46Q3 34 60 21Z';
+      filaments = 'M49 12Q-11 31 47 53M51 24Q19 34 51 43'; break;
+    case 'loose-paver':
+      body = 'M3 31L18 12 59 15 61 34 47 50 5 47Z';
+      filaments = 'M4 31L45 33 58 16M45 34L47 49M19 17L42 19M10 39L32 41'; break;
     case 'stone-ox':
       body = 'M-6 35L12 29 8 24 37 28 53 21 71 25 50 26 39 37 18 32 27 39Z';
       filaments = 'M-5 34L15 30 12 26 38 31 52 23 70 25M27 30L17 18 27 19 22 6M40 31L53 39 47 40 61 50'; break;
@@ -60,8 +85,8 @@ function castTexture(g: CanvasRenderingContext2D, id: string, [color, shape, lin
     case 'bridge-colossus':
       filaments += 'M6 17L31 24 57 16M20 14L26 20 34 18 45 22M29 49L30 40 36 38 43 30 49 28'; break;
   }
-  const solid = ['grain-measure', 'bridge-colossus', 'loose-page', 'parchment-wyvern', 'torn-banner', 'old-treant', 'ink-wraith'].includes(id);
-  const rock = id === 'bridge-colossus' || id === 'grain-measure';
+  const solid = ['boundary-stone', 'cape-watcher', 'loose-paver', 'lone-plough', 'blank-signpost', 'grain-measure', 'bridge-colossus', 'loose-page', 'parchment-wyvern', 'torn-banner', 'old-treant', 'ink-wraith'].includes(id);
+  const rock = ['bridge-colossus', 'grain-measure', 'boundary-stone', 'cape-watcher', 'loose-paver'].includes(id);
   const path = new Path2D(body), veins = new Path2D(filaments);
   const gradient = g.createLinearGradient(0, 1, 56, 59);
   gradient.addColorStop(0, '#fffad1'); gradient.addColorStop(.35, color); gradient.addColorStop(.66, solid ? '#493c36' : color + 'be');
@@ -129,6 +154,13 @@ export function warning(scene: Phaser.Scene, id: string, intent: 'charge' | 'hea
 type Stroke = { reach: number; copies: number };
 /** 大小單位為公尺。已在 BattleScene 另有演出的七招不重複派發。 */
 export const strokes: Readonly<Partial<Record<string, Stroke>>> = {
+  'decoy-duck': { reach: .92, copies: 1 }, weathercock: { reach: 1.14, copies: 1 },
+  'curl-fern': { reach: .93, copies: 1 }, 'boundary-stone': { reach: 1.21, copies: 1 },
+  'sled-deer': { reach: 1.31, copies: 1 }, 'snow-gauge': { reach: 1.57, copies: 1 },
+  'lost-punt': { reach: 1.42, copies: 1 }, 'bell-wether': { reach: .87, copies: 3 },
+  'stray-chart': { reach: 1.6, copies: 1 }, 'lone-plough': { reach: 1.25, copies: 1 },
+  'cape-watcher': { reach: .94, copies: 3 }, 'blank-signpost': { reach: 1.37, copies: 2 },
+  'still-well': { reach: .9, copies: 3 }, 'loose-paver': { reach: .79, copies: 5 },
   'beam-giant': { reach: .76, copies: 5 }, 'lamp-moth': { reach: .59, copies: 4 },
   'scraped-sheep': { reach: 1.04, copies: 1 }, 'river-serpent': { reach: 1.18, copies: 4 },
   'waiting-boots': { reach: .52, copies: 4 }, 'scale-sentinel': { reach: 1.42, copies: 1 },
@@ -169,6 +201,38 @@ export function signatureStrike(scene: Phaser.Scene, id: string, m: number, from
       let size = reach * (.38 + .62 * rise), angle = 0;
       switch (id) {
         // 跟著對手預告的動作走。每個分身的 t 已錯開，格擋和消散由下方統一收尾。
+        case 'decoy-duck':
+          y = floor - m * (.30 * size + .11 * arc); angle = -.24 * arc; break;
+        case 'weathercock':
+          angle = -2 * Math.PI * t - fade; y -= m * .62 * arc; break;
+        case 'curl-fern':
+          y = floor - m * (.42 * size + .74 * arc); angle = -2 * Math.PI * t; break;
+        case 'boundary-stone':
+          x = from.x + (target.x - from.x) * t * t;
+          y = floor - m * .35 * size; angle = -.36 * t; break;
+        case 'sled-deer':
+          y = floor - m * (.4 * size + .47 * arc); angle = 1.3 * (1 - t) - .36 * fade; break;
+        case 'snow-gauge':
+          angle = -.35 - 1.23 * t * t; y -= .4 * m * arc; break;
+        case 'lost-punt':
+          y = floor - m * (.26 * size + .4 * arc); angle = .5 * arc - .23 * t; break;
+        case 'bell-wether':
+          x += .36 * i * m; y += m * (.16 * Math.sin(6 * t + i) - i * .11);
+          size *= 1 - .22 * i; angle = .62 * Math.sin(7 * t + i); break;
+        case 'stray-chart':
+          y -= 1.13 * m * arc; angle = -.88 * (1 - t); size *= .52 + .48 * t; break;
+        case 'lone-plough':
+          y = floor - m * (.3 * size + .05 * Math.sin(10 * t)); angle = -.26 * t; break;
+        case 'cape-watcher':
+          x += m * lane * .33 * t; y -= m * (arc * (1.2 + .2 * lane) - .37 * fade);
+          angle = side * .9 * t; break;
+        case 'blank-signpost':
+          angle = side * (2 * Math.PI * t + fade); y += m * lane * .48; break;
+        case 'still-well':
+          x += m * .23 * i; y += m * lane * (.28 + .22 * t); size *= .75 + .45 * (t + fade); break;
+        case 'loose-paver':
+          x += m * .32 * i; y = floor - m * (.28 + (.39 + .12 * i) * arc);
+          angle = -Math.PI * t; break;
         case 'beam-giant':
           x += lane * m * .34 * t; y -= m * (arc * (1.16 + .24 * side) - .35 * fade);
           angle = side * (t * 2.1 + fade); break;

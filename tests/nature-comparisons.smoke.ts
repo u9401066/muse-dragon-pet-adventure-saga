@@ -55,7 +55,7 @@ test('野外初見經過伺服器存讀，與路牌進度分開，重逢不重�
   const oldTerm = sun.term, oldTime = sun.now;
   try {
     const page = () => renderToStaticMarkup(createElement(WildJournal, { records: sightings(stored.progress.flags) }));
-    expect(page()).toContain('看過 0 種，還有 8 種');
+    expect(page()).toContain('看過 0 種，還有 30 種');
     sun.term = 'first';
     sun.now = 12;
     expect(firstSight(book, 'magpie', 575.963, 798.081)).toBe('長尾一家');
@@ -80,8 +80,8 @@ test('野外初見經過伺服器存讀，與路牌進度分開，重逢不重�
     expect(index).not.toContain('<img');
     for (const key of Object.keys(animals)) firstSight(book, key, 601.578, 805.054);
     await book.flush();
-    expect(page()).toContain('看過 8 種，還有 0 種');
-    expect(stored.progress.flags.length).toBe(before.progress.flags.length + 8);
+    expect(page()).toContain('看過 30 種，還有 0 種');
+    expect(stored.progress.flags.length).toBe(before.progress.flags.length + 30);
   } finally {
     sun.term = oldTerm;
     sun.now = oldTime;

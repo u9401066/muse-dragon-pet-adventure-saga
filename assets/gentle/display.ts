@@ -10,9 +10,18 @@ export const familiar = new Set([
   'lost-courier-horse','lost-courier-horse-grey','tankard-imp','windless-griffin','torn-banner',
   'bridge-colossus','beam-giant','scraped-sheep','waiting-boots','scale-sentinel','star-hound',
   'quill-harpy','tide-choir','last-footprint','pass-latch','absent-slip','door-keeper','nodding-gavel','leaning-wall',
+  'decoy-duck','weathercock','boundary-stone','curl-fern','sled-deer','snow-gauge','lost-punt',
+  'bell-wether','stray-chart','lone-plough','cape-watcher','blank-signpost','still-well','loose-paver',
 ]);
 export function gentleBody(_id: string) { return 'chest-mimic-restored'; }
 const words: [string,string][] = [
+  ['跟不上就急得撞人','跟不上就急得團團轉'],['跳下來追人','跳下來跟著人走'],
+  ['誰靠近就先撞誰','有人一靠近就往旁邊挪'],['誰擋路就撞誰','有人擋路也停不下來'],
+  ['見人就敲','敲著路邊的雪'],['就滑過去硬要把他撈上船','就趕緊滑過去接他'],
+  ['誰擋路就頂開','沿路叮噹響'],['看見人就蓋在他臉上，要他認','攤開來給路過的人認'],
+  ['誰擋著就頂開','連院子也犁了一遍'],['硬要拉去靠岸','忙著招呼人靠岸'],
+  ['拖著石圈追過來','拖著石圈跟過來'],['誰踩上來，就把誰掀倒','有人踩上來就晃來晃去'],
+  ['擋住貼地滑撞','擋住貼地滑行'],['擋住靠岸猛撞','擋住靠岸的浪花'],
   ['住在舊書裡的蟲。蠹念ㄉㄨˋ','替舊書拂去灰塵的小刷子，有一根中空的刷柄。'],
   ['蹲在屋簷或門樓上的怪獸石像','立在城門邊，替行人照路的小石塔。'],
   ['「碰！」木門整扇飛了出來，一頭石頭做的大牛衝上大街。','木門嘎吱一響，一頭石頭做的大牛踏上了大街。'],
@@ -68,6 +77,20 @@ export function gentleName(id: string, name: string) {
 
 // 僅替換預告文字。預告的時機、傷害、破綻及出題仍由 duel 決定。
 const moves: Record<string,readonly [string,string,string]> = {
+  'decoy-duck':['點頭','低頭划水','貼地滑行'],
+  'weathercock':['拍翅膀','迎風轉身','順風旋轉'],
+  'boundary-stone':['挪一步','搖一搖','翻起泥土'],
+  'curl-fern':['搖葉子','捲成一團','彈開葉子'],
+  'sled-deer':['踏雪','拉緊繩子','雪橇滑過'],
+  'snow-gauge':['輕敲雪地','彎下腰','抖落積雪'],
+  'lost-punt':['輕拍浪花','收起船板','靠岸的浪花'],
+  'bell-wether':['踏步','低頭搖鈴','鈴聲過山'],
+  'stray-chart':['紙角翻飛','捲起海圖','海圖攤開'],
+  'lone-plough':['鬆土','抬起犁柄','犁到田頭'],
+  'cape-watcher':['墊腳看海','招手','海鳥齊飛'],
+  'blank-signpost':['指路','張開雙手','轉一大圈'],
+  'still-well':['水滴聲','豎耳聽','回聲不斷'],
+  'loose-paver':['踏水','搖搖晃晃','石頭排隊'],
   'stone-ox':['踏步','低頭刨地','石磨快轉'],
   'parchment-wyvern':['紙翼搧風','盤旋升空','貼地滑翔'],
   'straw-guard':['踏步','舉旗','揮旗'],

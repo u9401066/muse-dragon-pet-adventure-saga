@@ -539,3 +539,9 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .place-finder .place-art .plate { display:block; width:100%; height:clamp(120px,27vh,220px); object-fit:contain; margin:10px 0; }
 .place-finder .habitat { margin:8px 0; padding:8px 10px; color:#284638; border-left:3px solid #617847; background:#819b621c; }
 .place-finder .habitat p { margin:3px 0; }
+
+/* 放大時只在畫框裡捲動，保留製作群選單的返回鍵。 */
+.studies { min-width: 0; }
+.studies .study-view { overflow: auto; max-width: 380px; margin: 8px auto; border: 2px solid #866538; border-radius: 4px; background: #293a32; touch-action: pan-x pan-y; }
+.studies .study-view[data-zoom=true] { max-height: 56dvh; }
+.studies .study-view img { display: block; height: auto; max-width: none; }

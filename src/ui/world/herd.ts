@@ -1,6 +1,6 @@
 /**
  * 大地圖上畫失名者：影子、腳邊的紅圈、面向哪一邊、抬頭時的光圈，住下來的那一隻，還有道謝離開。
- * 走路圖還沒到，先用立牌：左右翻面，走動時上下輕晃。牠在哪裡、想做什麼都照 roaming.ts 給的，這裡不決定。
+ * 有步態圖時按實際位移踏步。安心顯示、靜態、未載好時沿用立牌。牠在哪裡、想做什麼都照 roaming.ts 給的，這裡不決定。
  */
 import type Phaser from 'phaser';
 import { onGentle } from '../../../assets/gentle/mode.ts';
@@ -11,6 +11,7 @@ import type { Weather } from '../../engine/weather.ts';
 import { foeSkin } from '../battle-art.ts';
 import type { Thanks, Wilds } from '../roaming.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
+import { borrowWalk, Footfall } from './roam-walk.ts';
 import { Halo } from './halo.ts';
 import { lettered, mapFont } from './lettering.ts';
 import { ABOVE_DECK, brow, covers, deck, emit } from './link.ts';
@@ -40,9 +41,9 @@ const SLOW = { fps: 24, after: 3, back: 20 };
 export interface Stage { scene: Phaser.Scene; still: boolean; /** 山坡把腳底抬高多少（像素） */ lift: (x: number, y: number) => number; dpr: number; /** 被大樹擋住時，輪廓也看得見（country.ts）。回傳的函式用來停掉 */ watch: (body: Phaser.GameObjects.Image, reach: number) => () => void }
 /** 這一格孩子在哪裡、在做什麼 */
 export interface Scout { x: number; y: number; dt: number; held: boolean; guided: boolean; left: number; sky: Weather }
-interface Actor { img: Phaser.GameObjects.Image; shade: Phaser.GameObjects.Image; ring: Halo | null; tag: Phaser.GameObjects.Text | null; id: string; pose: Pose; tall: number; shown: number; phase: number; live: boolean; /** 停掉「被樹擋住也看得見」 */ off: () => void }
+interface Actor { walk?: Footfall; release?: () => void; img: Phaser.GameObjects.Image; shade: Phaser.GameObjects.Image; ring: Halo | null; tag: Phaser.GameObjects.Text | null; id: string; pose: Pose; tall: number; shown: number; phase: number; live: boolean; /** 停掉「被樹擋住也看得見」 */ off: () => void }
 /** 畫一隻要知道的事 */
-interface Look { key: string; id: string; pose: Pose; x: number; y: number; /** 往右是正的；0 就維持原來的面向 */ face: number; moving: boolean; red: number; asleep?: boolean; nod?: number; alpha?: number; name?: boolean }
+interface Look { key: string; id: string; pose: Pose; x: number; y: number; /** 往右是正的；0 就維持原來的面向 */ face: number; down?: number; moving: boolean; red: number; asleep?: boolean; nod?: number; alpha?: number; name?: boolean }
 
 export class Herd {
   private actors = new Map<string, Actor>();
@@ -108,10 +109,10 @@ export class Herd {
     const key = b.nest.key + b.kind.id, willing = this.wild.roam.willing(b), d = Math.hypot(b.x - kid, b.y - down), hi = !alert && !willing && b.mood === 'wander' && d < HAIL;
     // 不會開打的：不畫紅圈，看著孩子點個頭，靠得更近會自己讓開（engine/roam）
     if (!hi) this.greeted.delete(key); else if (d < GREET && !this.greeted.has(key)) this.greeted.set(key, this.clock);
-    this.show({ key, id: b.kind.id, pose: 'blank', x: b.x, y: b.y, face: alert || (hi && !moving) ? kid - b.x : Math.abs(b.dx) > 1e-4 ? b.dx : 0, moving, asleep: b.mood === 'asleep',
+    this.show({ key, id: b.kind.id, pose: 'blank', x: b.x, y: b.y, down: alert || (hi && !moving) ? down - b.y : b.dy, face: alert || (hi && !moving) ? kid - b.x : Math.abs(b.dx) > 1e-4 ? b.dx : 0, moving, asleep: b.mood === 'asleep',
       red: alert ? (b === chaser ? 1 : 0.8) : b.mood === 'wander' && willing ? 0.45 : 0, nod: this.clock - (this.greeted.get(key) ?? -Infinity) });
     const m = b.mate;
-    if (m) this.show({ key: `${b.nest.key}+${m.kind.id}`, id: m.kind.id, pose: 'blank', x: m.x, y: m.y, face: Math.abs(m.dx) > 1e-4 ? m.dx : b.x - m.x, moving: m.dx !== 0 || m.dy !== 0, red: 0 });
+    if (m) this.show({ key: `${b.nest.key}+${m.kind.id}`, id: m.kind.id, pose: 'blank', x: m.x, y: m.y, down: m.dy || (m.dx ? 0 : b.y - m.y), face: m.dx || (m.dy ? 0 : b.x - m.x), moving: m.dx !== 0 || m.dy !== 0, red: 0 });
   }
   /** 指出旅伴正在說的那一隻。牠常常站在大樹中間，只有紅圈找不到；話說完了，也一直指到牠走開或開打 */
   private point(b: Body | null): void {
@@ -187,13 +188,17 @@ export class Herd {
     if (!a.img.active || a.img.texture.key === '__DEFAULT') return;
     const gait = GAIT[this.gaitOf(id)], px = look.x * S, rise = lift(px, look.y * S), py = look.y * S - rise, { img, shade } = a;
     a.shown = Math.min(1, a.shown + this.stage.scene.game.loop.delta / 1000 / FADE);
-    const t = this.clock * gait.beat + a.phase, step = still ? 0 : moving ? (this.gaitOf(id) === 'float' ? Math.sin(t) : Math.abs(Math.sin(t))) * gait.bob : this.gaitOf(id) === 'float' ? Math.sin(t * 0.6) * gait.bob * 0.6 : 0;
+    const t = this.clock * gait.beat + a.phase, step = still || (a.walk && this.gaitOf(id) !== 'float') ? 0 : moving ? (this.gaitOf(id) === 'float' ? Math.sin(t) : Math.abs(Math.sin(t))) * gait.bob : this.gaitOf(id) === 'float' ? Math.sin(t * 0.6) * gait.bob * 0.6 : 0;
     // 點頭：往前傾一下再站直
     const bow = nod < 1 ? Math.sin(nod * Math.PI) * 0.14 : 0;
     // 立牌面向左；往右走就翻過來
-    if (Math.abs(look.face) > 1e-4) img.setFlipX(look.face > 0);
+    if (a.walk) {
+      a.walk.advance(look.x, look.y, moving, look.face, look.down ?? 0);
+      if (Number(img.frame.name) !== a.walk.frame) img.setFrame(a.walk.frame);
+      img.setFlipX(a.walk.flip);
+    } else if (Math.abs(look.face) > 1e-4) img.setFlipX(look.face > 0);
     img.setPosition(px, py - gait.up - step).setDepth(look.y * S)
-      .setRotation(asleep ? (img.flipX ? 0.1 : -0.1) : (img.flipX ? 1 : -1) * bow + (moving && !still ? Math.sin(t) * gait.lean : 0))
+      .setRotation(asleep ? (img.flipX ? 0.1 : -0.1) : (img.flipX ? 1 : -1) * bow + (moving && !still && !a.walk ? Math.sin(t) * gait.lean : 0))
       .setAlpha(a.shown * (look.alpha ?? 1) * (asleep ? 0.72 : 1)).setVisible(true);
     shade.setPosition(px, py + 1).setDepth(look.y * S - 1.5).setAlpha(a.shown * (look.alpha ?? 1) * (look.red === 1 ? 1 : 0.75) * (1 - step / 40)).setVisible(true);
     if (look.red) (a.ring ??= new Halo(this.stage.scene, 'foe', Math.max(46, Math.min(96, img.displayWidth * 0.95)), still)).update(px, py - 1, look.y * S - 2, look.red === 1, true, 0, a.shown * look.red);
@@ -208,12 +213,30 @@ export class Herd {
     const { scene } = this.stage, tall = meters * PER_METER;
     const img = scene.add.image(x * S, y * S, '__DEFAULT').setVisible(false).setOrigin(0.5, 0.97), shade = footShade(scene, 40).setVisible(false);
     const a: Actor = { img, shade, ring: null, tag: null, id, pose, tall, shown: 0, phase: (x * 7 + y * 3) % 6, live: true, off: () => undefined };
-    void foeOnMap(scene.textures, foeSkin(id, 'kingdom'), pose).then((key) => {
-      if (!key || !img.active || !scene.textures.exists(key)) return;
-      img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(meters, img.height));
+    const skin = foeSkin(id, 'kingdom');
+    const borrow = pose === 'blank' && skin === id && !this.stage.still && !this.slow ? borrowWalk(scene.textures, id) : undefined;
+    const show = (key: string | null, steps: boolean) => {
+      if (!key || !img.active || !scene.textures.exists(key) || a.walk) return;
+      a.off();
+      if (steps && borrow) {
+        const { h, tall: pixels, cycle } = borrow.sheet;
+        a.walk = new Footfall(x, y, cycle);
+        img.setTexture(key, 0).setOrigin(.5, 1 - 5 / h).setScale(scaleOf(meters, pixels));
+      } else img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(meters, img.height));
       a.off = this.stage.watch(img, Math.min(35, img.displayWidth * 0.3));
-      shade.setDisplaySize(Math.max(30, img.displayWidth * 0.8), Math.max(30, img.displayWidth * 0.8) * 0.3);
-    });
+      const span = Math.min(tall * 1.45, Math.max(30, img.displayWidth * .8));
+      shade.setDisplaySize(span, span * .3);
+    };
+    if (borrow) {
+      a.release = borrow.release;
+      // 授予迎戰前須已載好戰鬥縮圖，慢連線時也能先看清對手。
+      void foeOnMap(scene.textures, skin, pose).then(key => show(key, false));
+      void borrow.ready.then(key => {
+        if (!img.active) return;
+        if (key) show(key, true);
+        else borrow.release();
+      });
+    } else void foeOnMap(scene.textures, skin, pose).then(key => show(key, false));
     return a;
   }
 
@@ -243,7 +266,7 @@ export class Herd {
     if (low === this.slow) { this.lag = 0; return; }
     if ((this.lag += dt) > (this.slow ? SLOW.back : SLOW.after)) { this.slow = low; this.lag = 0; }
   }
-  private drop(a: Actor): void { a.off(); a.img.destroy(); a.shade.destroy(); a.ring?.destroy(); a.tag?.destroy(); }
+  private drop(a: Actor): void { a.off(); a.img.destroy(); a.release?.(); a.shade.destroy(); a.ring?.destroy(); a.tag?.destroy(); }
   private clear(): void { for (const a of this.actors.values()) this.drop(a); this.actors.clear(); }
   private close(): void {
     this.off(); this.clear(); for (const r of this.rings) r.g.destroy(); this.rings = []; this.taught?.g.destroy(); this.taught = null;

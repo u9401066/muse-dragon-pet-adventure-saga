@@ -5,12 +5,13 @@ import { dirname, join } from 'node:path';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { gentleText } from '../assets/gentle/display.ts';
+import approved from '../docs/foe-new14.json';
 import { graph, reach } from '../scripts/modules.ts';
 import hauntsJson from '../src/content/haunts.json';
 import notesJson from '../src/content/foe-notes.json';
 import { hauntFileSchema, originFileSchema, PLACES } from '../src/content/haunts.ts';
 import sitesJson from '../src/content/sites.json';
-import { NAME_ROW } from '../src/engine/duel.ts';
+import { clueOf, NAME_ROW, newDuel, opening } from '../src/engine/duel.ts';
 import { AIR_XP } from '../src/engine/growth.ts';
 import { fitted, fresh, TUNE } from '../src/engine/roam/index.ts';
 import { habitatAt } from '../src/engine/landform/ecology.ts';
@@ -21,21 +22,20 @@ import { flawsOf, parseSave, saveSchema } from '../src/save/schema.ts';
 import { settleBatch } from '../src/save/server.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
-import { content, foeById, foes } from '../src/ui/content.ts';
+import { content, foeById, foes, itemById } from '../src/ui/content.ts';
+import { iconOf } from '../src/ui/item-art.ts';
 import { FoeBook } from '../src/ui/FoeBook.tsx';
 import { FoeOrigin } from '../src/ui/FoeOrigin.tsx';
 import { practising, prizeOf } from '../src/ui/flow.ts';
 import { realm } from '../src/ui/realm.ts';
-import { born, castFor, kinds, namedAtHome } from '../src/ui/wild.ts';
+import { born, castFor, kinds, namedAtHome, pairs } from '../src/ui/wild.ts';
 
 const { roamers } = hauntFileSchema.parse(hauntsJson), { origins } = originFileSchema.parse(notesJson);
 const DAY = new Date('2026-12-28T04:00:00Z'), NEXT = new Date('2026-12-29T04:00:00Z');
 /** 真名八個字的，第一次復名和每天第一次練習的氣息加倍 */
 const DEEP = foeById('stone-ox').inscription.length === NAME_ROW * 2 ? 2 : 1;
 const OX = 'stone-ox', CRAB = 'net-crab', HOME: [number, number] = [600.04, 812.26];
-/** 十四種新的還沒進 foes.json：這裡先借木頭鴨的代號，照海上的補網蟹算 */
 const DUCK = 'decoy-duck';
-const soon: Content = { ...content, foe: (id) => content.foe(id) ?? (id === DUCK ? { ...foeById(CRAB), level: 3 } : undefined), wild: (id) => (id === DUCK ? { born: true } : content.wild!(id)), leaves: (id) => content.leaves!(id === DUCK ? CRAB : id) };
 /** 照順序做；每一件都要做得成 */
 function run(save: SaveData, acts: readonly GameAction[], now = DAY, c: Content = content) {
   const all = acts.map((a) => { const r = apply(save, a, now, c); expect(r.refused).toBeNull(); save = r.save; return r.gains; });
@@ -44,19 +44,18 @@ function run(save: SaveData, acts: readonly GameAction[], now = DAY, c: Content 
 const kid = (grade: SaveData['player']['grade'] = 3) => defaultSave('小玩家', grade, DAY);
 const road = (foe: string, more: Partial<Extract<GameAction, { type: 'win' }>> = {}): GameAction => ({ type: 'win', foe, road: true, at: HOME, ...more });
 /** 每題都不一樣的現場出題：難度二，平常給 10 點、1 枚 */
-const made: Content = { ...soon, question: (id) => (id.startsWith('m3-gen-') ? { subject: 'math', difficulty: 2, answer: 0 } : content.question(id)) };
+const made: Content = { ...content, question: (id) => (id.startsWith('m3-gen-') ? { subject: 'math', difficulty: 2, answer: 0 } : content.question(id)) };
 const right = (n: number, more: object = { road: true }): GameAction => ({ type: 'answer', id: `m3-gen-${n}`, choice: 0, ...more });
 const rights = (from: number, to: number, more?: object) => Array.from({ length: to - from + 1 }, (_, i) => right(from + i, more));
 
 describe('住哪裡', () => {
-  test('三十五種都寫了；還沒有圖的標著等圖，程式先略過', () => {
+  test('三十五種都能遇到，六組同行的都到齊了', () => {
     expect(roamers).toHaveLength(35); expect(roamers.filter((r) => r.born)).toHaveLength(14);
-    const ready = new Set(foes.map((f) => f.id));
-    // 沒有標等圖卻找不到的，是代號打錯
-    expect(roamers.filter((r) => !ready.has(r.id) && !r.wait).map((r) => r.id)).toEqual([]);
-    expect(kinds.map((k) => k.id)).toEqual(roamers.filter((r) => ready.has(r.id)).map((r) => r.id));
+    expect(roamers.filter((r) => r.wait)).toEqual([]);
+    expect(kinds.map((k) => k.id)).toEqual(roamers.map((r) => r.id));
+    expect(pairs).toHaveLength(6);
     expect(content.wild!(OX)).toEqual({ born: false }); expect(content.wild!('star-hound')).toBeUndefined();
-    if (!ready.has(DUCK)) expect(content.wild!(DUCK)).toBeUndefined();
+    expect(content.wild!(DUCK)).toEqual({ born: true });
   });
   test('棲地代號和程式認得的是同一套，地圖上真的量得到', () => {
     expect([...HAUNT_IDS].sort()).toEqual([...PLACES].sort());
@@ -92,7 +91,7 @@ describe('住哪裡', () => {
 
 describe('牠像真的什麼', () => {
   test('現有的每一種和十四種新的都有一則；來源的網站都有名字，看起來不會一樣', () => {
-    expect(origins.map((o) => o.id).sort()).toEqual([...new Set([...foes.map((f) => f.id), ...roamers.filter((r) => r.born).map((r) => r.id)])].sort());
+    expect(origins.map((o) => o.id).sort()).toEqual(foes.map((f) => f.id).sort());
     const { sites } = sitesJson;
     for (const o of origins) {
       const urls = o.sources.map((s) => s.url), more = tails(urls, sites), names = urls.map((u, i) => { const s = siteOf(u, sites); return `${s?.name}${s?.lang}${more[i]}`; });
@@ -215,14 +214,48 @@ describe('獎勵：野外和練習算同一個數字', () => {
 });
 
 describe('只在野外遇見的新種', () => {
+  test('十四種對手的破綻和各自的提示一致，蓄力、大招和出招後也算', () => {
+    expect(approved.notes.map((n) => n.id).sort()).toEqual(kinds.filter((k) => born(k.id)).map((k) => k.id).sort());
+    for (const { id, flaw } of approved.notes) {
+      const foe = foeById(id), duel = newDuel(foe.hp);
+      expect(clueOf(id)).toBe(flaw.text);
+      let opened = false;
+      for (let turn = 0; turn <= 2 * foe.period; turn++) for (const streak of [0, 1, 2]) for (const shield of [false, true]) {
+        const d = { ...duel, turn, streak, shield };
+        const actual = opening(d, foe), model = opening(d, { id: flaw.sameRuleAs, period: foe.period });
+        expect([actual?.effect, actual?.amount]).toEqual([model?.effect, model?.amount]);
+        if (actual) opened = true;
+      }
+      expect(opened).toBe(true);
+    }
+  });
+  test('年級到了才相遇，喚名後記得住處，練習和首次獎勵分開算', () => {
+    for (const { id, from } of roamers.filter((r) => r.born)) {
+      const foe = foeById(id), grade = from as SaveData['player']['grade'];
+      expect(castFor(kid(grade)).kinds.map((k) => k.id)).toContain(id);
+      if (from > 3) expect(castFor(kid((from - 1) as typeof grade)).kinds.map((k) => k.id)).not.toContain(id);
+      const material = itemById(content.leaves!(id)!)!;
+      expect(material).toMatchObject({ kind: 'material', from: foe.kind });
+      expect(iconOf(material)).toEndWith('.webp');
+      const first = run(kid(grade), [road(id)]);
+      expect(first.last).toMatchObject({ xp: 10 * foe.level, coins: 5 * foe.level, items: [material.id], air: { xp: AIR_XP.first } });
+      const back = parseSave(JSON.parse(JSON.stringify(first.save)));
+      expect(back.progress.settled[id]).toBeDefined();
+      expect(back.progress.restored).toEqual([id]);
+      const pal: GameAction = { type: 'win', foe: id, practice: true };
+      const practice = run(back, [pal, pal]);
+      expect(practice.all[0]).toMatchObject({ coins: 5, xp: 0, items: [material.id], air: { xp: AIR_XP.practice } });
+      expect(practice.last).toMatchObject({ coins: 0, xp: 0, items: [] });
+    }
+  });
   test('第一次照正式的復名給一次；之後和別種一樣，隔天也不再給', () => {
-    const first = run(kid(), [road(DUCK)], DAY, soon);
-    expect(first.last).toMatchObject({ xp: 30, coins: 15, items: [content.leaves!(CRAB)!], air: { xp: AIR_XP.first } }); expect(first.last.berries).toBeGreaterThanOrEqual(2);
+    const first = run(kid(), [road(DUCK)], DAY);
+    expect(first.last).toMatchObject({ xp: 30, coins: 15, items: [content.leaves!(DUCK)!], air: { xp: AIR_XP.first } }); expect(first.last.berries).toBeGreaterThanOrEqual(2);
     expect(first.save.progress.restored).toEqual([DUCK]); expect(first.save.progress.settled[DUCK]).toBeDefined(); expect(first.save.daily.wild.wins).toBe(1);
-    for (const day of [DAY, NEXT]) { const again = run(first.save, [road(DUCK)], day, soon); expect(again.last).toMatchObject({ xp: 0, coins: 0, items: [], air: { xp: 10 } }); expect(again.save.progress.restored).toEqual([DUCK]); }
+    for (const day of [DAY, NEXT]) { const again = run(first.save, [road(DUCK)], day); expect(again.last).toMatchObject({ xp: 0, coins: 0, items: [], air: { xp: 10 } }); expect(again.save.progress.restored).toEqual([DUCK]); }
   });
   test('喚回幾種只數故事和鎮上的，對手才不會突然變難', () => {
-    expect(namedAtHome([OX, CRAB])).toBe(2);
+    expect(namedAtHome([OX, CRAB, ...kinds.filter((k) => born(k.id)).map((k) => k.id)])).toBe(2);
     const ox = foeById(OX);
     expect(fitted(ox, 3, 2)).toMatchObject({ hp: Math.min(ox.hp, TUNE.might.usual.hp), power: Math.min(ox.power, TUNE.might.usual.power) });
   });

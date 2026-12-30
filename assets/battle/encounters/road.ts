@@ -1,6 +1,7 @@
 import type { Foe } from '../../../src/content/schema.ts';
 import { KIND_SUBJECT } from '../../../src/engine/foe.ts';
 import type { SaveData, Subject } from '../../../src/save/types.ts';
+import { namedAtHome } from '../../../src/ui/wild.ts';
 import { realm } from '../../../src/ui/realm.ts';
 
 import { paceOf, SCALE, STROLL } from '../../../src/engine/realm.ts';
@@ -39,7 +40,7 @@ function opponent(ground: Ground, save: SaveData, foes: readonly Foe[], random: 
   const rivals = pool.filter(f => KIND_SUBJECT[f.kind] === subject);
   const base = rivals[Math.floor(random() * rivals.length)]!;
   visits.set(subject, count(subject) + 1);
-  const trained = restored.length >= 3;
+  const trained = namedAtHome(restored) >= 3;
   const { scene, lead } = routes[ground];
   return {
     scene, lead, maxDifficulty: trained ? 3 : 2,

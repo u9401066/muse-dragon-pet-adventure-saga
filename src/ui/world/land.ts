@@ -25,6 +25,7 @@ import { paintShoals, shoals } from './shoals.ts';
 import { paintBends } from './meander.ts';
 import { outfall } from '../../engine/landform/channel.ts';
 import { cascades, riverEdge } from './gorge.ts';
+import { addGuests } from './guests.ts';
 import { animalArt, animalAt, animalBand, roadsideAnimals, nearMarker } from './fauna.ts';
 import { hillshade, escarpment, uphill, shelf, cleftRim } from './range.ts';
 import { cleftEnds, northLookout, school, schoolGate } from '../../engine/landform/school.ts';
@@ -329,7 +330,11 @@ export class Ground {
       (!clear || clear({x,y,w:room*2,h:Math.max(35,room)})));
     // 先留住每株草木的位置，再看雪蓋到了哪裡。反過來會讓別株和石頭搶走剛空出的地方。
     const exposed=aboveSnow(stand);
-    return low.length ? exposed.concat(keep ? low.filter(keep) : low) : exposed;
+    const layout=low.length ? exposed.concat(keep ? low.filter(keep) : low) : exposed;
+    addGuests(this.realm,i,j,TILE,layout,g=>
+      this.open(g.x/S,g.y/S,.5) && !nearMarker(g.x/S,g.y/S) && !byDitch(g.x,g.y) &&
+      !cultivated(fields,g.x,g.y) && (!clear||clear(g)) && (!keep||keep(g)));
+    return layout;
   }
 
   /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
