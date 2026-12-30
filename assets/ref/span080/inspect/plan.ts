@@ -21,7 +21,7 @@ export function directions(a:Pt,b:Pt,c:Pt){
   const p=atan2(b[1]-a[1],b[0]-a[0]), q=atan2(c[1]-b[1],c[0]-b[0]);
   return abs(atan2(Math.sin(q-p),Math.cos(q-p)))*180/Math.PI;
 }
-export function walk(lines:Line[], entries:readonly {x:number;y:number;doorX:number;doorY:number}[]) {
+export function walk(lines:Line[], entries:readonly {x:number;y:number;doorX:number;doorY:number}[], tails:readonly {x:number;y:number}[] = []) {
   const tiles=new Map<string,{i:number;j:number;points:Point[]}>();
   const at=(i:number,j:number)=>{
     const key=i+'/'+j;
@@ -51,6 +51,10 @@ export function walk(lines:Line[], entries:readonly {x:number;y:number;doorX:num
     }
   }
   const roadTiles=tiles.size;
+  // 故事圈外的土路也可能跨地磚。按原圖腳引道留足轉彎和路肩範圍。
+  for(const {x,y} of tails)
+    for(let i=floor((x-72)/TILE);i<=floor((x+72)/TILE);i++)
+      for(let j=floor((y-72)/TILE);j<=floor((y+72)/TILE);j++)at(i,j);
   // 城門引道和村外庭院有時超出路肩。沿門口和落腳點外圍再留半塊地磚。
   for(const {x,y,doorX,doorY} of entries)
     for(let i=floor((Math.min(x,doorX)-256)/TILE);i<=floor((Math.max(x,doorX)+256)/TILE);i++)

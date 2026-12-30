@@ -1,11 +1,12 @@
 import { HALF, SCALE, sample, type Realm } from '../../../src/engine/realm.ts';
 import type { Look } from '../../../src/ui/world/land-art.ts';
+import { trailMargins, turnSpace } from './tread.ts';
+import { vergePlants, type SamplePoint, type Verge } from './verge.ts';
 
 type Brush = CanvasRenderingContext2D;
 type Wash = (x: number, y: number, w: number, h: number, color: string, alpha: number) => void;
 type Point = { x: number; y: number };
-type Step = Point & { n: number; nx: number; ny: number };
-type Row = Step & { edges: readonly [Edge, Edge]; wheel: number };
+type Row = SamplePoint & { edges: readonly [Edge, Edge]; wheel: number };
 type Edge = Point & { rise: number };
 const sides = [-1, 1] as const;
 const half = HALF.road * SCALE;
@@ -16,7 +17,7 @@ function drift(n: number, side: number, length: number, seed: number) {
   return sample(a, side, seed) * (1 - t) + sample(a + 1, side, seed) * t;
 }
 
-export function edge(p: Step, side: number): Edge {
+export function edge(p: SamplePoint, side: number): Edge {
   const { x, y, n, nx, ny } = p;
   const rise = drift(n, side, 21, 631);
   const spread = 1 + 11 * rise ** 2 + 4 * drift(n, side, 6, 633) + 2 * sample(n, side, 635);
@@ -27,6 +28,10 @@ export function edge(p: Step, side: number): Edge {
 export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t: number) => Look,
   soil: CanvasPattern | string, wash: Wash) {
   const steps: Row[] = [], rim = new Path2D(), tracks = [new Path2D(), new Path2D()];
+  const paths: SamplePoint[] = [], wear=turnSpace(realm.roads);
+  function trail(x: number, y: number, n: number, angle: number) {
+    paths.push({x,y,n,nx:-Math.sin(angle),ny:Math.cos(angle)});
+  }
   let previous: Row | undefined;
   function collect(x: number, y: number, n: number, angle: number) {
     const step = { x, y, n, nx: -Math.sin(angle), ny: Math.cos(angle) };
@@ -45,11 +50,12 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
       if(forward(d,c)){
         rim.moveTo(previous.x,previous.y);rim.lineTo(x,y);rim.lineTo(c.x,c.y);rim.lineTo(d.x,d.y);rim.closePath();
       }
+      const amount=wear(x,y);
       for (let i = 0; i < 2; i++) {
         const side = sides[i]!, track = tracks[i]!;
         const rut = (q: Row) => side * (14 + drift(q.n, side, 12, 77) * 4) + q.wheel;
         const u = rut(previous), v = rut(p);
-        if (facing>.94 && (side===-1?forward(a,b):forward(d,c)) && drift(n, side, 8, 111) > .3) {
+        if (facing>.94 && (side===-1?forward(a,b):forward(d,c)) && amount*drift(n, side, 8, 111) > .3) {
           track.moveTo(previous.x + previous.nx * u, previous.y + previous.ny * u);
           track.lineTo(x + p.nx * v, y + p.ny * v);
         }
@@ -58,6 +64,7 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
     previous = p;
   }
   function lay() {
+    trailMargins(g,paths,soil);
     if (!steps.length) return;
     g.save();
     for (const [dx, dy, color] of [[6, 7, '#37270f25'], [3, 3, '#38270e30'], [-1, -2, '#f6df973b']] as const) {
@@ -96,18 +103,24 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
         g.fillStyle = l.edge + '95'; g.fill();
         g.fillStyle = l.dust + '88'; g.fillRect(px - r * .75, py - r * .55, r, .8);
       }
-      if (tuft * l.lush < .41 || t(54) > .51) continue;
-      const gap = 3 + 21 * t(55), bx = u + nx * side * gap, by = v + ny * side * gap;
-      if (realm.verge(bx / SCALE, by / SCALE, .6) * SCALE < 13) continue;
-      wash(bx + 2, by, 17, 7, l.shade, .56);
-      for (let i = 0; i < 10; i++) {
-        const px = bx + t(60 + i) * 14 - 7, py = by + t(70 + i) * 6 - 3, h = 2 + 9 * t(80 + i);
-        g.beginPath(); g.moveTo(px, py);
-        g.quadraticCurveTo(px + (px - bx) * .35, py - h * .85, px + (px - bx) * .62 + t(90 + i) * 4 - 2, py - h);
-        g.lineTo(px + 1.65, py + .7); g.fillStyle = i % 3 ? l.shade + 'bf' : l.light + '92'; g.fill();
-      }
     }
     g.restore();
   }
-  return { collect, lay, dress };
+  type Stamp = (key: string, x: number, y: number, w: number, h: number, flip: boolean) => void;
+  function grow(view: Verge & { stamp: Stamp }) {
+    for (const { key, x, y, w, h, flip, frame } of vergePlants(realm, view, steps, paths)) {
+      if (frame!==undefined) {
+        g.save();
+        g.translate(x,y);
+        if (flip) g.scale(-1,1);
+        g.globalAlpha = .82;
+        g.drawImage(view.art[key]!,frame%3*256,Math.floor(frame/3)*128,256,128,-w/2,-h,w,h);
+        g.restore();
+      } else {
+        wash(x+1,y-h*.13,w*.63,h*.29,'#281c0e',.65);
+        view.stamp(key,x,y,w,h,flip);
+      }
+    }
+  }
+  return { collect, trail, lay, dress, grow };
 }

@@ -1,3 +1,18 @@
+# 0.8.5 故事路尾複驗
+
+從根目錄開兩個終端機，第一個執行 `ROAD_INSPECT=1 bun assets/ref/span080/site.ts`，第二個用 Playwright 和本機 Chromium 依序執行下列指令。可用 `CHROMIUM` 指定執行檔。
+
+```sh
+node assets/ref/span080/inspect/run.cjs /tmp/roads current
+node assets/ref/span080/inspect/run.cjs /tmp/roads legacy
+```
+
+- `current.json` 保留原路網的取樣位置、寬度、橋水例外、前景與跨磚檢查。另沿故事圈到圖腳加查鄰磚。`stories` 的 50 筆逐一核對主路與實際填色的路床。原通行帶內只可由同一支路的故事路床補上接頭，原路外突檢查照舊。
+- 開發版在支路鋪土及 `storyGround` 填色時各取樣一次。兩層接頭距離須小於 0.25 世界像素，路床填色須改變至少半數覆蓋像素。查原互動圈中心、路心及兩側六成寬處的覆蓋，最後收尖處只查路心。路床逐像素查水面及超出半徑 3 像素的突刺。鬆土腳印與碎石不算連續路床。
+- `legacy` 只量 0.8.4 支路直接續接 `approaches` 原始 `q.path` 的幾何，預期以非零狀態結束。兩版都查相鄰方向差達 30° 的局部折角（`sharp`），以及沿線前後各取最多 24 像素、方向差達 70° 的短距離回折（`bend`）。`legacy.json` 的 50 處都有局部折角，其中 23 處有短距離回折。維克補石牆（`r5-02`）可對照 `current.json` 的 `old` 和 `now`。
+
+---
+
 # 0.8.2 試鋪巡檢
 
 [81 段路](interval.csv) · [42 趟步行](journeys.csv) · [117 處路肩](proposed.csv) · [逐段與全程複測](readings.csv) · [觀察與小註](observations.csv)

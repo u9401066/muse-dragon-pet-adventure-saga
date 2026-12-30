@@ -7,13 +7,15 @@ import { curvedPath } from '../../../map/road051/bends.ts';
 import { landing } from '../../../map/crossings070/landing.ts';
 import shape from '../../../../src/content/maps/kingdom-shape.json';
 import { TILE } from '../../../../src/ui/world/land.ts';
-import { SCALE as S } from '../../../../src/engine/realm.ts';
+import { SCALE as S, type Lines } from '../../../../src/engine/realm.ts';
 import { realm, travelMarks, roadTraces } from '../../../../src/ui/realm.ts';
 import { roadFile } from '../../../../src/ui/road/art.ts';
 import { LandImages } from '../../../../src/ui/world/district.ts';
 import { reaches } from '../../../map/span080/sheet.ts';
 import { preview, marks082 } from '../preview.ts';
 import { paths, walk, compare, directions, forks } from './plan.ts';
+
+import { storyReview } from './stories.ts';
 
 const current=location.search.includes('current');
 const world=current?realm().retreat(99):preview();
@@ -43,19 +45,26 @@ function checkProps(i:number,j:number){
     if(gap<-.12)blocked.push({key:g.key,x:g.x,y:g.y,intrusion:-gap*S});
   }
 }
-const {tiles,bends,roadTiles}=walk(lanes,ground.entries);
+const stories=storyReview(world,current);
+const {tiles,bends,roadTiles}=walk(lanes,ground.entries,stories.sites.flatMap(q=>q.path));
 const pad=2, full=TILE+pad*2;
 const {floor,round,abs,hypot}=Math;
 let ink:Uint8ClampedArray|undefined;
 // 將遊戲本身畫路用的 Path2D 重描到當下同一張已裁切的畫布，讀完立即還原。
-// 只在開發打包器注入這一個呼叫。不同於從路線資料畫一張必然會通過的理想圖。
-function readRoad(g:CanvasRenderingContext2D, lines:[Path2D,number][]){
+// 只在開發打包器注入呼叫，同時記下送給 strokes 的支路。
+function readRoad(g:CanvasRenderingContext2D, lines:[Path2D,number][],path:Lines){
   const original=g.getImageData(0,0,full,full);
   g.save(); g.strokeStyle='#ff00ff';
   for(const [p,width] of lines){g.lineWidth=width;g.stroke(p)}
   g.restore();
   ink=g.getImageData(0,0,full,full).data;
   g.putImageData(original,0,0);
+  const m=g.getTransform();
+  stories.road(path.lines,pad-m.e,pad-m.f,painted);
+}
+function painted(x:number,y:number){
+  const k=((y+pad)*full+x+pad)*4;
+  return !!ink && ink[k]!>210&&ink[k+1]!<45&&ink[k+2]!>210;
 }
 const seen=new Map<string,Uint8Array>();
 function strip(pixels:Uint8ClampedArray,vertical:boolean,offset:number){
@@ -115,7 +124,9 @@ async function tile(t:number){
       }
       if(nearby.some(b=>hypot(p.x-b.x,p.y-b.y)<b.w)){masked++;continue}
       const o=((y+pad)*full+x+pad)*4;
-      const colored=ink && ink[o]!>210&&ink[o+1]!<45&&ink[o+2]!>210;
+      // 原路寬和外突門檻照舊。只在原支路內側接上同一條、實際有填色的故事路床。
+      const colored=painted(x,y) || (current && abs(off)<1 && p.id.startsWith('trail-') &&
+        stories.covered(Number(p.id.slice(6)),x+X,y+Y));
       checks++;
       if(!current && p.id==="pier-lane" && !colored && abs(off)<1){
         const u=x+X-landing.x,v=y+Y-landing.y,c=Math.cos(landing.angle),s=Math.sin(landing.angle);
@@ -134,7 +145,7 @@ async function batch(start:number,n:number){
     try{await tile(t)}catch(err){failed.push({i:tiles[t]!.i,j:tiles[t]!.j,error:String(err)})}
   }
 }
-function result(){return {walks:walkOf(world).stops.map(s=>s.id),fields:sitesOf(world).map(s=>s.road),blocked,scannedProps,junctions,roadTiles,doors:ground.entries.length,dock,water,sharp,strongest,tiles:tiles.length,lines:lanes.length,joins,tested,masked,checks,extra,failed,holes,seams,bends}}
+function result(){return {stories:stories.report(),walks:walkOf(world).stops.map(s=>s.id),fields:sitesOf(world).map(s=>s.road),blocked,scannedProps,junctions,roadTiles,doors:ground.entries.length,dock,water,sharp,strongest,tiles:tiles.length,lines:lanes.length,joins,tested,masked,checks,extra,failed,holes,seams,bends}}
 async function photo(x:number,y:number,w=390,h=390,field?:string){
   const site=field ? sitesOf(world).find(s=>s.road===field)??walkOf(world).stops.find(s=>s.id===field) : undefined;
   if(field && !site)throw Error('沒有觀察位置 '+field);
@@ -167,4 +178,4 @@ async function photo(x:number,y:number,w=390,h=390,field?:string){
   }
   return canvas.toDataURL('image/jpeg',.94).split(',')[1];
 }
-Object.assign(window,{readRoad,batch,result,photo});
+Object.assign(window,{readRoad,readBed:stories.readBed,batch,result,photo});
