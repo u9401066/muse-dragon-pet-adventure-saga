@@ -6,7 +6,7 @@ const port = J(`src/content/maps/${PORT}.json`);
 const places = K.regions.flatMap(r => r.stops);
 const pier = places.find(p => p.name === port.name), town = [K.center.at[0], K.center.at[1] + 2.4];
 (async () => {
-  const b = await chromium.launch({args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']}); let bad = 0;
+  const b = await chromium.launch({executablePath: process.env.CHROMIUM, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader']}); let bad = 0;
   const run = async (name, mapPos, due = false) => {
     const c = await b.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}), p = await c.newPage(); p.setDefaultTimeout(20000);
     p.on('pageerror', e => { bad++; console.log(name, 'ERR', e.message.slice(0, 160)); });

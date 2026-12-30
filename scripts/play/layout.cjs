@@ -79,7 +79,7 @@ if (require.main === module) {
   const { chromium } = require('playwright'), fs = require('fs'), root = __dirname + '/../../', game = process.env.GAME ?? 'http://localhost:4180/';
   const sizes = (process.argv.length > 2 ? process.argv.slice(2) : ['320x568', '360x740', '412x800', '430x932', '740x360']).flatMap((x) => { const [box, text] = x.split(':'), at = box.split('x').map(Number); return (text !== undefined || process.argv.length > 2 ? [text ?? ''] : ['', 'large']).map((t) => [...at, t]); });
   (async () => {
-    const browser = await chromium.launch(); let bad = 0, n = 0;
+    const browser = await chromium.launch({executablePath: process.env.CHROMIUM}); let bad = 0, n = 0;
     for (const [width, height, text] of sizes) {
       told.clear();
       const c = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }), p = await c.newPage(), at = `${width}×${height}${text ? ' 大字' : ''}`;

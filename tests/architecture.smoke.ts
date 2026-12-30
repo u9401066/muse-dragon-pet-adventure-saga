@@ -3,17 +3,16 @@ import { expect, test } from 'bun:test';
 import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
-import { ENTRIES, graph, loops, reach } from '../scripts/modules.ts';
+import { ENTRIES, graph, loops, reach, roadBoundaries, upwardLink } from '../scripts/modules.ts';
 
 const files = [...new Glob('src/**/*.{ts,tsx}').scanSync('.')].filter((f) => !f.endsWith('.d.ts')).sort();
 const source = new Map(files.map((f) => [f, readFileSync(f, 'utf-8')]));
-const RANK: Record<string, number> = { content: 0, engine: 1, save: 2, ui: 3, host: 4 };
 const layer = (f: string): string => f.split('/')[1]!;
 /** 一個檔案引用的本地檔；types 為 true 時連純型別引用也算 */
 const uses = (f: string, types: boolean): string[] => [...source.get(f)!.matchAll(/^(?:import|export)( type)?[^'"]*?from ['"](\.[^'"]+)['"]/gm)].filter((m) => types || !m[1]).map((m) => join(dirname(f), m[2]!));
 
 test('左邊的模組不引用右邊的模組', () => {
-  const wrong = files.flatMap((f) => uses(f, true).filter((g) => source.has(g) && RANK[layer(g)]! > RANK[layer(f)]! && g !== 'src/save/types.ts').map((g) => `${f} → ${g}`));
+  const wrong = files.flatMap((f) => uses(f, true).filter((g) => source.has(g) && upwardLink(f, g) && g !== 'src/save/types.ts').map((g) => `${f} → ${g}`));
   expect(wrong).toEqual([]);
 });
 
@@ -63,7 +62,45 @@ test('沙盤打開才下載：翻開書以後的那一包只碰得到它的門',
 });
 
 // 遊戲用到的 assets/ 程式。分工見 docs/audit-structure.md，全貌用 bun run modules 看
-const all = graph(), game = [...reach(all, ENTRIES)].sort();
+const fixed = new Map<string, string[]>();
+const all = graph((from, to, lazy) => {
+  if (!lazy) fixed.set(from, [...fixed.get(from) ?? [], to]);
+});
+for (const file of all.keys()) if (!fixed.has(file)) fixed.set(file, []);
+const game = [...reach(all, ENTRIES)].sort();
+
+test("封面共用地景原圖，但不會沿著美術程式載入整個地表場景", () => {
+  const cover = reach(fixed, ["src/ui/main-packs.ts"]);
+  expect(cover.has("src/ui/world/land-images.ts")).toBeTrue();
+  for (const file of ["country", "land", "KingdomScene", "ZoneScene", "BattleScene"])
+    expect(cover.has("src/ui/world/" + file + ".ts")).toBeFalse();
+});
+
+test("商店與試煉共用實戰編隊，試算不載入戰鬥流程", () => {
+  for (const file of ["items/economy/advice", "items/economy/duels", "battle/trials/guard"]) {
+    const trial = reach(all, ["assets/" + file + ".ts"]);
+    expect(trial.has("src/ui/battle/team.ts")).toBeTrue();
+    expect(trial.has("src/ui/useBattle.ts")).toBeFalse();
+  }
+});
+
+test('道路和草坡由場景提供查詢，經過共用檔也不會反向載入介面', () => {
+  expect(roadBoundaries(all)).toEqual({ missing: [], reverse: [] });
+  // 之前草甸曾透過田界間接載入農作畫面，單看第一層會漏掉。
+  const wrong = new Map(all);
+  wrong.set('assets/map/road051/meadow.ts', ['assets/maps/route-land/fields.ts']);
+  wrong.set('assets/maps/route-land/fields.ts', ['src/ui/world/crops.ts']);
+  expect(roadBoundaries(wrong).reverse).toContainEqual([
+    'assets/map/road051/meadow.ts', 'assets/maps/route-land/fields.ts', 'src/ui/world/crops.ts',
+  ]);
+});
+
+test('執行期層級檢查也涵蓋動態匯入與轉匯出', () => {
+  const wrong = [...all].flatMap(([f, links]) => links.filter(t =>
+    upwardLink(f, t) && t !== 'src/save/types.ts').map(t => [f,t]));
+  expect(wrong).toEqual([]);
+});
+
 /** 已經有遊戲程式的資料夾。只可以變少：改行為就改原來那一份，不要在旁邊再開一層 */
 const HOMES = new Set(`battle battle/encounters battle/masters battle/spells battle/trials battle/worn battle/worn/armor dragon dragon/crest gentle
   items/checks items/economy items/icons items/learning items/pack map map/after049 map/aisles map/atlas map/atlas053 map/banks054 map/continuity map/craft049

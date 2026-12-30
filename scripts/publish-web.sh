@@ -79,6 +79,8 @@ fi
 
 [ -f dist/web/index.html ] || stop '先執行 bun run web'
 [ -z "$(env -u GIT_INDEX_FILE git status --porcelain -uno)" ] || stop '還有沒提交的改動'
+pending=$(env -u GIT_INDEX_FILE git ls-files --others --exclude-standard -- src assets data scripts) || stop '無法核對未追蹤的遊戲檔'
+[ -z "$pending" ] || stop '有未追蹤的原始碼或素材，請確認後重打包'
 # 打包好的那一包，要真的是現在這個提交
 head=$(git rev-parse HEAD); packed=$(sed -n 's/.*"commit": "\([0-9a-f]*\)".*/\1/p' dist/web/release.json 2>/dev/null || true)
 [ "$packed" = "$head" ] || stop "dist/web 是從 ${packed:0:8} 打包的，現在是 ${head:0:8}。先執行 bun run web"
@@ -93,9 +95,16 @@ fi
 env -u GIT_INDEX_FILE PUBLISHED="$last" bun run doctor || stop '先修好「一定要修」的，再出版'
 if [ -n "$parent" ]; then
   # 和最近三次出版比：孩子的書可能停在任何一次裡
-  past=$(for c in $(git rev-list -3 "$parent"); do source_of "$c"; done | awk 'NF && !seen[$0]++')
-  if [ -n "$past" ]; then env -u GIT_INDEX_FILE bun run release-check $past || stop '沒有出版。照上面的說明修好，或先問主人'; fi
+  # 手動指出的上一版也要驗舊存檔。先換成完整提交代號，避免同一版因縮寫長度不同而重複跑。
+  past=()
+  while read -r ref; do
+    [ -n "$ref" ] || continue
+    rev=$(git rev-parse --verify --end-of-options "$ref^{commit}") || stop "找不到上一版 $ref"
+    [[ " ${past[*]} " == *" $rev "* ]] || past+=("$rev")
+  done < <(printf '%s\n' "$last"; for c in $(git rev-list -3 "$parent"); do source_of "$c"; done)
+  env -u GIT_INDEX_FILE bun run release-check "${past[@]}" || stop '沒有出版。照上面的說明修好，或先問主人'
 fi
+[[ "$(git rev-parse HEAD)" == "$head" ]] || stop '檢查途中換了提交，請重新打包'
 git --work-tree=dist/web add -A -f .
 [ -z "$parent" ] || keep_from "$parent"
 send "網站版：$(sed -n 's/.*"version": "\(.*\)".*/\1/p' package.json)（來自 $(git rev-parse --short=8 HEAD)）"

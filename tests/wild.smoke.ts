@@ -125,13 +125,19 @@ describe('牠像真的什麼', () => {
 
 describe('存檔', () => {
   const old = readdirSync('dev-saves/legacy').filter((f) => f.endsWith('.json')).map((f) => `legacy/${f}`).concat('midgame.json', 'guest.json', 'newbie.json');
-  for (const f of old) test(`${f}：打得開，野外的紀錄從零開始`, () => {
-    const raw = JSON.parse(readFileSync(`dev-saves/${f}`, 'utf-8')) as { progress: object; daily?: object };
-    if (f.startsWith('legacy/')) { expect(raw.progress).not.toHaveProperty('settled'); expect(raw.daily ?? {}).not.toHaveProperty('wild'); }
+  for (const f of old) test(`${f}：保留野外紀錄，還沒有的從零開始`, () => {
+    const raw = JSON.parse(readFileSync(`dev-saves/${f}`, 'utf-8')) as { progress: Partial<SaveData['progress']>; daily?: Partial<SaveData['daily']> };
+    // 0.8.0 起，出版版存檔已經有野外紀錄。v1 等是更早的格式範例。
+    if (f.startsWith('legacy/')) {
+      const early = /^legacy\/(v|0\.[0-7]\.)/.test(f);
+      expect(Object.hasOwn(raw.progress, 'settled')).toBe(!early);
+      expect(Object.hasOwn(raw.daily ?? {}, 'wild')).toBe(!early);
+    }
+    const settled = structuredClone(raw.progress.settled ?? {}), wild = structuredClone(raw.daily?.wild ?? fresh());
     const save = parseSave(raw);
-    expect(save.progress.settled).toEqual({}); expect(save.daily.wild).toEqual(fresh()); expect(flawsOf(save)).toEqual([]);
-    // 復名過的一個也不會自己住下來
-    expect(run(save, [road(OX)]).save.progress.settled).toEqual({ [OX]: { at: [600, 812.3], on: '2026-12-28', wet: false } });
+    expect(save.progress.settled).toEqual(settled); expect(save.daily.wild).toEqual(wild); expect(flawsOf(save)).toEqual([]);
+    // 新增一位住客不會改掉其他紀錄
+    expect(run(save, [road(OX)]).save.progress.settled).toEqual({ ...settled, [OX]: { at: [600, 812.3], on: '2026-12-28', wet: false } });
   });
   test('存進去再讀出來一樣；少一格的補預設，多一格的不擋', () => {
     const { save } = run(kid(), [road(OX), road('prow-siren', { at: [100, 900], wet: true }), { type: 'lose', foe: OX, back: 0, road: true }]);

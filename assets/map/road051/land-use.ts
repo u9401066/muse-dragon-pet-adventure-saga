@@ -1,6 +1,6 @@
 import { approaches } from '../../../src/engine/creeks.ts';
 import { SCALE as S, type Realm } from '../../../src/engine/realm.ts';
-import type { plotsAt } from '../../maps/route-land/fields.ts';
+import type { plotsAt, cultivated } from '../../maps/route-land/fields.ts';
 
 const {abs,min,max,hypot}=Math;
 function rise(distance: number, start: number, end: number) {
@@ -11,6 +11,7 @@ function rise(distance: number, start: number, end: number) {
 // 由場景提供查詢，地表模組不反向載入動物、探索或農田的繪圖程式。
 interface Surroundings {
   farms: ReturnType<typeof plotsAt>;
+  cultivated: typeof cultivated;
   byDitch(x:number,y:number): boolean;
   nearMarker(u:number,v:number): boolean;
   clearOfTrees: ((x:number,y:number,h:number,key:string)=>boolean) | undefined;

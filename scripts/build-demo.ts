@@ -18,7 +18,13 @@ import { version } from '../package.json';
 
 process.chdir(resolve(import.meta.dir, '..')); // 從任何目錄執行都找得到字型與圖片
 const git = (...args: string[]) => Bun.spawnSync(['git', ...args]).stdout.toString().trim();
-const sha = git('rev-parse', '--short=7', 'HEAD'), dirty = git('status', '--porcelain', '-uno').length > 0;
+// 版號和清單指向同一次提交。開發中仍能打包，但有未提交的遊戲素材時不可當正式版。
+const source = git('rev-parse', 'HEAD'), sha = source.slice(0, 7);
+const changed = () => {
+  const files = Bun.spawnSync(['git','status','--porcelain','--untracked-files=normal','--','src','assets','data','scripts']);
+  return !files.success || files.stdout.length > 0 || git('status', '--porcelain', '-uno').length > 0;
+};
+const dirty = !source || changed();
 const now = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).replace(',', '');
 /** 建置代號會顯示在遊戲裡（src/ui/version.ts）。有還沒提交的改動時加上「＋」 */
 const build = `${now}・${sha}${dirty ? '＋' : ''}`, define = { 'process.env.NODE_ENV': '"production"', __BUILD__: JSON.stringify(build) };
@@ -92,7 +98,8 @@ async function split(web = false) {
     // version.json：開著的頁面看它就知道有沒有換版（src/ui/edition.ts）。release.json：這一版自己的程式、字型與內容，下一次出版時多留一版（publish-web.sh）
     writeFileSync(`${dir}/version.json`, JSON.stringify({ version, build }));
     const own = [...new Bun.Glob('{game,part}-*.{js,css}').scanSync(dir), ...new Bun.Glob('img/*.{woff2,ttf}').scanSync(dir), ...Object.values(named).map((n) => `packs/${n}.json`)].sort();
-    writeFileSync(`${dir}/release.json`, `${JSON.stringify({ version, commit: git('rev-parse', 'HEAD'), dirty, files: own }, null, 1)}\n`);
+    if (git('rev-parse', 'HEAD') !== source) throw Error('打包途中換了提交，請重新打包');
+    writeFileSync(`${dir}/release.json`, `${JSON.stringify({ version, commit: source, dirty: dirty || changed(), files: own }, null, 1)}\n`);
   } else for (const [name, files] of Object.entries(art)) writeFileSync(`${dir}/packs/${name}.json`, JSON.stringify(Object.fromEntries(files.map((f) => [basename(f), readFileSync(f).toString('base64')]))));
   writeFileSync(`${dir}/index.html`, `${HEAD}</head>\n<body style="margin:0;background:#2a1d12">${bootBody({ css: name('.css'), js: name('.js'), stamp: `版本 ${version}（${build}）` })}</body></html>\n`);
   const weight = weigh(dir, name('.js'), name('.css'), out.metafile);

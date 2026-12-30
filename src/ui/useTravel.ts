@@ -27,7 +27,7 @@ import { townsOn, type Walk } from './useWalk.ts';
 import { prepareMist } from '../../assets/map/atlas/Mist.ts';
 import { SCALE, type Pt, type Realm } from '../engine/realm.ts';
 import type { Art } from './world/land.ts';
-import { landArt } from './world/country.ts';
+import { landArt } from './world/land-images.ts';
 import { localArt } from './world/district.ts';
 import type { KingdomInit } from './world/KingdomScene.ts';
 import { hold, on } from './world/link.ts';

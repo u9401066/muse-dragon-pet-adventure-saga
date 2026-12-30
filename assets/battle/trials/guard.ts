@@ -7,7 +7,7 @@ import { ASSUME, PLAYS, runAll, stopsOf } from '../../../scripts/pace.ts';
 import type { Foe } from '../../../src/content/schema.ts';
 import { answer, canUse, cast, costOf, FRESH, intentOf, newDuel, redSign, timeout, type Duel, type Team } from '../../../src/engine/duel.ts';
 import { versesOf } from '../../../src/engine/growth.ts';
-import { teamFor } from '../../../src/ui/useBattle.ts';
+import { teamFor } from '../../../src/ui/battle/team.ts';
 import { partner } from './partner.ts';
 
 const ROUNDS = 120;

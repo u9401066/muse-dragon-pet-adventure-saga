@@ -1,7 +1,10 @@
 /** 健康檢查（scripts/doctor.ts）與檢查面板（src/ui/peek.ts）：找得到錯、說得清楚，也不洩漏孩子的名字 */
 import { expect, test } from 'bun:test';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { faultOf, registered, wiring } from '../scripts/assets.ts';
-import { ALWAYS, caught, chosen, everything, failures, print, sourceOf, stale } from '../scripts/doctor.ts';
+import { ALWAYS, built, caught, chosen, everything, failures, print, sourceOf, stale } from '../scripts/doctor.ts';
 import { hide, plain, reportOf, wordsOf } from '../src/ui/peek.ts';
 
 test('檢查的輸出翻成白話：哪裡壞、檔名、怎麼修；超時不算遊戲壞', () => {
@@ -22,7 +25,39 @@ test('出版只跑改到的測試：讀得出上次出版的提交；查不到�
   expect(await chosen('0000000')).toMatchObject({ files: ALWAYS, found: [{ must: true }] });
   expect(everything().length).toBeGreaterThan(180);
   expect(everything()).toEqual(expect.arrayContaining(ALWAYS)); // 檔案改名了，這裡要跟著改
+  expect(everything()).toContain('src/ui/battle/viewport.smoke.ts');
+  expect(everything().some(f => f.startsWith('assets/ref/'))).toBeFalse();
   expect(caught('文字合約', () => { throw new Error('排不進小說：q3-x\n    at novel'); })).toMatchObject([{ must: true, at: ['排不進小說：q3-x'] }]);
+});
+test('成品檢查能認出缺少的劇本、程式分包、圖片與過期的首頁', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'doctor-web-')), web = join(folder, 'web');
+  const put = (file: string, text: string) => writeFileSync(join(web, file), text);
+  const release = (files: unknown) => put('release.json', JSON.stringify({ files }));
+  const listed = ['game-a.js', 'game-b.css', 'part-c.js', 'packs/pages-d.json', 'img/text-e.woff2'];
+  try {
+    expect(built(web)).toEqual([]);
+    mkdirSync(web); mkdirSync(join(web, 'packs')); mkdirSync(join(web, 'img'));
+    put('index.html', '<link rel="stylesheet" href="game-b.css"><script src="game-a.js"></script>');
+    expect(built(web)).toMatchObject([{ must: true, at: ['release.json'] }]);
+    put('release.json', '{');
+    expect(built(web)[0]?.must).toBeTrue();
+    for (const files of [null, [], ['../private'], ['game-a.js', 'game-a.js'], [42]]) {
+      release(files);
+      expect(built(web)[0]?.at[0]).toContain('files');
+    }
+    release(listed);
+    put('game-a.js', 'import("./part-c.js")'); put('game-b.css', 'body{}'); put('img/text-e.woff2', 'font');
+    expect(built(web)).toMatchObject([{ must: true, at: ['part-c.js', 'packs/pages-d.json'] }]);
+    put('part-c.js', 'export {}'); put('packs/pages-d.json', '{"src":"img/a.webp?v=123"}');
+    expect(built(web)[0]?.at[0]).toContain('img/a.webp');
+    put('img/a.webp', 'image');
+    expect(built(web)).toEqual([]);
+    release(listed.filter(file => !file.startsWith('packs/')));
+    expect(built(web)[0]?.at[0]).toContain('packs/pages-d.json');
+    release(listed);
+    put('index.html', '<link href="game-b.css"><script src="game-old.js"></script>');
+    expect(built(web)[0]?.at[0]).toContain('game-old.js');
+  } finally { rmSync(folder, { recursive: true, force: true }); }
 });
 test('程式用到的檔案都在，自動清單和資料夾一致', () => {
   const { used, broken } = wiring();

@@ -260,7 +260,8 @@ describe('出版與退版演練', () => {
   test('一版接一版：舊包不出版、上一版的程式與內容多留一版、退得回去、歷史只增不減', () => {
     mkdirSync(`${repo}/scripts`, { recursive: true });
     sh(['git', 'init', '-q', '--bare', far], {}, dir); git('init', '-q'); git('config', 'user.name', 't'); git('config', 'user.email', 't@t'); git('config', 'core.hooksPath', '/dev/null');
-    write('scripts/publish-web.sh', readFileSync(`${root}/scripts/publish-web.sh`, 'utf-8')); write('.gitignore', 'dist\nunread\n'); write('check.sh', '[ "$1" != saves ] || [ ! -f unread ] || exit 2\n');
+    write('scripts/publish-web.sh', readFileSync(`${root}/scripts/publish-web.sh`, 'utf-8')); write('.gitignore', 'dist\nunread\n');
+    write('check.sh', 'printf "%s\\n" "$@" >dist/checked\n[ "$1" != saves ] || [ ! -f unread ] || exit 2\n');
     // 第一版是還沒有 release.json 的舊格式，直接放上去
     bump(1); pack(1, false); const env = { GIT_INDEX_FILE: `${dir}/i`, GIT_WORK_TREE: `${repo}/dist/web` };
     sh(['git', 'add', '-A', '-f', '.'], env); const tree = sh(['git', 'write-tree'], env).out.trim(), first = git('commit-tree', tree, '-m', `網站版：0.0.1（來自 ${git('rev-parse', '--short=8', 'HEAD')}）`);
@@ -268,7 +269,11 @@ describe('出版與退版演練', () => {
 
     bump(2); pack(2); bump(3); // 打包以後又有新的提交
     const stale = publish(); expect(stale.ok).toBe(false); expect(stale.out).toContain('先執行 bun run web'); expect(live('index.html')).toContain('v1');
-    pack(3); const good = publish(); expect(good.out).toContain('多留'); expect(good.ok).toBe(true);
+    pack(3);
+    write('scripts/untracked.ts', 'export const trial = 1;');
+    const untracked = publish(); expect(untracked.ok).toBe(false); expect(untracked.out).toContain('未追蹤'); expect(live('index.html')).toContain('v1');
+    rmSync(`${repo}/scripts/untracked.ts`);
+    const good = publish(); expect(good.out).toContain('多留'); expect(good.ok).toBe(true);
     expect(live('index.html')).toContain('v3'); expect(live('packs/mill.json')).toContain('第1版'); expect(live('part-v1.js')).not.toBeNull(); expect(live('img/song-v1.woff2')).not.toBeNull();
     bump(4); pack(4); expect(publish().ok).toBe(true);
     expect(live('packs/mill-v3.json')).not.toBeNull(); expect(live('packs/mill.json')).toBeNull(); expect(live('part-v1.js')).toBeNull();
@@ -283,6 +288,9 @@ describe('出版與退版演練', () => {
     sh(['git', '-C', far, 'update-ref', 'refs/heads/gh-pages', odd]); bump(5); pack(5);
     const lost = publish(); expect(lost.ok).toBe(false); expect(lost.out).toContain('讀不出上次是從哪個提交出版的'); expect(live('index.html')).toBe(was);
     const told = sh(['bash', 'scripts/publish-web.sh'], { PUBLISHED: git('rev-parse', 'HEAD^') }); expect(told.ok).toBe(true); expect(live('index.html')).toContain('v5');
+    const checked = readFileSync(`${repo}/dist/checked`, 'utf8').trim().split('\n');
+    expect(checked[0]).toBe(git('rev-parse', 'HEAD^'));
+    expect(checked.length).toBe(new Set(checked).size);
     sh(['git', '-C', far, 'update-ref', 'refs/heads/gh-pages', before]);
 
     write('unread', ''); const no = publish('rollback'); expect(no.ok).toBe(false); expect(no.out).toContain('沒有退'); expect(live('index.html')).toContain('v4');
@@ -299,6 +307,15 @@ describe('出版與退版演練', () => {
   test('腳本不強制推送，也不自動加標籤', () => {
     const text = readFileSync(`${root}/scripts/publish-web.sh`, 'utf-8');
     expect(text).not.toMatch(/push[^\n]*(--force|-f\b|\+)|git tag/);
+  });
+});
+
+test('退版仍能讀到行囊，也要提醒每件物品少掉的欄位及被截短的紀錄', () => {
+  const item = { item: 'rope', count: 2, detail: { seal: 1 } };
+  const input = { inventory: [item, item], log: [1, 2] };
+  const old = () => ({ inventory: [{ ...item, detail: {} }, { ...item, detail: {} }], log: [1] });
+  expect(readBack([['行囊', input]], s => s, old)).toEqual({
+    unread: [], lost: ['inventory[].detail.seal', 'log[]'], used: 1,
   });
 });
 

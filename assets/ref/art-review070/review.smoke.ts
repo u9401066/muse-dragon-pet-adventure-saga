@@ -89,9 +89,28 @@ test('初篩與原畫、步態分開，退件不可被初篩覆蓋，換播放�
     mark([{...step,status:'pass',note:'落腳對齊，轉向連續，循環無跳動'}]);
     expect(apply('--motion-decisions')).toBe(0);
     expect(run()).toBe(0);expect(rows('motion-queue')).toEqual([]);
+    const dragon='assets/map/party/frames/dragon', clock='src/ui/world/gait-clock.ts';
+    for(const dir of ['side','front','back']){
+      const path=dragon+'/dragon-'+dir+'.webp';
+      save(path,readFileSync(join(import.meta.dir,'../../../',path)));
+    }
+    save(clock,'原步幅');
+    expect(run()).toBe(0);
+    mark(rows('queue').map(r=>({...r,status:'pass',note:'三面龍翼完整'})));
+    expect(apply('--decisions')).toBe(0);
+    const party=rows('motion-queue');
+    expect(party.map(r=>r.file)).toEqual([dragon]);
+    mark(party.map(r=>({...r,status:'pass',note:'落腳對齊，轉向連續，循環無跳動'})));
+    expect(apply('--motion-decisions')).toBe(0);
+    expect(run()).toBe(0);expect(rows('motion-queue')).toEqual([]);
+    save(clock,'只改隊伍的縱向步幅');
+    expect(run()).toBe(0);
+    expect(rows('motion-queue').map(r=>[r.file,r.state])).toEqual([[dragon,'context-changed']]);
+    expect(rows('queue')).toEqual([]);
+    save(clock,'原步幅');
     save('src/ui/world/gait.ts','改了步幅');
     expect(apply('--motion-decisions')).not.toBe(0);
-    expect(rows('motion-queue')[0].state).toBe('context-changed');
+    expect(rows('motion-queue').map(r=>[r.file,r.state])).toEqual([[npc,'context-changed'],[dragon,'context-changed']]);
     expect(rows('queue')).toEqual([]);
   } finally {rmSync(dir,{recursive:true,force:true});}
 },30000);
