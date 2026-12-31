@@ -1,0 +1,2 @@
+var cm=[["auto","自動"],["full","華麗"],["plain","省電"]];var a=()=>{try{let e=localStorage.getItem("muse-rpg-rich-v1");return e==="full"||e==="plain"?e:"auto"}catch{return"auto"}},t=a(),r=0,o=!1,pm=()=>t;function hm(e){t=e,r=0,o=!1;try{return localStorage.setItem("muse-rpg-rich-v1",e),!0}catch{return!1}}var Jn=()=>t==="full"||t==="auto"&&!o;function h5(e){if(t!=="auto"||o)return;if(r=e>0&&e<40?r+1:0,r>45)o=!0}var dn=(e)=>"gl"in e.sys.renderer&&!!e.sys.renderer.gl;
+export{cm,pm,hm,Jn,h5,dn};

@@ -1,0 +1,1 @@
+import{s,e,t}from"./game-e4wtq184.js";import{$2,b2,gm,vi}from"./part-twzj3tqd.js";import"./part-h122ywsm.js";var a=({id:o})=>t(s,{children:[o==="w5-three-names-one-peak"&&e(vi,{start:1}),o==="s5-no-stars-no-pay"&&e(vi,{start:2}),e(b2,{id:o}),e($2,{id:o}),e(gm,{id:o})]});export{a as Slips};
