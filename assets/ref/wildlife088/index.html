@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>王國的日夜｜道路生態巡查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183b34;background:#f5f1e7;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:clamp(14px,4vw,40px)}
+header{padding:24px clamp(16px,4vw,40px);background:#123b34;color:#eff0db;border-radius:12px 12px 0 0}
+small,.hint{font-size:.84rem;letter-spacing:.035em}header small{color:#efcd90}h1,h2,p{margin:0}h1,h2{font-family:"Noto Serif TC",serif}h1{font-size:clamp(26px,5vw,42px);font-weight:700;margin:6px 0}
+nav{padding:15px;background:#e8e4d3;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:0 0 12px 12px}
+input,select,button{accent-color:#216456;font:inherit}input{vertical-align:middle}input[type=range]{flex:1;width:90px;min-width:78px}input[type=checkbox]{height:18px;width:18px}select{border:1px solid #97a49c;color:#18423b;background:#fffdf6;padding:6px;border-radius:5px}label,select,button{cursor:pointer}
+#summary{margin:20px 0 8px;font-weight:600}#info{padding:16px 18px;background:#fffdf7;border:1px solid #d8cbb0;border-radius:10px;margin:14px 0}#info h2{font-size:21px}
+.row{color:inherit;background:none;display:grid;grid-template-columns:7rem 1fr 2.7rem;width:100%;border:none;gap:5px;padding:6px 5px;font-size:.94rem;align-items:center;text-align:left;border-bottom:1px solid #e1dac8}
+.row[aria-pressed=true]{font-weight:700;background:#e0e9da}.row:hover{background:#e8e5d3}.bar{display:flex;gap:1px;height:19px}
+.bar i{display:block;flex:1;background:#dfdacc;min-width:0;border-radius:1px}.bar i.mark{outline:2px solid #bd572a;outline-offset:1px;z-index:1}
+.row b{text-align:right}.axis{display:flex;justify-content:space-between;margin:0 3.4rem 2px 7.4rem;color:#71674e;font-size:.78rem}
+footer{margin:20px 0;color:#536658;font-size:.85rem}footer p{margin:8px 0}summary{cursor:pointer;font-size:.94rem;font-weight:600}.hint{color:#536658}
+@media(max-width:540px){.row{grid-template-columns:5rem 1fr 1.7rem;font-size:13px;gap:3px;padding:7px 2px}.axis{margin:0 1.9rem 2px 5.3rem}nav{gap:7px;padding:11px}header p{font-size:.92rem}nav label{font-size:.9rem}}
+</style>
+<main>
+<header><small>歸名物語　／　0.8.7　開發巡查</small><h1>王國的日夜</h1><p>同一條路，入夜後還能遇見誰？拖動時間，點選路線看沿途的動物。</p></header>
+<nav><select id="term" aria-label="季節"></select><output id="clock" for="hour"></output><input id="hour" aria-label="旅程時間" type="range" min="0" max="23" value="20"><label><input id="rough" type="checkbox"> 強風或降雪</label></nav>
+<p id="summary" aria-live="polite"></p>
+<div id="info" aria-live="polite"><h2 id="road"></h2><p id="list"></p><div id="other" class="hint"></div><p id="pair"></p></div>
+<div class="axis"><span>0</span><span>6</span><span>12</span><span>18</span><span>23 時</span></div>
+<div id="chart"></div>
+<footer>
+<p>每格取樣一次整點。色深依當時符合載圖條件的位置數分為 0、1 至 3、4 至 9、10 至 19、20 以上。橙框是選定時刻，右欄是該路的候選位置數。群體成員各算一處，路線長短不一。</p>
+<details><summary>怎麼看待空白的路段</summary>
+<p id="note"></p>
+<p>同一位置只分給最近的一條路。玩家須看見完整圖像並停留才算觀察成功。視線遮擋、任務地標、旅伴位置、支線小徑與實際走速都會影響結果。每季地磚以正午生成，強風或降雪只切換活動限制，沒有重算整張地圖的天候。</p>
+<p>這份表用來找值得實走的時段。海葵留在潮池，山椒魚留在高山。沒有動物入鏡時，可以先檢查風、水聲、腳印和其他棲地線索。</p>
+</details>
+</footer>
+</main>
+<script>
+const {samples,roads,tiles,date,phase}=__SURVEY__;
+const get=id=>document.getElementById(id),time=h=>String(h).padStart(2,'0')+':00';
+let selected=roads.findIndex(r=>r.id==='pond');if(selected<0)selected=0;
+samples.forEach((s,i)=>get('term').add(new Option(s.name,i)));
+get('term').selectedIndex=samples.findIndex(s=>s.term==='summer');
+const buttons=roads.map((r,i)=>{
+ const b=document.createElement('button'); b.className='row';b.innerHTML='<span></span><span class="bar" aria-hidden="true"></span><b></b>';b.firstChild.textContent=r.name;
+ for(let j=0;j<24;j++)b.children[1].appendChild(document.createElement('i'));
+ b.onclick=()=>{selected=i;draw()};get('chart').appendChild(b);return b;
+});
+function draw(){
+ const hour=Number(get('hour').value), index=Number(get('rough').checked), sample=samples[Number(get('term').value)], up=(s,h)=>s.active[index]&(1<<h), here=sample.sites.filter(s=>up(s,hour));
+ get('clock').textContent=time(hour);
+ get('summary').textContent=sample.name+' '+time(hour)+'　全線 '+new Set(here.map(s=>s.animal)).size+' 種，共 '+here.length+' 處候選';
+ const subset=here.filter(s=>s.line===selected),names=new Map();subset.forEach(s=>names.set(s.animal,(names.get(s.animal)||0)+1));
+ get('road').textContent=roads[selected].name+'　'+subset.length+' 處';
+ get('list').textContent=names.size?[...names].map(([n,k])=>n+' × '+k).join('、'):'這個時段沒有符合條件的路邊觀察位置。';
+ const fish=subset.filter(s=>s.animal==='虱目魚'),dolphins=subset.filter(s=>s.animal==='臺灣白海豚');
+ const close=fish.filter(s=>dolphins.some(d=>Math.hypot(d.x-s.x,d.y-s.y)<2));
+ get('pair').textContent=close.length?'附近有 '+close.length+' 處虱目魚位置距白海豚不到兩格。兩者都入鏡，才有機會看到魚加速。':'';
+ const counts=roads.map((_,i)=>Array.from({length:24},(_,h)=>sample.sites.filter(s=>s.line===i&&up(s,h)).length));
+ get('other').textContent=[6,12,18,20].map(h=>time(h)+' 有 '+counts[selected][h]+' 處').join('　');
+ buttons.forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(i===selected));b.lastChild.textContent=counts[i][hour];
+  counts[i].forEach((n,h)=>{const el=b.children[1].children[h];el.style.backgroundColor=n>=20?'#103e38':n>=10?'#277061':n>=4?'#63a28c':n>0?'#a5c5a0':'#dfdacc';el.className=h===hour?'mark':'';el.title=time(h)+'　'+n+' 處'});
+ });
+}
+get('note').textContent='取樣 '+tiles.toLocaleString('zh-TW')+' 塊地磚。退霧後沿道路中心線向外查三格，含航線。依遊戲日照換算各季整點。取樣日期 '+date.slice(0,10)+'（UTC），月相週期 '+Math.round(phase*100)+'%。';
+for(const id of ['term','hour','rough'])get(id).oninput=draw;draw();
+</script></html>
