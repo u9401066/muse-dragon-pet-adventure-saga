@@ -5313,7 +5313,7 @@
 | `scenes/q3-taste-of-fish--p01.webp` | 〈小龍保管魚乾〉p01 | 1080×720 WebP，不透明 | 146896 | `821218b19ea7666297e6a502b396c710066d22bc9d560578c201d6cd7f6f8320` | ImageGen 原創、ImageMagick 製版。小龍又跑回碼頭，看看魚乾還在不在。 |
 | `scenes/q3-thirteenth-room--p01.webp` | 〈第十三號房〉p01 | 1080×720 WebP，不透明 | 133642 | `f7629e4f6b0d4df64d553fc17c10e70bf19b03f1488aca96f90ea73d7c7ec399` | ImageGen 原創、ImageMagick 製版。春天到了，修燭臺的愛瑪又來住店了。 |
 | `scenes/q3-thirteenth-room--p02.webp` | 〈第十三號房〉p02 | 1080×720 WebP，不透明 | 111446 | `09d5cdc3f2c169be75dc68789174bfee521ec971f39f38b9c88396f78d49139a` | ImageGen 原創、ImageMagick 製版。閣樓的舊槳旁，擱著一張老鼠啃過的單子。 |
-| `scenes/q3-thirteenth-room--p03.webp` | 〈第十三號房〉p03 | 1080×720 WebP，不透明 | 86038 | `e1acf59b55748882da420750de7145e6d59954a66095ec02ed9b8a698da3ac89` | ImageGen 原創、ImageMagick 製版。屋頂底下的小房間，連鑰匙都給愛瑪備好了。 |
+| `scenes/q3-thirteenth-room--p03.webp` | 〈第十三號房〉p03 | 1080×720 WebP，不透明 | 176682 | `89eed14c2149457b57a39b6858f17408450a8ca6f438efcc7eb00fac249bd7e0` | OpenAI ImageGen 參照本作原畫和劇本重繪，Sharp 轉檔。舊船改成的床上留著鑰匙與信，三角窗外可見月亮與山林。 |
 | `scenes/q3-thirty-six-squares--p01.webp` | 〈補好一條藍裙子〉p01 | 1080×720 WebP，不透明 | 149270 | `a79bd0469726a4fdf86f9e2df03ee0a45bf1d316b9045fc80d01886b96276601` | ImageGen 原創、ImageMagick 製版。趁著有風，奧登把布條一一攤在石桌上晒。 |
 | `scenes/q3-three-lines--p01.webp` | 〈艾妲的歌少一句〉p01 | 1080×720 WebP，不透明 | 164158 | `20184281f5af194fbe70e3cbd854c69710a57c6f91476ab661e8ec6a4e5c465e` | ImageGen 原創、ImageMagick 製版。雪地裡一排紅泥腳印，從磨坊門口一路通到爐火邊。 |
 | `scenes/q3-three-sheep--p01.webp` | 〈安塞替人看羊〉p01 | 1080×720 WebP，不透明 | 185696 | `2e9bc033b43e37777d975ab6c8bd5b5e5a4d2d5c79aa0ff9246243e053dc0d54` | ImageGen 原創、ImageMagick 製版。第一本羊帳薄薄的，這幾隻羊都取好了名字。 |
@@ -5757,7 +5757,7 @@
 | `scenes/q3-gray-horse-deal--p01.webp` | 〈和灰馬講條件〉p01 | 1080×720 WebP，不透明 | 140782 | `1e2711722825ee78b7851db543f01e82d8adea0b672116c22e1bd269e463ccbd` | ImageGen 原創、ImageMagick 製版。海風裡，碼頭的木樁上繫著打了結的粗繩。 |
 | `scenes/q3-griffin-landing--p01.webp` | 〈獅鷲學降落〉p01 | 1080×720 WebP，不透明 | 126300 | `79c8b3f326d6742cab914bb0b133eae5682565d2f069b1f2de060157a703707e` | ImageGen 原創、ImageMagick 製版。曬衣繩斷了，一條被單飛過哨站的屋頂。 |
 | `scenes/q3-griffin-landing--p02.webp` | 〈獅鷲學降落〉p02 | 1080×720 WebP，不透明 | 115128 | `4763604754f5118ff62fee47c533413c3a458b27f98846315edf4af8fdb9f68f` | ImageGen 原創、ImageMagick 製版。一隻渡鴉在城牆上方繞圈，遠處山巒起伏。 |
-| `scenes/q3-griffin-landing--p03.webp` | 〈獅鷲學降落〉p03 | 1080×720 WebP，不透明 | 121060 | `e20d79993d2c8d90af24d64863c70ed35d7fac98ed0b60f2a5390d369c293e00` | ImageGen 原創、ImageMagick 製版。哨塔頂端掛著一條隨風搖晃的長褲。 |
+| `scenes/q3-griffin-landing--p03.webp` | 〈獅鷲學降落〉p03 | 1080×720 WebP，不透明 | 183130 | `0a4584b4890694479e74f14bb849039dd79fc2ac8c4130e79a4d6d8dbb4fb1e9` | OpenAI ImageGen 參照本作原畫和劇本重繪，Sharp 轉檔。風向記錄與掛褲幕採同一座石塔，睡褲一長一短，布料隨風揚起。 |
 | `scenes/q3-half-boat--p01.webp` | 〈半船麥子〉p01 | 1080×720 WebP，不透明 | 152048 | `51e7a84cb42fc38061af515fcaca99d3159b11d1e4e56fd5975d58fc4bebf718` | ImageGen 原創、ImageMagick 製版。麥船靠岸，棧橋上有個裝麥子的木箱。 |
 | `scenes/q3-half-poem--p01.webp` | 〈情詩的下半首〉p01 | 1080×720 WebP，不透明 | 131186 | `f3326a72225b9f265cc7965cb2199c2a5b42d2fac698e90ed8c18405c3fb4485` | ImageGen 原創、ImageMagick 製版。棧橋旁的溼沙上有半張沾著魚鱗的紙。 |
 | `scenes/q3-half-poem--p02.webp` | 〈情詩的下半首〉p02 | 1080×720 WebP，不透明 | 132616 | `8217cbac44bb8c1c871e244dd8922d88ddc70c8901f122aeebbdb60d81b499c9` | ImageGen 原創、ImageMagick 製版。漁家圍裙的口袋裡露出一角摺好的信紙。 |
