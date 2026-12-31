@@ -174,6 +174,7 @@
 | [`story-craft/`](story-craft/README.md) 🔒 | 故事怎麼寫得更好：奇幻書單、寫作準則、改寫順序、逐格審查的規劃 |
 | [石磨鎮連讀與故事寫法審查](story-craft/review-codex.md) 🔒 | 第一章十二節的保留段落、替句、題目和圖文核對，另評改寫順序與審查方法 |
 | [ruins090/](ruins090/plan.md) 🔒 | 0.9.0 遺跡放在哪裡、怎麼玩、看到什麼；給 Codex 的[審閱單](ruins090/review.md) |
+| [ruins090/review-codex.md](ruins090/review-codex.md) 🔒 | 遺跡審閱，含十九處試玩改法、十八片線索、地形與留空查核。另附[跟樹玩木頭人方塊試玩](../assets/ref/ruins090/tree.html) |
 | [鏡湖與湖心島](../assets/map/height074/island.md) 🔒 | 高度、面積與水下遺跡預留位置 |
 | [全境水系](../assets/map/height074/README.md) | [候選支流](../assets/map/height074/tributaries.md)、[道路與溪流交點](../assets/map/height074/crossing-plan.md) |
 | [world-scale.md](world-scale.md) | 世界多大、各地多少人、城鎮地圖要多大、街景怎麼擺才夠密 |

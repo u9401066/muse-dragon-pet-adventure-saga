@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>低語林．跟樹玩木頭人</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1e2d29;color:#362e23;font:18px/1.6 system-ui,"Noto Sans TC",sans-serif;display:grid;min-height:100svh;place-items:center}
+main{width:min(100%,490px);background:#f5ecd6;border:1px solid #bd9d69;padding:clamp(12px,4vw,22px)}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+small{color:#775433;letter-spacing:.13em;font-weight:600}h1{font:700 1.6rem/1.3 serif;margin:4px 0 12px}
+button{touch-action:manipulation;border:1px solid #876641;border-radius:6px;font:inherit;font-weight:600;color:#413326;background:#fff5d9;min-height:46px;cursor:pointer;padding:6px 11px}
+button:focus-visible{outline:3px solid #923d20;outline-offset:2px}
+nav button{flex:1}nav button:first-child{color:white;background:#34554b}
+button[hidden]{display:none}#leave{font-size:16px}
+figure{margin:0;position:relative;aspect-ratio:1.43;overflow:hidden;background:#b5b5a8;color:#242925;border:1px solid #8f876e;border-radius:4px}
+.tree,.rock,#scarf,#me,#road{position:absolute;transition:transform .45s ease,left .55s ease,top .55s ease}
+.tree{background:#637066;color:white;text-align:center;box-shadow:0 6px 0 #424940;border-radius:3px;width:17%;height:27%;display:grid;place-content:center;font-size:.88rem;z-index:2}
+.tree:after{content:'';position:absolute;width:30%;height:28%;background:#4b4439;top:100%;left:35%;box-shadow:0 4px 0 #766f5f}
+.young{background:#798577;width:13%;height:18%}
+.rock{background:#333634;left:44%;width:12%;height:4%;border-radius:37% 14% 45% 9%}
+#road{bottom:0;height:17%;width:100%;padding:6px 10px;background:#e4cc9a;font-size:16px;display:flex;align-items:center}
+#me{left:46%;background:#fff8e6;width:9%;text-align:center;z-index:4;border-radius:4px;color:#61401c;font-weight:bold}
+#scarf{background:#a53524;width:14%;height:3%;border-right:6px double #f9c474;z-index:3;transform:rotate(-15deg)}
+#stage{position:absolute;top:3%;left:2%;background:#fff9;font-size:14px;padding:1px 6px;border-radius:3px}
+#say{min-height:5em;margin:14px 0;white-space:pre-line}
+footer{margin-top:12px;font-size:14px;color:#745e43}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<header><small>低語林　／　遺跡試玩</small><button id="leave">回大道</button></header>
+<h1>跟樹玩木頭人</h1>
+<figure role="img" aria-label="黑石排在田中，樹從兩旁靠過來">
+<div id="road">往岔路旅店 →</div><div id="stage"></div>
+<div class="tree">老樹</div><div class="tree">老樹</div>
+<div class="tree young">小樹</div><div class="tree young">小樹</div>
+<div id="scarf"></div><div id="me">你</div>
+</figure>
+<p id="say" role="status"></p>
+<nav><button id="a"></button><button id="b"></button></nav>
+<footer>試玩版用方塊代替樹。可以用鍵盤的 1、2 選動作。<br><span id="keep"></span></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id),trees=[...document.querySelectorAll('.tree')];
+const stones=Array.from({length:5},(_,i)=>{
+  const s=document.createElement('div');s.className='rock';s.style.top=(24+i*12)+'%';
+  get('road').after(s);return s;
+});
+const key='rovertree-prototype-090-v1';
+let saved=0,canSave=true;
+try{const n=Number(localStorage.getItem(key));if([1,2,3].includes(n))saved=n}catch{canSave=false}
+let part,step,watch,crept,away,finished,peek;
+function enter(){part=Math.min(3,saved+1);step=0;crept=0;away=false;finished=false;peek=false;watch=false;draw()}
+function finish(){
+  finished=true;saved=Math.max(saved,part);
+  try{localStorage.setItem(key,String(saved))}catch{canSave=false}
+}
+function act(which){
+  if(away){if(which===2){part=1;step=crept=0;finished=watch=peek=away=false;draw()}else enter();return}
+  if(finished){enter();return}
+  if(part===1){
+    if(which===1){crept=Math.min(3,crept+1);step=0}
+    else if(crept){step++;if(step===4)finish()}
+  }else if(part===2){
+    if(which===1){peek=watch;if(!watch)step++;else step=Math.max(0,step-1)}
+    else peek=false;
+    watch=!watch;if(step===3)finish();
+  }else{
+    peek=which===2;if(!peek)step++;if(step===3)finish();
+  }
+  draw()
+}
+function draw(){
+  const path=part>1||finished||away&&saved>0;
+  const move=path?0:crept*2.8;
+  const x=[12+move,70-move,26+move,62-move],y=[18,20,57,51];
+  trees.forEach((e,i)=>{
+    e.style.left=x[i]+'%';e.style.top=y[i]+'%';
+    e.style.transform=i>1&&part===2&&!watch&&!finished?'rotate('+(i===2?15:-15)+'deg)':'none'
+  });
+  stones.forEach((e,i)=>e.hidden=!path&&i>=step);
+  get('me').style.top=(away?84:part===1?25+step*12:part===2?76-step*14:72-step*12)+'%';
+  const scarf=get('scarf');scarf.hidden=part!==1||away;
+  scarf.style.left=(finished?50:x[3]-7)+'%';scarf.style.top=finished?'72%':'54%';
+  const stage=get('stage');stage.textContent=away?'大道':finished?'小徑通了':part===1?'誰偷走了一步？':part===2?watch?'樹在看你':'樹在搖晃':'田埂旁的木樁';
+  let say='',a='',b='';
+  if(away){
+    say=saved?'你踩過黑石，回到大道。回頭一看，樹根還替你空著那條小路。':'幼龍趴在路邊，眼睛還盯著那條圍巾。';
+    a='再去看看';if(saved)b='重玩第一趟';
+  }else if(finished){
+    say=part===1?'「哈啾！」小樹一晃，圍巾落在黑石上。\n幼龍撿起圍巾：「這些石頭排得好直。以前有人在這裡種過田嗎？」':
+      part===2?'小樹一屁股坐了下來。「我站不久嘛。我才剛搬到田中央。」\n田邊那兩棵，到現在還一動也沒動。':
+      '老樹人領你走了一趟。田邊、半路、田中央，三個木樁的年輪，愈往裡頭愈少。\n「原來樹是從田邊慢慢走進來的呀。」';
+    a=part===1?'下回換樹當鬼':part===2?'和老樹人數年輪':'再看一次年輪';
+  }else if(part===1){
+    say=!crept?'風一吹，幼龍的紅圍巾掛在樹枝上。\n「你先去拿。我幫你看著左邊那棵！」':
+        !step?(crept===1?'你一轉頭，背後喀啦一聲。小樹的根，剛才有踩著那塊黑石嗎？':'幼龍喊：「別轉頭！你看著它，試試看腳能不能往後挪。」'):
+        ['','你盯著小樹，腳跟碰到一塊黑石。','又一塊。幼龍低頭看了看自己的腳。','三塊石頭排得筆直。樹根底下，還壓著一塊。'][step];
+    a='轉身去追';if(crept)b='看著樹倒退';
+  }else if(part===2){
+    say=(peek?'「抓到了！」你的腳縮回去一步。\n':'')+(watch?'小樹站直了，兩隻眼睛直瞪著你。':'小樹歪到一邊，忙著扶旁邊的樹。')+'\n離田中央還有'+(3-step)+'步。';
+    a='走一步';b='站著不動';
+  }else{
+    const count=[68,31,8][step],place=['田邊','半路','田中央'][step];
+    say=peek?'老樹人摸摸樹皮。「光看粗細猜不準。這三個木樁上，咱們一起數數看。」':
+      place+'的木樁上，從樹心往外數，共有'+count+'圈。';
+    a=step===2?'回頭看田埂':'再往裡走';b='比樹幹粗細';
+  }
+  get('say').textContent=say;
+  get('a').textContent=a;get('b').textContent=b;get('b').hidden=!b;
+  get('leave').hidden=away;
+  get('keep').textContent=saved?(canSave?'這條小路會留在這個瀏覽器裡。':'瀏覽器沒有開放儲存，這次試玩仍會保留小路。'):'隨時能回大道。';
+}
+get('a').onclick=()=>act(1);get('b').onclick=()=>act(2);
+get('leave').onclick=()=>{away=true;draw();get('a').focus()};
+addEventListener('keydown',e=>{if(!e.repeat&&!e.metaKey&&!e.altKey&&!e.ctrlKey){if(e.key==='1')act(1);if(e.key==='2'&&!get('b').hidden)act(2)}});
+enter()
+</script>
+</html>
