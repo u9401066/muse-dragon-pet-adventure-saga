@@ -2,12 +2,13 @@ import { roadVisits } from '../../../src/content/road-visits.ts';
 import { HALF, SCALE, sample, type Realm } from '../../../src/engine/realm.ts';
 import type { Look } from '../../../src/ui/world/land-art.ts';
 import { trailMargins, turnSpace } from './tread.ts';
+import { wornEarth, type Rut } from './worn-earth.ts';
 import { vergePlants, type SamplePoint, type Verge } from './verge.ts';
 
 type Brush = CanvasRenderingContext2D;
 type Wash = (x: number, y: number, w: number, h: number, color: string, alpha: number) => void;
 type Point = { x: number; y: number };
-type Row = SamplePoint & { edges: readonly [Edge, Edge]; wheel: number };
+type Row = Rut & { edges: readonly [Edge, Edge] };
 type Edge = Point & { rise: number };
 const sides = [-1, 1] as const;
 const half = HALF.road * SCALE;
@@ -94,7 +95,10 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
   let previous: Row | undefined;
   function collect(x: number, y: number, n: number, angle: number) {
     const step = { x, y, n, nx: -Math.sin(angle), ny: Math.cos(angle) };
-    const p: Row = { ...step, edges: [edge(step, -1), edge(step, 1)], wheel: 9 * drift(n, 0, 17, 111) - 4.5 };
+    // 沿用同一對輪心。每個里程只量一次轉彎餘裕與兩側偏移，供路線和泥土共用。
+    const wheel=9*drift(n,0,17,111)-4.5;
+    const p: Row = { ...step, edges: [edge(step, -1), edge(step, 1)], wheel, wear:wear(x,y),
+      left:wheel-14-4*drift(n,-1,12,77), right:wheel+14+4*drift(n,1,12,77) };
     steps.push(p);
     // 同方向繞行的四邊形相疊，讓岔路共用一個土面，不在交會處多疊一層暗色。
     if (previous && n === previous.n + 1 && Math.hypot(x - previous.x, y - previous.y) < 13) {
@@ -109,11 +113,10 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
       if(forward(d,c)){
         rim.moveTo(previous.x,previous.y);rim.lineTo(x,y);rim.lineTo(c.x,c.y);rim.lineTo(d.x,d.y);rim.closePath();
       }
-      const amount=wear(x,y);
+      const amount=p.wear;
       for (let i = 0; i < 2; i++) {
         const side = sides[i]!;
-        const rut = (q: Row) => side * (14 + drift(q.n, side, 12, 77) * 4) + q.wheel;
-        const u = rut(previous), v = rut(p);
+        const u = side<0?previous.left:previous.right, v = side<0?p.left:p.right;
         if (facing <= .94 || !(side===-1?forward(a,b):forward(d,c))) continue;
         const depth = amount * (.25 + .75 * drift(n, side, 8, 111));
         const mark = (line: Path2D, shift: number) => {
@@ -182,6 +185,7 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
   }
   type Stamp = (key: string, x: number, y: number, w: number, h: number, flip: boolean) => void;
   function grow(view: Verge & { stamp: Stamp }) {
+    wornEarth(g, realm, view, steps);
     for (const { key, x, y, w, h, flip, frame } of vergePlants(realm, view, steps, paths)) {
       if (frame!==undefined) {
         g.save();

@@ -8,6 +8,41 @@ interface Plot { x: number; y: number; rx: number; ry: number; seed: number; kin
 const { abs, min, max, hypot, floor, sin } = Math;
 const plots = new WeakMap<Realm, Plot[]>();
 
+// 順著同一條坡面種兩列矮茶樹。前排遮住後排的根，兩畦之間留一條採茶的土路。
+// 採用已載入的茶樹原圖，只有茶園的地磚會畫，田界和其他作物維持原樣。
+function teaRow(g:Brush, tea:HTMLImageElement, term:Term, width:number, depth:number,
+  edge:(x:number)=>number, t:(k:number,n:number)=>number, row:number, upland:boolean) {
+  const fresh=term==='second' && (!upland || t(row,873)>.5);
+  const bloom=term==='first';
+  for (const side of [0,1]) {
+    const offset=depth*(side===0 ? .50 : .11);
+    const line=new Path2D();
+    for(let x=-width;x<width+7;x+=7)line.lineTo(x,edge(x)-offset);
+    g.lineWidth=depth*.30;
+    g.strokeStyle='#141e12b5';
+    g.stroke(line);
+    for(let x=-width,k=0;x<width+8;k++){
+      const roll=(n:number)=>t(k,5300+row*31+side*11+n);
+      const span=27+roll(0)*17;
+      const height=span*(.63+.21*roll(1));
+      const a=x+roll(2)*4,b=edge(a)-offset+roll(3)*4;
+      const gap=roll(4)<.07;
+      x+=gap?span*.92:span*.54;
+      g.drawImage(tea,a-span*.5,b-height*.83,span,height);
+      // 嫩芽長在葉面受光處，白花只散落在少數枝頭。
+      g.fillStyle=fresh?'#d3eb77c9':'#c0c96894';
+      for (let j=0;j<3;j++) {
+        const u=a+(j-1)*span*.18, v=b-height*(j===1 ? .65 : .52);
+        g.beginPath();g.ellipse(u,v,1.9,.72,roll(j+5)-1,0,7);g.fill();
+      }
+      if (bloom && roll(8)<.37) {
+        g.fillStyle='#fff4d6';g.beginPath();g.arc(a,b-height*.38,1.45,0,7);g.fill();
+        g.fillStyle='#e9ae2a';g.fillRect(a-.6,b-height*.38-.6,1.2,1.2);
+      }
+    }
+  }
+}
+
 /** 田埂落在大道外的平地，邊界往外多留一圈。只記位置，並不留住圖塊。 */
 function farmland(realm: Realm): Plot[] {
   const cached = plots.get(realm);
@@ -206,11 +241,12 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
       const colours = rice ? riceColours[term] : teaColours[term];
       shelf.addColorStop(0, tide ? '#80684ee6' : colours[0]+'ef');
       shelf.addColorStop(1, tide ? '#ccb986b3' : colours[1]+'ea');
-      g.fillStyle = shelf; g.fill(path);
+      const hedge=!rice && !tide && art.tea?.naturalWidth;
+      g.fillStyle = hedge ? '#454323' : shelf; g.fill(path);
       g.lineWidth = 1.5; g.strokeStyle = tide ? '#d6be8f65' : '#d4bd6864'; g.stroke(path);
       g.save(); g.clip(path);
       // 青綠的水圳只接到自己這塊田。稻田上有天光，茶樹成畦。
-      for (let k = 0; k < 3; k++) {
+      if (!hedge) for (let k = 0; k < 3; k++) {
         const band = new Path2D(), off = 4 + k * depth / 3;
         for (let a = -w; a < w; a += 8) band.lineTo(a, edge(a) - off);
         g.strokeStyle = tide ? '#57433130' : rice ? '#34403345' : '#22341968';
@@ -221,37 +257,22 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
       }
       if (rice) riceRow(g,term,w,depth,edge,k=>t(k,1100+i));
       // 用短筆觸打散邊界，保留底圖的紙紋。
-      for (let k = 0; k < (rice ? 38 : 145); k++) {
+      if (!hedge) for (let k = 0; k < (rice ? 38 : 145); k++) {
         const a = (2 * t(k, 100 + i) - 1) * w, b = edge(a) - 2 - depth * t(k, 200 + i);
         const light = t(k, 300 + i) > .46;
         g.strokeStyle = light ? (tide ? '#fff1cb70' : rice ? riceColours[term][3]+'70' : teaColours[term][2]+'ad') : '#292e1575';
         g.lineWidth = tide ? 1.2 : 1.65;
         g.beginPath(); g.moveTo(a, b);
         g.lineTo(a + (tide ? 6 : 4 * t(k, 1011 + i) - 2), b - (tide ? 2 * t(k, 389 + i) : 2 + 4 * t(k, 400 + i))); g.stroke();
-        if (!rice && k % 4 === 0) {
-          const plant = art[tide ? (t(k, 814) > .4 ? 'rock-b' : 'rock-a') : 'tea'];
-          const width = (tide ? 9 : term==='winter' ? 12 : 17) + 9 * t(k, 810);
-          const h=width*(tide ? .65 : term==='winter' ? .48 : .68);
-          if (plant?.naturalWidth) g.drawImage(plant, a - width / 2, b - h*.78, width, h);
-          if (!tide) {
-            // 茶樹常綠；春梢較嫩，高坡發芽較慢，秋日葉間有白花。
-            const bud = term==='second' && (!upland || t(k,910)>.55);
-            g.strokeStyle=bud?'#d5ed7be0':teaColours[term][2]+'ab';
-            g.lineWidth=bud ? 1.9 : 1.2;
-            g.beginPath();
-            for (let j=0;j<3;j++) {
-              const u=a+(j-1)*width*.18, v=b-h*(j===1?.5:.38);
-              g.moveTo(u-2,v-2);g.lineTo(u,v);g.lineTo(u+1,v-(bud?4:2));
-            }
-            g.stroke();
-            if (term==='first' && t(k,915)>.62) {
-              g.fillStyle='#fff6cf';g.beginPath();g.arc(a,b-h*.31,1.8,0,Math.PI*2);g.fill();
-              g.fillStyle='#dfac34';g.fillRect(a-.8,b-h*.31-.8,1.6,1.6);
-            }
-          }
+        if (tide && k % 4 === 0) {
+          const rock = art[t(k,814)>.4?'rock-b':'rock-a'];
+          const width = 9 + 9 * t(k,810);
+          if (rock?.naturalWidth) g.drawImage(rock,a-width/2,b-width*.51,width,width*.65);
         }
       }
       g.restore();
+      // 茶樹冠可以越過後排田埂，根部仍在這一畦。避免逐塊裁掉枝梢。
+      if (hedge) teaRow(g,art.tea!,term,w-6,depth,edge,t,i,!!upland);
       for (let a = -w + 1, k = 0; a < w; k++) {
         const span = min(w - a, (4 + 8 * t(k, 500 + i)) * (tide ? 1.9 : 1));
         const b = edge(a), c = edge(a + span), h = height * (.44 + .48 * t(k, 600 + i));
