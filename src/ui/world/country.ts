@@ -13,6 +13,7 @@ import { sedimentTile } from './substrate.ts';
 import { habitatAt, habitatElevation } from '../../engine/landform/ecology.ts';
 import { sun, TURN } from '../../../assets/map/daylight/sun.ts';
 import type { Scenery } from './fx/landscape.ts';
+import { bindCrown, crownDepth } from './fx/crown.ts';
 import { laidOn, snowOn } from '../../../assets/map/daylight/weather.ts';
 import { seasonalTile } from './hinterland.ts';
 import { aloft, fading } from './aloft.ts';
@@ -348,7 +349,8 @@ export class Country {
       if (!id) return;
       const shown = choice && !cached ? (variant ? form! : id.slice('land-'.length)) : undefined;
       const {x,w,h,foot:origin} = cached ?? (shown ? fitForm(g,variant ?? this.art[shown] ?? this.art[g.key]!,shown) : {x:g.x,w:g.w,h:g.h,foot:.97});
-      const tree = scene.add.image(x, y, id).setOrigin(0.5, origin).setDepth(g.y).setFlipX(g.flip).setDisplaySize(w,h);
+      const isTree = !low && !!crowns[species(g.key)];
+      const tree = scene.add.image(x, y, id).setOrigin(0.5, origin).setDepth(isTree ? crownDepth(g.y) : g.y).setFlipX(g.flip).setDisplaySize(w,h);
       if (!this.still && !plan && (choice || low || /^(fir|camphor|rain-tree|fern-tree|cypress)/.test(g.key))) {
         foliage.set(g.x+'/'+g.y,{image:tree,source:id});
       }
@@ -378,7 +380,10 @@ export class Country {
             this.own(banyan.id,true);
           }
           if(!this.still && tree.visible){
-            const before=scene.add.image(x,y,id).setOrigin(.5,origin).setDisplaySize(w,h).setFlipX(g.flip).setDepth(g.y);
+            const before=scene.add.image(x,y,id).setOrigin(.5,origin).setDisplaySize(w,h).setFlipX(g.flip).setDepth(tree.depth);
+            // 榕樹合成期間的淡出舊圖不在地景清單，兩張圖都要跟著同一個鏡頭。
+            bindCrown(before, 'field');
+            bindCrown(tree, 'field');
             this.changing.set(tree,{before,progress:0});
           }
           tree.setTexture(borrow(banyan.id)).setX(banyan.x).setOrigin(.5,banyan.foot).setDisplaySize(banyan.w,banyan.h);
@@ -388,7 +393,7 @@ export class Country {
         shades.push(this.root(g.key, x, y, g.y, w, h, g.flip,origin,undefined,shown,choice?.col).setAlpha(.8));
       }
       tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
-      if (crowns[species(g.key)]) tree.setData('canopy', true);
+      if (isTree) tree.setData('canopy', true);
       if (g.h > 52 && (choice || plan || reliefWeight(this.realm, g.x, g.y) > .1)) this.shadows.track(tree, 'tree');
       return tree;
     });

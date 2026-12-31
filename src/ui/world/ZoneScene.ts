@@ -38,7 +38,7 @@ import { townKey, towns } from '../../../assets/map/millstone/scenery.ts';
 import { finishFloor } from '../../../assets/map/millstone/streets.ts';
 import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
 import { BED, NORTH, SIDE, SOUTH, outskirts, outcrop } from '../../../assets/map/horizon/terrain.ts';
-import { mountVista, paintVista } from '../../../assets/map/horizon/vista.ts';
+import { mountVista, northOffset, paintVista } from '../../../assets/map/horizon/vista.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { frosted, frosty, powder } from '../../../assets/map/verge/frost.ts';
 import { mountRoom } from '../../../assets/map/verge/room.ts';
@@ -134,6 +134,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 背景房屋的煙囪口 */
   private flues: Lights['chimneys'] = [];
   private daylight: Outdoors | null = null;
+  private northView = false;
   private localLight?: StreetLight;
   private motion: StreetMotion | null = null;
   private water: TownWater | null = null;
@@ -372,12 +373,19 @@ export class ZoneScene extends Phaser.Scene {
       };
     }
     this.frame(W, H, !!room);
+    this.northView = false;
     if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());
-    else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
+    else if (this.daylight) {
+      const vista = mountVista(this, map, dpr, props);
+      this.daylight.setHorizon(vista);
+      this.northView = !!vista && !data.still;
+    }
     if (!room) giveBack(this, map);
     // 街上把人放低一點，留出上方的視野
-    this.cameras.main.startFollow(this.party, false, 0.14, 0.14, 0, room ? 0 : 35);
-    this.cameras.main.centerOn(at[0], at[1]);
+    const cam = this.cameras.main;
+    const offset = this.northView ? northOffset(at[1], cam.height / cam.zoom, below()) : room ? 0 : 35;
+    cam.startFollow(this.party, false, 0.14, 0.14, 0, offset);
+    cam.centerOn(at[0], at[1] - (this.northView ? offset : 0));
     if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
     const resize = () => this.frame(W, H, !!room);
     this.scale.on('resize', resize);
@@ -1070,6 +1078,10 @@ export class ZoneScene extends Phaser.Scene {
       }
     }
     party.moveTo(p.x, p.y, dt, held);
+    if (this.northView) {
+      const cam = this.cameras.main, offset = northOffset(p.y, cam.height / cam.zoom, below());
+      if (cam.followOffset.y !== offset) cam.setFollowOffset(cam.followOffset.x, offset);
+    }
     if (party.steps.landed) emit('step', this.sole(p.x, p.y));
     this.groundTrail?.update(p.x, p.y, '', dt, party.steps);
     this.torch?.setPosition(p.x, p.y - 26);

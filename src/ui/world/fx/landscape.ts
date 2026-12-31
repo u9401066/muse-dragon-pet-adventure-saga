@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { bindCrown } from './crown.ts';
 import type { Zone } from '../../../content/schema.ts';
 import type { Weather } from '../../../engine/weather.ts';
 import { FieldGrade } from '../../../../assets/map/daylight/grade.ts';
@@ -53,11 +54,13 @@ export class NearField {
   private x = -Infinity;
   private y = -Infinity;
   private wait = 0;
-  constructor(private view: Phaser.Geom.Rectangle) {}
+  constructor(private view: Phaser.Geom.Rectangle, private site?: 'town' | 'field') {}
   private take: Visit = (img, tree) => {
     if (!img.active || !img.visible || img.displayHeight < 32) return;
     const { x, y, right, bottom } = this.view;
     if (img.x < x - 190 || img.x > right + 190 || img.y < y - 190 || img.y > bottom + 190) return;
+    // 只在近景緩衝帶掛節點。進城不用掃整座城的樹種，掛上後交給繪圖節點逐格投影。
+    if (tree && this.site) bindCrown(img, this.site);
     this.banks.push(img);
     if (!tree || img.displayHeight < 60) return;
     const pad = Math.min(175, img.displayWidth * .65);
@@ -95,7 +98,7 @@ export class Landscape {
   constructor(private scene: Phaser.Scene, private still: boolean, private town?: Zone) {
     const camera = scene.cameras.main;
     this.grade = new FieldGrade(camera, town?.ground === 'snow' ? .45 : town ? .75 : 1);
-    this.near = new NearField(camera.worldView);
+    this.near = new NearField(camera.worldView, still ? undefined : town ? 'town' : 'field');
     this.beams = new SunBeams(scene);
   }
 
