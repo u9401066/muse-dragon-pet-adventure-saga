@@ -20,6 +20,7 @@ import { schoolBeds, schoolRuns } from '../../engine/landform/school-wash.ts';
 import { giants, trailClearing, clearOfTrees } from './exploration.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { foreshore, strand } from './foreshore.ts';
+import { coastRings } from './coast-clip.ts';
 import { clearsYard, drawHinterland, hinterland, workYards } from './hinterland.ts';
 import { paintShoals, shoals } from './shoals.ts';
 import { paintBends } from './meander.ts';
@@ -101,12 +102,20 @@ function strokes(lines: Lines, X: number, Y: number, pad: number, closed = false
   }
   return p;
 }
-const outline = (lines: Lines): Path2D => { const p = new Path2D(); for (const l of lines.lines) { l.forEach((q, i) => (i ? p.lineTo(q[0] * S, q[1] * S) : p.moveTo(q[0] * S, q[1] * S))); p.closePath(); } return p; };
+function outline(lines: Lines, x: number, y: number, size: number): Path2D {
+  const p = new Path2D();
+  // 裁切邊放在出血範圍以外，鄰磚用到的岸線仍是原來的折線。
+  for (const ring of coastRings(lines.lines, (x - 8) / S, (y - 8) / S, (size + 16) / S)) {
+    p.moveTo(ring[0]![0] * S, ring[0]![1] * S);
+    for (let i = 1; i < ring.length; i++) p.lineTo(ring[i]![0] * S, ring[i]![1] * S);
+    p.closePath();
+  }
+  return p;
+}
 
 export interface Growth { key: string; x: number; y: number; w: number; h: number; flip: boolean; under?: true }
 
 export class Ground {
-  private shore: Path2D | null = null;
   private patterns = new Map<string, CanvasPattern>();
   private mask = document.createElement('canvas');
   private layer = document.createElement('canvas');
@@ -513,14 +522,14 @@ export class Ground {
     }
     // ── 水 ──
     const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy);
+    const shore = coast ? outline(realm.coast, x0, y0, full) : null;
     const deep = LOOK[4]!.water;
     if (wet) {
       const rim = strokes(realm.coast, X, Y, 190, true);
       g.save();
-      if (coast) {
+      if (shore) {
         line(rim, '#6f563218', 50); line(rim, '#d7be8836', 31);
-        this.shore ??= outline(realm.coast);
-        const sea = new Path2D(); sea.rect(x0 - 40, y0 - 40, full + 80, full + 80); sea.addPath(this.shore); g.clip(sea, 'evenodd');
+        const sea = new Path2D(); sea.rect(x0 - 40, y0 - 40, full + 80, full + 80); sea.addPath(shore); g.clip(sea, 'evenodd');
       }
       g.fillStyle = deep; rect();
       for (let width = 300; coast && width > 20; width -= 28) line(rim, '#98d7c316', width);
@@ -594,7 +603,7 @@ export class Ground {
     // 在岸邊裁掉伸入海中的河床，保留濁水散入海中的顏色。畫布隨這塊地磚獨立保存。
     if(wet) {
       g.save();
-      if(coast)g.clip(this.shore!,'evenodd');
+      if(shore)g.clip(shore,'evenodd');
       else {g.beginPath();g.rect(0,0,0,0);g.clip();}
     }
     // 先畫主河兩岸，讓支流的水切開土堤，最後主槽蓋住支流筆端。
@@ -717,7 +726,7 @@ export class Ground {
     if (land && !(wet && !coast)) {
       g.save();
       // 航線不是路：海面上不畫泥土
-      if (coast && this.shore) g.clip(this.shore);
+      if (shore) g.clip(shore);
       works?.mask(g, X, Y, TILE);
       // 橋板下留出水面，斜跨河流時不會在欄杆旁露出一條平行泥路。
       for (const b of this.crossings) {
