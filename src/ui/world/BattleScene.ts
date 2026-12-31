@@ -14,7 +14,8 @@ import { gentle } from '../../../assets/gentle/mode.ts';
 import { familiar } from '../../../assets/gentle/display.ts';
 import type { Foe } from '../../content/schema.ts';
 import { BREATH, breathOf, LOOKS, type Breath } from '../../engine/breath.ts';
-import { recoil, response, type Blow } from '../../../assets/battle/recoil.ts';
+import { foeLight, localHit, type HitLight } from '../../../assets/battle/hit-light.ts';
+import { recoil, response, SWORD, swordTiming, type Blow, type HitPause } from '../../../assets/battle/recoil.ts';
 import type { Intent } from '../../engine/duel.ts';
 import { DRAGON_SLOTS, type DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
@@ -31,7 +32,7 @@ import { helmClip } from '../../../assets/battle/worn/headwear.ts';
 import { fitBattle, thread } from '../../../assets/battle/worn/thread.ts';
 import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
 
-export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; crest?: Crest; look?: string; /** 龍息旺度 0–5 */ vigor: number; /** 希爾薇不在，她的動作都由龍做 */ solo?: boolean }
+export interface BattleInit { hitPause?: HitPause; hitLight?: HitLight; foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; crest?: Crest; look?: string; /** 龍息旺度 0–5 */ vigor: number; /** 希爾薇不在，她的動作都由龍做 */ solo?: boolean }
 
 type Hero = keyof typeof HEIGHT;
 interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: number; tall: number; art: string }
@@ -50,6 +51,7 @@ export class BattleScene extends Phaser.Scene {
   private dragonDash = 0;
   private mouth: readonly [number, number] = muzzle.dragon;
   private foe!: Actor;
+  private light: ReturnType<typeof foeLight>;
   private measure!: ReturnType<typeof foeMeasure>;
   private ward: Ward | null = null;
   private crest: Phaser.GameObjects.Image | undefined;
@@ -74,6 +76,7 @@ export class BattleScene extends Phaser.Scene {
 
   create(data: BattleInit): void {
     this.generation++;
+    this.light = undefined;
     this.fabric = {};
     this.armor = undefined;
     delete this.cloth;
@@ -487,8 +490,8 @@ export class BattleScene extends Phaser.Scene {
     this.movement.set(a, this.tweens.add({ targets: a.img, x: a.x + dx, duration: 150, hold, yoyo: true, ease: 'Cubic.out', onComplete: () => a.img.setX(a.x) }));
   }
   /** 地面退讓以腳底為支點，懸浮角色保留自己的升降節奏。 */
-  private hurt(a: Actor, hit: Blow): void {
-    if (this.quiet) return;
+  private hurt(a: Actor, hit: Blow, damage: number): void {
+    if (this.quiet || !(damage > 0)) return;
     this.movement.get(a)?.stop();
     const foe = a === this.foe, dragon = a === this.dragon;
     const tall = foe ? this.measure.height : a.tall / this.m;
@@ -497,8 +500,10 @@ export class BattleScene extends Phaser.Scene {
     };
     const room = foe ? (this.w * .99 - a.x) / this.m - this.measure.widest
       : (a.x - this.w * .01) / this.m - tall * (dragon ? .69 : .34);
-    const motion = response(hit, body, room, tall);
-    this.movement.set(a, recoil(this, a, this.m, foe ? 1 : -1, motion));
+    const motion = response(hit, body, room, tall, this.d.hitPause);
+    const mode = this.d.hitLight ?? (this.d.hitPause === 'original' ? 'warm' : 'local');
+    const light = foe && localHit(hit, mode) ? (this.light ??= foeLight(this, a.img))?.() : undefined;
+    this.movement.set(a, recoil(this, a, this.m, foe ? 1 : -1, motion, light));
   }
   /** 接觸點的金色飛屑。只畫一個物件，守護時向對手彈回。 */
   private sparks(x: number, y: number, direction: number, color: number, weight = 1): void {
@@ -560,14 +565,34 @@ export class BattleScene extends Phaser.Scene {
   }
 
   slash(damage: number, onHit: () => void): void {
-    if (!this.d.still) this.pose(this.sylvie, 'windup', 120, 'idle');
-    this.time.delayedCall(this.d.still ? 0 : 110, () => {
-      this.pose(this.sylvie, 'attack', 305, 'idle');
-      this.dash(this.sylvie, this.swordStep(), 52);
+    const a = this.sylvie, turn = this.generation, before = this.movement.get(a);
+    const step = swordTiming(this.d.foe, damage, this.quiet, this.d.hitPause);
+    let land: (() => void) | undefined, landed = false;
+    if (!this.d.still) this.pose(a, 'windup', 120, 'idle');
+    this.time.delayedCall(this.d.still ? 0 : SWORD.step, () => {
+      if (turn !== this.generation || landed || (step && before !== this.movement.get(a))) return;
+      this.pose(a, 'attack', 305, 'idle');
+      if (!step) { this.dash(a, this.swordStep(), 52); return; }
+      // 場景計時器和 tween 的慢幀修正不同，去程到位後等實際命中才收劍。
+      before?.stop();
+      const tip = a.x + this.swordStep();
+      a.img.setRotation(0);
+      const forward = this.tweens.add({ targets: a.img, x: tip, duration: step.duration, ease: 'Cubic.out' });
+      this.movement.set(a, forward);
+      land = () => {
+        if (this.movement.get(a) !== forward) return;
+        forward.stop();
+        a.img.setX(tip);
+        this.movement.set(a, this.tweens.add({ targets: a.img, x: a.x, delay: step.hold,
+          duration: step.duration, ease: 'Cubic.in' }));
+      };
     });
-    this.time.delayedCall(this.d.still ? 0 : 235, () => {
+    this.time.delayedCall(this.d.still ? 0 : SWORD.hit, () => {
+      if (turn !== this.generation || landed) return;
+      landed = true;
+      land?.();
       onHit();
-      this.blade(34, 'slash'); this.hurt(this.foe, 'slash');
+      this.blade(34, 'slash'); this.hurt(this.foe, 'slash', damage);
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), '#8f2d1b');
     });
   }
@@ -646,7 +671,7 @@ export class BattleScene extends Phaser.Scene {
       if (enhanced && !this.quiet) chainLight(this, 'breath', this.foe.x, this.mid(this.foe), this.m);
       const air = BREATH[breath];
       if (!this.quiet) scatter(this, this.d.foe, this.foe.img.x, this.mid(this.foe), this.m, this.h * .93, 'breath');
-      this.hurt(this.foe, 'breath');
+      this.hurt(this.foe, 'breath', damage);
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), air.color, 38);
     });
   }
@@ -656,7 +681,7 @@ export class BattleScene extends Phaser.Scene {
   }
   /** 餘火：對手身上再燒一下 */
   singe(damage: number): void {
-    this.hurt(this.foe, 'singe');
+    this.hurt(this.foe, 'singe', damage);
     this.label(this.foe.x + 26, this.mid(this.foe) + 14, String(damage), BREATH.fire.color, 24);
   }
   /** 合擊：變暗、本命氣息一起吐出、三連斬。銀白龍叫緋紅龍息斬，長大以後用自己樣子的名字 */
@@ -687,7 +712,7 @@ export class BattleScene extends Phaser.Scene {
       const finish = i === cuts.length - 1;
       this.pose(this.sylvie, i === 1 ? 'guard' : 'attack', 320, 'idle');
       this.blade(angle, finish ? 'finish' : 'cut');
-      this.hurt(this.foe, finish ? 'finish' : 'cut');
+      this.hurt(this.foe, finish ? 'finish' : 'cut', damage);
       if (finish) {
         if (enhanced) chainLight(this, 'combo', this.foe.x, this.mid(this.foe), this.m);
         onHit();
@@ -833,8 +858,8 @@ export class BattleScene extends Phaser.Scene {
         this.pose(this.sylvie, 'hurt', 480, 'idle'); this.pose(this.dragon, 'hurt', 480, 'idle');
         if (!this.quiet && heavy) this.cameras.main.shake(145, .006);
         this.sparks(this.sylvie.x, this.mid(this.sylvie), -1, 0xd68338, heavy ? 1.25 : .85);
-        this.hurt(this.sylvie, heavy ? 'heavy' : 'strike');
-        this.hurt(this.dragon, heavy ? 'heavy' : 'strike');
+        this.hurt(this.sylvie, heavy ? 'heavy' : 'strike', damage);
+        if (this.dragon !== this.sylvie) this.hurt(this.dragon, heavy ? 'heavy' : 'strike', damage);
         this.label(this.sylvie.x, this.mid(this.sylvie) - 30, String(damage), '#3a2817', heavy ? 42 : 32);
       });
     });
