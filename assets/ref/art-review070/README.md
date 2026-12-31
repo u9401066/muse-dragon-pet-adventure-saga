@@ -133,3 +133,11 @@ bun assets/ref/art-review070/period.ts /tmp/art-final c12a5235
 從專案根目錄執行 `bun assets/ref/art-review070/triage.ts /tmp/lorne-local --sync`。請指定一個專用報表資料夾，這個動作會用本機原圖重建該處的報表，再更新 `triage.csv`。保留原排程與主線分組，移除已確認通過的項目，從清冊帶回待修原因。舊批次檔案只供回溯。
 
 缺圖、漏列、重複、用途或原圖變更尚未複查，以及首批標記不一致都會在寫入前中止。新增的待修圖要先依劇本人工分級。已核對的項目按原流程寫回分冊。同步不會替圖打分或蓋章。省略 `--sync` 只查指定報表與待辦是否一致。
+
+## 在手機寬度核對正文圖
+
+```sh
+bun assets/ref/art-review070/plates.ts assets/scenes/q4-rain-barrel--t01.webp assets/scenes/q3-five-fifths--d17.webp
+```
+
+電腦需有 Node、Playwright 及 Chromium。可用 CHROMIUM 指定瀏覽器執行檔。每張圖會核對劇本、節點、一般和安心顯示實際選圖。以遊戲的 Plate、正文和外框樣式，在 320 與 390 像素寬度檢查解碼、框寬、比例、紙緣和疊字位置。圖框測試把整批圖載入本機頁面，沒有計入玩家下載量。沒有測到的是裝置效能、捲動載入時序和內容對錯，證物數量、人物連戲仍須對照原文和前後畫面。
