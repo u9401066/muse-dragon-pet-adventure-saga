@@ -11,6 +11,7 @@ const blows = {
   strike: [38, .121, 196], heavy: [61, .188, 278],
 } as const;
 export type Blow = keyof typeof blows;
+export type LightLevel = (remaining: number) => void;
 type Surface = NonNullable<typeof HIT_MATERIALS[string]>[number];
 const resistance: Partial<Record<Surface, number>> = {
   stone: 1.55, slate: 1.48, steel: 1.34, bronze: 1.4, spark: 1.27, shell: 1.16,
@@ -80,16 +81,20 @@ function grit(scene: Phaser.Scene, x: number, floor: number) {
 
 type Actor = { x: number; y: number; img: Phaser.GameObjects.Image };
 /** 同一條時間軸處理接觸、退讓、反彈與落塵。連招中斷時把當下姿態交給下一擊。 */
-export function recoil(scene: Phaser.Scene, actor: Actor, m: number, direction: 1 | -1, motion: ReturnType<typeof response>) {
+export function recoil(scene: Phaser.Scene, actor: Actor, m: number, direction: 1 | -1, motion: ReturnType<typeof response>,
+  light?: LightLevel) {
   const { img, x, y } = actor;
   const { hold, tint, duration, shift, lean, peak, rebound, dust } = motion;
   const start = img.x, tilt = img.rotation, dx = direction * shift * m;
   const sand = dust > .16 ? grit(scene, x, y) : undefined;
   const clock = { ms: 0 };
   let touching = true, pushed = false;
-  img.setTint(0xffdda6);
+  if (light) light(1);
+  else img.setTint(0xffdda6);
   const release = () => {
-    if (touching) img.clearTint();
+    if (!touching) return;
+    if (light) light(0);
+    else img.clearTint();
     touching = false;
   };
   const clear = () => { release(); sand?.destroy(); };
@@ -97,6 +102,7 @@ export function recoil(scene: Phaser.Scene, actor: Actor, m: number, direction: 
     targets: clock, ms: hold + duration, duration: hold + duration,
     onUpdate: () => {
       if (clock.ms >= tint) release();
+      else light?.(1 - clock.ms / tint);
       if (clock.ms < hold) return;
       const elapsed = (clock.ms - hold) / duration;
       // 慢幀若直接跨過退讓，先給一次落腳。已到收尾就不補播，也不延長回合。

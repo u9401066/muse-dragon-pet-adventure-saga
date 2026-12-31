@@ -48,3 +48,22 @@ test('同一條時間軸上先退色、再退讓，中斷時清理一次', () =>
   track.onStop(); expect(clears).toBe(1);
   expect(count).toBe(1);
 });
+
+test('局部閃白只跟隨一般劍擊、龍息與合擊尾刀，中斷時保留對手的預警色', async () => {
+  const { localHit } = await import('./hit-light.ts');
+  const hits: Blow[] = ['singe', 'cut', 'slash', 'breath', 'finish', 'strike', 'heavy'];
+  expect(hits.filter(hit => localHit(hit))).toEqual(['slash', 'breath', 'finish']);
+  expect(hits.some(hit => localHit(hit, 'warm'))).toBe(false);
+  const motion = response('slash', { id: 'stone-ox', height: 1.8, lift: 0 }, 1, 1.8);
+  const levels: number[] = [];
+  type Track = { targets: { ms: number }; onUpdate(): void; onStop(): void };
+  let track!: Track;
+  const scene = { tweens: { add(t: Track) { track = t; } } };
+  const actor = { x: 10, y: 10, img: { x: 10, rotation: 0 } };
+  recoil(scene as unknown as Parameters<typeof recoil>[0], actor as unknown as Parameters<typeof recoil>[1],
+    100, 1, { ...motion, dust: 0 }, value => levels.push(value));
+  track.targets.ms = motion.tint / 2;
+  track.onUpdate();
+  track.onStop();
+  expect(levels).toEqual([1, .5, 0]);
+});

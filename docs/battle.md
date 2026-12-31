@@ -310,3 +310,5 @@ bun run typecheck
 ## 命中停頓試作
 
 [八項回饋與命中時機](../assets/battle/trials/contact.md) 列出 0.8.7 的現況與第一項試作。普攻踏步到最前端後，讓回程從實際命中事件開始計時。比較時使用同一場地、角色和對手，將 `BattleInit.hitPause` 設為 `original` 或 `accent`。戰鬥規則、答題倒數與操作鎖沿用原先的設定。
+
+第二項試作固定使用 `accent`，只比較 `BattleInit.hitLight` 的 `warm` 和 `local`。普通劍、龍息和合擊最後一刀可在對手輪廓內短暫閃白。安心顯示、減少動態與格擋不加亮。兩項都只供分支試玩。

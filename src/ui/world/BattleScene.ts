@@ -14,6 +14,7 @@ import { gentle } from '../../../assets/gentle/mode.ts';
 import { familiar } from '../../../assets/gentle/display.ts';
 import type { Foe } from '../../content/schema.ts';
 import { BREATH, breathOf, LOOKS, type Breath } from '../../engine/breath.ts';
+import { foeLight, localHit, type HitLight } from '../../../assets/battle/hit-light.ts';
 import { recoil, response, SWORD, swordTiming, type Blow, type HitPause } from '../../../assets/battle/recoil.ts';
 import type { Intent } from '../../engine/duel.ts';
 import { DRAGON_SLOTS, type DragonStage } from '../../save/types.ts';
@@ -31,7 +32,7 @@ import { helmClip } from '../../../assets/battle/worn/headwear.ts';
 import { fitBattle, thread } from '../../../assets/battle/worn/thread.ts';
 import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
 
-export interface BattleInit { hitPause?: HitPause; foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; crest?: Crest; look?: string; /** 龍息旺度 0–5 */ vigor: number; /** 希爾薇不在，她的動作都由龍做 */ solo?: boolean }
+export interface BattleInit { hitPause?: HitPause; hitLight?: HitLight; foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; crest?: Crest; look?: string; /** 龍息旺度 0–5 */ vigor: number; /** 希爾薇不在，她的動作都由龍做 */ solo?: boolean }
 
 type Hero = keyof typeof HEIGHT;
 interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: number; tall: number; art: string }
@@ -50,6 +51,7 @@ export class BattleScene extends Phaser.Scene {
   private dragonDash = 0;
   private mouth: readonly [number, number] = muzzle.dragon;
   private foe!: Actor;
+  private light: ReturnType<typeof foeLight>;
   private measure!: ReturnType<typeof foeMeasure>;
   private ward: Ward | null = null;
   private crest: Phaser.GameObjects.Image | undefined;
@@ -74,6 +76,7 @@ export class BattleScene extends Phaser.Scene {
 
   create(data: BattleInit): void {
     this.generation++;
+    this.light = undefined;
     this.fabric = {};
     this.armor = undefined;
     delete this.cloth;
@@ -498,7 +501,9 @@ export class BattleScene extends Phaser.Scene {
     const room = foe ? (this.w * .99 - a.x) / this.m - this.measure.widest
       : (a.x - this.w * .01) / this.m - tall * (dragon ? .69 : .34);
     const motion = response(hit, body, room, tall, this.d.hitPause);
-    this.movement.set(a, recoil(this, a, this.m, foe ? 1 : -1, motion));
+    const mode = this.d.hitLight ?? (this.d.hitPause === 'original' ? 'warm' : 'local');
+    const light = foe && localHit(hit, mode) ? (this.light ??= foeLight(this, a.img))?.() : undefined;
+    this.movement.set(a, recoil(this, a, this.m, foe ? 1 : -1, motion, light));
   }
   /** 接觸點的金色飛屑。只畫一個物件，守護時向對手彈回。 */
   private sparks(x: number, y: number, direction: number, color: number, weight = 1): void {
