@@ -1,3 +1,4 @@
+import { version } from '../../../package.json';
 /** 只供開發機離線執行。從實際路網取樣，不改遊戲、不讀存檔。 */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -83,7 +84,7 @@ try {
   const result={roads,tiles:tiles.size,date:now.toISOString(),phase:moonPhase(now),samples:terms.map(inspect)};
   const path=process.argv[2]||'/tmp/kingdom-observation.html';
   const template=readFileSync(join(import.meta.dir,'index.html'),'utf8');
-  writeFileSync(path,template.replace('__SURVEY__',()=>JSON.stringify(result).replaceAll('<','\\u003c')));
+  writeFileSync(path,template.replace('__VERSION__',version).replace('__SURVEY__',()=>JSON.stringify(result).replaceAll('<','\\u003c')));
   console.log(path,roads.length,'條路',tiles.size,'塊地磚');
   for (const {name,sites} of result.samples) console.log(name,sites.length,'處候選',new Set(sites.filter(s=>s.active[0]).map(s=>s.animal)).size,'種');
 } finally {

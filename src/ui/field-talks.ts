@@ -26,6 +26,7 @@ export const fieldArt: Record<FieldTopic, string> = {
   marsh:pictures['spike-rush']!, mudflat:pictures.fiddler!, silt:wetSand,
   badland:bare, dune:pictures['screw-pine']!, scrub:tree, alpine:high,
   north, south, school:arena, pass:gap, frost:tree, stream:pictures['blue-magpie']!, shore:salt, pasture:high, dry:bare, cleft,
+  reeds:pictures['farmland-frog']!, shoal:pictures.milkfish!,
   sea:pictures['humpback-dolphin']!, grove:pictures['tree-fern']!, cloud:pictures.mikado!,
   ravine:dipper, fir:pictures.fir!, meadow:pictures['leopard-cat']!,
 };
@@ -51,7 +52,13 @@ export function nextInField(file:Overheard,r:Realm,p:Progress,at:Pt, wildlife:It
   let key=site?.[0];
   if(!key) {
     const ground=habitatAt(r,x,y).id;
-    for(const animal of wildlife) {
+    const seen=Array.from(wildlife);
+    // 兩尾魚和白背豚都必須在眼前，不能只由地名猜。
+    if(seen.includes('humpback-dolphin') && seen.filter(k=>k==='milkfish').length>=2) key='shoal';
+    for(const animal of seen) {
+      if(key)break;
+      if(animal==='farmland-frog')key='reeds';
+      if(animal==='humpback-dolphin')key='sea';
       if(animal==='leopard-cat') key='meadow';
       if(animal==='dipper') key='ravine';
       if(animal==='mikado') key='cloud';
@@ -59,7 +66,7 @@ export function nextInField(file:Overheard,r:Realm,p:Progress,at:Pt, wildlife:It
       if(key) break;
     }
     if(!key) {
-      if(ground==='meadow'||ground==='stream'||ground==='ravine'||ground==='cloud') return null;
+      if(ground==='sea'||ground==='meadow'||ground==='stream'||ground==='ravine'||ground==='cloud') return null;
       key=ground;
     }
   }

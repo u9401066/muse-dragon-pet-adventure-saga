@@ -47,6 +47,7 @@ import { loadImage } from './figures.ts';
 import { type Ground, TILE, type Art, type Growth } from './land.ts';
 import { loadSheet, mount } from './sheet.ts';
 import { fixturePicture, hangPicture, idOf, nursery, wayside, type Fixture, type Mark, type Stock, type Survey, type Tale } from './survey.ts';
+import { sound } from '../audio.ts';
 import { Neighbours } from './neighbours.ts';
 import { animalArt, watchAnimal } from './fauna.ts';
 import { district } from './district.ts';
@@ -194,6 +195,7 @@ export class Country {
     this.tiles.set(key, img);
   }
   private animalTime=0;
+  private nextRustle=0;
   private readonly neighbours=new Neighbours();
   private tides:Tides;
   fieldEvent(x:number,y:number) {
@@ -302,6 +304,11 @@ export class Country {
           ring??=scene.add.ellipse(x,y,18,frog?14:7).setDepth(g.y-.1);
           ring.setPosition(x,y-(frog?5:0)).setStrokeStyle(1,frog?0xeff7ab:0xd6fffe,.42+.36*force);
           started=this.animalTime;
+          // 同群同時濺水只出一聲。場景時鐘不補播暫停期間的聲音。
+          if(started>=this.nextRustle && !document.hidden && sound.outdoors){
+            this.nextRustle=started+(frog?1700:4300);
+            sound.play(frog?'paddy-call':'shoal-splash',0,.4+.38*force);
+          }
         };
         animal.once('destroy',()=>{ this.neighbours.remove(local); ring?.destroy(); shade.destroy(); visibleWildlife.delete(animal); });
         const highlight = () => {
