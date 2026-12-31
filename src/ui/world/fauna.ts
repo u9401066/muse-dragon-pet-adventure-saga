@@ -43,7 +43,7 @@ export const lookouts = {
   dipper:[[797.56,667.58],[801.83,669.96],[801.02,665.14]],
   kingfisher:[[343.11,694.51],[576.95,686.32],[538.2,877.58]],
   egret:[[185.77,851.65],[690.53,813.69],[671.41,860.82]],
-  mikado:[[564.43,308.5],[871.08,608.27],[975.6,601.24]],
+  mikado:[[564.43,308.5],[871.08,608.27],[977,601.24]],
   muntjac:[[486.42,551.53],[505.65,502.99],[822.34,655.99]],
 } as const;
 
@@ -164,7 +164,7 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
   const dir = flipX ? 1 : -1;
   const speed = key === 'dipper' ? 6 : key === 'leopard-cat' ? .85 : key === 'night-heron' ? .6 : 1.9;
   let ready = false, observed=false, retry = 0, fade = 0, t = phase, seen = 0, shadow = .8;
-  let fed=1, check=0, alert=0, awayX=0, awayY=0, lastTrace=-Infinity, hopping=1;
+  let offset=0, pace=1, fed=1, check=0, alert=0, awayX=0, awayY=0, lastTrace=-Infinity, hopping=1;
   return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}, clock?:number, rough=false) => {
     // 下雪、大風時鳥都躲起來，和城裡一樣（docs/sky.md「畫面」）。山羌和石虎照常
     const near=x > view.x-96 && x < view.right+96 && y > view.y-96 && y < view.bottom+96;
@@ -176,6 +176,7 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
       check=time+600;
     }
     const awake = up && appetite<fed;
+    if(local)local.awake=awake && near;
     if (!ready) {
       if (awake && time >= retry && near) {
         retry = Infinity;
@@ -199,14 +200,27 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
       seen = visible ? seen + dt : 0;
       if (seen >= sightMs) emit('sighting',key,x/SCALE,g.y/SCALE,highlight);
     }
-    if (still || hold.on || !img.alpha) return;
+    if (still || hold.on || !img.alpha || (typeof document!=='undefined' && document.hidden)) return;
     // 共用扣掉暫停的時間，即使同伴在鄰磚、稍晚才取得圖片，仍依序跟進。
-    t = clock === undefined ? t + dt*.001 : phase + clock*.001;
     if (x<view.x-40 || x>view.right+40 || y<view.y-40 || y>view.bottom+40) return;
+    // 將快慢差逐步積進相位。突然下雨、換潮或停步時，腳不會跳回上一拍。
+    const now=clock??time;
+    if(local){
+      const cautious=local.way==='crab'||local.way==='leaf';
+      const target=local.pace*(cautious?(local.quietUntil>now?0:1-local.alarm):1);
+      pace+=(target-pace)*(1-Math.exp(-dt/280));
+      offset+=(pace-1)*dt*.001;
+    }
+    t = clock === undefined ? t + dt*.001*pace : phase + clock*.001 + offset;
+    const here=Math.max(0,Math.min(1,2.3-Math.hypot(x-party.x,g.y-party.y)/SCALE));
+    const watch=Math.max(local?.alarm??0,guest||key==='muntjac'||key==='mikado'?here:0);
+    alert+=(watch-alert)*Math.min(1,Math.max(0,dt)/(watch>alert ? 135 : 820));
     if(guest){
-      const watch=Math.max(0,Math.min(1,2.3-Math.hypot(x-party.x,g.y-party.y)/SCALE));
-      alert+=(watch-alert)*Math.min(1,Math.max(0,dt)/(watch>alert ? 135 : 820));
-      const now=clock??time;
+      // 固著生物不挪位置。露潮時水膜的明暗隨著潮水變化。
+      if(local?.way==='fixed'){
+        img.alpha*=.965+.035*Math.cos(t*2);
+        return;
+      }
       const calling=guest==='farmland-frog' && local?.calls(now);
       stir(guest,img,shade,x,y,t,flipX,guest==='milkfish' && local?alert*(1-Math.min(1,Math.hypot(awayX,awayY)/12)):alert);
       if(guest==='milkfish' && local){
@@ -247,15 +261,11 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
       img.x = shade.x = x + dir*6*(back ? 1-step : step);
       img.flipX = back !== flipX;
       const dip = Math.max(0,1-Math.abs(beat-2.7)*2.4);
-      img.rotation = (img.flipX ? 1 : -1)*(.014*Math.sin(t*3) + .21*smooth(dip));
+      img.rotation = (img.flipX ? 1 : -1)*(.014*Math.sin(t*3) + .21*smooth(dip)*(1-alert));
       return;
     }
     // 河烏頻頻屈膝，黑冠麻鷺靜立，石虎偶爾低頭嗅聞。
     // 林間山羌、帝雉聽到近處的腳步會停下來張望。人退開後慢慢回去覓食，腳不離地。
-    if(key==='muntjac' || key==='mikado'){
-      const watch=Math.max(0,Math.min(1,(2.3*SCALE-Math.hypot(x-party.x,g.y-party.y))/SCALE));
-      alert+=(watch-alert)*Math.min(1,Math.max(0,dt)/(watch>alert ? 135 : 820));
-    }
     const nod = Math.max(0,Math.cos(t*speed))**8;
     const graze=g.food && (key==='muntjac'||key==='mikado'||key==='night-heron') ? fed*.09 : 0;
     img.rotation = (img.flipX ? 1 : -1)*(.012*Math.sin(t*3) + nod*(hops ? .14 : .046+graze)*(1-alert)-alert*.062 - leap*.12);

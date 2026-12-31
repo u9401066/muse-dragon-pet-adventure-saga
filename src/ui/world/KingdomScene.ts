@@ -1,3 +1,4 @@
+import { HabitatSigns } from './habitat-signs.ts';
 import { waterAtTerraces } from '../../../assets/maps/route-land/fields.ts';
 import { clipScenery } from '../../../assets/maps/turns/frustum.ts';
 import { alternative, formsFor } from '../../../assets/maps/grounding/community.ts';
@@ -182,6 +183,7 @@ export class KingdomScene extends Phaser.Scene {
   private framed = new Framed();
   private motes = new Motes();
   private sunflecks = new Leaflight();
+  private signs = new HabitatSigns();
   private litter!: Phaser.GameObjects.Graphics;
   private river!: RiverLayer;
   private ripples = new Ripples();
@@ -517,6 +519,7 @@ export class KingdomScene extends Phaser.Scene {
           });
       }
       if (!still) this.sunflecks.draw(this.litter.clear(), t-this.halted/1000, this.daylight.light, this.sky, (sun.term??'first')==='first', this.country.feet);
+      if (!still) this.signs.draw(this.litter,realm,view,t-this.halted/1000,this.sky,this.country.relief.lift);
     }
     if (still) return;
     this.motes.draw(this.air.clear(), view, t - this.halted / 1000, AIR[this.biome]!, this.sky.rain <= .01 && this.sky.snow <= .01);

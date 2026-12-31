@@ -143,6 +143,7 @@ export class Country {
   }
 
   constructor(private scene: Phaser.Scene, private realm: Realm, plan: Survey, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows, private stock: Stock) {
+    this.neighbours=new Neighbours(realm);
     this.nursery = new Nursery(scene);
     this.plan = plan;
     const art = this.art = plan.art;
@@ -196,7 +197,7 @@ export class Country {
   }
   private animalTime=0;
   private nextRustle=0;
-  private readonly neighbours=new Neighbours();
+  private readonly neighbours:Neighbours;
   private tides:Tides;
   fieldEvent(x:number,y:number) {
     return fieldAt(this.realm,x,y,this.tides.visible);
@@ -699,7 +700,7 @@ export class Country {
     const veil=outlook(view.centerX/S,view.centerY/S).weight;
     const sky=Math.min(.365*view.height,310);
     const dt = Math.min(100,this.scene.game.loop.delta);
-    if(!hold.on && !this.still){
+    if(!hold.on && !this.still && !document.hidden){
       this.animalTime+=dt;
       this.neighbours.step(this.animalTime,view,party,rough);
     }
