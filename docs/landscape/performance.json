@@ -1,0 +1,85 @@
+{
+  "zone": "millstone",
+  "renderer": "canvas",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 2,
+  "at": [
+    130,
+    799
+  ],
+  "targetX": 185,
+  "warmups": 2,
+  "roundTrips": 6,
+  "turnMs": 80,
+  "rows": [
+    {
+      "version": "0.8.11",
+      "build": "1/1 03:34・07051ad",
+      "run": 1,
+      "ms": 8724,
+      "frames": 297,
+      "p95": 51,
+      "max": 255,
+      "over50": 15,
+      "longTasks": 1
+    },
+    {
+      "version": "0.8.11",
+      "build": "1/1 03:34・07051ad",
+      "run": 2,
+      "ms": 7986,
+      "frames": 283,
+      "p95": 44,
+      "max": 112,
+      "over50": 6,
+      "longTasks": 1
+    },
+    {
+      "version": "調整前",
+      "build": "1/1 04:04・36d1f9e＋",
+      "run": 1,
+      "ms": 8999,
+      "frames": 240,
+      "p95": 58,
+      "max": 369,
+      "over50": 26,
+      "longTasks": 7
+    },
+    {
+      "version": "調整前",
+      "build": "1/1 04:04・36d1f9e＋",
+      "run": 2,
+      "ms": 8928,
+      "frames": 246,
+      "p95": 69,
+      "max": 284,
+      "over50": 30,
+      "longTasks": 4
+    },
+    {
+      "version": "調整後",
+      "build": "1/1 04:14・fb8b5ca＋",
+      "run": 1,
+      "ms": 8078,
+      "frames": 265,
+      "p95": 43,
+      "max": 205,
+      "over50": 5,
+      "longTasks": 2
+    },
+    {
+      "version": "調整後",
+      "build": "1/1 04:14・fb8b5ca＋",
+      "run": 2,
+      "ms": 8764,
+      "frames": 303,
+      "p95": 37,
+      "max": 351,
+      "over50": 6,
+      "longTasks": 3
+    }
+  ]
+}

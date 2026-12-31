@@ -50,10 +50,10 @@ dialog img{width:auto;max-width:94vw;max-height:94vh}
  header{padding:14px 0 10px}strong{font-size:18px}
  .bar{gap:5px}.bar button{padding:6px 10px}
  nav{grid-template-columns:repeat(5,1fr)}
- dl{display:grid;grid-template-columns:6em 1fr;row-gap:9px;padding-top:14px;font-size:14px}
+ dl{display:grid;grid-template-columns:6.25em 1fr;row-gap:9px;padding-top:14px;font-size:14px}
  dt{margin:0}#metric{margin-top:12px}#place{margin-bottom:10px}
 }
-@media(max-width:530px){header small,figcaption span:nth-child(2){display:none}figure figcaption{padding:0 0 5px}.bar select{padding:6px;max-width:110px}.ctls{gap:6px}.ctls button{font-size:13px}}
+@media(max-width:530px){header small,figcaption span:nth-child(2){display:none}figure figcaption{padding:0 0 5px}.bar select{padding:6px;font-size:13px;max-width:clamp(104px,100vw - 202px,166px)}.ctls{gap:6px}.ctls button{font-size:13px}}
 </style>
 <header><div><strong>洛恩十景</strong>　<small>移動視差與實景對照</small></div><div class="bar">
 <button id="prev" aria-label="上一景">←</button><select id="list" aria-label="選取場景"></select><button id="next" aria-label="下一景">→</button>

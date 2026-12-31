@@ -1,0 +1,23 @@
+{
+  "build": "1/1 04:14・fb8b5ca＋",
+  "north": {
+    "ground": 60.76,
+    "ridge": 52.25,
+    "vista": 9.72
+  },
+  "reduced": {
+    "ground": 60.25,
+    "ridge": 60.25,
+    "vista": 0
+  },
+  "webglTrees": [
+    2,
+    2
+  ],
+  "shots": {
+    "depth-02-start.jpg": "340cdb2e22fdcb5f6bd0ff412bde94610d55b863691548a15a666feba1461987",
+    "depth-02-end.jpg": "2f926146950d97bb1db37fd3e5236c61d069c1e667fda85e2f41855d73ffdc08",
+    "depth-01-start.jpg": "95d95443c48acc85c3e0b3f7bfbe4e7dd27b07377d82edc8d6825d6ab0989a0d",
+    "depth-01-end.jpg": "0dcd266340df6487888544231eed3fbdbc7da917ee81bf9047de6ab2734f581a"
+  }
+}

@@ -192,7 +192,10 @@ async function walk(page, scene, data) {
   if(process.env.LAPS==='1')return laps(page,data);
   const shot = async label => {
     data[label] = await page.evaluate(()=>window.readLandscape());
-    const snap = (suffix,style) => page.screenshot({path:file(scene.id+'-'+label+suffix+'.jpg'),quality:93,style});
+    // 軟體 WebGL 忙碌時，瀏覽器匯出照片比走動本身慢很多。等照片完成再按方向鍵，
+    // 拍照時間不算入行走幀距，逾時仍記為失敗。
+    const snap = (suffix,style) => page.screenshot({path:file(scene.id+'-'+label+suffix+'.jpg'),quality:93,style,
+      timeout:MODE==='webgl' ? 180000 : 45000});
     if (HUD !== 'clean') await snap('', '');
     if (HUD !== 'game') await snap('-clean', '#root *{visibility:hidden!important} #root .stage canvas{visibility:visible!important}');
   };
@@ -234,7 +237,7 @@ async function capture(browser,scene) {
   page.on('pageerror',e=>log(e.message));
   page.on('response',r=>{ if(r.status()>=400 && !r.url().endsWith('/favicon.ico')) log(r.status()+' '+r.url()); });
   page.on('console',m=>{ if(m.type()==='error' && !m.location().url.endsWith('/favicon.ico')) log(m.text()); });
-  const timer = setTimeout(()=>{log('單景逾時'); void page.close().catch(()=>{});},MODE==='webgl' ? 240000 : 120000);
+  const timer = setTimeout(()=>{log('單景逾時'); void page.close().catch(()=>{});},MODE==='webgl' ? 360000 : 120000);
   try {
     await walk(page,scene,data);
   } catch (err) { log(err); }
