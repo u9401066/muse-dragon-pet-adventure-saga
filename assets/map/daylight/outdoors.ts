@@ -1,6 +1,7 @@
 import type { Zone } from '../../../src/content/schema.ts';
 import { Wildlife } from './wildlife.ts';
-import { FieldGrade } from './grade.ts';
+import { Landscape, type Scenery } from '../../../src/ui/world/fx/landscape.ts';
+import type { Weather } from '../../../src/engine/weather.ts';
 import { Seasonal, sites } from './scenery.ts';
 import { lampsByKey } from '../../maps/boroughs/index.ts';
 import { StationLayer } from '../../maps/station-life/layer.ts';
@@ -27,7 +28,9 @@ export class Outdoors {
   private stations?: StationLayer;
   private horizon: Image | undefined;
   private sky = new SkyPlate();
-  private grade?: FieldGrade;
+  private landscape?: Landscape;
+  scenery?: Scenery;
+  get shafts() { return this.landscape?.lit ?? false; }
   private frame = plate();
   private last = { x: -999, y: -999, w: 0, h: 0 };
   private tint: Image;
@@ -49,7 +52,7 @@ export class Outdoors {
     const key = lights ? 'zone-sky' : 'kingdom-sky';
     this.texture = scene.textures.addCanvas(key, this.frame)!;
     this.rich = NightLight.make(scene, key, lights ? 90002 : 89995);
-    if (this.rich) this.grade = new FieldGrade(scene.cameras.main, town?.ground === 'snow' ? .45 : lights ? .75 : 1);
+    if (this.rich) this.landscape = new Landscape(scene, still, town);
     this.tint = scene.add.image(0, 0, key).setDepth(lights ? 90002 : 89995).setScrollFactor(0);
     if (!scene.textures.exists('night-lantern')) scene.textures.addCanvas('night-lantern', radiance(true));
     if (!scene.textures.exists('night-torch')) scene.textures.addCanvas('night-torch', radiance(false));
@@ -94,7 +97,10 @@ export class Outdoors {
   get light() { return daylight(sun.step(0, this.still, true)); }
 
   /** 會映在水面上的燈 */
-  gleams() { return [...this.pools.keys()].filter(i => i.alpha > .02).map(i => ({ x: i.x, y: i.y + i.displayHeight * .5, r: 150 })); }
+  gleams() {
+    if (this.sky.light.lamps <= .05 || !this.rich?.on) return [];
+    return [...this.pools.keys()].filter(i => i.alpha > .02).map(i => ({ x: i.x, y: i.y + i.displayHeight * .5, r: 150 }));
+  }
 
   setHorizon(horizon: Image | undefined) {
     this.horizon = horizon;
@@ -108,7 +114,7 @@ export class Outdoors {
     return img;
   }
 
-  update(dt: number, party: Position, held: boolean) {
+  update(dt: number, party: Position, held: boolean, sky?: Weather) {
     const paused = held || document.hidden;
     this.season?.update(sun.term, dt, paused);
     const hour = sun.step(dt, this.still, paused);
@@ -116,7 +122,8 @@ export class Outdoors {
     this.wildlife?.update(hour, dt, paused || this.halted);
     const cam = this.scene.cameras.main;
     const fresh = this.sky.refresh(hour);
-    this.grade?.update(this.sky.light, this.veil);
+    // 小天空在正午合併多個色階，光束仍要依太陽實際位置移動。
+    if (sky && this.scenery) this.landscape?.update(this.scenery, sky, daylight(hour), this.veil, party.y, dt, paused);
     const { lamps, night, dawn, dusk } = this.sky.light;
     const rich = this.rich?.on ? this.rich : null, dim = night + dawn + dusk > 0;
     const swapped = !!rich !== this.wasRich;

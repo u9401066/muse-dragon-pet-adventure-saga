@@ -3,7 +3,7 @@ import type Phaser from 'phaser';
 import type { Light } from '../../../../assets/map/daylight/sun.ts';
 import type { Height, Look } from '../skies.ts';
 import { able } from './level.ts';
-import { noise, paint } from './paint.ts';
+import { noise, paint, paintNow } from './paint.ts';
 
 const CELL = 5, SPOTS = 12;
 /** 離孩子多遠以內要看得清楚：五格 */
@@ -157,7 +157,7 @@ export class Fog {
     const cw = Math.ceil(w / CELL), ch = Math.ceil(h / CELL);
     if (Math.abs(cw - shader.width) > 6 || Math.abs(ch - shader.height) > 6) shader.setSize(cw, ch);
     image.setDisplaySize(w + 2, h + 2);
-    shader.renderImmediate();
+    paintNow(shader);
   }
   /** 沒有 WebGL：整片淡霧，孩子身邊和要讓開的地方擦薄。沒有飄動，也不看高低 */
   private sweep(w: number, h: number, n: number): void {

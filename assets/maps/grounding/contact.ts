@@ -38,16 +38,31 @@ function make(doc: Document, kind: ContactKind, surface: Surface, variant: numbe
   if (!hard) for (let i = 0; i < 7; i++) {
     wash((i - 3) * 17, roll() * 9 - 3, 24 + 13 * roll(), 8 + roll() * (wall ? 4 : 12), roll() < .58 ? dust : dark, .17 + roll() * .14);
   }
-  const n = wall ? 5 : 3;
-  for (let i = 0; i < n; i++) {
-    const x = (i - (n - 1) / 2) * 22;
-    wash(x, 1, 36, wall ? 6 : 10, shade, .37);
-    wash(x, -1, 23, wall ? 3 : 5, shade, .48);
+  // 接地寬在這張小圖裡約 114 像素。地面吃不到的天光在腳邊最深，
+  // 往外很快變淡。只做下方的遮光，隨日照轉動的長影交給場景。
+  const cool = surface === 'snow' ? '#425475' : ground ? '#162524' : '#282329';
+  if (wall) {
+    // 門檻下留連續的細縫，橋臺兩端和石牆轉角各自壓住地面。
+    wash(0, 2, 91, 15, cool, .43);
+    for (const side of [-1, 1]) {
+      wash(side * 44, 1, 31, 11, shade, .48);
+      wash(side * 26, 0, 40, 4, shade, .77);
+      if (kind === 'bank') wash(side * 50, 2, 13, 8, cool, .43);
+    }
+  } else {
+    // 縫隙間露出細根、石塊與土粒，草葉篩進來的天光較多。
+    wash(0, 2, 84, foliage ? 14 : 21, cool, foliage ? .23 : .46);
+    wash(0, -1, 64, tree ? 13 : 9, shade, foliage ? .33 : .62);
+    for (let i = -2; i <= 2; i++) {
+      const x = i * 21 + (roll() - .5) * 9;
+      wash(x, roll() * 5 - 2, 19 + roll() * 9, 4 + roll() * 5, shade, foliage ? .34 : .59);
+    }
   }
   // 樹根往兩側鑽入土層，岸地、石牆和碎石根部有小面積受光點。
   if (tree && !hard) for (let i = -1; i <= 1; i++) {
-    const x = i * (39 + roll() * 13) + 11 * roll(), y = 7 + roll() * 10;
-    g.fillStyle = shade; g.globalAlpha = .28; g.beginPath();
+    const x = i * (39 + roll() * 13) + 11 * roll(), y = 8 + roll() * 9;
+    wash(x * .78, y * .67, 22, 9, cool, .34);
+    g.fillStyle = shade; g.globalAlpha = .24; g.beginPath();
     g.moveTo(i * 9 - 6, -2); g.quadraticCurveTo(x * .62, y * .35, x, y);
     g.quadraticCurveTo(x * .6 + 5, y * .23, i * 9 + 8, -3); g.fill();
   }

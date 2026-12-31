@@ -12,6 +12,7 @@ import { seasonalCrown } from './rain-tree.ts';
 import { sedimentTile } from './substrate.ts';
 import { habitatAt, habitatElevation } from '../../engine/landform/ecology.ts';
 import { sun, TURN } from '../../../assets/map/daylight/sun.ts';
+import type { Scenery } from './fx/landscape.ts';
 import { laidOn, snowOn } from '../../../assets/map/daylight/weather.ts';
 import { seasonalTile } from './hinterland.ts';
 import { aloft, fading } from './aloft.ts';
@@ -387,6 +388,7 @@ export class Country {
         shades.push(this.root(g.key, x, y, g.y, w, h, g.flip,origin,undefined,shown,choice?.col).setAlpha(.8));
       }
       tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
+      if (crowns[species(g.key)]) tree.setData('canopy', true);
       if (g.h > 52 && (choice || plan || reliefWeight(this.realm, g.x, g.y) > .1)) this.shadows.track(tree, 'tree');
       return tree;
     });
@@ -637,6 +639,14 @@ export class Country {
   }
   /** 站到樹或屋子後面，輪廓也要看得見的，除了隊伍還有誰 */
   watch = (body: Phaser.GameObjects.Image, reach: number): (() => void) => this.sight.watch(body, reach);
+  /** 只借用地塊上的立牌。樹冠換過繪圖材質，仍沿用原樹的身分。 */
+  scenery: Scenery = visit => {
+    for (const grove of this.groves.values()) for (const img of grove.images) {
+      if (img.depth > 0 && !this.animals.has(img) && img.data)
+        visit(img, img.data.get('canopy') === true);
+    }
+    for (const [f, {img}] of this.built) if (!f.resident) visit(img, f.trunk !== undefined || !!crowns[species(f.key)]);
+  };
   /** 眼前立著的樹和岩石 */
   feet = (): Image[] => { const v = this.scene.cameras.main.worldView; return [...this.groves.values()].flatMap((g) => g.images.filter((i) => i.depth > 0 && i.visible && i.displayWidth > 34 && Math.abs(i.x - v.centerX) < v.width / 2 + 60 && i.y > v.y && i.y < v.bottom + 40)); };
   /** 可能蓋住這個人的樹和岩石：根在他腳邊到前面一棵樹高的那幾塊地裡，再加上另外立的大樹 */

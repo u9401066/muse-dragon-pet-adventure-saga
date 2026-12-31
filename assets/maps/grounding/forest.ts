@@ -61,12 +61,14 @@ export const ROOTS = 'forest-contact';
 const layers = ['tree', 'stone', 'grass', 'prop'] as const;
 const soils = ['grass', 'sand', 'stone', 'soil', 'snow', 'wet'] as const;
 const W = 100, H = 36, ROOT = 56;
-const BW=208,BH=104,top=H*soils.length;
+const BW=208,BH=104,top=H*layers.length;
 export function* mountForest(textures: Textures, litter?:HTMLImageElement): Generator<void> {
+  if (textures.exists(ROOTS)) return;
   const canvas = document.createElement('canvas');
-  canvas.width = litter ? BW*3 : W*layers.length; canvas.height = top+(litter?BH*4:0);
+  // 六種地表橫排，和三欄林床對齊。圖格大小不變，少上傳 72 列空白。
+  canvas.width = litter ? BW*3 : W*soils.length; canvas.height = top+(litter?BH*4:0);
   const ctx = canvas.getContext('2d')!;
-  for (const [col, kind] of layers.entries()) for (const [row, surface] of soils.entries()) {
+  for (const [row, kind] of layers.entries()) for (const [col, surface] of soils.entries()) {
     paintContact(ctx, { x: (col+.5)*W, y: (row+.5)*H, width: ROOT, kind, surface, seed: col+row });
     yield;
   }
@@ -74,16 +76,19 @@ export function* mountForest(textures: Textures, litter?:HTMLImageElement): Gene
   if(litter) for(let row=0;row<4;row++){
     for(let col=0;col<3;col++){
       const x=col*BW,y=top+row*BH;
-      paintContact(ctx,{x:x+BW*.5,y:y+BH*.75,width:BW*.49,kind:'tree',surface:row===3?'wet':'soil',seed:col+row});
       ctx.drawImage(litter,col*256,row*128+(row===1?8:0),256,row===1?120:128,x+2,y+2,BW-4,BH-4);
+      // 落葉也在樹根底下。腳點以下只剩四分之一格，收窄到外緣仍留兩像素。
+      paintContact(ctx,{x:x+BW*.5,y:y+BH*.75,width:BW*.41,kind:'tree',surface:row===3?'wet':'soil',seed:col+row});
     }
     yield;
   }
+  // 換場中途直接讀檔時，另一個場景可能已經備好這一張。
+  if (textures.exists(ROOTS)) return;
   fixedCanvas(textures, ROOTS, canvas);
   const atlas = textures.get(ROOTS);
   if(litter)for(let row=0;row<4;row++)for(let col=0;col<3;col++)
     atlas.add('bed/'+row+'/'+col,0,col*BW,top+row*BH,BW,BH);
-  for (const [col, kind] of layers.entries()) for (const [row, surface] of soils.entries())
+  for (const [row, kind] of layers.entries()) for (const [col, surface] of soils.entries())
     atlas.add(kind + '/' + surface, 0, col*W, row*H, W, H);
 }
 export function forestFoot(scene: Phaser.Scene, x: number, y: number, width: number, kind: Kind, surface: Exclude<Surface,'wood'>, flip: boolean,

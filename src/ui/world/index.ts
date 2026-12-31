@@ -6,6 +6,7 @@ import { compact, ImageQueue, TownSheets } from '../../../assets/map/town048/str
 import { forgetBounds } from './gait.ts';
 /** 遊戲世界的外殼：啟動 Phaser、處理解析度、切換三個場景 */
 import Phaser from 'phaser';
+import { fieldNodes } from './fx/perspective.ts';
 import { BattleScene, type BattleInit } from './BattleScene.ts';
 import { dataUri, FIGURES, loadImage } from './figures.ts';
 import { Nap } from './nap.ts';
@@ -77,6 +78,7 @@ export class World {
     const images = await Promise.all(art.map(async ([key, svg]) => [key, await loadImage(dataUri(svg)).catch(() => null)] as const));
     const game = new Phaser.Game({
       type: Phaser.AUTO, parent, backgroundColor: '#ecdcb4', banner: false,
+      renderNodes: Phaser.Renderer?.WebGL?.RenderNodes?.BaseFilterShader ? fieldNodes(Phaser) : {},
       width: parent.clientWidth * dpr, height: parent.clientHeight * dpr,
       scale: { mode: Phaser.Scale.NONE, zoom: 1 / dpr },
       audio: { noAudio: true },

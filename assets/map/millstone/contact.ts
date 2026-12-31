@@ -1,15 +1,23 @@
 import type { Zone, ZoneObject } from '../../../src/content/schema.ts';
+import type Phaser from 'phaser';
 import { TILE as T } from '../../../src/engine/map.ts';
 import { paintContact, type Foot, type Surface } from '../../maps/grounding/contact.ts';
+import { rootOf } from '../../maps/grounding/forest.ts';
 import { outcrop } from '../horizon/terrain.ts';
 import { indoorOffsets } from '../interior/sheet.ts';
 import type { Furnishing } from '../rooms069/plan.ts';
 import { cleared } from '../streets/index.ts';
 import { courts } from './footings.ts';
-import { towns } from './scenery.ts';
+import { townKey, towns } from './scenery.ts';
 
 type Here = (x: number, y: number, w: number, h: number) => boolean;
 type Test = (c: number, r: number) => boolean;
+// 多數樹石與大地圖共用原圖。鎮上的玄武岩、低岩和矮松另量實體底寬、根心及底線。
+const ledges: Readonly<Record<string, ReturnType<typeof rootOf>>> = {
+  basalt: ['stone', .62, .47, .91], marble: ['stone', .70, .46, .94],
+  shale: ['stone', .67, .42, .81], pine: ['tree', .59, .46, .83],
+};
+export const streetRoot = (id: string) => ledges[id] ?? rootOf(id);
 const support: Readonly<Record<string, number>> = {
   desk: 43, bookshelf: 39, hearth: 41, table: 43, sacks: 34, ladder: 30, 'measure-box': 24,
   barrel: 28, shelf: 40, 'table-bread': 41, bed: 43, spindle: 24, crate: 33, brazier: 24,
@@ -56,7 +64,7 @@ export function roomFeet(el: HTMLCanvasElement, map: Zone, pieces: readonly Furn
 }
 
 /** 鋪地面時一次完成。只對著露出地表的樹石落筆，略過整片山壁內部。分塊畫布仍使用鎮內座標。 */
-export function townFeet(g: CanvasRenderingContext2D, zone: Zone, here: Here, water: Test, paved: Test) {
+export function townFeet(g: CanvasRenderingContext2D, zone: Zone, here: Here, water: Test, paved: Test, textures: Phaser.Textures.TextureManager) {
   const town = cleared(zone), rows = town.rows, snow = town.ground === 'snow';
   const ground = (c: number, r: number): Surface => paved(c,r) ? 'stone' : snow ? 'snow' : 'grass';
   function draw(foot: Foot, r: number) {
@@ -90,11 +98,15 @@ export function townFeet(g: CanvasRenderingContext2D, zone: Zone, here: Here, wa
       if (!/[.=:H]/.test(row[c-1] ?? '') && !/[.=:H]/.test(row[c+1] ?? '') && !/[.=:H]/.test(rows[r+1]?.[c] ?? '')) continue;
       const base = outcrop(town,c,r);
       if (!base) continue;
-      const tree = towns[zone.id]!.trees.some(id => id === base.id);
-      const grass = !tree && /^(tea|reed|lily|fern)$/.test(base.id);
-      const width = base.width*(tree ? .36 : grass ? .6 : .77);
-      draw({x:base.x, y:base.y, width, surface:ground(c,r), kind:tree ? 'tree' : grass ? 'grass' : 'stone',
-        seed:c*31+r*17, strength:tree ? .92 : .74},r);
+      const id = townKey('town-' + base.id, snow);
+      if (!textures.exists(id)) continue;
+      const pic = textures.get(id).getSourceImage();
+      const [kind, span, center, bottom] = streetRoot(base.id);
+      // ZoneScene 的街樹用 .96 對腳。偏心的樟樹與蘆葦翻面時，根心也要跟著換邊。
+      const x = base.x + (center - .5) * base.width * (base.flip ? -1 : 1);
+      const y = base.y + (bottom - .96) * base.width * pic.height / pic.width;
+      draw({x, y, width:base.width * span, surface:ground(c,r), kind,
+        seed:c*31+r*17, strength:kind === 'tree' ? .92 : .74},r);
     }
   }
   for (const o of town.objects) {

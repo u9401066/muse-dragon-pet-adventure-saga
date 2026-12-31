@@ -1,8 +1,8 @@
 /** 王國大地圖上空的雲：雲影慢慢掃過山野，雲縫裡的陽光照亮草地，偶爾一縷薄雲從鏡頭前飄過，看起來才有高低遠近。算在一張小圖上再放大 */
 import type Phaser from 'phaser';
 import type { Light } from '../../../../assets/map/daylight/sun.ts';
-import { able, lively } from './level.ts';
-import { noise, paint } from './paint.ts';
+import { able, lively, rich } from './level.ts';
+import { noise, paint, paintNow } from './paint.ts';
 
 const CELL = 5;
 const FRAG = `
@@ -38,6 +38,9 @@ export class Clouds {
   private shader: Phaser.GameObjects.Shader;
   private view = [0, 0, 1, 1];
   private time = 0;
+  private drawn = -1;
+  private width = 0;
+  private height = 0;
   private sun = 1; private ray = 1;
   static make(scene: Phaser.Scene, depth: number): Clouds | null { return able(scene) ? new Clouds(scene, depth) : null; }
   private constructor(private scene: Phaser.Scene, depth: number) {
@@ -45,19 +48,46 @@ export class Clouds {
     this.shader = paint(scene, 'Clouds', FRAG, ['uNoise'], [noise(scene)], (set) => { set('uView', this.view); set('uTime', this.time); set('uSun', this.sun); set('uRay', this.ray); }, 78, 169);
     this.shader.setRenderToTexture(key);
     this.image = scene.add.image(0, 0, key).setScrollFactor(0).setDepth(depth);
-    scene.events.once('shutdown', () => { this.shader.destroy(); if (scene.textures.exists(key)) scene.textures.remove(key); });
+    // 手機從背景回來、戰鬥結束或 WebGL 貼圖被收回時，鏡頭即使沒動也要補畫。
+    const redo = () => { this.drawn = -1; }, { renderer } = scene.sys;
+    renderer.on('restorewebgl', redo);
+    scene.game?.events.on('visible', redo);
+    scene.events.on('wake', redo);
+    scene.events.on('resume', redo);
+    scene.events.once('shutdown', () => {
+      renderer.off('restorewebgl', redo);
+      scene.game?.events.off('visible', redo);
+      scene.events.off('wake', redo);
+      scene.events.off('resume', redo);
+      this.shader.destroy();
+      if (scene.textures.exists(key)) scene.textures.remove(key);
+    });
   }
   /** dim：起霧的地方沒有太陽直射，雲影和陽光都收淡，0 到 1。above：站在雲海上面，頭上沒有雲，只有陽光 */
   update(dt: number, held: boolean, light: Light, dim = 0, above = 0): void {
-    const on = lively(), cam = this.scene.cameras.main, v = cam.worldView;
+    const cam = this.scene.cameras.main, v = cam.worldView;
+    const on = lively() && cam.width > 0 && cam.height > 0 && cam.zoom > 0;
     this.image.setVisible(on);
-    if (!on) return;
+    if (!on || (typeof document !== 'undefined' && document.hidden)) { this.drawn = -1; return; }
     if (!held) this.time += Math.min(dt, 60) / 1000;
-    const w = cam.width / cam.zoom, h = cam.height / cam.zoom, cw = Math.ceil(w / CELL), ch = Math.ceil(h / CELL);
+    const w = cam.width / cam.zoom, h = cam.height / cam.zoom;
+    const lit = 1 - light.night * .8, sun = lit * (1 - dim), ray = lit * (1 - dim * (1 - above));
+    // 靜止時自動模式每秒約二十張，暫停時沿用同一張。行走、縮放、轉向和光照變化優先，
+    // 和上一次真正畫出的座標比，鏡頭停穩前小於八分之一個畫素的尾差也不會累積。
+    const drift = !held && this.time !== this.drawn &&
+      (rich() === 'full' || Math.floor(this.time * 20) !== Math.floor(this.drawn * 20));
+    const view = this.view;
+    if (this.drawn >= 0 && !drift && this.width === cam.width && this.height === cam.height &&
+        Math.max(Math.abs(v.x - view[0]!), Math.abs(v.y - view[1]!), Math.abs(w - view[2]!), Math.abs(h - view[3]!)) * cam.zoom < .125 &&
+        Math.abs(sun - this.sun) < 1 / 256 && Math.abs(ray - this.ray) < 1 / 256) return;
     // 鏡頭會慢慢拉近拉遠，差一兩格不用換貼圖大小
+    const cw = Math.ceil(w / CELL), ch = Math.ceil(h / CELL);
     if (Math.abs(cw - this.shader.width) > 6 || Math.abs(ch - this.shader.height) > 6) this.shader.setSize(cw, ch);
     this.image.setPosition(cam.width / 2, cam.height / 2).setDisplaySize(w + 2, h + 2);
-    this.view = [v.x, v.y, w, h]; const lit = 1 - light.night * .8; this.sun = lit * (1 - dim); this.ray = lit * (1 - dim * (1 - above));
-    this.shader.renderImmediate();
+    this.width = cam.width; this.height = cam.height;
+    view[0] = v.x; view[1] = v.y; view[2] = w; view[3] = h;
+    this.sun = sun; this.ray = ray;
+    paintNow(this.shader);
+    this.drawn = this.time;
   }
 }
