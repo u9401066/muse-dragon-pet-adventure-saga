@@ -62,6 +62,21 @@ const layers = ['tree', 'stone', 'grass', 'prop'] as const;
 const soils = ['grass', 'sand', 'stone', 'soil', 'snow', 'wet'] as const;
 const W = 100, H = 36, ROOT = 56;
 const BW=208,BH=104,top=H*layers.length;
+// 落葉圖的細根與草叢之間露出腐植土，周圍仍透出當地的底色。只在建立圖集時畫。
+function forestMat(ctx:CanvasRenderingContext2D,x:number,y:number,row:number,col:number){
+  const earth=['#291f12','#543a18','#30261e','#172b24'][row]!;
+  ctx.save();
+  ctx.translate(x+BW*.5,y+BH*.67);
+  ctx.scale(1,.44);
+  for(let i=-2;i<=2;i++){
+    const u=i*30,v=Math.sin(i*2+col+row)*13,r=37-4*Math.abs(i);
+    const patch=ctx.createRadialGradient(u,v,0,u,v,r);
+    patch.addColorStop(0,earth+'b0');patch.addColorStop(.55,earth+'67');patch.addColorStop(1,earth+'00');
+    ctx.fillStyle=patch;
+    ctx.fillRect(u-r,v-r,2*r,2*r);
+  }
+  ctx.restore();
+}
 export function* mountForest(textures: Textures, litter?:HTMLImageElement): Generator<void> {
   if (textures.exists(ROOTS)) return;
   const canvas = document.createElement('canvas');
@@ -76,6 +91,7 @@ export function* mountForest(textures: Textures, litter?:HTMLImageElement): Gene
   if(litter) for(let row=0;row<4;row++){
     for(let col=0;col<3;col++){
       const x=col*BW,y=top+row*BH;
+      forestMat(ctx,x,y,row,col);
       ctx.drawImage(litter,col*256,row*128+(row===1?8:0),256,row===1?120:128,x+2,y+2,BW-4,BH-4);
       // 落葉也在樹根底下。腳點以下只剩四分之一格，收窄到外緣仍留兩像素。
       paintContact(ctx,{x:x+BW*.5,y:y+BH*.75,width:BW*.41,kind:'tree',surface:row===3?'wet':'soil',seed:col+row});

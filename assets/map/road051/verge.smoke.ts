@@ -188,3 +188,44 @@ test('糧車橋和林間岔路的泥砂筆觸沿里程接回，換磚時不挪�
     expect(marks(x-TILE,y,true)).toEqual(left);
   }
 });
+
+test('北倉雪槽的壓雪跨過四磚交點，融雪帶兩側深淺有別，夏季才露出原路面', () => {
+  const paint=new Proxy({createRadialGradient:()=>({addColorStop(){}})}, {
+    get:(obj,k)=>Reflect.get(obj,k) ?? (()=>{}),
+  });
+  lend('document',{createElement:()=>({getContext:()=>paint})});
+  const humus={naturalWidth:512,naturalHeight:512} as HTMLImageElement;
+  const snow=(X:number,Y:number,white:'summer'|'winter'='winter')=>{
+    const seen:{x:number;y:number;offset:number;alpha:number;ink:number;w:number;h:number}[]=[];
+    let x=0,y=0;
+    const brush={
+      save(){},restore(){},globalAlpha:1,
+      transform(_c:number,_s:number,_nx:number,_ny:number,u:number,v:number){x=u;y=v;},
+      drawImage(sheet:HTMLCanvasElement,ink:number,_sy:number,_sw:number,sh:number,
+        _left:number,top:number,w:number,h:number){
+        // 壓雪是一排獨立的筆刷。泥土、碎石、草和車轍在另一張圖集。
+        if(sh===48 && sheet.height===sh) seen.push({x,y,offset:top+h/2,alpha:brush.globalAlpha,ink,w,h});
+      },
+    } as unknown as CanvasRenderingContext2D;
+    const verge=shoulders(brush,r,()=>LOOK[0]!,'',()=>{});
+    ground['along'](road,X,Y,10,verge.collect);
+    verge.grow({X,Y,tile:TILE,art:{'ground-humus':humus},road,trail,white,use:tileUse(r,X,Y),stamp(){}});
+    return seen;
+  };
+  const X=60*TILE,Y=38*TILE;
+  const atCorner=(x:number,y:number)=>snow(x,y).filter(p=>Math.hypot(p.x-X,p.y-Y)<32);
+  const marks=atCorner(X,Y);
+  expect(marks.some(p=>Math.abs(p.offset)<5)).toBeTrue();
+  expect(marks.some(p=>p.offset>35)).toBeTrue();
+  expect(marks.some(p=>p.offset< -35)).toBeTrue();
+  for(const x of [X-TILE,X]) for(const y of [Y-TILE,Y]) expect(atCorner(x,y)).toEqual(marks);
+  for(const {offset,w,h} of marks) {
+    expect(Math.hypot(Math.abs(offset)+h/2,w/2)).toBeLessThan(58);
+    if(Math.abs(offset)>5) expect(Math.abs(offset)-h/2).toBeGreaterThan(22);
+  }
+  expect(snow(X,Y,'summer')).toHaveLength(0);
+  const thaw=snow(620.04*S-TILE/2,460.13*S-TILE/2);
+  const banks=thaw.filter(p=>Math.abs(p.offset)>35);
+  expect(banks.some(p=>p.alpha>.4)).toBeTrue();
+  expect(banks.some(p=>p.alpha<.3)).toBeTrue();
+});

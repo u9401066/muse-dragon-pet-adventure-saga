@@ -16,7 +16,7 @@ import { habitatMix, pickPlant } from '../../../assets/map/road051/mix.ts';
 import { crossingLayers } from '../../../assets/map/crossings070/layer.ts';
 import { pinsOn, timeOf, snowOn } from '../../../assets/map/daylight/weather.ts';
 import { sedimentTile, soilBrush } from './substrate.ts';
-import { schoolBeds, schoolRuns } from '../../engine/landform/school-wash.ts';
+import { onSchoolBrook, paintSchoolBrook } from './school-brook.ts';
 import { giants, trailClearing, clearOfTrees } from './exploration.ts';
 import { sun } from '../../../assets/map/daylight/sun.ts';
 import { foreshore, strand } from './foreshore.ts';
@@ -175,7 +175,7 @@ export class Ground {
     }
     // 岸邊留給低矮的河岸植被。以世界座標判斷，避免相鄰圖塊對同一棵樹取捨不同。
     const onBank = (u: number, v: number, room: number) => {
-      return inCreek(u,v,room) || this.realm.rivers.near(u, v, HALF.river + room);
+      return onSchoolBrook(u,v,room) || inCreek(u,v,room) || this.realm.rivers.near(u, v, HALF.river + room);
     };
     this.grid(X, Y, 88, halo, (x, y, t) => {
       if (!mine(x, y) || cultivated(fields, x, y)) return;
@@ -288,7 +288,7 @@ export class Ground {
       const margin = this.realm.verge(u,v,4);
       if (margin < .95 || margin > 3.15 || !this.open(u,v,.25)) return;
       const l = vegetationAt(this.realm,u,v,t(22));
-      if (!l.low.includes('lily') || inCreek(u,v,.54) || !this.realm.dryLand(u,v,.54)) return;
+      if (!l.low.includes('lily') || onSchoolBrook(u,v,.54) || inCreek(u,v,.54) || !this.realm.dryLand(u,v,.54)) return;
       const ground = this.realm.ground(u,v);
       if (ground === '.' || ground === 't') put('lily',x,y,23+t(5)*10,t(6)>.5);
     });
@@ -316,7 +316,7 @@ export class Ground {
         const img = this.art[key];
         return img?.naturalWidth ? img.width / img.height : 0;
       });
-      if (plant && this.open(x/S, y/S, .2)) put(plant.key, x, y, plant.size, plant.flip);
+      if (plant && !onSchoolBrook(x/S,y/S,.75) && this.open(x/S, y/S, .2)) put(plant.key, x, y, plant.size, plant.flip);
     });
     out.push(...riparian(this.realm,X,Y,TILE,halo,this.art,(x,y,h)=>this.open(x/S,y/S,h/S) && !cultivated(fields,x,y)));
     const props=workYards(yards,this.art);
@@ -334,7 +334,7 @@ export class Ground {
     // 屋舍與任務地標先挑出畫面上能保留的樹，再替這些樹配蕨葉、茶叢和芒草。
     const stand = keep ? spacedOut.filter(keep) : spacedOut;
     const low=undergrowth(this.realm,this.art,stand,out,X,Y,TILE,(x,y,room)=>
-      !byDitch(x,y) && !cultivated(fields,x,y) && this.open(x/S,y/S,room/S) &&
+      !byDitch(x,y) && !onSchoolBrook(x/S,y/S,.35+room/S) && !cultivated(fields,x,y) && this.open(x/S,y/S,room/S) &&
       (!trail || clearOfTrees(x,y,room,'fern')) &&
       (!clear || clear({x,y,w:room*2,h:Math.max(35,room)})));
     // 先留住每株草木的位置，再看雪蓋到了哪裡。反過來會讓別株和石頭搶走剛空出的地方。
@@ -691,33 +691,7 @@ export class Ground {
     paintTarn(g,X,Y,TILE,this.art);
     paintIsland(g,X,Y,TILE,this.art);
     // 只在谷內地磚烘入淺溝。馬車走西岸，路基覆蓋石涵，淺灘不另設通行關卡。
-    if(abs(cx-school[0])<18 && cy>1084 && cy<1158){
-      g.save();
-      g.lineJoin=g.lineCap='round';
-      const ditches=[...schoolBeds.map(points=>({points,size:16,dry:true})),...schoolRuns.map((points,i)=>({points,size:i<3?9:16,dry:false}))].map(({points,size,dry})=>{
-        const path=new Path2D();
-        for(const [j,[x,y]] of points.entries()){
-          if(j)path.lineTo(x*S,y*S);else path.moveTo(x*S,y*S);
-        }
-        return {path,size,dry};
-      });
-      // 先把每一段的溝底鋪完再上水，接頭才不會有一圈一圈的邊。
-      for(const [color,more] of [['#47322230',10],['#b6a07a',5],['#57594c',1]] as const)for(const {path,size} of ditches)line(path,color,size+more);
-      for(const {path,size,dry} of ditches)line(path,dry?'#608b8166':'#608b81',size*(term==='winter'?.37:term==='summer'?.95:.71));
-      g.setLineDash([4,31,7,46]);
-      for(const {path,dry} of ditches)if(!dry)line(path,'#e8efcf52',1.2);
-      g.setLineDash([]);
-      // 出了南門，水慢慢滲進礫石地
-      const [ex,ey]=schoolRuns.at(-1)!.at(-1)!;
-      for(let n=0;n<5;n++){
-        const t=sample(n,7,561);
-        wash(ex*S+(t-.5)*16,ey*S+n*13,25-n*2,17,'#8d7c59',.62-n*.11);
-        const w=11+t*9;
-        stamp(t<.5?'rock-a':'rock-b',ex*S+(n%2?1:-1)*(9+t*7),ey*S+n*11+4,w,w*.59,t>.7);
-      }
-      g.restore();
-    }
-
+    if(abs(cx-school[0])<18 && cy>1084 && cy<1158)paintSchoolBrook(g,X,Y,TILE,term,wash,stamp);
     yield;
     const works = crossingLayers.get(realm);
     works?.water(g, this.art, X, Y, TILE);

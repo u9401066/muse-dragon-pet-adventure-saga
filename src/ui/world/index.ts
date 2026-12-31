@@ -1,5 +1,6 @@
 import { releaseWalk } from '../../../assets/map/folk066/originals.ts';
 import { towns } from '../../../assets/map/millstone/scenery.ts';
+import { streetPicture } from '../../../assets/map/streets/facades.ts';
 import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 import { cityGate } from './country.ts';
 import { compact, ImageQueue, TownSheets } from '../../../assets/map/town048/stream.ts';
@@ -168,7 +169,7 @@ export class World {
       if (key.startsWith('npc-')) this.drawn.set(url, true); else if (DRAWN.test(key)) this.drawn.set(url, false);
       const line = FIGURES[key], img = await queue.get(url).catch(() => (line ? loadImage(dataUri(line)).catch(() => null) : null));
       if (!img || textures.exists(key)) return;
-      const body = img instanceof HTMLCanvasElement ? img : compact(key, img);
+      const body = key.startsWith('street-') ? streetPicture(key, img) : img instanceof HTMLCanvasElement ? img : compact(key, img);
       if (body instanceof HTMLCanvasElement) fixedCanvas(textures, key, body);
       else mount(textures, key, body);
       if (local) this.towns.added(key);

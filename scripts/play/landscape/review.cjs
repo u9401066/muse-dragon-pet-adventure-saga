@@ -23,7 +23,15 @@ function fingerprint(scene) {
   const files = ['assets/map/horizon/vista.ts','assets/map/horizon/foothills.ts',
     ...['fx/air-depth','fx/clouds','fx/fog','fx/crown','fx/landscape','fx/perspective','fx/level',
       ...(scene.zone==='kingdom' ? ['country','KingdomScene','ridgeline'] : ['ZoneScene'])].map(p=>'src/ui/world/'+p+'.ts')];
-  if (scene.zone!=='kingdom') files.push('src/content/maps/'+scene.zone+'.json');
+  // 連同驗收存檔和地表筆刷。改了季節、遠屋或溪岸也要重新核對相應實景。
+  files.push('scripts/play/landscape/capture.cjs','assets/maps/turns/frustum.ts','assets/map/route-depth/shadows.ts');
+  if (scene.zone!=='kingdom') files.push('src/content/maps/'+scene.zone+'.json',
+    'src/ui/world/backdrop.ts','assets/map/streets/facades.ts','assets/map/millstone/streets.ts');
+  else files.push('src/ui/world/land.ts','assets/map/route-depth/crown-shade.ts',
+    'assets/maps/grounding/forest.ts','assets/maps/grounding/scatter.ts',
+    'assets/map/daylight/drifts.ts','assets/map/road051/worn-earth.ts','assets/map/road051/meadow.ts');
+  if(scene.id==='09')files.push('src/ui/world/school-brook.ts','src/ui/world/riverbed.ts',
+    'src/engine/landform/school-wash.ts');
   return digest(JSON.stringify([scene,hash(plate(scene.id)),...files.map(p=>hash(path.join(root,p)))]));
 }
 
@@ -52,7 +60,7 @@ function checkWalk(scene,data) {
   const [dx,dy]=b.party.hero.at.map((v,i)=>v-a.party.hero.at[i]);
   assert(({ArrowLeft:-dx,ArrowRight:dx,ArrowDown:dy,ArrowUp:-dy})[scene.key]>1,id+' 行走方向或距離異常');
   assert(Number.isFinite(move) && move>1, id+' 鏡頭未跟隨');
-  return {renderer:data.renderer,build:data.build,dpr:data.dpr,from:a.at,to:b.at,movement:round(move),
+  return {renderer:data.renderer,build:data.build,clock:data.clock,dpr:data.dpr,from:a.at,to:b.at,movement:round(move),
     party:[a,b].map(s=>['hero','sylvie','dragon'].map(who=>s.party[who].texture)),timing:data.metrics};
 }
 
@@ -88,6 +96,7 @@ function checkDepth(north,forest,calm) {
 const example = (id,when) => 'depth-'+id+'-'+when+'.jpg';
 function saveDepth(files) {
   const [north,forest,calm]=files.map(json);
+  assert([north,forest,calm].every(data=>data.clock==='native'),'請用原生動畫排程重拍視差');
   const values=checkDepth(north,forest,calm);
   assert(north.renderer==='webgl' && north.build && north.build===forest.build && north.build===calm.build,
     '北街與林地請用同一版 WebGL，減少動態另拍同版');
@@ -114,6 +123,7 @@ function compile(dir) {
     return {id:scene.id,source:fingerprint(scene),shots,...checkWalk(scene,data)};
   });
   assert.equal(new Set(rows.map(row=>row.build)).size,1,'十景來自不同版本');
+  assert(rows.every(row=>row.clock==='native'),'請用原生動畫排程重拍十景');
   assert(rows.every(row=>row.build),'缺少遊戲建置編號');
   assert.equal(new Set(rows.map(row=>hash(plate(row.id)))).size,10,'十張原畫不可共用');
   return rows;
@@ -129,7 +139,37 @@ function compare(records) {
   });
 }
 
+// 只把落在最長兩個畫格時間戳之間的重疊時段算進各階段。回呼會晚到，
+// 單純相減兩次回呼的進入時間，可能把下一幀一起算進去。
+function traceLaps(data) {
+  assert(data.variant==='laps' && data.ok && data.metrics.profile,'折返請指定 TRACE=1');
+  const {timeline,slow}=data.metrics.profile;
+  const frames=timeline.filter(row=>row[1]==='raf');
+  let from=0,to=0;
+  for(let i=1;i<frames.length;i++){
+    const a=frames[i-1][2],b=frames[i][2];
+    if(b-a>to-from){from=a;to=b;}
+  }
+  assert(to>from && Math.abs(to-from-data.metrics.max)<.1,'畫格時間與最長幀不符');
+  const overlap=(a,b)=>Math.max(0,Math.min(b,to)-Math.max(a,from));
+  let phase,begin,update=0,draw=0,key=null;
+  for(const [t,kind] of timeline){
+    if (t>to && !phase) break;
+    if(t<=to && kind.startsWith('key')) key=kind;
+    if(kind==='prestep'||kind==='prerender'){phase=kind;begin=t;}
+    if(kind==='poststep'&&phase==='prestep'){update+=overlap(begin,t);phase=null;}
+    if(kind==='postrender'&&phase==='prerender'){draw+=overlap(begin,t);phase=null;}
+  }
+  // 其餘時間也含等候排程或合成，不能一概歸給 GPU。長動畫幀僅供交叉比對。
+  return {max:data.metrics.max,step:round(update),draw:round(draw),other:round(to-from-update-draw),key,
+    longAnimationFrames:slow?.filter(e=>overlap(e.start,e.start+e.ms)>0).length??null};
+}
+
 function main(action,to) {
+  if(action==='trace') {
+    for(const file of process.argv.slice(3)) console.log(file,traceLaps(json(file)));
+    return;
+  }
   if (action==='record') {
     assert(to,'請指定十景原始取景資料夾');
     const rows=compile(to);
@@ -169,4 +209,4 @@ function main(action,to) {
   fs.writeFileSync(to,template.replace('/*PLATES*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')));
 }
 if(require.main===module)main(process.argv[2]||'check',process.argv[3]);
-module.exports={checkWalk,checkDepth};
+module.exports={checkWalk,checkDepth,traceLaps};

@@ -6,6 +6,20 @@ import { SceneryPassage } from '../../maps/turns/passage.ts';
 import { TILE } from '../../../src/ui/world/land.ts';
 import { PER_METER } from '../scale.ts';
 
+test('低角度的光也要接到巨木根心，針葉樹旁保留更多地面', () => {
+  for(const hour of [7,12,17]){
+    const sky=daylight(hour);
+    const fir=crownShade(0,0,70,215,.5,sky);
+    expect(fir.width).toBeLessThan(crownShade(0,0,173,215,.5,sky).width);
+    for(const anchor of [.28,.5,.8]){
+      const s=crownShade(0,0,530,780,anchor,sky);
+      expect(s.width).toBeLessThanOrEqual(448);
+      expect(Math.hypot(2*s.x/s.width,2*s.y/s.height)).toBeLessThan(.9);
+      expect(s.y).toBeGreaterThan(0);
+    }
+  }
+});
+
 test('樹影跟著日頭轉，正午對齊偏心樹冠，入夜收起', () => {
   const cast = (hour:number, origin=.5) => crownShade(70,90,220,300,origin,daylight(hour));
   expect(cast(7).x).toBeLessThan(cast(12).x);

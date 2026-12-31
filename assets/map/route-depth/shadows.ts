@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 import { PERSON_FOOT } from '../scale.ts';
-import { CrownShades } from './crown-shade.ts';
+import { CrownShades, MIN_CROWN_HEIGHT } from './crown-shade.ts';
 import { thin } from './thin.ts';
 import type { Light } from '../daylight/sun.ts';
 
@@ -153,7 +153,7 @@ export class Shadows {
   }
 
   track(body: Image, kind: Kind) {
-    if (kind==='tree' && body.displayHeight>=97 && this.scene.sys.settings.key==='kingdom') this.crowns ??= new CrownShades(this.scene);
+    if (kind==='tree' && body.displayHeight>=MIN_CROWN_HEIGHT && this.scene.sys.settings.key==='kingdom') this.crowns ??= new CrownShades(this.scene);
     const group = kind === 'team' ? this.team : this.subjects;
     if (group.has(body)) return;
     group.set(body, kind);
@@ -207,7 +207,7 @@ export class Shadows {
     let budget = 3;
     for (const [body, kind] of group) {
       // 高樹已用共用的漏光樹蔭。不要再為同一棵樹讀圖、產生第二張整株輪廓。
-      if (kind==='tree' && this.crowns && body.displayHeight>=97) {
+      if (kind==='tree' && this.crowns && body.displayHeight>=MIN_CROWN_HEIGHT) {
         this.release(body);
         continue;
       }

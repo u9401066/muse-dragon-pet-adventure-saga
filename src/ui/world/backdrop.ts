@@ -7,6 +7,7 @@ import type { Zone } from '../../content/schema.ts';
 import { kindOf } from '../../engine/streets.ts';
 import { borrowed, drawn, overgrown } from '../../../assets/map/streets/catalog.ts';
 import { streetOf } from '../../../assets/map/streets/index.ts';
+import { distantHouse, modelHouse } from '../../../assets/map/streets/facades.ts';
 import { lentKeys, townKey } from '../../../assets/map/millstone/scenery.ts';
 import { objectsOf, TILE } from '../../engine/map.ts';
 import { quests } from '../content.ts';
@@ -63,6 +64,7 @@ function bake(scene: Scene, props: Props, code: string, snow: boolean): { key: s
     g.globalCompositeOperation = 'saturation'; g.globalAlpha = 0.42; g.drawImage(veil, 0, 0);
     g.globalCompositeOperation = 'source-atop'; g.globalAlpha = wild ? 0.3 : 0.14; g.drawImage(veil, 0, 0);
     veil.width = 0;
+    if (kindOf(code).tall > 2) modelHouse(g, code);
     if (wild) { g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; for (const part of parts.slice(1)) put(part); }
     return el;
   });
@@ -78,13 +80,21 @@ const depthOf = (y: number): number => (y > 8 ? y - 8 : -3 + y / 1000);
 const ready = (scene: Scene, art: string, snow: boolean): boolean => !!(overgrown[art] ?? borrowed[art])?.every((p) => scene.textures.exists(townKey(p.src, snow)) || scene.textures.exists(shut(art, snow)));
 /** 專屬的圖直接用，不必拼 */
 const own = (art: string) => (overgrown[art] ? undefined : drawn[art]);
+/** 只替北方整棟都在場外的屋子加山嵐，後排共用，離城由 Props 收回。 */
+const distant = (scene: Scene, props: Props, key: string, snow: boolean) => scene.textures.exists(key)
+  ? props.make(key + '~haze', () => distantHouse(scene.textures.get(key).getSourceImage() as HTMLImageElement, snow))
+  : key;
 /** 進場以前先把要拼的房子拼好，一次一間 */
 export function* bakeAhead(scene: Scene, zone: Zone, props: Props): Generator<void> {
-  for (const art of new Set(streetOf(zone.id).houses.map((h) => h.art))) {
+  const { houses } = streetOf(zone.id), snow = zone.ground === 'snow';
+  const rear = new Set(houses.filter(({ art, at }) => at[1] + kindOf(art).size[1] <= 0).map(h => h.art));
+  for (const art of new Set(houses.map((h) => h.art))) {
     const mine = own(art);
-    if (mine ? !scene.textures.exists(`street-${art}`) : !ready(scene, art, zone.ground === 'snow')) continue;
-    if (!mine) { bake(scene, props, art, zone.ground === 'snow'); yield; }
-    if (zone.ground === 'snow') { white(scene, props, mine ? `street-${art}` : shut(art, true), !kindOf(art).tall); yield; }
+    if (mine ? !scene.textures.exists(`street-${art}`) : !ready(scene, art, snow)) continue;
+    let key = mine ? `street-${art}` : bake(scene, props, art, snow).key;
+    if (!mine) yield;
+    if (snow) { key = white(scene, props, key, !kindOf(art).tall); yield; }
+    if (rear.has(art) && kindOf(art).tall > 2) { distant(scene, props, key, snow); yield; }
   }
 }
 /** 積了雪的城：草皮、菜圃和屋腳的蕨撒上雪 */
@@ -97,7 +107,8 @@ export function raise(scene: Scene, zone: Zone, props: Props, stand: (key: strin
     const mine = own(art);
     if (!mine && !ready(scene, art, zone.ground === 'snow')) continue;
     const { key, foot } = mine ? { key: `street-${art}`, foot: mine.foot } : bake(scene, props, art, zone.ground === 'snow'), { size: [w, d], tall } = kindOf(art), y = (r + d) * TILE;
-    stand(zone.ground === 'snow' ? white(scene, props, key, !tall) : key, (c + w / 2) * TILE, y, mine?.scale ?? 1 / FINE, foot, !tall).setFlipX(!!flip).setDepth(tall ? depthOf(y) : -3.5);
+    const sheet = zone.ground === 'snow' ? white(scene, props, key, !tall) : key;
+    stand(y <= 0 && tall > 2 ? distant(scene, props, sheet, zone.ground === 'snow') : sheet, (c + w / 2) * TILE, y, mine?.scale ?? 1 / FINE, foot, !tall).setFlipX(!!flip).setDepth(tall ? depthOf(y) : -3.5);
     for (const [dx, up] of mine ? [] : flues.get(art) ?? []) smoke.push([(c + w / 2) * TILE + (flip ? -dx : dx), y - up, depthOf(y)]);
   }
   return smoke;

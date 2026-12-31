@@ -3,7 +3,8 @@ import { giveBack, lend } from './kit/borrow.ts';
 import { parseSave, flawsOf } from '../src/save/schema.ts';
 import { apart } from '../src/engine/company.ts';
 import { safePosition } from '../src/engine/map.ts';
-import { zoneById } from '../src/ui/content.ts';
+import { zoneById, zones } from '../src/ui/content.ts';
+import { storyTerm } from '../assets/map/daylight/calendar.ts';
 import { standing } from '../src/ui/realm.ts';
 import { metNoOne } from '../src/ui/met.ts';
 import list from '../scripts/play/landscape/scenes.json';
@@ -15,10 +16,22 @@ const { fixture, attach, viewpoint } = require('../scripts/play/landscape/captur
 };
 afterEach(giveBack);
 
+test('折返慢幀按時間戳切開遊戲更新與繪圖，排程空隙另外列', () => {
+  const {traceLaps}=require('../scripts/play/landscape/review.cjs');
+  const timeline=[[4,'prestep'],[18,'poststep'],[18,'prerender'],[30,'postrender'],
+    [31,'raf',10],[40,'keydown ArrowLeft'],[78,'prestep'],[90,'poststep'],[91,'prerender'],
+    [150,'postrender'],[152,'raf',110],[154,'raf',130]];
+  const d={variant:'laps',ok:true,metrics:{max:100,profile:{timeline}}};
+  expect(traceLaps(d)).toEqual({max:100,step:20,draw:31,other:49,key:'keydown ArrowLeft',longAnimationFrames:null});
+  d.metrics.max=80;
+  expect(()=>traceLaps(d)).toThrow();
+});
+
 test('十景都能從合法位置進場，沒有設定到旅伴離隊的段落', () => {
   expect(list.map(s => s.id)).toEqual(Array.from({length:10}, (_, i) => String(i + 1).padStart(2, '0')));
   for (const scene of list) {
     const save = parseSave(fixture(scene));
+    if (scene.id === '04') expect(storyTerm(zones,save.progress)).toBe('winter');
     expect(flawsOf(save)).toEqual([]);
     expect(metNoOne(save.progress) || apart(save.progress) || save.dragon.stage === 'egg').toBe(false);
     const at = save.player.mapPos!.at;
@@ -66,7 +79,9 @@ test('林地及北街獨立取景，未改寫十景資料', () => {
   expect(north.variant).toBe('north');
   expect(viewpoint(list[0]!, {NORTH:'1'})).toBe(list[0]!);
   expect(viewpoint(list[1]!, {FOREST:'1'})).toBe(list[1]!);
-  for (const scene of [forest,north]) {
+  const melt = viewpoint(list[3]!, {MELT:'1'});
+  expect(melt.variant).toBe('melt');
+  for (const scene of [forest,north,melt]) {
     const save = parseSave(fixture(scene)), at = save.player.mapPos!.at;
     expect(scene.at).toEqual(scene.zone === 'kingdom' ? standing(save, at).at : safePosition(zoneById(scene.zone), at));
     expect(scene.at).not.toEqual(list.find(row => row.id === scene.id)!.at);

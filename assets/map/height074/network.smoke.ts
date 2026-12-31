@@ -34,7 +34,7 @@ test('全境重算的水路可還原，流域包含直接入湖與入海，舊�
     }
     expect(pool).toBeLessThanOrEqual(.11);
     const data=traceGrid(g);
-    expect(data.rows).toEqual(grid);
+    expect<typeof grid>(data.rows).toEqual(grid);
     expect(data.bySink.every(n=>n>0)).toBe(true);
     expect(data.cells+data.reverse+data.mapped).toBeLessThanOrEqual(data.candidates);
   });
@@ -104,4 +104,36 @@ test('校場淺溝沿用逆坡篩選後的水文線，西溝穿過路基，南�
   }
   const [px,py]=schoolPosts.find(p=>p.id==='school-south')!.art!;
   expect(Math.min(...schoolRuns.flat().filter(([,y])=>Math.abs(y-py)<1).map(([x])=>px-x))).toBeGreaterThan(1);
+});
+
+import { schoolBrook } from '../../../src/ui/world/school-brook.ts';
+import { SCALE as S } from '../../../src/engine/realm.ts';
+
+test('南口地磚的溪面順坡且不壓車道與哨樓，水滲進礫灘後仍沿同一溝底轉彎',()=>{
+  const {reaches}=schoolBrook(),z=heights().elevation;
+  const world=realm(),[post,gate]=schoolPosts.find(p=>p.id==='school-south')!.art!;
+  expect(reaches).toHaveLength(schoolRuns.length+schoolBeds.length);
+  for(const {id,rows} of reaches){
+    const run=schoolRuns[id],path=run??schoolBeds[id-schoolRuns.length]!;
+    const first=rows[0]!,last=rows.at(-1)!;
+    expect([first.x/S,first.y/S]).toEqual([...path[0]!]);
+    expect([last.x/S,last.y/S]).toEqual([...path.at(-1)!]);
+    if(!run){
+      expect(rows.every(p=>p.wet===0)).toBeTrue();
+      for(const p of [first,last]){
+        const joint=reaches.slice(0,schoolRuns.length).flatMap(r=>[r.rows[0]!,r.rows.at(-1)!])
+          .find(q=>p.x===q.x && p.y===q.y)!;
+        expect(joint.wet).toBe(0);
+        expect(joint.nx*p.nx+joint.ny*p.ny).toBeGreaterThan(.95);
+      }
+    }else expect(rows.some(p=>p.wet>0)).toBeTrue();
+    for(let i=1;i<rows.length;i++){
+      const p=rows[i-1]!,q=rows[i]!,x=q.x/S,y=q.y/S;
+      expect(p.nx*q.nx+p.ny*q.ny).toBeGreaterThan(.95);
+      if(run)expect(z(x,y)).toBeLessThanOrEqual(z(p.x/S,p.y/S));
+      // 用滿水位檢查兩岸。車道西側和東岸水尺的間距不可被水面吃掉。
+      if(y>1116 && y<1136)expect(world.roads.near(x,y,6)!.d-q.wet/S).toBeGreaterThan(2);
+      if(y>gate-3 && y<gate+.4)expect(post-x-q.wet/S).toBeGreaterThan(1);
+    }
+  }
 });

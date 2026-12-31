@@ -29,6 +29,10 @@ interface Rule {
 
 const RULES: Rule[] = [
   { pattern: /^(scripts\/play\/landscape\/|docs\/landscape\/|tests\/landscape-review)/, label: '十景實拍與原畫對照', tests: ['./tests/landscape-review.smoke.ts'] },
+  { pattern: /^(assets\/map\/(streets\/facades|millstone\/streets)|src\/ui\/world\/backdrop)/, label: '街屋接地與前後排', tests: ['./assets/map/streets/facades.smoke.ts'] },
+  { pattern: /^src\/ui\/world\/school-brook/, label: '環形谷溪線', tests: ['./assets/map/height074/network.smoke.ts', './tests/ecology.smoke.ts'] },
+  { pattern: /^assets\/map\/route-depth\/crown-shade/, label: '樹冠投影', tests: ['./assets/map/route-depth/crown-shade.smoke.ts'] },
+  { pattern: /^assets\/maps\/turns\/frustum/, label: '城鎮地面取景', tests: ['./assets/maps/turns/window.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(glade|aloft|country|ZoneScene|resident-labels)\.|assets\/map\/sightline\/view|tests\/sightline-map)/, label: '擋住人的樹與名字讓位', tests: ['./tests/sightline-map.smoke.ts'] },
   { pattern: /^(docs\/roads080\/|assets\/map\/(span080|crossings070)\/|src\/ui\/world\/(district|land\.|land-art))/, label: '新路橋涵與路口', tests: ['./assets/map/crossings070/span.smoke.ts','./assets/map/span080/drain/drain.smoke.ts','./assets/map/span080/forks/forks.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(props|ZoneScene)|assets\/map\/road051\/town-trees)/, label: '城鎮樹木載入', tests: ['./assets/map/road051/town-trees.smoke.ts'] },

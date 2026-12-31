@@ -212,12 +212,21 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   }
   // 背景房屋的地基：屋前踩實的泥土，牆腳壓一道短影，牆角長草。
   const yard = low.find(id => id !== 'lily');
-  for (const { art: code, at: [c,r] } of streetOf(zone.id).houses) {
+  for (const { art: code, at: [c,r], flip } of streetOf(zone.id).houses) {
     const { size: [a,b], tall } = kindOf(code), x=(c+a/2)*T, y=(r+b)*T;
     if (!tall) continue;
-    if (tall > 2) wash(x,y+10,a*T*.52,24,snow?'#6153473d':'#6b4c2c66');
-    press({x, y, width:a*T*.84, kind:'house', surface:paved(c,r+b-1)?'stone':snow?'snow':'grass', seed:c*31+r},r+b-1);
-    if (!snow && yard) for (const edge of [-1,1]) stamp(yard,x+edge*a*T*.47,y+4,20+(c*5+r*3&7),.95,edge===1);
+    const edge = (dx: number, dy: number, width: number, strength = 1) =>
+      press({x:x+dx, y:y+dy, width, strength, kind:'house', surface:paved(c,r+b-1)?'stone':snow?'snow':'grass', seed:c*31+r+dx},r+b-1);
+    if (tall > 2) wash(x,y+10,a*T*.52,24,snow?'#63759842':'#6b4c2c66');
+    // 三戶連棟各壓一小段陰影。轉角那一面牆往後收，屋腳與牆角的草跟著翻面。
+    const corner = /^(city|ridge)\/side-[ab]$/.test(code), side = flip ? -1 : 1;
+    if (corner) {
+      edge(-side*17, 0, 60);
+      edge(side*27, -5, 39, .88);
+    } else if (code.includes('/row-')) {
+      for (const i of [-1,0,1]) edge(i*a*T/3, 0, a*T*.31);
+    } else edge(0, 0, a*T*.84);
+    if (!snow && yard) for (const dir of [-1,1]) stamp(yard,x+dir*a*T*.47,y+(corner&&dir===side?-4:4),20+(c*5+r*3&7),.95,dir===1);
   }
   if (zone.id === 'millstone' || zone.id === 'everlight') {
     // 在峭壁底下留下陰溼的土坡。幾叢臺灣百合和林下灌木順著坡腳長。

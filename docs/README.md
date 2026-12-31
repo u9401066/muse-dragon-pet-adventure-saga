@@ -13,6 +13,7 @@
 | [SPEC.md](../SPEC.md) | 功能規格、數值公式、資料模型 |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | 技術架構與模組邊界 |
 | [developer-kit.md](developer-kit.md) | 開發清冊、模組反查、地景和美術複驗與發版順序 |
+| [洛恩十景](landscape/README.md) 🔒 | 概念原畫與實景對照、重拍步驟、視差驗證和石磨鎮折返測試 |
 | [muse-schedule.patch](muse-schedule.patch) | Muse 工作排程的獨立修正與測試，未套用 |
 | [ROADMAP.md](../ROADMAP.md) | 先做什麼、做到什麼算完成 |
 | [`terrain-review.md`](terrain-review.md) | 地形複算：故事對群峰、水文、聚落的要求，和 Codex 的分工 |

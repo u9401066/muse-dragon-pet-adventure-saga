@@ -1,4 +1,4 @@
-import { clipScenery } from '../../../assets/maps/turns/frustum.ts';
+import { clipScenery, frameFloor } from '../../../assets/maps/turns/frustum.ts';
 import { stopOf } from '../flow.ts';
 import { townCompanions } from '../../../assets/maps/grounding/companions.ts';
 import { paintClimbers, trunkFor } from '../../../assets/maps/grounding/climbers.ts';
@@ -261,7 +261,7 @@ export class ZoneScene extends Phaser.Scene {
       if (!slabs.done) for (const _ of this.finish(slabs, map)) { /* 沒有先備好，只好現在一次做完 */ }
       keys.forEach((k, i) => this.props.make(k, () => slabs.boards[i]!.sheets[0]!));
     }
-    parts.forEach((p, i) => this.wintry.push(this.add.image(p.x / scale - SIDE * TILE, p.y / scale - BED * TILE, keys[i]!).setOrigin(0).setScale(1 / scale).setDepth(-10)));
+    parts.forEach((p, i) => this.wintry.push(frameFloor(this.add.image(p.x / scale - SIDE * TILE, p.y / scale - BED * TILE, keys[i]!).setOrigin(0).setScale(1 / scale).setDepth(-10))));
   }
 
   create(data: ZoneInit): void {

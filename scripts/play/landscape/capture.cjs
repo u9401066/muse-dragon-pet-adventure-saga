@@ -3,7 +3,9 @@
 // OUT=/tmp/ten MODE=canvas node scripts/play/landscape/capture.cjs 01 02
 // OUT=/tmp/north MODE=webgl NORTH=1 node scripts/play/landscape/capture.cjs 02
 // OUT=/tmp/trees MODE=webgl FOREST=1 node scripts/play/landscape/capture.cjs 01
+// OUT=/tmp/melt MODE=canvas MELT=1 node scripts/play/landscape/capture.cjs 04
 // OUT=/tmp/laps MODE=canvas DPR=2 LAPS=1 node scripts/play/landscape/capture.cjs 02
+// TRACE=1 記錄折返各階段。CLOCK=fixed 只供舊測試對照，會替換計時器與動畫排程。
 // 不填編號時跑全部十景。NORTH 與 FOREST 僅替換指定的 QA 取景，不寫回 scenes.json。
 // 不同批次請用不同 OUT。HUD=both|game|clean，RICH=full|auto|plain，REDUCED=0|1，
 // DPR=1|2，VIDEO=1 加錄過程（需要 Playwright ffmpeg），CHROMIUM 可改用本機瀏覽器。
@@ -22,6 +24,10 @@ const skyLabel = {dawn:'清晨',day:'白天',dusk:'黃昏',night:'夜晚'};
 const file = name => path.join(OUT, name);
 
 function viewpoint(scene, options = process.env) {
+  if (scene.id==='04' && options.MELT==='1') return {...scene,variant:'melt',
+    at:[620.04,460.13],key:'ArrowRight',ms:580,place:'北倉運糧道融雪帶',
+    check:'積雪深淺沿坡面連續變化，兩條車轍和前方植被仍清晰',
+    gap:'同條運糧道上另取雪線附近，不能取代北倉雪槽的取景。'};
   if (scene.id==='02' && options.NORTH==='1') return {...scene,variant:'north',
     at:[264,168],key:'ArrowRight',ms:900,place:'石磨鎮北街',
     check:'城北長卷與中景林帶有不同水平位移，坡道出口固定',
@@ -40,6 +46,8 @@ function fixture(scene) {
   const done = {beat:9,at:null,ending:'e1',turns:[]};
   // 已通過序章遇見旅伴的段落，且沒有進入六年級、國一暫時分隊的故事。
   p.story['ch-g0-last-line'] = p.story['ch-g3-millstone-wall'] = done;
+  // 天氣只控制降雪，地面積雪依故事季節決定。第四景走到五年級冬季。
+  if (scene.id === '04') p.story['ch-g5-cliff-line'] = done;
   p.flags.push('part-two-read-3','tip-walk','tip-learn','tip-dodge',...BRIDGES);
   p.restored = ['stone-ox'];
   if (scene.zone !== 'kingdom') {
@@ -64,6 +72,7 @@ function attach() {
     if (typeof read === 'function' && read()?.walk?.world) {
       // 幀距測試途中只取實際位置，避免每次折返都要列舉畫面上的樹和人物。
       window.xHere = () => read().walk.world.zoneScene.party.x;
+      window.phaserEvents = () => read().walk.world.game.events;
       window.readLandscape = () => {
         const {walk,overlay} = read(), {world} = walk, outside = walk.where === 'kingdom';
         const active = outside ? world.kingdomScene : world.zoneScene;
@@ -118,9 +127,28 @@ function attach() {
   return false;
 }
 
-function begin() {
+function begin(trace) {
   const a = window.landscapeTiming = {t:performance.now(),frames:[],tasks:[]};
-  const tick = time => { a.frames.push(time); a.handle = requestAnimationFrame(tick); };
+  if (trace) {
+    a.events = window.phaserEvents();
+    a.timeline = [];
+    // 只在折返診斷掛接。記錄回呼真正開始時間，與瀏覽器給的畫格時間分開。
+    a.mark = event => a.timeline.push([performance.now(),event]);
+    a.hooks = ['prestep','poststep','prerender','postrender'].map(name=>[name,()=>a.mark(name)]);
+    for (const [name,fn] of a.hooks) a.events.on(name,fn);
+    a.key = e=>a.mark(e.type+' '+e.key);
+    for (const name of ['keydown','keyup']) window.addEventListener(name,a.key);
+    if (PerformanceObserver.supportedEntryTypes.includes('long-animation-frame')) {
+      a.slow=[];
+      a.loaf = new PerformanceObserver(list=>a.slow.push(...list.getEntries()));
+      a.loaf.observe({type:'long-animation-frame'});
+    }
+  }
+  const tick = time => {
+    if (trace) a.timeline.push([performance.now(),'raf',time]);
+    a.frames.push(time);
+    a.handle = requestAnimationFrame(tick);
+  };
   a.handle = requestAnimationFrame(tick);
   if (PerformanceObserver.supportedEntryTypes.includes('longtask')) {
     a.observer = new PerformanceObserver(list => a.tasks.push(...list.getEntries().map(e=>e.duration)));
@@ -136,8 +164,21 @@ function finish() {
   }
   const times = a.frames.slice(1).map((v,i)=>v-a.frames[i]).sort((x,y)=>x-y);
   const round = t => t == null ? null : Math.round(t*10)/10;
+  let profile;
+  if (a.timeline) {
+    for (const [name,fn] of a.hooks) a.events.off(name,fn);
+    for (const name of ['keydown','keyup']) window.removeEventListener(name,a.key);
+    if (a.loaf) {
+      a.slow.push(...a.loaf.takeRecords());
+      a.loaf.disconnect();
+    }
+    profile={timeline:a.timeline,slow:a.slow?.map(e=>({start:round(e.startTime),ms:round(e.duration),
+      render:round(e.renderStart),style:round(e.styleAndLayoutStart),
+      scripts:e.scripts.map(s=>[s.invoker,round(s.duration),round(s.forcedStyleAndLayoutDuration)])}))};
+  }
+  delete window.landscapeTiming;
   return {ms:round(performance.now()-a.t),frames:a.frames.length,p95:round(times[Math.ceil(times.length*.95)-1]),
-    max:round(times.at(-1)),over50:times.filter(t=>t>50).length,longTasks:a.observer ? a.tasks.length : null};
+    max:round(times.at(-1)),over50:times.filter(t=>t>50).length,longTasks:a.observer ? a.tasks.length : null,profile};
 }
 
 // 在石磨鎮南岸的同一段路量來回，避免主機較忙時按相同秒數卻只走了一半。
@@ -154,7 +195,7 @@ async function laps(page,data) {
     await page.waitForTimeout(80);
   };
   for(let n=0;n<4;n++)await step(n%2===0);
-  await page.evaluate(begin);
+  await page.evaluate(begin,process.env.TRACE==='1');
   for(let n=0;n<12;n++)await step(n%2===0);
   data.metrics=await page.evaluate(finish);
   data.end=await page.evaluate(()=>window.readLandscape());
@@ -163,12 +204,17 @@ async function laps(page,data) {
 }
 
 async function walk(page, scene, data) {
-  await page.clock.setFixedTime(new Date(fixed));
+  // 固定時鐘也會接管 requestAnimationFrame 和 performance.now，無法反映原生幀距。
+  // 取景沿用相同的故事、天氣與指定天色。只有重現舊測試才替換瀏覽器時鐘。
+  data.clock = process.env.CLOCK ?? 'native';
+  const save = fixture(scene);
+  if (data.clock==='fixed') await page.clock.setFixedTime(new Date(fixed));
+  else save.sync.updatedAt = save.dragon.lastTick = new Date().toISOString();
   await page.addInitScript(({save,rich,reduced}) => {
     localStorage.setItem('dragon-book-1',JSON.stringify(save));
     localStorage.setItem('muse-rpg-rich-v1',rich);
     localStorage.setItem('muse-rpg-still-v1',reduced);
-  },{save:fixture(scene),rich:RICH,reduced:REDUCED});
+  },{save,rich:RICH,reduced:REDUCED});
   const url = new URL(trial(GAME));
   url.searchParams.set('weather',scene.weather);
   await page.goto(url.href,{waitUntil:'domcontentloaded'});
@@ -248,12 +294,14 @@ async function capture(browser,scene) {
     if (video) await video.path().then(src=>fs.renameSync(src,file(id+'.webm'))).catch(log);
     data.ok = !errors.length;
     fs.writeFileSync(file(id+'.json'),JSON.stringify(data,null,2)+'\n');
-    console.log(id,scene.place,data.ok?'✓':'✗',data.start?.at,data.end?.at,data.metrics,errors);
+    const {profile,...metrics}=data.metrics ?? {};
+    console.log(id,scene.place,data.ok?'✓':'✗',data.start?.at,data.end?.at,metrics,errors);
     if (!data.ok) process.exitCode = 1;
   }
 }
 
 async function main(ids) {
+  assert(['native','fixed'].includes(process.env.CLOCK ?? 'native'),'CLOCK 只接受 native 或 fixed');
   assert(['canvas','webgl'].includes(MODE) && ['clean','game','both'].includes(HUD) && ['1','2'].includes(DPR),'MODE、HUD 或 DPR 無效');
   assert(['full','auto','plain'].includes(RICH) && ['0','1'].includes(REDUCED),'RICH 或 REDUCED 無效');
   const jobs = ids.length ? [...new Set(ids)].map(id=>scenes.find(s=>s.id===id)) : scenes;

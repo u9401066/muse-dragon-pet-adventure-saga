@@ -12,7 +12,7 @@ const stones=['#7c7667','#928668','#a6997e','#776758','#9b8f83','#65746b'];
 
 // 小灘的圓礫、泥沙與青苔。透明邊能疊到不同底色，沿岸交錯，手機重用同八張小圖。
 const patches=new Map<number,HTMLCanvasElement>();
-function gravel(seed:number) {
+export function gravel(seed:number) {
   const known=patches.get(seed);
   if(known)return known;
   const image=document.createElement('canvas');

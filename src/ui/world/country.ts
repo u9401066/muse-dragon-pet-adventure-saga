@@ -394,7 +394,7 @@ export class Country {
       }
       tree.setData('sway', /banyan|camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
       if (isTree) tree.setData('canopy', true);
-      if (g.h > 52 && (choice || plan || reliefWeight(this.realm, g.x, g.y) > .1)) this.shadows.track(tree, 'tree');
+      if (g.h > 52 && (choice || plan || reliefWeight(this.realm, g.x, g.y) > .1)) this.shadows.track(tree, isTree ? 'tree' : 'verge');
       return tree;
     });
     scatter.finish();
