@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洛恩王國 · 十景實景對照</title>
+<style>
+:root{color-scheme:dark;--gold:#e6c98f;--text:#f7f1df;--dim:#aabeb3;--line:#c2ceaa38;--black:#091d19}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 35%,#213d33,transparent 68%),var(--black);color:var(--text);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;min-height:100vh}
+header,main,footer{width:min(1310px,94%);margin:auto}
+header,footer,.bar,.ctls,nav,figure figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:21px 0 15px;border-bottom:1px solid var(--line);letter-spacing:.08em}
+small,.eyebrow,figcaption,footer{font-size:13px;color:var(--dim);letter-spacing:.06em}
+strong,.eyebrow,b,figcaption span:first-child{color:var(--gold)}
+strong,h1{font-family:"Noto Serif TC","Songti TC",serif}
+strong{font-size:21px}
+main{display:grid;grid-template-columns:1fr .68fr minmax(295px,1fr);gap:22px;padding:24px 0 16px}
+figure{margin:0;min-width:0}
+figure figcaption{padding:0 2px 9px}
+figure button{display:block;width:100%;padding:0;overflow:hidden;background:#081511;border-color:#e2d09b4d;cursor:zoom-in}
+img{display:block;width:100%;object-fit:contain}
+figure img{height:min(67vh,710px,43vw)}
+button,select{border:1px solid var(--line);font:inherit;font-size:14px;border-radius:6px;color:var(--text);background:#1b382f;padding:8px 12px;cursor:pointer}
+button:hover,select:hover,button:focus-visible{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);color:#16271c;font-weight:700}
+article{align-self:center;padding:15px clamp(0px,1.7vw,26px)}
+h1{margin:8px 0 0;font-size:clamp(24px,2.4vw,38px);font-weight:650;line-height:1.35;letter-spacing:.04em}
+#place{margin:.5em 0 1.2em;color:#c4d5c6;font-size:15px}
+.ctls{justify-content:flex-start;gap:7px;flex-wrap:wrap}
+.ctls button{font-size:14px;padding:7px 11px}
+dl{font-size:15px;margin:18px 0 0;border-top:1px solid var(--line)}
+dt{color:var(--gold);font-size:13px;margin:14px 0 3px;letter-spacing:.11em}
+dd{margin:0;line-height:1.65}
+#metric{line-height:1.7;color:var(--dim);font-size:13px;margin:17px 0 0;padding-top:12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+nav{display:grid;grid-template-columns:repeat(10,1fr);grid-column:1/-1;gap:9px}
+nav button{overflow:hidden;padding:0;position:relative;border-radius:4px}
+nav button img{height:clamp(58px,8vh,96px);object-fit:cover;object-position:50% 49%;opacity:.68}
+nav button span{position:absolute;bottom:0;left:0;background:#0a1c16d9;color:#f9eed1;padding:2px 7px;font:13px/1.5 system-ui}
+nav button[aria-pressed=true]{outline:2px solid var(--gold);outline-offset:1px}
+nav button[aria-pressed=true] img,nav button:hover img{opacity:1}
+footer{border-top:1px solid var(--line);padding:13px 0 26px;flex-wrap:wrap}
+dialog{padding:0;background:var(--black);border:1px solid var(--line);max-width:96vw;max-height:96vh;cursor:zoom-out}
+dialog::backdrop{background:#030a09e8}
+dialog img{width:auto;max-width:94vw;max-height:94vh}
+#close{position:absolute;right:10px;top:10px;background:#102720df}
+@media(max-width:930px){
+ main{grid-template-columns:1.45fr 1fr;gap:13px;padding:14px 0}
+ figure img{height:min(69vh,81vw)}
+ article{grid-column:1/-1;padding:4px}
+ header{padding:14px 0 10px}strong{font-size:18px}
+ .bar{gap:5px}.bar button{padding:6px 10px}
+ nav{grid-template-columns:repeat(5,1fr)}
+ dl{display:grid;grid-template-columns:6em 1fr;row-gap:9px;padding-top:14px;font-size:14px}
+ dt{margin:0}#metric{margin-top:12px}#place{margin-bottom:10px}
+}
+@media(max-width:530px){header small,figcaption span:nth-child(2){display:none}figure figcaption{padding:0 0 5px}.bar select{padding:6px;max-width:110px}.ctls{gap:6px}.ctls button{font-size:13px}}
+</style>
+<header><div><strong>洛恩十景</strong>　<small>移動視差與實景對照</small></div><div class="bar">
+<button id="prev" aria-label="上一景">←</button><select id="list" aria-label="選取場景"></select><button id="next" aria-label="下一景">→</button>
+</div></header>
+<main>
+<figure><figcaption><span>概念原畫</span><span>孩子、希爾薇與小龍</span></figcaption>
+<button data-zoom="art" aria-label="放大概念原畫"><img id="art" alt=""></button></figure>
+<figure><figcaption><span id="phase">遊戲實景</span><span>390 × 844</span></figcaption>
+<button data-zoom="field" aria-label="放大遊戲實景"><img id="field" alt=""></button></figure>
+<article aria-live="polite">
+<div class="eyebrow" id="number"></div><h1 id="title"></h1><p id="place"></p>
+<div class="ctls"><button id="start">走動前</button><button id="end">走動後</button><button id="hud">顯示介面</button><button id="more">視差實測</button></div>
+<dl><dt>對照重點</dt><dd id="check"></dd><dt>實景觀察</dt><dd id="note"></dd><dt>與原畫的距離</dt><dd id="gap"></dd></dl>
+<p id="metric"></p></article>
+<nav id="strip" aria-label="十景縮圖"></nav>
+</main>
+<footer><span>點圖可放大　·　方向鍵切換景點</span><span>開發版實拍，兩種取景的透視與比例不同。原畫僅供製作參考。</span></footer>
+<dialog id="light"><button id="close" autofocus>關閉</button><img id="large" alt=""></dialog>
+<script>
+const rows=/*PLATES*/;
+const get=id=>document.getElementById(id);
+let pos=1, phase='end', hud=false, more=false;
+const set=(id,value)=>get(id).textContent=value;
+const on=(el,value)=>el.setAttribute('aria-pressed',String(value));
+function show(i=pos){
+ if(i!==pos)more=false;
+ pos=(i+rows.length)%rows.length;
+ const row=rows[pos];
+ get('list').value=pos;
+ for(const k of ['title','place','check','note','gap'])set(k,row[k]);
+ set('number',row.id+'　/　10　 ·　'+(row.zone==='kingdom'?'王國大地圖':'城鎮街景'));
+ get('art').src=row.art;get('art').alt=row.title+'概念原畫';
+ const suffix=hud?'':'-clean';
+ get('field').src=row.field[phase+suffix];
+ const label=phase==='end'?'走動後':'走動前';
+ get('field').alt=row.place+'實拍'+label;
+ set('phase','實景 · '+label);
+ set('hud',hud?'隱藏介面':'顯示介面');
+ set('metric',(row.renderer==='webgl'?'WebGL':'Canvas')+' 實拍　·　鏡頭移動 '+row.movement+' 像素　·　三位旅伴入鏡。'+(hud?'保留操作介面。':'隱藏網頁介面，保留場景內的文字與互動圈。'));
+ get('more').hidden=!row.extra;get('hud').hidden=more;
+ on(get('more'),more);set('more',more?'回原取景':'視差實測');
+ if(more){
+   const {north,reduced,webglTrees}=row.extra.values;
+   const town=row.id==='02',index=phase==='end'?1:0;
+   const place=town?'石磨鎮北街':'長明城東側林地';
+   get('field').src=row.extra.frames[index];get('field').alt=place+label;
+   set('place',place+' · WebGL 補充取景');set('phase','視差 · '+label);
+   set('check',town?'比對畫面上緣的遠山、山腳林帶和街屋，注意街道與門口仍連在一起。':'看同一棵樟樹的樹冠和根部，並核對角色有沒有被樹根蓋住。');
+   set('note',town?'地面移動 '+north.ground+' 像素，林帶 '+north.ridge+'，遠景 '+north.vista+'。':'鏡頭裡有 '+webglTrees[index]+' 棵樹使用樹冠視差。同排的樹根會先畫，角色再畫。');
+   set('gap',town?'北街能看到遠景，磨坊南岸能看到水車。兩地無法在一個手機視窗內同時取景。':'這片林地用來檢查近樹視差。原畫裡田邊的大榕樹和實拍的樟樹位置不同。');
+   set('metric',town?'減少動態模式下，遠景位移 '+reduced.vista+' 像素，林帶跟地面一起移動 '+reduced.ground+' 像素。':'切換走動前後可檢查落腳處。這裡保留了遊戲介面。');
+ }
+ on(get('start'),phase==='start');on(get('end'),phase==='end');on(get('hud'),hud);
+ Array.from(get('strip').children).forEach((b,n)=>on(b,n===pos));
+}
+rows.forEach((row,i)=>{
+ get('list').add(new Option(row.id+'  '+row.title,i));
+ const b=document.createElement('button'),img=new Image(),tag=document.createElement('span');
+ b.title=row.title;b.setAttribute('aria-label',row.title);img.src=row.art;img.alt='';tag.textContent=row.id;
+ b.append(img,tag);b.onclick=()=>show(i);get('strip').append(b);
+});
+get('prev').onclick=()=>show(pos-1);get('next').onclick=()=>show(pos+1);
+get('list').onchange=e=>show(+e.target.value);
+get('hud').onclick=()=>{hud=!hud;show()};
+get('more').onclick=()=>{more=!more;show()};
+for(const k of ['start','end']) get(k).onclick=()=>{phase=k;show()};
+const light=get('light');
+document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
+ const img=get(b.dataset.zoom);get('large').src=img.src;get('large').alt=img.alt;light.showModal();
+});
+light.onclick=()=>light.close();
+document.addEventListener('keydown',e=>{
+ if(light.open||e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowLeft')show(pos-1);
+ if(e.key==='ArrowRight')show(pos+1);
+});
+show();
+</script>
+</html>

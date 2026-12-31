@@ -592,7 +592,8 @@ export class Country {
       if (release) img.once('destroy', release);
       if (f.gate && (f.portrait || f.key.startsWith('st-'))) img.setDisplaySize(f.gate.width, f.gate.height);
       else img.setScale(scale);
-      img.setDepth(f.y - sill(f.key, img.displayHeight));
+      // 路口樟樹和巨木是地標，和地塊內的樹沿用同一個同排順序。
+      img.setDepth(this.woody(f) ? crownDepth(f.y) : f.y - sill(f.key, img.displayHeight));
       // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
       const field = f.key==='relief-knights';
       if (field) img.setDisplaySize(boroughs.騎士校場!.width,boroughs.騎士校場!.height).setDepth(-4);

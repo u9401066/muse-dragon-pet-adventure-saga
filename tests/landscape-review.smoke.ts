@@ -1,0 +1,116 @@
+import { afterEach, expect, test } from 'bun:test';
+import { giveBack, lend } from './kit/borrow.ts';
+import { parseSave, flawsOf } from '../src/save/schema.ts';
+import { apart } from '../src/engine/company.ts';
+import { safePosition } from '../src/engine/map.ts';
+import { zoneById } from '../src/ui/content.ts';
+import { standing } from '../src/ui/realm.ts';
+import { metNoOne } from '../src/ui/met.ts';
+import list from '../scripts/play/landscape/scenes.json';
+
+const { fixture, attach, viewpoint } = require('../scripts/play/landscape/capture.cjs') as {
+  fixture: (scene: typeof list[number]) => unknown;
+  attach: () => boolean;
+  viewpoint: (scene: typeof list[number], options: Record<string,string>) => typeof list[number] & {variant?: string};
+};
+afterEach(giveBack);
+
+test('十景都能從合法位置進場，沒有設定到旅伴離隊的段落', () => {
+  expect(list.map(s => s.id)).toEqual(Array.from({length:10}, (_, i) => String(i + 1).padStart(2, '0')));
+  for (const scene of list) {
+    const save = parseSave(fixture(scene));
+    expect(flawsOf(save)).toEqual([]);
+    expect(metNoOne(save.progress) || apart(save.progress) || save.dragon.stage === 'egg').toBe(false);
+    const at = save.player.mapPos!.at;
+    expect(scene.at).toEqual(scene.zone === 'kingdom' ? standing(save, at).at : safePosition(zoneById(scene.zone), at));
+    expect(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']).toContain(scene.key);
+    expect(scene.ms > 0 && scene.ms <= 3000 && !!scene.gap && !!scene.check).toBe(true);
+  }
+});
+
+test('樹冠只計可見、實際出現在視口的掛載物，沒有著色器仍可觀察長卷', () => {
+  const tree = (x: number) => ({
+    visible:true, alpha:1, customRenderNodes:{Transformer:{name:'KingdomCrown'}},
+    getBounds:()=>({x,y:0,right:x+12,bottom:22}),
+  });
+  const vista = {x:20,scrollFactorX:0,texture:{key:'vista-millstone'},visible:true,alpha:1,depth:-9};
+  const rendered = [tree(36),tree(470),{...tree(50),alpha:0},vista];
+  const body = {x:10,y:200,visible:true,alpha:1,texture:{key:'actor'}};
+  const main = {scrollX:10,zoom:1,worldView:{x:10,y:0,width:390,height:844,right:400,bottom:844}, renderList:rendered};
+  const zoneScene = {
+    scene:{isActive:()=>true},children:{getChildren:()=>[...rendered,tree(90)]},
+    party:{...body,hero:body,guide:body,dragon:body},cameras:{main},
+  };
+  const game = {renderer:{gl:{},renderNodes:{hasNode:(name:string)=>name==='KingdomCrown'}} as object};
+  const read = () => ({walk:{where:'zone',zone:{id:'millstone'},world:{zoneScene,game}}});
+  const host = {} as {readLandscape:()=>{layers:{crown:object,vista:{screenX:number},ridge:null}}};
+  lend('document',{getElementById:()=>({__reactContainer:{memoizedProps:{read}}}),
+    querySelector:()=>null,documentElement:{hasAttribute:()=>false}});
+  lend('window',host);
+  lend('innerWidth',390); lend('innerHeight',844);
+  lend('matchMedia',()=>({matches:false}));
+  lend('localStorage',{getItem:()=>null});
+  expect(attach()).toBe(true);
+  const {layers} = host.readLandscape();
+  expect(layers.crown).toEqual({supported:true,attached:4,visible:1});
+  expect(layers.vista.screenX).toBe(20);
+  expect(layers.ridge).toBeNull();
+  game.renderer = {};
+  zoneScene.children.getChildren = () => [vista];
+  expect(host.readLandscape().layers.crown).toEqual({supported:false,attached:0,visible:0});
+});
+
+test('林地及北街獨立取景，未改寫十景資料', () => {
+  const forest = viewpoint(list[0]!, {FOREST:'1'}), north = viewpoint(list[1]!, {NORTH:'1'});
+  expect(forest.variant).toBe('forest');
+  expect(north.variant).toBe('north');
+  expect(viewpoint(list[0]!, {NORTH:'1'})).toBe(list[0]!);
+  expect(viewpoint(list[1]!, {FOREST:'1'})).toBe(list[1]!);
+  for (const scene of [forest,north]) {
+    const save = parseSave(fixture(scene)), at = save.player.mapPos!.at;
+    expect(scene.at).toEqual(scene.zone === 'kingdom' ? standing(save, at).at : safePosition(zoneById(scene.zone), at));
+    expect(scene.at).not.toEqual(list.find(row => row.id === scene.id)!.at);
+  }
+});
+
+const {checkWalk,checkDepth} = require('../scripts/play/landscape/review.cjs') as {
+  checkWalk:(scene: typeof list[number], data: unknown)=>{movement:number};
+  checkDepth:(north:unknown,forest:unknown,calm:unknown)=>unknown;
+};
+
+test('實景不得拿空畫面、少旅伴或走錯方向的紀錄代替', () => {
+  const scene = list[1]!;
+  const shot = (x:number) => {
+    const actor = (texture:string)=>({visible:true,texture,at:[x,50],screen:[200,400]});
+    return {zone:scene.zone,renderer:'canvas',reducedMotion:false,rich:'full',overlay:null,
+      party:{hero:actor('player'),sylvie:actor('party-zone-sylvie-side'),dragon:actor('dragon')}, camera:{x,y:50}};
+  };
+  const d={scene,variant:'plate',ok:true,errors:[],renderer:'canvas',start:shot(50),end:shot(100),metrics:{frames:18,p95:33}};
+  expect(checkWalk(scene,d).movement).toBe(50);
+  for (const x of [50,25]) expect(()=>checkWalk(scene,{...d,end:shot(x)})).toThrow();
+  d.end.party.sylvie.visible=false;
+  expect(()=>checkWalk(scene,d)).toThrow();
+  d.end.party.sylvie.visible=true;
+  d.start.party.dragon.screen[1]=902;
+  expect(()=>checkWalk(scene,d)).toThrow();
+});
+
+test('北街視差有遠近次序，減少動態回原位，林地必須真有樹在畫面上', () => {
+  const sample = (variant:string,reducedMotion=false) => {
+    const frame = (x:number) => ({
+      zone:variant, camera:{width:390,x},
+      layers:{camphor:{behind:true},vista:{screenX:reducedMotion ? 0 : -x*.16,visible:true},ridge:{screenX:reducedMotion ? -x : -x*.84,visible:true},
+        crown:{visible:variant==='forest' ? 2 : 0,attached:reducedMotion ? 0 : 3}},
+    });
+    return {variant,scene:{zone:variant},renderer:'webgl',reducedMotion,rich:'full',ok:true,errors:[],start:frame(0),end:frame(40)};
+  };
+  const n=sample('north'), f=sample('forest'), c=sample('north',true);
+  expect(()=>checkDepth(n,f,c)).not.toThrow();
+  f.start.layers.camphor.behind=false;
+  expect(()=>checkDepth(n,f,c)).toThrow();
+  f.start.layers.camphor.behind=true;
+  n.end.layers.vista.screenX=-40;
+  expect(()=>checkDepth(n,f,c)).toThrow();
+  f.start.layers.crown.visible=f.end.layers.crown.visible=0;
+  expect(()=>checkDepth(sample('north'),f,c)).toThrow();
+});
