@@ -4106,10 +4106,10 @@
 | `scenes/m7-read-the-road--c27.webp` | 〈五百個名字寫到天亮〉c27 | 1080×720 WebP，不透明 | 208338 | `ff0af6fa679dd8465853d0363add7e324ac9ba319af11940236237e785d36d9a` | ImageGen 原創、ImageMagick 製版。老梨樹下，希爾薇伸手摸摸頭上紅緞帶的結。 |
 | `scenes/m7-little-boats--b08.webp` | 〈小船名冊對上了門〉b08 | 1080×720 WebP，不透明 | 210034 | `f156f4fbba66eae7003f624cd090bc0a640395a17e1042f1500cc2e90210cfbc` | ImageGen 原創、ImageMagick 製版。晚梨村的長桌上，蒂莉把小船名冊的兩處錯字劃掉，在旁邊畫了一張吐舌頭的臉。 |
 | `scenes/q4-bell-company--a01.webp` | 〈大家輪流陪霧鐘聊天〉a01 | 1080×720 WebP，不透明 | 210226 | `b91a8c7868ed75509ec75a85cce8e79f484c85ffa3325313ef36d4c458a3742b` | ImageGen 原創、ImageMagick 製版。芬恩坐在林投樹下，對著半埋在沙裡的霧鐘講笑話。 |
-| `scenes/q4-bell-company--t01.webp` | 〈大家輪流陪霧鐘聊天〉t01 | 1080×720 WebP，不透明 | 205020 | `c04922bf18e76ff0055ffcd00ace95a790e44c13b0bbe6bd42c4c75bc006c317` | ImageGen 原創、ImageMagick 製版。芬恩剛說完，霧鐘就響了。拉斯笑得連湯匙都掉到草地上。 |
+| `scenes/q4-bell-company--t01.webp` | 〈大家輪流陪霧鐘聊天〉t01 | 1080×720 WebP，不透明 | 185414 | `33da2a6ad760b8d9172b5f8168274a5dc0a3bd6850b21777c090979c93b00d96` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。鐘邊芬恩戴橘紅軟帽，白鬍拉斯笑得往後仰，草地上有掉落的湯匙。 |
 | `scenes/q4-bottled-fog--b01.webp` | 〈芬恩賣瓶裝的霧〉b01 | 1080×720 WebP，不透明 | 219690 | `d3d4c3ce75a031f6f0f5a7ae3ed25694501dfcb9a13efb8a0a8af90803e21496` | ImageGen 原創、ImageMagick 製版。你湊到木牌前面，仔細瞧那四個大字底下的花邊。 |
 | `scenes/q4-bottled-fog--t01.webp` | 〈芬恩賣瓶裝的霧〉t01 | 1080×720 WebP，不透明 | 198734 | `d23c26a81836d3c42f4f01b54b0a7bc6ec9268d87c2397be638c2018fb6504b2` | ImageGen 原創、ImageMagick 製版。小水手拍了拍倒過來的空瓶子，芬恩伸出雙手接霧，小龍指著地上。 |
-| `scenes/q4-counting-bowls--c02.webp` | 〈小學徒接著數碗〉c02 | 1080×720 WebP，不透明 | 174842 | `b96e4b17fcf381ff076b0bbf739fcf9f78a828101fac080d259c2a9c56567b41` | ImageGen 原創、ImageMagick 製版。小學徒的手停在第九個碗旁邊。最後那個有缺口的碗，裡面空空的。 |
+| `scenes/q4-counting-bowls--c02.webp` | 〈小學徒接著數碗〉c02 | 1080×720 WebP，不透明 | 165326 | `97a4a3f82f06ba62490931da9ed7d0e4231c90aed765c8098896892f21dbc962` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。兩列各五碗，第九碗有粥、末碗空且缺口清楚，師傅的紅邊碗右側留木匙。 |
 | `scenes/q4-bell-company--c02a.webp` | 〈大家輪流陪霧鐘聊天〉c02a | 1080×720 WebP，不透明 | 206814 | `bbee9ecb2dce979ae2936381f5d1ad04cf2751448d9aa3679e6c896c57a76348` | ImageGen 原創、ImageMagick 製版。你緊緊抱住晚鐘，小水手用指節輕輕碰了一下，小龍張大了嘴。 |
 | `scenes/q4-ask-the-captain--a01.webp` | 〈不要摸船長的頭〉a01 | 1080×720 WebP，不透明 | 210682 | `ac176aa50c3873c3fe65ede43152be697180474a08fd9406b533587c43e140f2` | ImageGen 原創、ImageMagick 製版。拉斯蹲在甲板上伸手等灰貓聞，老水手和芬恩排在他身後。 |
 | `scenes/q4-ask-the-captain--t01.webp` | 〈不要摸船長的頭〉t01 | 1080×720 WebP，不透明 | 187458 | `9d205b6cabb0975428cf3c193e3e6c446a3cb8869cbd260d9ca56447141a9585` | ImageGen 原創、ImageMagick 製版。小水手舉起胸前的木牌，拉斯的手停在他的鬈髮上方。 |
@@ -4854,7 +4854,7 @@
 | `scenes/q4-oar-goes-west--d10.webp` | 〈埃德抱著槳出門了〉d10 | 1080×720 WebP，不透明 | 140336 | `459cf744d665bbc953a1a5fab2422ce579cfc65698f68de11958c5ef7bfd7bcb` | ImageGen 原創、ImageMagick 製版。老兵扶著看不見的鴨子上船，小龍嘴裡還塞著一顆梨。 |
 | `scenes/q4-oar-goes-west--t01.webp` | 〈埃德抱著槳出門了〉t01 | 1080×720 WebP，不透明 | 180316 | `804581003c9301bde9ed704d4d2f93dd72935dadc26f62a1f2763e814f61a095` | OpenAI ImageGen 參照本作原畫和劇本重繪，Sharp 轉檔。埃德握著直立木槳抵達營火，銀翼紅披風的小龍正把灑水的杯子遞給他。 |
 | `scenes/q4-sheep-says-no--d05.webp` | 〈羊說什麼都是「不」〉d05 | 1080×720 WebP，不透明 | 121490 | `c613c897db7065300137151f2410df96e1ad5635808e5d67085570986451de2e` | ImageGen 原創、ImageMagick 製版。念到第四遍，羊的耳朵垂了下來。牠睡著了。 |
-| `scenes/q4-sock-fire--c09.webp` | 〈小羅回去拿襪子〉c09 | 1080×720 WebP，不透明 | 144446 | `31a6ee2c97474a89d94636879557615473cc0372570af72d76333c2b65add575` | ImageGen 原創、ImageMagick 製版。小羅拉起褲管。左腳是藍襪子，右腳是灰襪子。 |
+| `scenes/q4-sock-fire--c09.webp` | 〈小羅回去拿襪子〉c09 | 1080×720 WebP，不透明 | 187356 | `ec96c10144b7dc638ac2342ef8c41dbfce283b38601df861951d959d3ba72942` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。小羅低頭盯著兩腳，左藍右灰，前景白龍已有紅披風。 |
 | `scenes/q4-song-fare--t01.webp` | 〈小龍用唱歌付船錢〉t01 | 1080×720 WebP，不透明 | 129404 | `2702077224bd61d4fe2866a85935d7ef0ad501254aeb34b8dea715f4c5bb5976` | ImageGen 原創、ImageMagick 製版。歐黛提著燈唱起歌來，火堆旁的人都靜了下來。 |
 | `scenes/q4-spoon-tail--c08.webp` | 〈湯匙全黏在小龍身上〉c08 | 1080×720 WebP，不透明 | 191636 | `8fd7f976be2624ebf41ea2290e4585d301c47efe67219957234a39807160e196` | ImageGen 原創、ImageMagick 製版。叔叔拉開磁石底下的舊布，鐵釘隨布離開磁石，從右下方布緣往木盒落。小龍張嘴助陣，學徒背向讀者。 |
 | `scenes/q4-stitched-donkeys--d15.webp` | 〈誰縫了油布上的小驢子〉d15 | 1080×720 WebP，不透明 | 134918 | `e7c85a8bac726f0559f1b4d2064a87c329df7bd29a213f34e6a3a9fc1bac819b` | ImageGen 原創、ImageMagick 製版。驢子把鼻子湊過來，碰了碰帽子上那隻小驢子。 |
@@ -5389,7 +5389,7 @@
 | `scenes/q3-pillow-trade--p01.webp` | 〈換枕頭的客人〉p01 | 1080×720 WebP，不透明 | 141356 | `813f763c7172edcb923b68067f9fe9e06d5e89f0b916eedf9ad46006d3defb9a` | ImageGen 原創、ImageMagick 製版。朵琳說的話 |
 | `scenes/q3-pot-pupil--p01.webp` | 〈小獅鷲聽見敲鍋子〉p01 | 1080×720 WebP，不透明 | 182920 | `41aafbe46d901b15f4157eaa3154c4d64ebd871aef910e28bfe5656088b37dbb` | OpenAI ImageGen 參照本作原畫和劇本重繪，Sharp 轉檔。廚房木勺盛細麵粉，布袋外有尤安匆忙寫下的墨筆記號。 |
 | `scenes/q3-teaching-knots--p01.webp` | 〈艾妲教打結〉p01 | 1080×720 WebP，不透明 | 189270 | `eafec111578b15d536317a9aacab5591287686a4c8d804a359fc8e8bc2a42b41` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。戴綠帽的男孩在簿上畫兩個相鄰的繩圈，短端由圈底穿過。小白龍披紅披風看圖。 |
-| `scenes/q3-unsold-boat--p01.webp` | 〈歐文不肯賣船〉p01 | 1080×720 WebP，不透明 | 148130 | `bbc6e63b5a5e11a87624c2debe98e4b3cdd7506ae0da3aa846d24240738cf2a8` | ImageGen 原創、ImageMagick 製版。師傅在釘船板，安諾先把地上的木屑掃乾淨。 |
+| `scenes/q3-unsold-boat--p01.webp` | 〈歐文不肯賣船〉p01 | 1080×720 WebP，不透明 | 174826 | `0a2ba79e7b9318324fc27081926ab79115376c0ad7cff05202f77e557f2074d3` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。船肋縮成單人小木船，最高處約及掃屑少年的腰，不再是大船船架。 |
 | `scenes/q3-well-rope--p01.webp` | 〈井繩快斷了〉p01 | 1080×720 WebP，不透明 | 201262 | `8970d359a292203702053f2631adaefd208132ad2182e7e73b038dc3040539ba` | OpenAI ImageGen 參照本作原畫和劇本重繪，Sharp 轉檔。空桶提把上方的井繩已起毛，最細處綁著一段藍線，木牌下半部釘著厚厚一疊小紙條。 |
 | `scenes/q3-wet-prints--p01.webp` | 〈溼腳印〉p01 | 1080×720 WebP，不透明 | 147912 | `23de3b10650023f6198ff5f442f2669471b586efc7d91213a22180e66cc084be` | ImageGen 原創、ImageMagick 製版。晒魚架下又有一串溼腳印，花貓就坐在旁邊。 |
 | `scenes/q3-soup-soap--p01.webp` | 〈會冒泡的魚湯〉p01 | 1080×720 WebP，不透明 | 203152 | `9da3bb406624c488cd4bd2caf2b075766781d811253be992633fed100ac4c8e4` | ImageGen 原創、ImageMagick 製版。前排紅、藍，後排綠、黃，各一只繫繩木箱，背景沒有多餘黃箱。四種顏色逐項與英文清單相合。 |
@@ -5445,7 +5445,7 @@
 | `scenes/q4-leaky-kettles--p01.webp` | 〈芬恩的水壺每一個都漏水〉p01 | 1080×720 WebP，不透明 | 184130 | `c38baebe38f8f097de9487414efeda0a5d5b29bd2b864b0118cfeb99bc6b7790` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。芬恩換為黑短捲髮、靛藍衣的年輕攤主，客人低頭看著褲子上大塊水漬。 |
 | `scenes/q4-letter-on-canvas--p01.webp` | 〈爸爸寫在帆布背面的信〉p01 | 1080×720 WebP，不透明 | 163916 | `2beebe8958a7f184c8fe7970674ba0fe4ddfc3f25f1b2a2cde63e07d6dd17861` | ImageGen 原創、ImageMagick 製版。網子一拉上來，冰就劈哩啪啦落在甲板上。 |
 | `scenes/q4-line-boy--p01.webp` | 〈小弟弟每天畫一條線〉p01 | 1080×720 WebP，不透明 | 172844 | `64e5f965543630d42419dc1d9399405e48677207e2c6762cf02882ee2a7d45d5` | ImageGen 原創、ImageMagick 製版。那天太陽好大，風也好大，大嬸一路追著鍋蓋跑。 |
-| `scenes/q4-bottled-fog--p01.webp` | 〈芬恩賣瓶裝的霧〉p01 | 1080×720 WebP，不透明 | 102196 | `70706808dd23d5b51b256342cdd46ec34ed62a70dfd90b085a168e8c99cb9030` | ImageGen 原創、ImageMagick 製版。霧濛濛的早晨，芬恩把小瓶子舉到眼前。 |
+| `scenes/q4-bottled-fog--p01.webp` | 〈芬恩賣瓶裝的霧〉p01 | 1080×720 WebP，不透明 | 145262 | `be984ed51cb68933a682cc46b847853640c0339aef0502e451555028a101bbc8` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。舉瓶的芬恩改為短黑鬍、橘紅頭巾與靛藍外套的年輕商人。 |
 | `scenes/q4-captain-storm--p01.webp` | 〈史東船長遇到 storm〉p01 | 1080×720 WebP，不透明 | 121708 | `db1374737d7a4dd2501ff1752580b77d8191343357f5b418f50609023909456e` | ImageGen 原創、ImageMagick 製版。船艙裡，水手把一疊卡片攏在膝上。 |
 | `scenes/q4-captains-cushion--p01.webp` | 〈船長的墊子沒有寄回來〉p01 | 1080×720 WebP，不透明 | 89472 | `8320e387313c528a7c5cb582197c66385a664ee8b49dbfe54ff0a2150aee7aef` | ImageGen 原創、ImageMagick 製版。女孩抱著鍋子，從新房間的窗口看一盞盞燈。 |
 | `scenes/q4-counting-bowls--p01.webp` | 〈小學徒接著數碗〉p01 | 1080×720 WebP，不透明 | 101964 | `477a32b4055c26e554854fa3f591e8d56b5ec0d39c5165ab0996c7391261151c` | ImageGen 原創、ImageMagick 製版。小學徒伸手到架子上，找那隻紅邊的碗。 |
@@ -5765,7 +5765,7 @@
 | `scenes/q3-hat-not-lost--p01.webp` | 〈老船工不丟東西了〉p01 | 1080×720 WebP，不透明 | 144544 | `9e49d67ab15f563a7bd8489d71175cc2a9e67ec258e5ad5a7ff2f2c1f1ae451b` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。桌上只留一隻皮手套，手背向上、拇指朝畫面左側，確認是右手套。旁邊登記簿和印章也在。 |
 | `scenes/q3-held-hand--p01.webp` | 〈老樹人手上的鳥巢〉p01 | 1080×720 WebP，不透明 | 184522 | `8342012e68518733c6d04ba2ff476ac23e07ec1e78df661d5be66ad16eb01984` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。樹人向上托巢，白眼圈綠繡眼正銜蟲餵三隻雛鳥。 |
 | `scenes/q3-hide-the-boot--p01.webp` | 〈左靴又不見了〉p01 | 1080×720 WebP，不透明 | 190334 | `c9644d457d8b2691a9841d24253e84e135ffff59502a4ce332968e82f9208314` | OpenAI ImageGen 依本作原畫與正文修圖，Sharp 等比轉檔。鐵靴側放，鞋底卡著一顆沒擦掉的紅色石子。刷子和鞋油留在手邊。 |
-| `scenes/q3-high-sill--p01.webp` | 〈膝蓋高的門檻〉p01 | 1080×720 WebP，不透明 | 125920 | `6e629a56fa7bb7300585c88c6bcfe5eb5b82397547cf84802b7d6e9ada286d29` | ImageGen 原創、ImageMagick 製版。木匠在麵包坊門口試裝木門檻。 |
+| `scenes/q3-high-sill--p01.webp` | 〈膝蓋高的門檻〉p01 | 1080×720 WebP，不透明 | 178022 | `b412be3e503b9713b88e861c430641fc7f90a093146b384fe5bc125a93972c7a` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。麵包鋪門檻由及踝提高至近膝下，木匠有捲髮和磚紅背心。 |
 | `scenes/q3-home-three-times--p01.webp` | 〈回家三次的路隊〉p01 | 1080×720 WebP，不透明 | 136140 | `e4bc7de747cc903d35376c971232ef4a7b4577e0f5918955efb78125b5be22f8` | ImageGen 原創、ImageMagick 製版。小布帶著孩子們排好路隊，走過磨坊。 |
 | `scenes/q3-home-three-times--p02.webp` | 〈回家三次的路隊〉p02 | 1080×720 WebP，不透明 | 123114 | `c0545fb65a38eb4d46af9fab5c8cb1bd4d8cba66ad992d4bb822ad58ca7a9a6f` | ImageGen 原創、ImageMagick 製版。夕陽下，走在隊伍最後的諾亞回頭看了一眼。 |
 | `scenes/q3-honest-needle--p01.webp` | 〈總是指錯的針〉p01 | 1080×720 WebP，不透明 | 133984 | `e9bd6d1a6a2e88001a51950aea4e1940538bed1beb70302aca6d9861aaa72ec7` | OpenAI ImageGen 依本作原畫和劇本重繪，Sharp 轉檔。井邊黃銅羅盤只留一支明確的雙頭指針，黑端、銀端清楚分開，沒有刻紋干擾。 |
