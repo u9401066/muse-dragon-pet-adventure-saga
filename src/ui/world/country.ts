@@ -47,6 +47,7 @@ import { loadImage } from './figures.ts';
 import { type Ground, TILE, type Art, type Growth } from './land.ts';
 import { loadSheet, mount } from './sheet.ts';
 import { fixturePicture, hangPicture, idOf, nursery, wayside, type Fixture, type Mark, type Stock, type Survey, type Tale } from './survey.ts';
+import { Neighbours } from './neighbours.ts';
 import { animalArt, watchAnimal } from './fauna.ts';
 import { district } from './district.ts';
 import { footShade } from './walker.ts';
@@ -193,6 +194,7 @@ export class Country {
     this.tiles.set(key, img);
   }
   private animalTime=0;
+  private readonly neighbours=new Neighbours();
   private tides:Tides;
   fieldEvent(x:number,y:number) {
     return fieldAt(this.realm,x,y,this.tides.visible);
@@ -293,7 +295,15 @@ export class Country {
         const feet=perch?y-8:y;
         const animal = scene.add.image(g.x,feet,'__WHITE').setDepth(g.y).setVisible(false);
         const shade = footShade(scene,g.w*.75).setPosition(g.x,feet).setDepth(perch?g.y-.1:-5).setAlpha(.8).setVisible(false);
-        animal.once('destroy',()=>{ shade.destroy(); visibleWildlife.delete(animal); });
+        const local=this.neighbours.add(g,sample(Math.round(g.x),Math.round(g.y),41));
+        let ring:Phaser.GameObjects.Ellipse|undefined, started=-Infinity;
+        const trace=(x:number,y:number,force:number)=>{
+          const frog=g.key==='farmland-frog';
+          ring??=scene.add.ellipse(x,y,18,frog?14:7).setDepth(g.y-.1);
+          ring.setPosition(x,y-(frog?5:0)).setStrokeStyle(1,frog?0xeff7ab:0xd6fffe,.42+.36*force);
+          started=this.animalTime;
+        };
+        animal.once('destroy',()=>{ this.neighbours.remove(local); ring?.destroy(); shade.destroy(); visibleWildlife.delete(animal); });
         const highlight = () => {
           const size = Math.max(g.w,g.h)+13;
           const ring = scene.add.ellipse(animal.x,animal.y-g.h*.43,size,size).setDepth(g.y+.1).setStrokeStyle(2,0xffea8e,.95);
@@ -303,7 +313,13 @@ export class Country {
           if (this.still) scene.time.delayedCall(1500,done);
           else scene.tweens.add({targets:ring,alpha:0,scale:1.24,duration:1500,ease:'Quad.easeIn',onComplete:done});
         };
-        this.animals.set(animal,watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url),highlight));
+        const tick=watchAnimal(animal,shade,g,this.still,()=>this.inhabit(animal,g,url),highlight,local,trace);
+        this.animals.set(animal,local?(...args)=>{
+          tick(...args);
+          if(!ring)return;
+          const progress=Math.min(1,(this.animalTime-started)/740);
+          ring.setScale(.68+progress*.96).setAlpha((1-progress)*animal.alpha);
+        }:tick);
         return animal;
       }
       const choice = forms.get(g);
@@ -676,7 +692,10 @@ export class Country {
     const veil=outlook(view.centerX/S,view.centerY/S).weight;
     const sky=Math.min(.365*view.height,310);
     const dt = Math.min(100,this.scene.game.loop.delta);
-    if(!hold.on && !this.still) this.animalTime+=dt;
+    if(!hold.on && !this.still){
+      this.animalTime+=dt;
+      this.neighbours.step(this.animalTime,view,party,rough);
+    }
     this.glade.step(Math.min(50, dt), this.sight.bodies, (body) => this.standing(body));
     for (const trees of this.groves.values()) for (const g of trees.images) {
       if(g.depth===-6)continue;

@@ -26,13 +26,17 @@ import type { Growth } from './land.ts';
 import type { Animal } from '../nature/sightings.ts';
 import { inCreek } from '../../engine/landform/streams.ts';
 import { habitatAt, habitatElevation } from '../../engine/landform/ecology.ts';
+import { foodAt } from '../../../assets/map/road051/visitors.ts';
+import { habitatMix } from '../../../assets/map/road051/mix.ts';
+import { whiteOn, lyingOn } from '../../../assets/map/daylight/weather.ts';
+import { sun } from '../../../assets/map/daylight/sun.ts';
 import { tideAt } from './tides.ts';
 
 export const guests = {
   'black-bear':{art:blackBear,w:38,h:28},
   'sika':{art:sika,w:31,h:28},
   'civet':{art:civet,w:29,h:15},
-  'farmland-frog':{art:farmlandFrog,w:14,h:11},
+  'farmland-frog':{art:farmlandFrog,w:18,h:14},
   'salamander':{art:salamander,w:19,h:10},
   'fish-owl':{art:fishOwl,w:21,h:25},
   'grey-faced-buzzard':{art:greyFacedBuzzard,w:32,h:20},
@@ -62,7 +66,7 @@ export const haunts: Record<Guest,readonly Pt[]> = {
   'fiddler':[[1075.28,1039.27],[1075.16,1043.93],[1077.17,1043.94],[1069.72,1038.87],[1081.1,1043.77]],
   'spoonbill':[[983.24,1052.19],[1064.05,1038.26],[1052.02,1039.52],[1002.68,1054.06],[1015.09,1047.88],[980.84,1057.72],[1000.75,1049.43]],
   'fish-owl':[[444.86,458.77],[430.55,499.78],[437.34,485.9],[628.73,495.39],[445.84,471.12],[626.69,479.43],[450.63,442.1]],
-  'farmland-frog':[[876.5,1031.77],[541.66,880.82],[670.17,754.28],[200.29,846.01],[870.84,1018.62],[189.95,848.6],[348,693.95],[345.46,699.31]],
+  'farmland-frog':[[838.75,901.5],[839.5,901.75],[837.75,905.75],[838.75,905.75],[876.5,1031.77],[541.66,880.82],[670.17,754.28],[200.29,846.01],[870.84,1018.62],[189.95,848.6],[348,693.95],[345.46,699.31]],
   'aquatic-firefly':[[278.33,1084.56],[320.73,1088.92],[335.85,1020.13],[287.87,1002.61],[243.93,1059.85],[274.88,1007.81],[234.78,1031.65],[300.36,1007.59]],
   'black-bear':[[488.44,547.11],[588.59,470.96],[586.53,479.69],[561.88,305.43]],
   'sika':[[747.9,699.12],[908.53,601.15],[853.87,616.42],[1003.3,435.89],[1019.78,484.72],[985.62,604.37],[1009.16,599.17],[1009.45,457.38],[1018.54,532.38]],
@@ -129,12 +133,14 @@ export function addGuests(r:Realm,i:number,j:number,tile:number,out:Growth[],cle
     // 同伴只往同一塊地磚內的空處走，不跨越岸線、路肩或別的觀察點。
     const band=social.has(key);
     const total=band?(halo(key)?4:2):1;
+    const pollinator=key==='honeybees'||key==='dwarf-crow';
+    const food=pollinator?foodAt(habitatMix(r,x/SCALE,y/SCALE,whiteOn(sun),lyingOn(sun,x/SCALE,y/SCALE))):undefined;
     for(let n=0;n<total;n++){
       const angle=seed*Math.PI*2+n*2.4;
       const stride=n===0?0:w+10+(n-1)*4;
       const px=x+Math.cos(angle)*stride,py=y+Math.sin(angle)*stride;
       if(Math.floor(px/tile)!==i || Math.floor(py/tile)!==j)continue;
-      const g={key,x:px,y:py,w:n?w*.87:w,h:n?h*.87:h,flip,flock:band?{seed,delay:.52*n}:undefined};
+      const g={key,food,x:px,y:py,w:n?w*.87:w,h:n?h*.87:h,flip,flock:band?{seed,delay:.52*n}:undefined};
       if(!habitat(r,key,px/SCALE,py/SCALE)||!clear(g)||
         out.some(t=>Math.abs(t.x-px)<(t.w+g.w)*.5+3 && t.y-py<t.h+2 && t.y-py>-g.h)){
         if(!n)break;

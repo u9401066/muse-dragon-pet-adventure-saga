@@ -23,7 +23,7 @@ const hints:Record<Animal,string>={
   'black-bear':'天亮時走進北邊山林，留意樹下那道白月牙。',
   'sika':'清早或傍晚，在草坡跟林子交接的地方找白斑。',
   'civet':'晚上走過淺山的林子，找找尾巴很長的小獸。',
-  'farmland-frog':'春夏入夜，到低地林子邊的小溪找一團嫩綠。',
+  'farmland-frog':'春夏入夜，沿百塘的田間路找找水圳旁的一團嫩綠。',
   'salamander':'夏夜在冰斗湖外的溼石邊找找，別翻動石頭。',
   'fish-owl':'天黑後到山溪旁，留意那雙盯著水面的眼睛。',
   'grey-faced-buzzard':'春秋白天到山稜上，看誰展開翅膀繞圈子。',
@@ -96,6 +96,8 @@ export function WildJournal({ records }: { records: Sighting[] }) {
         </button>
         {open && <div>
           <p className="soft">{setting(key,at)}</p>
+          {key==='farmland-frog' && <p>在百塘，傍晚放水灌田。聽見田埂邊忽然安靜下來，試試停步等一會兒，看看哪一邊先有動靜。</p>}
+          {key==='milkfish' && <p>三燈灣的白背豚一靠近，留意銀梭魚往哪一邊閃。水紋散了，牠們還游在一起嗎？</p>}
           <h3>在臺灣，牠叫{animals[key]}</h3>
           <p>{note.fact}</p>
           {clue && <details><summary>辨認線索・{clue.trace}</summary>

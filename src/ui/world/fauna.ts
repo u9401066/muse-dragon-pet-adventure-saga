@@ -1,3 +1,4 @@
+import type { Resident } from './neighbours.ts';
 import { guests, isGuest, visiting, stir } from './guests.ts';
 import { edgeAnimal, foodAt, forage } from '../../../assets/map/road051/visitors.ts';
 import { habitatMix } from '../../../assets/map/road051/mix.ts';
@@ -150,14 +151,9 @@ const birds = new Set(['magpie','mikado','egret','dipper','kingfisher','night-he
 type Image = Pick<Phaser.GameObjects.Image,'x'|'y'|'alpha'|'visible'|'rotation'|'flipX'>;
 type View = Pick<Phaser.Geom.Rectangle,'x'|'y'|'right'|'bottom'>;
 const sightMs = 280;
-function nearHunter(x:number,y:number){
-  for(const [object,key] of visibleWildlife)if(key==='humpback-dolphin' && 'x' in object && 'y' in object &&
-    typeof object.x==='number'&&typeof object.y==='number'&&Math.hypot(object.x-x,object.y-y)<2*SCALE)return true;
-  return false;
-}
 
 /** 不可見的候選點先不取圖。手札只記下近處、已顯影的動物。 */
-export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, load:()=>Promise<boolean>, highlight?:()=>void) {
+export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, load:()=>Promise<boolean>, highlight?:()=>void, local?:Resident, trace?:(x:number,y:number,force:number)=>void) {
   const {x,y} = img;
   const {key,flip:flipX} = g;
   const seed = g.flock?.seed ?? sample(Math.round(g.x), Math.round(g.y), 41);
@@ -168,7 +164,7 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
   const dir = flipX ? 1 : -1;
   const speed = key === 'dipper' ? 6 : key === 'leopard-cat' ? .85 : key === 'night-heron' ? .6 : 1.9;
   let ready = false, observed=false, retry = 0, fade = 0, t = phase, seen = 0, shadow = .8;
-  let fed=1, check=0, alert=0;
+  let fed=1, check=0, alert=0, awayX=0, awayY=0, lastTrace=-Infinity, hopping=1;
   return (time:number, dt:number, fog:number, view:View, party:{x:number;y:number}, clock?:number, rough=false) => {
     // 下雪、大風時鳥都躲起來，和城裡一樣（docs/sky.md「畫面」）。山羌和石虎照常
     const near=x > view.x-96 && x < view.right+96 && y > view.y-96 && y < view.bottom+96;
@@ -208,11 +204,29 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
     t = clock === undefined ? t + dt*.001 : phase + clock*.001;
     if (x<view.x-40 || x>view.right+40 || y<view.y-40 || y>view.bottom+40) return;
     if(guest){
-      // 成群的小魚看見白海豚靠近會加速。只問畫面上已看見的鄰居，不跨整張地圖找。
-      const predator=guest==='milkfish' && nearHunter(x,y);
-      const watch=predator?1:Math.max(0,Math.min(1,2.3-Math.hypot(x-party.x,g.y-party.y)/SCALE));
+      const watch=Math.max(0,Math.min(1,2.3-Math.hypot(x-party.x,g.y-party.y)/SCALE));
       alert+=(watch-alert)*Math.min(1,Math.max(0,dt)/(watch>alert ? 135 : 820));
-      stir(guest,img,shade,x,y,t,flipX,alert);
+      const now=clock??time;
+      const calling=guest==='farmland-frog' && local?.calls(now);
+      stir(guest,img,shade,x,y,t,flipX,guest==='milkfish' && local?alert*(1-Math.min(1,Math.hypot(awayX,awayY)/12)):alert);
+      if(guest==='milkfish' && local){
+        const ease=1-Math.exp(-dt/180);
+        awayX+=(local.dx-awayX)*ease;
+        awayY+=(local.dy-awayY)*ease;
+        img.x=shade.x=img.x+awayX;
+        img.y+=awayY;
+        shade.y=y+awayY;
+      }
+      if(guest==='farmland-frog' && local){
+        hopping+=((calling||now<local.quietUntil?0:1)-hopping)*(1-Math.exp(-dt/130));
+        img.x=shade.x=x+(img.x-x)*hopping;
+        img.y=y+(img.y-y)*hopping;
+        img.rotation=calling ? .13*Math.sin(t*26) : 0;
+      }
+      if(trace && visible && (calling || local?.startled) && now-lastTrace>1050){
+        lastTrace=now;
+        trace(img.x,img.y,calling?local!.water:1);
+      }
       return;
     }
     // 所有小跳都回到自己的落腳點。腳影沿地移動，起跳後仍留在地上。

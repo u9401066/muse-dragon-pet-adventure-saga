@@ -270,3 +270,67 @@ test('王國新增的觀察點在實際地磚能入鏡，走近才載圖，手�
     expect(seen).toHaveLength(keys.length);
   }finally{off();r.retreat(mist);sun.term=old;sun.now=hour;hold.on=paused;}
 });
+
+test('百塘輪灌、雨後與枯水的蛙聲，走近先靜下來，停步後恢復。重畫地磚仍是原來的田埂',async()=>{
+  const {Neighbours,fieldWater}=await import('../src/ui/world/neighbours.ts');
+  const {r,ground}=woodland(),before=sun.term,hour=sun.now,weather=sun.weather,mist=r.faded;
+  try{
+    sun.term='summer';sun.now=20;sun.weather='still';r.retreat(4);
+    const at=()=>ground.scatter(Math.floor(838.75*SCALE/TILE),Math.floor(901.5*SCALE/TILE)).filter(g=>g.key==='farmland-frog');
+    const frogs=at();
+    expect(frogs.length).toBeGreaterThanOrEqual(2);
+    expect(at()).toEqual(frogs);
+    const home=frogs[0]!,{x,y}=home;
+    expect(r.dryLand(x/SCALE,y/SCALE,.5)).toBeTrue();
+    const view={x:x-170,y:y-260,right:x+170,bottom:y+260};
+    const local=new Neighbours(),frog=local.add(home,.25)!;
+    const far=local.add({...home,x:x+2*SCALE},.45)!;
+    local.step(300,view,{x,y},false);
+    expect(frog.water).toBe(1);expect(frog.quietUntil).toBeGreaterThan(1900);
+    expect(far.quietUntil).toBe(0);
+    expect(frog.calls(300)).toBeFalse();
+    local.step(3800,view,{x,y},false);
+    expect(frog.calls(3800)).toBeTrue();
+    local.step(4050,view,{x,y},true);
+    expect(frog.calls(4050)).toBeFalse();
+    const dry={rain:0,ground:'dry'} as const;
+    expect(fieldWater(2,'summer',dry)).toBe(0);
+    expect(fieldWater(2,'summer',{...dry,ground:'wet'})).toBe(1);
+    expect(fieldWater(20,'winter',dry)).toBe(0);
+    expect(fieldWater(20,'second',dry)).toBeGreaterThan(fieldWater(22,'second',dry));
+  }finally{sun.term=before;sun.now=hour;if(weather)sun.weather=weather;else delete sun.weather;r.retreat(mist);}
+});
+
+test('三燈灣的魚群不靠手札辨識鄰居。沿航線游過白背豚，散開、留下水紋再聚攏',async()=>{
+  const {Neighbours}=await import('../src/ui/world/neighbours.ts');
+  const {r,ground}=woodland(),before=sun.term,hour=sun.now,mist=r.faded,paused=hold.on;
+  try{
+    sun.now=12;sun.term='summer';r.retreat(4);hold.on=false;
+    const all=ground.scatter(Math.floor(573.75*SCALE/TILE),Math.floor(1314.56*SCALE/TILE));
+    const fish=all.find(g=>g.key==='milkfish'&&g.x===573.75*SCALE)!;
+    const dolphin=all.find(g=>g.key==='humpback-dolphin'&&g.x===fish.x)!;
+    const scene=new Neighbours(),local=scene.add(fish,.3)!,hunter=scene.add(dolphin,.2)!;
+    const {x,y}=fish,view={x:x-160,y:y-220,right:x+160,bottom:y+220},party={x:x+35,y:y-105};
+    const pose=()=>({x,y,visible:false,alpha:0,rotation:0,flipX:false});
+    const body=pose();let traces=0,spread=0,closed=false;
+    const tick=watchAnimal(body,pose(),fish,false,async()=>true,undefined,local,()=>traces++);
+    for(let t=0;t<=14000;t+=50){
+      scene.step(t,view,party,false);
+      tick(t,50,1,view,party,t);
+      await Promise.resolve();
+      expect(r.isLand(body.x/SCALE,body.y/SCALE)).toBeFalse();
+      expect(local.dy).toBeGreaterThanOrEqual(0);
+      spread=Math.max(spread,body.y-y);
+      if(spread>8 && body.y-y<1)closed=true;
+    }
+    expect(spread).toBeGreaterThan(8);expect(closed).toBeTrue();expect(traces).toBeGreaterThan(0);
+    hold.on=true;
+    const last=body.y;
+    tick(15000,50,1,view,party,14000);
+    expect(body.y).toBe(last);
+    scene.remove(hunter);scene.step(16000,view,party,false);
+    expect(local.startled).toBeFalse();
+    scene.add(dolphin,.2);sun.now=23;
+    scene.step(16200,view,party,false);expect(local.startled).toBeFalse();
+  }finally{sun.term=before;sun.now=hour;hold.on=paused;r.retreat(mist);}
+});
