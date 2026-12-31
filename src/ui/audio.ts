@@ -9,7 +9,7 @@ import { BUFFERED, INSTRUMENTS, type InstrumentName } from './audio-instruments.
 import type { Call } from '../engine/react.ts';
 
 export type Sfx = 'right' | 'wrong' | 'slash' | 'guard' | 'breath' | 'combo' | 'hurt' | 'naming' | 'chest' | 'coin' | 'page' | 'tap'
-  | 'feed' | 'pet' | 'level' | 'evolve' | 'step-grass' | 'step-stone' | 'step-wood' | 'dig' | 'tear' | 'bell' | 'clang' | Call;
+  | 'feed' | 'pet' | 'level' | 'evolve' | 'paddy-call' | 'shoal-splash' | 'step-grass' | 'step-stone' | 'step-wood' | 'dig' | 'tear' | 'bell' | 'clang' | Call;
 
 const MUSIC = 0.42, SFX = 0.5;
 /** 作答時音樂降到幾成 */
@@ -267,6 +267,17 @@ const EFFECTS: Record<Sfx, (k: Kit) => void> = {
   squeak: (k) => { k.tone(480, 700, 0, 0.16, 0.05, 'sawtooth'); k.tone(640, 430, 0.2, 0.18, 0.05, 'sawtooth'); },
   drum: (k) => [0, 0.16, 0.3].forEach((t, i) => { k.tone(i === 2 ? 170 : 130, 74, t, 0.14, 0.36, 'triangle'); k.noise('lowpass', 700, 260, t, 0.05, 0.22); }),
   pluck: (k) => [0, 7, 12].forEach((s, i) => k.note('harp', s, i * 0.14, 0.7, 0.45)),
+  // 一小串短鳴與魚尾濺水。共用效果音的音量、靜音和同時發聲上限。
+  'paddy-call': (k) => {
+    for(const t of [0,.078,.142]){
+      k.noise('bandpass',1880,1340,t,.042,.064);
+      k.tone(1620,1320,t,.045,.038,'triangle');
+    }
+  },
+  'shoal-splash': (k) => {
+    k.noise('bandpass',2550,730,0,.19,.14,.024);
+    k.noise('highpass',2450,3600,.048,.12,.055);
+  },
   'step-grass': (k) => k.noise('lowpass', 1600, 600, 0, 0.09, 0.09, 0.02),
   'step-stone': (k) => { k.noise('bandpass', 2100, 1500, 0, 0.035, 0.12); k.tone(170, 120, 0, 0.05, 0.05); },
   'step-wood': (k) => { k.tone(210, 130, 0, 0.08, 0.09, 'triangle'); k.noise('bandpass', 800, 500, 0, 0.04, 0.08); },

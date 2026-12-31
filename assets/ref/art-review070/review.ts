@@ -73,6 +73,8 @@ const wayArt = new Map(roadVisits.map(stop => {
     ref: [scale, stop, roadNotes.get(stop.id), choices[stop.id], boundsFor.get(url)],
   }] as const;
 }));
+// 只讓靠正文暈邊驗收的圖跟著樣式重驗。原圖及刻字仍各自核對。
+const paperEdge=read('assets/ui/kit.css').match(/\/\* 正文紙緣。[^]*?正文紙緣結束 \*\//)?.[0] ?? '';
 function identity(file:string) {
   const id=basename(file).replace(/\.[^.]+$/,'');
   if(file.startsWith('assets/maps/ways085/'))
@@ -89,6 +91,7 @@ function identity(file:string) {
       return node?.type==='choice'?node.prompt:node?.type==='passage'?node.text:undefined;
     });
     const layer=ink ? [ink.alt, renderToStaticMarkup(ink.ink)] : [];
+    if(known.get(file)?.paperEdge)layer.push(hash(paperEdge));
     return {group:'pages/'+chapter,ref:[scenes.get(id),scripts.get(chapter!)?.[node!],...layer]};
   }
   if(file.startsWith('assets/battle/worn/')){
@@ -211,6 +214,7 @@ if(input&&play)throw Error('原圖及播放請分開登錄');
 if(args.includes('--apply')&&!input&&!play)throw Error('請先提供本批審查清單');
 if(input||play){
   const marks=verify(read(input||play),option('--reviewer'),play?anim:entries,!!play,args.includes('--reopen'));
+  if(!play)for(const mark of marks)if(known.get(mark.file)?.paperEdge)mark.paperEdge=true;
   if(play&&marks.some(m=>m.status==='pass'&&anim.some(e=>e.file===m.file&&e.alert)))throw Error('分格錯誤不能通過');
   report(play?'motion-verified':'verified',marks);
   if(args.includes('--apply')){

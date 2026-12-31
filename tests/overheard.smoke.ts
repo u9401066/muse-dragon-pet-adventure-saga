@@ -132,11 +132,11 @@ test('野外只說當地見聞，北哨、南哨、草場、山口各有配圖�
   const r = realm();
   const mist=r.mistStep;
   r.retreat(4);
-  expect(fieldIds.size).toBe(23);
+  expect(fieldIds.size).toBe(25);
   for (const key of fieldIds.values()) expect(fieldArt[key], key).toBeTruthy();
   const saved = defaultSave();
   const fieldSites = [
-    ['north', [761, 1086]], ['south', [766.8, 1126]], ['school', [770, 1094]], ['pass', [405, 1144]],
+    ['reeds',[837.5,902.3]], ['shoal',[574.43,1312.07]], ['north', [761, 1086]], ['south', [766.8, 1126]], ['school', [770, 1094]], ['pass', [405, 1144]],
     ['cleft', [744.4, 1068.4]], ['frost', [500, 350]], ['scrub',[500,330]], ['alpine',[505,350]],
     ['marsh',[264.9,1180.04]], ['silt',[868,950]], ['mudflat',[1044,1040]], ['badland',[950,1190]], ['dune',[563,1134]], ['ravine', [550, 330]], ['meadow', [764, 1094]],
     ['stream', [399, 1144]], ['cloud', [411, 1151]], ['grove', [399, 1144]], ['pasture', [614.5, 462.8]],
@@ -144,7 +144,7 @@ test('野外只說當地見聞，北哨、南哨、草場、山口各有配圖�
   ] as const;
   expect(new Set(fieldSites.map(([key])=>key)).size).toBe(fieldIds.size);
   for (const [key, spot] of fieldSites) {
-    const visible = {stream:['magpie'],cloud:['mikado'],ravine:['dipper'],meadow:['leopard-cat']} as Record<string,string[]>;
+    const visible = {reeds:['farmland-frog'],sea:['humpback-dolphin'],shoal:['milkfish','milkfish','humpback-dolphin'],stream:['magpie'],cloud:['mikado'],ravine:['dipper'],meadow:['leopard-cat']} as Record<string,string[]>;
     const said = nextInField(file, r, saved.progress, [...spot],visible[key]??[])!;
     expect(said.id).toBe('wild/' + key + '/0');
     expect(heardInField(saved.progress)).toEqual([]);
@@ -159,6 +159,9 @@ test('野外只說當地見聞，北哨、南哨、草場、山口各有配圖�
 
 test('動物要實際入鏡才會說話，沿溪不數藍鵲，夜裡等林邊貓出現才說耳朵的白斑',()=>{
   const r=realm(),p=defaultSave().progress;
+  expect(nextInField(file,r,p,[592.15,1123.35],[])).toBeNull();
+  expect(nextInField(file,r,p,[574.43,1312.07],['milkfish','milkfish'])).toBeNull();
+  expect(nextInField(file,r,p,[574.43,1312.07],['milkfish','humpback-dolphin'])?.id).toBe('wild/sea/0');
   expect(nextInField(file,r,p,[575.5,709.5],['magpie'])).toBeNull();
   expect(nextInField(file,r,p,[764,1094],[])).toBeNull();
   expect(nextInField(file,r,p,[764,1094],['leopard-cat'])?.id).toBe('wild/meadow/0');

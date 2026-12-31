@@ -1,3 +1,4 @@
+import { lend, giveBack } from './kit/borrow.ts';
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dimensions } from '../scripts/webp.ts';
@@ -170,6 +171,14 @@ test('原地入夜，鳥影淡去、石虎現身；畫外、霧中、暫停時�
     await walk(20,.3);
     expect(loads).toEqual(['magpie']);
     expect(sightings).toEqual([]);
+    try{
+      await walk(5);
+      lend('document',{hidden:true});
+      await walk(1);
+      expect(sightings).toEqual([]);
+    }finally{
+      giveBack();
+    }
     await walk(10);
     expect(sightings).toEqual(['magpie 575 798']);
     sun.now = 23;
@@ -269,4 +278,143 @@ test('王國新增的觀察點在實際地磚能入鏡，走近才載圖，手�
     }
     expect(seen).toHaveLength(keys.length);
   }finally{off();r.retreat(mist);sun.term=old;sun.now=hour;hold.on=paused;}
+});
+
+test('百塘輪灌、雨後與枯水的蛙聲，走近先靜下來，停步後恢復。重畫地磚仍是原來的田埂',async()=>{
+  const {Neighbours,fieldWater}=await import('../src/ui/world/neighbours.ts');
+  const {r,ground}=woodland(),before=sun.term,hour=sun.now,weather=sun.weather,mist=r.faded;
+  try{
+    sun.term='summer';sun.now=20;sun.weather='still';r.retreat(4);
+    const at=()=>ground.scatter(Math.floor(838.75*SCALE/TILE),Math.floor(901.5*SCALE/TILE)).filter(g=>g.key==='farmland-frog');
+    const frogs=at();
+    expect(frogs.length).toBeGreaterThanOrEqual(2);
+    expect(at()).toEqual(frogs);
+    const home=frogs[0]!,{x,y}=home;
+    expect(r.dryLand(x/SCALE,y/SCALE,.5)).toBeTrue();
+    const view={x:x-170,y:y-260,right:x+170,bottom:y+260};
+    const local=new Neighbours(),frog=local.add(home,.25)!;
+    const far=local.add({...home,x:x+2*SCALE},.45)!;
+    local.step(300,view,{x,y},false);
+    expect(frog.water).toBe(1);expect(frog.quietUntil).toBeGreaterThan(1900);
+    expect(far.quietUntil).toBe(0);
+    expect(frog.calls(300)).toBeFalse();
+    local.step(3800,view,{x,y},false);
+    expect(frog.calls(3800)).toBeTrue();
+    local.step(4050,view,{x,y},true);
+    expect(frog.calls(4050)).toBeFalse();
+    const dry={rain:0,ground:'dry'} as const;
+    expect(fieldWater(2,'summer',dry)).toBe(0);
+    expect(fieldWater(2,'summer',{...dry,ground:'wet'})).toBe(1);
+    expect(fieldWater(20,'winter',dry)).toBe(0);
+    expect(fieldWater(20,'second',dry)).toBeGreaterThan(fieldWater(22,'second',dry));
+  }finally{sun.term=before;sun.now=hour;if(weather)sun.weather=weather;else delete sun.weather;r.retreat(mist);}
+});
+
+test('三燈灣的魚群不靠手札辨識鄰居。沿航線游過白背豚，散開、留下水紋再聚攏',async()=>{
+  const {Neighbours}=await import('../src/ui/world/neighbours.ts');
+  const {r,ground}=woodland(),before=sun.term,hour=sun.now,mist=r.faded,paused=hold.on;
+  try{
+    sun.now=12;sun.term='summer';r.retreat(4);hold.on=false;
+    const all=ground.scatter(Math.floor(573.75*SCALE/TILE),Math.floor(1314.56*SCALE/TILE));
+    const fish=all.find(g=>g.key==='milkfish'&&g.x===573.75*SCALE)!;
+    const dolphin=all.find(g=>g.key==='humpback-dolphin'&&g.x===fish.x)!;
+    const scene=new Neighbours(),local=scene.add(fish,.3)!,hunter=scene.add(dolphin,.2)!;
+    const {x,y}=fish,view={x:x-160,y:y-220,right:x+160,bottom:y+220},party={x:x+35,y:y-105};
+    const pose=()=>({x,y,visible:false,alpha:0,rotation:0,flipX:false});
+    const body=pose();let traces=0,spread=0,closed=false;
+    const tick=watchAnimal(body,pose(),fish,false,async()=>true,undefined,local,()=>traces++);
+    for(let t=0;t<=14000;t+=50){
+      scene.step(t,view,party,false);
+      tick(t,50,1,view,party,t);
+      await Promise.resolve();
+      expect(r.isLand(body.x/SCALE,body.y/SCALE)).toBeFalse();
+      expect(local.dy).toBeGreaterThanOrEqual(0);
+      spread=Math.max(spread,body.y-y);
+      if(spread>8 && body.y-y<1)closed=true;
+    }
+    expect(spread).toBeGreaterThan(8);expect(closed).toBeTrue();expect(traces).toBeGreaterThan(0);
+    hold.on=true;
+    const last=body.y;
+    tick(15000,50,1,view,party,14000);
+    expect(body.y).toBe(last);
+    scene.remove(hunter);scene.step(16000,view,party,false);
+    expect(local.startled).toBeFalse();
+    scene.add(dolphin,.2);sun.now=23;
+    scene.step(16200,view,party,false);expect(local.startled).toBeFalse();
+  }finally{sun.term=before;sun.now=hour;hold.on=paused;r.retreat(mist);}
+});
+
+test('十八種棲地各有風水變化，沿路只算近景，靜止畫面不重畫',async()=>{
+  const {skyAt}=await import('../assets/map/daylight/weather.ts');
+  const {habitats}=await import('../src/engine/landform/ecology.ts');
+  const {cycleAt}=await import('../src/ui/world/habitat-cycle.ts');
+  const {HabitatSigns}=await import('../src/ui/world/habitat-signs.ts');
+  const r=realm(),mist=r.faded;
+  const sky={...skyAt(sun,837,900),ground:'dry' as const,still:false,wind:{dx:1,dy:0,force:.64},rain:0,fog:0,snow:0};
+  delete sky.water;
+  const points={
+    sea:[575.647,1309.125],shore:[590.9,1118.447],stream:[798.808,669.395],ravine:[444.86,460.17],
+    marsh:[278.33,1085.96],mudflat:[1073.88,1039.27],silt:[870.994,962.141],badland:[951.652,1191.392],
+    dune:[534,1171.4],scrub:[762.33,380.03],alpine:[505,350],frost:[500,350],fir:[563.03,308.5],
+    cloud:[487.852,549.597],pasture:[869.81,606.475],dry:[645.667,413.086],grove:[198.543,844.469],meadow:[837.568,900.074],
+  } satisfies Record<keyof typeof habitats,[number,number]>;
+  const layer=new HabitatSigns();
+  let marks=0;
+  const ink=new Proxy({} as Parameters<typeof layer.draw>[0],{get:(_,name)=>(...args:number[])=>{
+    if(/^fill(Ellipse|Circle|Triangle)|^stroke|^lineBetween/.test(String(name)))marks++;
+    if(args.some(x=>!Number.isFinite(x)))throw Error('地表座標溢出');
+    return ink;
+  }});
+  try{
+    r.retreat(4);let t=0;
+    for(const {id} of Object.values(habitats)){
+      const [u,v]=points[id];
+      expect(habitatAt(r,u,v).id).toBe(id);
+      const day=cycleAt(id,'summer',12,sky,.18);
+      const night=cycleAt(id,'winter',18,{...sky,ground:'snow'},.86);
+      expect(day.forage).toBeGreaterThan(night.forage);
+      const view={x:u*SCALE-195,y:v*SCALE-422,right:u*SCALE+195,bottom:v*SCALE+422};
+      for(let j=0;j<20;j++){
+        marks=0;layer.draw(ink,r,view,t+=.05,sky,()=>0);
+        expect(marks).toBeLessThanOrEqual(72);
+      }
+      expect(marks).toBeGreaterThan(0);
+      marks=0;layer.draw(ink,r,view,t,{...sky,still:true},()=>0);
+      expect(marks).toBe(0);
+    }
+    expect(cycleAt('stream','second',9,{...sky,water:'rise'},0).access).toBeLessThan(.2);
+    expect(cycleAt('mudflat','second',9,sky,.92).access).toBeLessThan(.3);
+  }finally{r.retreat(mist);}
+});
+
+test('三十種動物都接進環境作息，附近警戒只傳一回，鄰居離開就解除',async()=>{
+  const {animals}=await import('../src/ui/nature/sightings.ts');
+  const {Neighbours}=await import('../src/ui/world/neighbours.ts');
+  const local=new Neighbours(realm()),hour=sun.now,term=sun.term;
+  const x=837*SCALE,y=900*SCALE;
+  try{
+    sun.now=18;sun.term='second';
+    for(const key of Object.keys(animals)){
+      const a=local.add({key,x,y},.15);
+      expect(a).toBeDefined();
+      local.remove(a);
+    }
+    expect(local.add({key:'stone',x,y},.6)).toBeUndefined();
+    const herd=[0,1.8,3.6].map(step=>local.add({key:'muntjac',x:x+step*SCALE,y},.2)!);
+    for(const g of herd)g.awake=true;
+    const view={x:x-196,y:y-320,right:x+196,bottom:y+320};
+    local.step(200,view,{x,y},false);
+    expect(herd.map(g=>g.alarm)).toEqual([1,.87,0]);
+    local.remove(herd[0]);
+    local.step(400,view,{x,y},false);
+    expect(herd[1]!.alarm).toBe(0);
+    sun.now=6.1;
+    const leaf=local.add({key:'tea-leafhopper',x,y},.86)!;
+    const swallow=local.add({key:'swallow',x:x+SCALE,y,flock:{seed:.49}},.1)!;
+    local.step(600,view,{x,y},false);
+    expect(leaf.alarm).toBe(.87);
+    local.remove(swallow);
+    local.step(800,view,{x,y},false);
+    expect(leaf.alarm).toBe(0);
+  }finally{sun.now=hour;sun.term=term;}
 });

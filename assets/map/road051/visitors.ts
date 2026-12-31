@@ -46,6 +46,13 @@ export function forage(key:string,food:Food,term:Term,sky:Sky) {
   const mice=Math.min(1,leaves*.7+litter*.5+(term==='first'?.2:0));
   const downpour=sky.rain>.62;
   switch(key){
+    // 林緣與田邊的花源隨草木、花期和天氣改變。保留原地的草木，訪花昆蟲會躲雨。
+    case 'honeybees': case 'dwarf-crow': {
+      if(snow||downpour||term==='winter')return 0;
+      const nectar=Math.min(1,shoots+.3*litter+.16*water);
+      const bloom=term==='second'?1:term==='summer'?.88:.68;
+      return (.67+.33*nectar)*bloom*(wet?.6:1);
+    }
     case 'muntjac': return snow?.3:.52+.48*leaves;
     case 'leopard-cat': return downpour||snow?.25:.53+.47*mice;
     case 'night-heron': return downpour||snow?0:.35+.65*worms;

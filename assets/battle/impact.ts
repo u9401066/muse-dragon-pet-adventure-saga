@@ -92,8 +92,14 @@ function texture(scene: Phaser.Scene, name: Material): string {
 }
 
 /** 命中點使用場景座標。合擊前兩刀各帶少量碎片，尾刀才完整散開。 */
+/** 硬的石面、金屬才會迸出短火星。布、羽毛和紙保留自己的碎屑。 */
+export function hardEdge(foe:Pick<Foe,'id'|'kind'>) {
+  const [surface]=HIT_MATERIALS[foe.id]??byKind[foe.kind];
+  return surface==='stone'||surface==='slate'||surface==='steel'||surface==='bronze';
+}
+
 export function scatter(scene: Phaser.Scene, foe: Pick<Foe, 'id' | 'kind'>, x: number, y: number,
-  metre: number, floor: number, hit: 'cut' | 'slash' | 'breath' | 'finish'): void {
+  metre: number, floor: number, hit: 'cut' | 'slash' | 'breath' | 'finish', along = 0): void {
   const pair = HIT_MATERIALS[foe.id] ?? byKind[foe.kind];
   const count = { cut: 4, slash: 10, breath: 8, finish: 14 }[hit];
   const power = hit === 'finish' ? 1.17 : hit === 'cut' ? .76 : 1;
@@ -116,7 +122,9 @@ export function scatter(scene: Phaser.Scene, foe: Pick<Foe, 'id' | 'kind'>, x: n
     const img = scene.add.image(x, y, texture(scene, name)).setDepth(7.5);
     const a = i * 2.4 + phase;
     const r = (.76 + Math.random() * .47) * metre * power;
-    const dx = Math.cos(a) * r, dy = Math.sin(a) * r;
+    // 順著劍路多帶一點碎石，紙葉仍依自身材質翻飛。沿用同一批圖與時序。
+    const carried=motion==='chip'||motion==='spark';
+    const dx = (Math.cos(a)+(carried?along*.31:0)) * r, dy = Math.sin(a) * r;
     const scale = size * metre * (.14 + Math.random() * .09) * power / 64;
     img.setScale(scale).setRotation(a);
     return { img, motion, dx, dy, a, scale };

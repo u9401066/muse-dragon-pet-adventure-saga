@@ -92,6 +92,18 @@
   border: 1px solid var(--rpg-wood);
   box-shadow: 0 0 0 1px #eeca83, 0 0 0 2px var(--rpg-wood), 0 3px 5px #351a0d55;
 }
+/* 正文紙緣。疊字、局部放大、物件小圖與人物頭像各自沿用原框。 */
+@supports (mask-composite: intersect) {
+  .phone .letter .scroll > img.plate[alt=""],
+  .phone .letter .told > img.plate[alt=""] {
+    border-color: transparent;
+    box-shadow: none;
+    mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
+                linear-gradient(to bottom, transparent, #000 2.25%, #000 97.75%, transparent);
+    mask-composite: intersect;
+  }
+}
+/* 正文紙緣結束 */
 .phone .talk > .plate ~ .say {
   position: static; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
 }

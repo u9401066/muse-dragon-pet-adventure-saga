@@ -11,16 +11,33 @@ const blows = {
   strike: [38, .121, 196], heavy: [61, .188, 278],
 } as const;
 export type Blow = keyof typeof blows;
+export type LightLevel = (remaining: number) => void;
 type Surface = NonNullable<typeof HIT_MATERIALS[string]>[number];
 const resistance: Partial<Record<Surface, number>> = {
   stone: 1.55, slate: 1.48, steel: 1.34, bronze: 1.4, spark: 1.27, shell: 1.16,
   paper: .69, straw: .77, feather: .83, cloth: .73, ink: .8, cider: .86,
 };
 type Body = Pick<Foe, 'id' | 'height' | 'lift'>;
-export function response(hit: Blow, body: Body, room: number, tall: number) {
-  const [hold, slide, settle] = blows[hit];
+/** 試玩只動命中節拍，保留原設定方便同場對照。 */
+export type HitPause = 'original' | 'accent';
+const accent: Partial<Record<Blow, number>> = { slash: 62, breath: 74, finish: 101 };
+function contact(hit: Blow, body: Body, mode: HitPause) {
   const material = HIT_MATERIALS[body.id]?.[0];
   const mass = Math.max(.6, Math.min(2, ((material && resistance[material]) ?? 1) * Math.pow(body.height / 1.6, .3)));
+  const base = blows[hit][0], factor = .78 + .22 * mass;
+  const hold = mode === 'accent' ? (accent[hit] ?? base) : base;
+  return { mass, hold: Math.round(hold * factor), tint: Math.round(base * factor) };
+}
+
+export const SWORD = { step: 110, hit: 235 } as const;
+export function swordTiming(body: Body, damage: number, quiet: boolean, mode: HitPause = 'accent') {
+  if (quiet || mode === 'original' || !(damage > 0)) return;
+  return { duration: SWORD.hit - SWORD.step, hold: contact('slash', body, mode).hold };
+}
+
+export function response(hit: Blow, body: Body, room: number, tall: number, mode: HitPause = 'accent') {
+  const [, slide, settle] = blows[hit];
+  const { mass, hold, tint } = contact(hit, body, mode);
   const air = body.lift > 0;
   const shift = slide / mass;
   const lean = Math.min(.126, shift * (air ? .6 : .42));
@@ -28,12 +45,12 @@ export function response(hit: Blow, body: Body, room: number, tall: number) {
   // 貼近畫面邊緣時留一段給末劍，避免普攻和合擊都直接撞上同一條界線。
   const reach = Math.min(1, Math.pow(slide / blows.finish[1], .60 * Math.sqrt(mass)));
   const fit = Math.min(1, reach * Math.max(0, room) / (shift + lean * tall * 1.018));
-  const pause = Math.round(hold * (.78 + .22 * mass));
   const duration = Math.round(settle * (.78 + .22 * mass + (air ? .18 : 0)));
   // 每刀間隔 150 毫秒，普通揮劍在第 235 毫秒接觸、第 480 毫秒可再行動。
   const budget = hit === 'cut' ? 150 : hit === 'slash' ? 245 : hit === 'breath' ? 400 : 490;
   return {
-    hold: pause, duration: Math.min(duration, budget - pause),
+    // 從原本的回穩時間挪給接觸，讓每次收招與退色都在原來的時間完成。
+    hold, tint, duration: Math.min(duration + tint, budget) - hold,
     shift: shift * fit, lean: lean * fit, air,
     peak: air ? .28 : .19 + .076 * mass,
     rebound: air ? .17 : .065 / mass,
@@ -64,24 +81,29 @@ function grit(scene: Phaser.Scene, x: number, floor: number) {
 
 type Actor = { x: number; y: number; img: Phaser.GameObjects.Image };
 /** 同一條時間軸處理接觸、退讓、反彈與落塵。連招中斷時把當下姿態交給下一擊。 */
-export function recoil(scene: Phaser.Scene, actor: Actor, m: number, direction: 1 | -1, motion: ReturnType<typeof response>) {
+export function recoil(scene: Phaser.Scene, actor: Actor, m: number, direction: 1 | -1, motion: ReturnType<typeof response>,
+  light?: LightLevel) {
   const { img, x, y } = actor;
-  const { hold, duration, shift, lean, peak, rebound, dust } = motion;
+  const { hold, tint, duration, shift, lean, peak, rebound, dust } = motion;
   const start = img.x, tilt = img.rotation, dx = direction * shift * m;
   const sand = dust > .16 ? grit(scene, x, y) : undefined;
   const clock = { ms: 0 };
   let touching = true, pushed = false;
-  img.setTint(0xffdda6);
+  if (light) light(1);
+  else img.setTint(0xffdda6);
   const release = () => {
-    if (touching) img.clearTint();
+    if (!touching) return;
+    if (light) light(0);
+    else img.clearTint();
     touching = false;
   };
   const clear = () => { release(); sand?.destroy(); };
   return scene.tweens.add({
     targets: clock, ms: hold + duration, duration: hold + duration,
     onUpdate: () => {
+      if (clock.ms >= tint) release();
+      else light?.(1 - clock.ms / tint);
       if (clock.ms < hold) return;
-      release();
       const elapsed = (clock.ms - hold) / duration;
       // 慢幀若直接跨過退讓，先給一次落腳。已到收尾就不補播，也不延長回合。
       const t = !pushed && elapsed < .8 ? Math.min(peak, elapsed) : elapsed;

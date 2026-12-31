@@ -3,6 +3,8 @@ import { dirname } from 'node:path';
 
 export type Mark = {
   file: string; sha: string; context: string;
+  /** 本張的驗收依賴正文外緣效果。 */
+  paperEdge?: true;
   status: 'pass' | 'review' | 'screened'; note: string; reviewer: string;
 };
 type Evidence = Pick<Mark,'file'|'sha'|'context'> & {state: string};
