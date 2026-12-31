@@ -7,7 +7,7 @@ import { forestFloor, undergrowth } from '../../../assets/maps/grounding/underst
 import { paintContact } from '../../../assets/maps/grounding/contact.ts';
 import { rootOf } from '../../../assets/maps/grounding/forest.ts';
 import { fieldScenery, relicsOf, walkOf } from '../../../assets/map/road051/observations.ts';
-import { pebbleMargin } from '../../../assets/map/road051/tread.ts';
+import { pebbleGrid } from './pebble-grid.ts';
 import { landUse } from '../../../assets/map/road051/land-use.ts';
 import { paintMeadow } from '../../../assets/map/road051/meadow.ts';
 import { roadSurface, type RoadProbe } from '../../../assets/map/road051/surface.ts';
@@ -762,8 +762,8 @@ export class Ground {
       yield;
       verge.dress();
       yield;
-      this.grid(X, Y, 11, 8, (x, y, t) => {
-        const v = pebbleMargin(lane,path,x,y); if (v > 0.18 || (v < -0.22 && t(3) < 0.86) || (realm.laid && grownOver(realm, x / S, y / S))) return;
+      pebbleGrid(lane, path, X, Y, TILE, (x, y, t, v) => {
+        if ((v < -0.22 && t(3) < 0.86) || (realm.laid && grownOver(realm, x / S, y / S))) return;
         const here=lookAt(x,y,t(8));
         const r = 0.45 + t(4) * 2.5; g.fillStyle = here.edge + '6d'; g.beginPath(); g.ellipse(x, y, r, 0.64 * r, t(5), 0, PI * 2); g.fill(); g.fillStyle = here.dust + 'aa'; g.fillRect(x - r * 0.6, y - 0.5 * r, r, 1);
       });

@@ -51,6 +51,8 @@ export class Rehearsal extends Phaser.Scene {
   private next = 0;
   private last: { destroy(): void } | null = null;
   private pack: Pack | null | undefined;
+  /** 只剩下載天氣，這段時間可以停畫。 */
+  get waiting(): boolean { return this.at >= STEPS.length && this.pack === undefined; }
   /** pack：天氣那一包。省流量時不給，就只編前面幾步 */
   constructor(private readonly done: () => void, pack?: Promise<Pack>) {
     super(REHEARSAL);

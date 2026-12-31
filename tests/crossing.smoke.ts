@@ -117,9 +117,9 @@ async function world(open: 'zone' | 'kingdom' | null, broken = false) {
   const kingdom = { floor: async () => { log.push('畫地面'); await nap(5); if (broken) throw new Error('斷線'); }, ahead: async () => { log.push('排樹'); await nap(5); }, hang: async () => { log.push('搬圖'); }, forget: () => log.push('收掉') };
   const scenes: Record<string, unknown> = { kingdom, zone: { forget: () => log.push('收掉小鎮') } };
   const w = Object.assign(Object.create(World.prototype), {
-    dpr: 1, place: open, veil: Object.assign(veil, { lifted: () => log.push('掀開') }), nap: { stir: () => log.push('動') }, battleImages: { cancel() {} }, towns: { plan() {}, afterSwitch: () => () => {} },
+    dpr: 1, place: open, veil: Object.assign(veil, { lifted: () => log.push('掀開') }), nap: { stir: () => log.push('動'), freeze: () => log.push('停住') }, battleImages: { cancel() {} }, towns: { plan() {}, afterSwitch: () => () => {} },
     game: {
-      textures, loop: { sleep: () => log.push('停住') }, events: { once: (_: string, f: () => void) => { after = f; } },
+      textures, events: { once: (_: string, f: () => void) => { after = f; } },
       scene: { getScene: (k: string) => scenes[k], isActive: (k: string) => k === open, isSleeping: () => false, stop: () => {}, start: (k: string) => log.push('換場 ' + k) },
     },
   }) as InstanceType<typeof ZoneSide>;
@@ -222,10 +222,10 @@ async function trips(place: 'zone' | 'kingdom') {
     zone: { forget() {}, again() {}, settled: (z: Zone) => z, prepareFloor: (z: Zone, ready: Promise<void>) => { painted.set(z.id, (painted.get(z.id) ?? 0) + 1); return ready; }, finishAhead: () => nap(40), adorn: async () => {}, horizon: async () => {} },
   };
   const w = Object.assign(Object.create(World.prototype), {
-    dpr: 1, place, veil, nap: { stir() {} }, battleImages: { cancel() {} }, towns, lists: new Map(), party: async () => {}, faces: async () => {},
+    dpr: 1, place, veil, nap: { stir() {}, freeze() {} }, battleImages: { cancel() {} }, towns, lists: new Map(), party: async () => {}, faces: async () => {},
     sheets: async (list: string[]) => { await nap(120); for (const k of list) { keys.add(k); towns.added(k); } },
     game: {
-      textures: { exists: (k: string) => keys.has(k), remove: (k: string) => keys.delete(k) }, loop: { sleep() {} }, events: { once: (_: string, f: () => void) => after.push(f) },
+      textures: { exists: (k: string) => keys.has(k), remove: (k: string) => keys.delete(k) }, events: { once: (_: string, f: () => void) => after.push(f) },
       scene: { getScene: (k: string) => scenes[k], isActive: (k: string) => active.has(k), isSleeping: () => false, stop: (k: string) => active.delete(k), start: (k: string) => { active.add(k); log.push(k); } },
     },
   }) as { approach(d: object, live: Live): Promise<void>; prepare(s: string[], z: Zone, now: object, live: Live): Promise<void>; kingdom(d: object): void; zone(d: object): void; stay(): void };

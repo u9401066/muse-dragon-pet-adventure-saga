@@ -57,11 +57,12 @@ export class World {
   private constructor(private game: Phaser.Game, private dpr: number, parent: HTMLElement) {
     this.veil = Veil.over(parent, () => this.stir());
     keepInk(game.textures, (key) => this.towns.added(key));
-    this.nap = new Nap(game.loop, () => game.scene.isActive('battle'));
+    this.nap = new Nap(game.loop, () => game.scene.isActive('battle') ||
+      (game.scene.isActive(REHEARSAL) && !(game.scene.getScene(REHEARSAL) as Rehearsal).waiting));
   }
   private readonly veil: Veil;
   /** 舊地圖停在這一格，時間全拿去備料，不會因為分段而多等；掀開或換場時自己會醒。減少動態時沒有遮幕，舊畫面照常動到換場為止 */
-  private freeze(): void { this.curtain(); if (!still()) this.game.loop.sleep(); }
+  private freeze(): void { this.curtain(); if (!still()) this.nap.freeze(); }
   /** 備料出錯就馬上掀開、接著動，不讓孩子對著停住的畫面。已經作廢的那一趟不能去動別趟的遮幕 */
   private async lit(live: Live, work: () => Promise<unknown>): Promise<void> {
     try { await work(); } catch (e) { if (live()) { this.veil.lift(); this.stir(); } throw e; }
@@ -95,14 +96,18 @@ export class World {
     ready(game);
     // 改了大小、從別的分頁回來時，停著的畫布可能是空的，補畫一下
     new ResizeObserver(() => { if (parent.clientWidth && parent.clientHeight) { game.scale.resize(parent.clientWidth * dpr, parent.clientHeight * dpr); world.stir(); } }).observe(parent);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) world.stir(); });
     // 切到背景太久，手機會收走繪圖資源；通常回來就會還，等不到才請孩子重新打開
     let gone: ReturnType<typeof setTimeout> | undefined;
-    game.canvas.addEventListener('webglcontextlost', () => {
-      const wait = () => { gone = setTimeout(() => (document.hidden ? wait() : emit('lost')), 4000); };
-      clearTimeout(gone); wait();
-    });
-    game.canvas.addEventListener('webglcontextrestored', () => { clearTimeout(gone); world.stir(); });
+    let lost = false;
+    const check = () => {
+      clearTimeout(gone);
+      if (lost && !document.hidden) gone = setTimeout(() => { if (!document.hidden) emit('lost'); }, 4000);
+    };
+    const visibility = () => { world.nap.visibility(document.hidden); check(); };
+    document.addEventListener('visibilitychange', visibility);
+    visibility();
+    game.canvas.addEventListener('webglcontextlost', () => { lost = true; check(); });
+    game.canvas.addEventListener('webglcontextrestored', () => { lost = false; check(); world.stir(); });
     return world;
   }
   /** 封面閒著時叫一次。fetching：現在可不可以下載天氣那一小包。沒有先編好也沒關係，第一次畫大地圖時會現場編 */
@@ -110,7 +115,12 @@ export class World {
     const { scene } = this.game;
     if (this.rehearsed || ['kingdom', 'zone', 'battle'].some((k) => scene.isActive(k))) return;
     this.rehearsed = true;
-    scene.add(REHEARSAL, new Rehearsal(() => this.curtain(), fetching ? skyPack() : undefined), true);
+    const pack = fetching ? skyPack() : undefined;
+    scene.add(REHEARSAL, new Rehearsal(() => { this.curtain(); this.stir(); }, pack), true);
+    // 字型和天氣檔都可能比封面晚到。先接好場景再喚醒，預編完讓下一格收掉場景。
+    this.stir();
+    const resume = () => { if (scene.isActive(REHEARSAL)) this.stir(); };
+    void pack?.then(resume, resume);
   }
   /** 先編著色器的場景收掉：編完了，或世界馬上要用 */
   private curtain(): void { strikeRehearsal(this.game.scene); }
