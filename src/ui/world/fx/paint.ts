@@ -8,6 +8,17 @@ export function paint(scene: Phaser.Scene, name: string, fragmentSource: string,
   return scene.make.shader({ config, x: 0, y: 0, width: w, height: h, textures } as unknown as Phaser.Types.GameObjects.Shader.ShaderConfig, false);
 }
 
+/** Phaser 4.3 的 renderImmediate 會把自己附加到繪製清單，貼圖相機又不參加場景每格的 preRender。
+ * 貼圖用的是沒有 preRender 的 BaseCamera，只收回上一筆自己的紀錄，保留主相機與輸入判定。 */
+export function paintNow(shader: Phaser.GameObjects.Shader): void {
+  const camera = shader.drawingContext?.camera;
+  if (shader.renderToTexture && camera?.isSceneCamera === false && camera !== shader.scene.cameras.main) {
+    const list = camera.renderList;
+    if (list[list.length - 1] === shader) list.pop();
+  }
+  shader.renderImmediate();
+}
+
 /** 128 × 128，四邊接得起來。紅綠是斜度（水面的折光用），藍是高低（雲影用）。每次開遊戲只算一次 */
 export function noise(scene: Phaser.Scene): string {
   const key = 'fx-noise', S = 128;

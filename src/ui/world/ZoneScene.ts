@@ -145,6 +145,7 @@ export class ZoneScene extends Phaser.Scene {
   private residents: Resident[] = [];
   private passers: Passers | null = null;
   private covers: Cover[] = [];
+  private readonly canopies = new WeakSet<Phaser.GameObjects.Image>();
   private sight: Phaser.GameObjects.Image[] = [];
   private gates: Gate[] = [];
   private tinted: (Phaser.GameObjects.Image)[] = [];
@@ -361,7 +362,15 @@ export class ZoneScene extends Phaser.Scene {
     this.clearAir = undefined;
     this.streetAir(lights, W, H);
     this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights, map.id, map);
-    if (this.daylight) this.daylight.bodies = [this.party.hero, this.party.guide, this.party.dragon];
+    if (this.daylight) {
+      this.daylight.bodies = [this.party.hero, this.party.guide, this.party.dragon];
+      this.daylight.scenery = visit => {
+        for (const {img} of this.covers) {
+          const tree = this.canopies.has(img);
+          if (tree || img.texture.key.startsWith('town-')) visit(img, tree);
+        }
+      };
+    }
     this.frame(W, H, !!room);
     if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());
     else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
@@ -430,6 +439,7 @@ export class ZoneScene extends Phaser.Scene {
         const key = map.ground === 'snow' && frosty(map.id, shape.id) ? this.props.make(plain + '~frost', () => frosted(source)) : plain;
         const img=this.stand(key, shape.x, shape.y, shape.width/source.width, .96, front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6, true).setFlipX(shape.flip);
         const kind=townSpecies(shape.id);
+        if (kind || t === 'T') this.canopies.add(img);
         if(kind){
           const seed=townSeed(map.id,'street',c,r), axis=trunkFor(shape.id);
           this.nursery?.register(img,kind,seed,.5,.96,axis ? canvas=>{
@@ -445,6 +455,7 @@ export class ZoneScene extends Phaser.Scene {
       const img=this.stand(look.key, (c + 0.5) * TILE + (t === 'T' ? (h % 5) * 3 - 6 : 0), (r + 1) * TILE - 2, look.scale, look.foot, 6);
       // 載入失敗改用舊樹圖時沿用原樹位，不能每棵都長一樣。
       const kind=townSpecies(look.key);
+      if (kind || t === 'T') this.canopies.add(img);
       if(kind && towns[map.id])this.nursery?.register(img,kind,townSeed(map.id,'street',c,r),.5,look.foot);
     }
   }
@@ -527,6 +538,7 @@ export class ZoneScene extends Phaser.Scene {
     const wallX = key === 'town-qf-mill-side' ? x - 34 : x + dx + (root===.5 ? 0 : (.5-root)*this.textures.get(look.key).getSourceImage().width*look.scale);
     const img = this.stand(look.key, wallX, y + dy + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
     const kind=townSpecies(name);
+    if (kind) this.canopies.add(img);
     if(kind)this.nursery?.register(img,kind,townSeed(this.map.id,'clue',o.at[0],o.at[1]),root,look.foot);
     if (key === 'town-qa-wind-stair' && this.textures.exists('town-qa-wind-wing')) {
       const wing = this.props.look('town-qa-wind-wing', undefined, cold);
@@ -1080,7 +1092,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     const sky = this.sky?.update(time, held || document.hidden, party, this.clearings, this.blank?.image), halt = !!sky?.now.still;
     if (this.daylight) this.daylight.halted = halt;
-    this.air.update(sky?.time ?? time, dt, this.daylight?.update(delta, party, held), sky?.now);
+    this.air.update(sky?.time ?? time, dt, this.daylight?.update(delta, party, held, sky?.now), sky?.now);
     this.localLight?.update(dt, held);
     this.motion?.update(time, dt, p.x, p.y, this.d.restored, halt);
     if (this.water && this.daylight) this.water.update(dt, held || halt, this.daylight.light, this.daylight.gleams());

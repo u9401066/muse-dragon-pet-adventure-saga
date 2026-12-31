@@ -8,6 +8,8 @@ import type { Light } from '../../../../assets/map/daylight/sun.ts';
 import { partKey } from '../board.ts';
 import { able, lively } from './level.ts';
 import { noise, paint } from './paint.ts';
+import { Reflection, SHORE, skyOn } from '../../../../assets/map/daylight/reflection.ts';
+export { skyOn };
 
 export interface Gleam { x: number; y: number; r: number }
 const GLEAMS = 6, STEP = 8;
@@ -25,11 +27,9 @@ uniform sampler2D uNoise;
 uniform vec4 uWorld;
 uniform vec4 uPart;
 uniform vec4 uWet;
-uniform vec2 uFlow;
-uniform float uTime;
-uniform float uBend;
-uniform vec3 uSky;
-uniform float uGlint;
+uniform vec4 uFlow;
+uniform vec4 uSky;
+${SHORE}
 uniform vec3 uLamp[${GLEAMS}];
 varying vec2 outTexCoord;
 void main () {
@@ -39,34 +39,33 @@ void main () {
   if (m < 0.03) { gl_FragColor = vec4(0.0); return; }
   vec2 w = uWorld.xy + q * uWorld.zw;
   vec2 s = w / 210.0;
-  vec2 n = texture2D(uNoise, s * vec2(0.62, 1.9) - uFlow * uTime).rg
-         + texture2D(uNoise, s * vec2(1.45, 4.3) - uFlow * uTime * 1.7 + vec2(uTime * 0.011, uTime * 0.017)).rg - 1.0;
+  vec2 n = texture2D(uNoise, s * vec2(0.62, 1.9) - uFlow.xy * uFlow.z).rg
+         + texture2D(uNoise, s * vec2(1.45, 4.3) - uFlow.xy * uFlow.z * 1.7 + vec2(uFlow.z * 0.011, uFlow.z * 0.017)).rg - 1.0;
   vec2 g = uPart.xy + q * uPart.zw;
-  g += n * m * uBend * uPart.zw / uWorld.zw;
+  g += n * m * uFlow.w * uPart.zw / uWorld.zw;
   vec3 c = texture2D(uGround, vec2(g.x, 1.0 - g.y)).rgb;
-  float slope = n.y * 0.9 + n.x * 0.45;
-  c = mix(c, uSky, clamp(0.10 + slope * 0.5, 0.0, 0.42) * m);
+  float slope = n.y * 0.9 + n.x * (0.45 + uSun.x);
+  c = mix(c, uSky.rgb, clamp(0.10 + slope * 0.5, 0.0, 0.42) * m);
   // 波谷略暗、波稜一道細亮線，才有起伏
   c *= 1.0 + 0.24 * clamp(slope, -0.7, 0.4) * m;
   float web = smoothstep(0.90, 1.0, 1.0 - abs(n.x * 0.8 + n.y)) * 0.13;
   float spark = (smoothstep(0.36, 0.56, slope) + web) * smoothstep(0.1, 0.5, m);
-  c += uSky * spark * uGlint;
+  if (uSun.y > 0.0) {
+    vec4 bank = mirror(wet, n, uWet.zw / uWorld.zw, slope);
+    c += (bank.rgb - c * bank.a) * smoothstep(0.1, 0.6, m);
+  }
+  c += uSky.rgb * spark * uSky.a;
   for (int i = 0; i < ${GLEAMS}; i++) {
+    if (uLamp[i].z < 1.5) break;
     vec2 d = w - uLamp[i].xy;
     float reach = max(uLamp[i].z, 1.0);
     float down = smoothstep(-6.0, 14.0, d.y) * max(0.0, 1.0 - d.y / reach);
-    float wide = 9.0 + d.y * 0.10;
+    float wide = max(1.0, 9.0 + d.y * 0.10);
     float across = (d.x + n.x * 42.0) / wide;
-    c += vec3(1.0, 0.62, 0.24) * down * exp(-across * across) * (0.35 + 1.5 * max(0.0, slope + 0.12)) * step(1.5, uLamp[i].z);
+    c += vec3(1.0, 0.62, 0.24) * down * exp(-across * across) * (0.35 + 1.5 * max(0.0, slope + 0.12));
   }
   gl_FragColor = vec4(c * m, m);
 }`;
-
-/** 水面映出來的天色：白天偏白，黃昏橘紅，入夜是冷冷的月光 */
-export function skyOn(light: Light): [number, number, number] {
-  const mix = (day: number, warm: number, moon: number) => { const w = Math.min(1, light.dawn * .7 + light.dusk), v = day + (warm - day) * w; return v + (moon - v) * light.night; };
-  return [mix(.66, 1, .42), mix(.92, .66, .55), mix(.96, .44, .80)];
-}
 
 /** 哪裡是水：一格六點，橋和岸不算，邊緣糊開 */
 function mask(zone: Zone, top: number, bottom: number): HTMLCanvasElement {
@@ -88,9 +87,8 @@ function mask(zone: Zone, top: number, bottom: number): HTMLCanvasElement {
 
 export class TownWater {
   private quads: Phaser.GameObjects.Shader[] = [];
-  private time = 0;
-  private sky: [number, number, number] = [.8, .9, .9];
-  private glint = 1;
+  private flow: [number, number, number, number];
+  private sky = [.8, .9, .9, 1];
   private lamps = new Array<number>(GLEAMS * 3).fill(0);
   /** 沒有水、是雲海、或手機不支援時回傳 null */
   static make(scene: Phaser.Scene, zone: Zone): TownWater | null {
@@ -101,15 +99,18 @@ export class TownWater {
     const bottom = last === zone.rows.length - 1 ? last + 1 + SOUTH : last + 1, wide = (zone.rows[0]!.length + SIDE * 2) * TILE, sea = zone.water === 'sea', name = `fx-water-${zone.id}`;
     if (!scene.textures.exists(name)) scene.textures.addCanvas(name, mask(zone, top, bottom));
     const hash = noise(scene), x0 = -SIDE * TILE, y0 = top * TILE, tall = (bottom - top) * TILE;
+    // 把流速、時間、折射合成一組，閃光強度併進天色，保留低階 WebGL 的常數空間。
+    this.flow = sea ? [.006,.030,0,13] : [.052,.004,0,10];
+    const shore = Reflection.town(scene, {x:x0,y:y0,width:wide,height:tall});
     for (const [i, p] of parts.entries()) {
       // 這一塊地面和水域重疊的長方形，用世界座標算
       const left = p.x / scale + x0, up = p.y / scale - BED * TILE, w = p.w / scale, h = p.h / scale;
       const a = Math.max(left, x0), b = Math.max(up, y0), c = Math.min(left + w, x0 + wide), d = Math.min(up + h, y0 + tall);
       if (c - a < 2 || d - b < 2) continue;
       const world = [a, b, c - a, d - b], part = [(a - left) / w, (b - up) / h, (c - a) / w, (d - b) / h], wet = [(a - x0) / wide, (b - y0) / tall, (c - a) / wide, (d - b) / tall];
-      const quad = paint(scene, 'TownWater', WATER, ['uGround', 'uMask', 'uNoise'], [partKey(zone.id, i), name, hash], (set) => {
-        set('uWorld', world); set('uPart', part); set('uWet', wet); set('uFlow', sea ? [.006, .030] : [.052, .004]); set('uTime', this.time); set('uBend', sea ? 13 : 10);
-        set('uSky', this.sky); set('uGlint', this.glint); set('uLamp[0]', this.lamps);
+      const quad = paint(scene, 'TownWater', WATER, ['uGround', 'uMask', 'uNoise', 'uShore'], [partKey(zone.id, i), name, hash, shore.key], (set) => {
+        set('uWorld', world); set('uPart', part); set('uWet', wet); set('uFlow', this.flow);
+        set('uSky', this.sky); set('uSun', shore.sun); set('uLamp[0]', this.lamps);
       }, c - a, d - b);
       quad.setOrigin(0).setPosition(a, b).setDepth(-9.5);
       scene.add.existing(quad); this.quads.push(quad);
@@ -118,11 +119,17 @@ export class TownWater {
   }
   update(dt: number, held: boolean, light: Light, gleams: readonly Gleam[]): void {
     const on = lively(), view = this.scene.cameras.main.worldView;
-    for (const q of this.quads) q.setVisible(on && q.y < view.bottom + 8 && q.y + q.height > view.y - 8);
+    for (const q of this.quads) q.setVisible(on && q.x < view.right + 8 && q.x + q.width > view.x - 8 && q.y < view.bottom + 8 && q.y + q.height > view.y - 8);
     if (!on || !this.quads.some((q) => q.visible)) return;
-    if (!held) this.time += Math.min(dt, 60) / 1000;
-    this.sky = skyOn(light); this.glint = .7 - .3 * light.night;
-    const seen = light.lamps > .05 ? gleams.filter((l) => l.x > view.x - 60 && l.x < view.right + 60 && l.y > view.y - 160 && l.y < view.bottom) : [];
-    for (let i = 0; i < GLEAMS; i++) { const l = seen[i]; this.lamps[i * 3] = l?.x ?? 0; this.lamps[i * 3 + 1] = l?.y ?? 0; this.lamps[i * 3 + 2] = l ? l.r * light.lamps : 0; }
+    if (!held) this.flow[2] += Math.min(dt, 60) / 1000;
+    this.sky = [...skyOn(light), .7 - .3 * light.night];
+    // 只把看得到的燈排在前面，第一個空位就是著色器的停止點。
+    let at = 0;
+    if (light.lamps > .05) for (const l of gleams) {
+      if (l.x <= view.x-60 || l.x >= view.right+60 || l.y <= view.y-160 || l.y >= view.bottom || l.r*light.lamps < 1.5) continue;
+      this.lamps[at++] = l.x; this.lamps[at++] = l.y; this.lamps[at++] = l.r * light.lamps;
+      if (at === this.lamps.length) break;
+    }
+    if (at < this.lamps.length) this.lamps[at+2] = 0;
   }
 }

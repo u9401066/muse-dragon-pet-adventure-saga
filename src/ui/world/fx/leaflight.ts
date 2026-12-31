@@ -10,7 +10,7 @@ export class Leaflight {
   private trees: Bough[] = [];
   private sampled = -Infinity;
 
-  draw(g: Brush, seconds:number, light: Light, sky: Sky, autumn:boolean, feet:()=>Bough[]) {
+  draw(g: Brush, seconds:number, light: Light, sky: Sky, autumn:boolean, feet:()=>Bough[], shafts = false) {
     if(sky.rain>.01 || sky.snow>.01 || light.night>=.98){this.trees.length=0;this.sampled=-Infinity;return;}
     // 地磚換頁後最多保留 1/5 秒的參照，已卸載或正在遮擋玩家的樹不畫。
     if(seconds<this.sampled || seconds-this.sampled>=.2){
@@ -27,7 +27,7 @@ export class Leaflight {
       const tip=x+span*(light.side*-.24+sway*.027);
       const foot=img.y+3+seed;
       const strength=sun*img.alpha*(.8+.2*sway);
-      if(strength>.04){
+      if(!shafts && strength>.04){
         g.fillStyle(0xffefa8,.059*strength);
         g.fillTriangle(x,y,tip-9,foot,tip+8,foot);
         g.fillTriangle(x+6,y+3,tip+11,foot-3,tip+19,foot-4);

@@ -60,13 +60,7 @@ export function tidalStrips(r:Realm,v:View) {
   return strips;
 }
 
-function fadeTip(g:Ink,p:Point,x:number,y:number,u:number,v:number) {
-  const dx=p.x+91*p.dx-x,dy=p.y+91*p.dy-y;
-  g.fillLinearGradient(x,y,x+u,y+v,[
-    {color:0x489d9b,alpha:.84},{color:0x489d9b,alpha:0},
-  ]).beginPath().moveTo(x,y).lineTo(x+u+dx*.3,y+v+dy*.3)
-    .lineTo(x+u+dx*.68,y+v+dy*.68).lineTo(x+dx,y+dy).closePath().fillPath();
-}
+const waterDepth = 97;
 
 function wash(g:Ink, strips:Strip[], level:number) {
   // 水色分成 25 階，WebGL 能重用同一批漸層色帶；白沫的位置仍連續移動。
@@ -77,10 +71,18 @@ function wash(g:Ink, strips:Strip[], level:number) {
     {color:0x38878d,alpha:.95,offset:.72},
     {color:0x26798b,alpha:.1*strength},
   ];
+  // 端頭沿用淺灘的色帶，接縫的每一點都有相同水深。向碼頭方向縮成四分之一橢圓，
+  // 不用單一水色蓋掉水深漸層。兩種繪圖模式都用同一筆徑向漸層。
+  function tip(p:Point,x:number,y:number,d:number,tx:number,ty:number) {
+    const side = p.dx*ty - p.dy*tx < 0 ? -1 : 1;
+    g.save().translateCanvas(x,y).rotateCanvas(Math.atan2(p.dy,p.dx))
+      .scaleCanvas(waterDepth-d,side*32).fillRadialGradient(0,0,0,1,ramp)
+      .fillRect(0,0,1,1).restore();
+  }
   for(const [i,{a,b}] of strips.entries()) {
     const da=waterline(level,a.shelf)+2*a.seed,db=waterline(level,b.shelf)+2*b.seed;
     const x=a.x+da*a.dx,y=a.y+da*a.dy,u=b.x+db*b.dx,v=b.y+db*b.dy;
-    const endX=a.x+97*a.dx,endY=a.y+97*a.dy,farX=b.x+97*b.dx,farY=b.y+97*b.dy;
+    const endX=a.x+waterDepth*a.dx,endY=a.y+waterDepth*a.dy,farX=b.x+waterDepth*b.dx,farY=b.y+waterDepth*b.dy;
     // 相鄰水色在岸線方向各留半像素，避免 Canvas 反鋸齒露出下層的黑色礁縫。
     const pad=.5/max(1,Math.hypot(u-x,v-y)),dx=(u-x)*pad,dy=(v-y)*pad;
     g.fillLinearGradient((x+u)/2,(y+v)/2,(endX+farX)/2,(endY+farY)/2,ramp)
@@ -88,8 +90,8 @@ function wash(g:Ink, strips:Strip[], level:number) {
       .lineTo(farX+dx,farY+dy).lineTo(endX-dx,endY-dy).closePath().fillPath();
     // 在碼頭和河口前收住浪頭，水色沿岸淡去，避免水線留下筆直的截面。
     const prev=strips[i-1]?.b,next=strips[i+1]?.a;
-    if(prev?.x!==a.x || prev.y!==a.y) fadeTip(g,a,x,y,-dx*72,-dy*72);
-    if(next?.x!==b.x || next.y!==b.y) fadeTip(g,b,u,v,dx*72,dy*72);
+    if(prev?.x!==a.x || prev.y!==a.y) tip(a,x,y,da,-dx,-dy);
+    if(next?.x!==b.x || next.y!==b.y) tip(b,u,v,db,dx,dy);
   }
   // 每段近浪兩頭接在潮線，細白沫隨波峰分開。只在推進遊戲時間時改畫。
   for(const {a,b} of strips) {

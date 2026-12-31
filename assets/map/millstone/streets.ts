@@ -3,7 +3,7 @@ import { indoorOffsets, indoorProps } from '../interior/sheet.ts';
 import { paintDistrict } from './district.ts';
 import { dryBed } from '../paths049/dry-bed.ts';
 import { paintContact } from '../../maps/grounding/contact.ts';
-import { fixedFoot, townFeet } from './contact.ts';
+import { fixedFoot, streetRoot, townFeet } from './contact.ts';
 import { drawCourts } from './footings.ts';
 import { craft } from '../town-life/craft.ts';
 import { layout } from '../town-life/layout.ts';
@@ -82,8 +82,8 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     g.save(); g.translate(x,y); if (flip) g.scale(-1,1);
     if (foot > .8) {
       const c = Math.floor(x/T), r = Math.floor(y/T);
-      const kind = /^(tea|fern|lily|reed|grass|shrub)/.test(key) ? 'grass' : 'prop';
-      if (!wet(c,r)) paintContact(g, { x: 0, y: 0, width: width * .74, kind,
+      const [kind, span, center, bottom] = streetRoot(key);
+      if (!wet(c,r)) paintContact(g, { x: (center - .5) * width, y: (bottom - foot) * height, width: width * span, kind,
         surface: paved(c,r) ? 'stone' : snow ? 'snow' : 'grass', seed: Math.round(x+y), strength: .75 });
     }
     if(col!==undefined && row!==undefined)stampTree(g,img,width,height,foot,key,zone.id,'edge',col,row,scale);
@@ -203,7 +203,7 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   paintDistrict(g,zone);
   buildingShade(g, zone, textures);
   canopyShade(g, zone, textures);
-  const press = townFeet(g, zone, here, wet, paved);
+  const press = townFeet(g, zone, here, wet, paved, textures);
   for (const o of zone.objects) {
     if (o.kind!=='building'||!o.size) continue;
     const [a,b]=o.size, x=(o.at[0]+a*.5)*T, y=(o.at[1]+b)*T;

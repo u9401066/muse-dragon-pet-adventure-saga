@@ -201,8 +201,16 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
       // 城外田埂也會積水；常修剪的路旁仍有低矮草皮，朝林緣逐漸長高。
       const growth = min(1,(.08+drift*.78+belt*.31+wet*.26)*(.81+.19*open));
       if (chance > (.43 + growth*.91)*sparse) continue;
-      const span = min(margin*1.55, (42 + growth*33 + 19*t(5)) * (1-.34*high)*(1-.48*bare));
-      if (span < 15 || !r.dryLand(u,v,.65*span/SCALE) || inCreek(u,v,.65*span/SCALE)) continue;
+      let span = min(margin*1.55, (42 + growth*33 + 19*t(5)) * (1-.34*high)*(1-.48*bare));
+      if (span < 15) continue;
+      // 原本一整叢蕨伸到水面就全刪，窄溪兩岸常剩一圈裸地。先試半寬的草叢，
+      // 空間不足仍要退開。草根、落葉與碎石的落點一起往內收。
+      const fits=(w:number)=>r.dryLand(u,v,.65*w/SCALE) && !inCreek(u,v,.65*w/SCALE);
+      const narrow=!fits(span);
+      if (narrow) {
+        span*=.53;
+        if (span<16 || !fits(span)) continue;
+      }
       // 低地四季沿用常綠底色，只有換季時會重畫的高地和沙丘換葉。
       const seasonal = max(rise(lowestSnow,lowestSnow+250,z),soil.dune,soil.marsh);
       const autumn = seasonal*(term === 'winter' ? .42 : term === 'first' ? .19 : 0);
@@ -221,24 +229,32 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
       g.globalAlpha = alpha;
       g.drawImage(brush, col*width*density, row*height*density, width*density, height*density,
         x-span/2, y-tall*.56, span, tall);
-      if (t(22)<snow*2 || span<39 || t(11)>=(.08+.45*growth)*(1-high) || use.nearMarker(u,v)) continue;
+      const rim = narrow || (site.bank>.25 && wet>.5);
+      if (t(22)<snow*2 || span<(rim?20:39) || t(11)>=(.08+.45*growth+(rim ? .32 : 0))*(1-high) || use.nearMarker(u,v)) continue;
       const sea = max(coast,site.sea,soil.dune,cover[4]!,bare), inland = 1-sea;
       const damp = t(12)<(wet*.73+shade*.27)*inland*(1-rise(2000,2600,z));
       const litter = art['ground-litter'];
-      if (litter?.naturalWidth && snow<.1 && t(13)<(.34+shade*.42)*inland) {
+      if (litter?.naturalWidth && snow<.1 && t(13)<(.34+shade*.42+(rim ? .23 : 0))*inland) {
         const bed = t(23)<rise(2000,2570,z) ? 2 : damp ? t(14)<.48 ? 3 : 0 : 1;
         if (snow>0) g.globalAlpha = alpha*(1-snow*10);
         g.drawImage(litter,floor(t(15)*3)*256,bed*128,256,128,x-span*.44,y-span*.19,span*.88,span*.42);
         if (snow>0) g.globalAlpha = alpha;
       }
       // 每叢仍只加一筆。溪岸的芒草和蕨交錯，離水後才漸漸露出乾坡碎石。
-      const key = !damp && t(16)<.4 ? (t(17)<.48?'rock-a':'rock-b') :
+      const key = (narrow ? t(16)<.58 : !damp && t(16)<.4) ? (t(17)<.48?'rock-a':'rock-b') :
         pickHerb(art,site,z,rain,water,sea,belt,drift,t(18));
       if (!key) continue;
       const accent = art[key];
       if (!accent?.naturalWidth || !accent.naturalHeight) continue;
-      const w = span*(key==='fern'||key==='tea' ? .31+.24*t(19) : .13+.17*t(19));
+      // 林窗和河岸的近景葉叢有大小之別。同種大葉集中在濕地和光隙，
+      // 總寬不超過草叢，避免蓋到臨近的路或石岸。
+      const show=rise(.28,.82,.54*belt+.34*drift+.26*water);
+      const leafy=key==='fern'||key==='tea';
+      const size=leafy ? .32+.24*t(19)+show*.24 : narrow ? .42+.24*t(19) : .15+.25*t(19);
+      const w = span*min(size,.64/Math.hypot(.5,.73*accent.naturalHeight/accent.naturalWidth));
       const h = w*accent.naturalHeight/accent.naturalWidth;
+      // 實景素材的透明留白各異。將較大的蕨叢壓在腐植土上，不另畫圓形底座。
+      if (leafy && show>.35) g.globalAlpha=min(1,alpha*(1+show*.31));
       g.drawImage(accent,x-w*.5,y-h*.73,w,h);
     }
   }

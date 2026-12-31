@@ -3,7 +3,7 @@
 import type Phaser from 'phaser';
 import type { Light } from '../../../../assets/map/daylight/sun.ts';
 import type { Look } from '../skies.ts';
-import { noise, paint } from './paint.ts';
+import { noise, paint, paintNow } from './paint.ts';
 
 /** 腳影、足跡之上，人和立牌之下 */
 export const DEPTH = -3.5;
@@ -150,7 +150,7 @@ export class Sea {
     this.was = now;
     const cw = Math.ceil(w / CELL), ch = Math.ceil(h / CELL);
     if (Math.abs(cw - shader.width) > 8 || Math.abs(ch - shader.height) > 8) shader.setSize(cw, ch);
-    shader.renderImmediate();
+    paintNow(shader);
   }
 }
 

@@ -148,3 +148,43 @@ test('城門外的路肩從淨空漸漸長出草石，不在第一個可種的�
   expect(count(.125)).toBeGreaterThan(0);
   expect(count(.125)).toBeLessThan(count(.25));
 });
+
+test('糧車橋和林間岔路的泥砂筆觸沿里程接回，換磚時不挪動，也不穿過水面', () => {
+  const paint = new Proxy({createRadialGradient:()=>({addColorStop(){}})}, {
+    get:(obj,k)=>Reflect.get(obj,k) ?? (()=>{}),
+  });
+  lend('document',{createElement:()=>({getContext:()=>paint})});
+  const humus={naturalWidth:512,naturalHeight:512} as HTMLImageElement;
+  const marks=(X:number,Y:number,first:boolean) => {
+    const seen:number[][]=[];
+    let loc:number[]=[];
+    const brush={
+      save(){},restore(){},
+      transform(_c:number,_s:number,nx:number,ny:number,x:number,y:number){
+        loc=[x,y,nx,ny];
+      },
+      globalAlpha:1,
+      drawImage(_image:unknown,...crop:number[]){
+        const [x,y,nx,ny]=loc as [number,number,number,number];
+        const [, , , , , top, w, h]=crop as [number,number,number,number,number,number,number,number];
+        if (w===48) {
+          const a=(x+nx*(top+h/2))/S,b=(y+ny*(top+h/2))/S;
+          expect(r.dryGround(a,b,.65)).toBeTrue();
+          expect(inCreek(a,b,.65)).toBeFalse();
+        }
+        if (Math.abs(x-X-(first?TILE:0))<22) seen.push([...loc,...crop,brush.globalAlpha]);
+      },
+    } as unknown as CanvasRenderingContext2D;
+    const verge=shoulders(brush,r,()=>LOOK[1]!,'',()=>{});
+    ground['along'](road,X,Y,10,verge.collect);
+    verge.grow({X,Y,tile:TILE,art:{'ground-humus':humus},road,trail,white:'first',use:tileUse(r,X,Y),stamp(){}});
+    return seen;
+  };
+  for(const [a,b] of [[575.15,710.25],[212.873,825.34]] as const) {
+    const x=a*S, y=b*S-TILE/2;
+    const left=marks(x-TILE,y,true);
+    expect(left.length).toBeGreaterThan(2);
+    expect(marks(x,y,false)).toEqual(left);
+    expect(marks(x-TILE,y,true)).toEqual(left);
+  }
+});

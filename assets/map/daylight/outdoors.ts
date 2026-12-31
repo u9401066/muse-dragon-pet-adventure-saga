@@ -1,5 +1,7 @@
 import type { Zone } from '../../../src/content/schema.ts';
 import { Wildlife } from './wildlife.ts';
+import { Landscape, type Scenery } from '../../../src/ui/world/fx/landscape.ts';
+import type { Weather } from '../../../src/engine/weather.ts';
 import { Seasonal, sites } from './scenery.ts';
 import { lampsByKey } from '../../maps/boroughs/index.ts';
 import { StationLayer } from '../../maps/station-life/layer.ts';
@@ -26,6 +28,9 @@ export class Outdoors {
   private stations?: StationLayer;
   private horizon: Image | undefined;
   private sky = new SkyPlate();
+  private landscape?: Landscape;
+  scenery?: Scenery;
+  get shafts() { return this.landscape?.lit ?? false; }
   private frame = plate();
   private last = { x: -999, y: -999, w: 0, h: 0 };
   private tint: Image;
@@ -36,6 +41,7 @@ export class Outdoors {
   private rich: NightLight | null;
   /** 上一格是不是華麗版。換了版本，小畫布上的洞也要跟著換 */
   private wasRich = false;
+  private lampsOn = false;
   /** 誰會被路燈照出影子 */
   bodies: readonly Image[] = [];
   /** 時間停住了：城裡的魚、蝴蝶和鳥跟著停 */
@@ -47,6 +53,7 @@ export class Outdoors {
     const key = lights ? 'zone-sky' : 'kingdom-sky';
     this.texture = scene.textures.addCanvas(key, this.frame)!;
     this.rich = NightLight.make(scene, key, lights ? 90002 : 89995);
+    if (this.rich) this.landscape = new Landscape(scene, still, town);
     this.tint = scene.add.image(0, 0, key).setDepth(lights ? 90002 : 89995).setScrollFactor(0);
     if (!scene.textures.exists('night-lantern')) scene.textures.addCanvas('night-lantern', radiance(true));
     if (!scene.textures.exists('night-torch')) scene.textures.addCanvas('night-torch', radiance(false));
@@ -91,7 +98,10 @@ export class Outdoors {
   get light() { return daylight(sun.step(0, this.still, true)); }
 
   /** 會映在水面上的燈 */
-  gleams() { return [...this.pools.keys()].filter(i => i.alpha > .02).map(i => ({ x: i.x, y: i.y + i.displayHeight * .5, r: 150 })); }
+  gleams() {
+    if (this.sky.light.lamps <= .05 || !this.rich?.on) return [];
+    return [...this.pools.keys()].filter(i => i.alpha > .02).map(i => ({ x: i.x, y: i.y + i.displayHeight * .5, r: 150 }));
+  }
 
   setHorizon(horizon: Image | undefined) {
     this.horizon = horizon;
@@ -105,7 +115,7 @@ export class Outdoors {
     return img;
   }
 
-  update(dt: number, party: Position, held: boolean) {
+  update(dt: number, party: Position, held: boolean, sky?: Weather) {
     const paused = held || document.hidden;
     this.season?.update(sun.term, dt, paused);
     const hour = sun.step(dt, this.still, paused);
@@ -113,6 +123,8 @@ export class Outdoors {
     this.wildlife?.update(hour, dt, paused || this.halted);
     const cam = this.scene.cameras.main;
     const fresh = this.sky.refresh(hour);
+    // 小天空在正午合併多個色階，光束仍要依太陽實際位置移動。
+    if (sky && this.scenery) this.landscape?.update(this.scenery, sky, daylight(hour), this.veil, party.y, dt, paused);
     const { lamps, night, dawn, dusk } = this.sky.light;
     const rich = this.rich?.on ? this.rich : null, dim = night + dawn + dusk > 0;
     const swapped = !!rich !== this.wasRich;
@@ -126,7 +138,8 @@ export class Outdoors {
     // 讓隊伍周圍保有原圖對比。鏡頭跟上後，走路也不重畫這張小圖。
     const w = cam.width / cam.zoom, h = cam.height / cam.zoom, view = cam.worldView;
     const x = party.x - view.x, y = party.y - view.y - 19;
-    if (fresh || swapped || (night > 0 && (this.stations?.moved(view.x, view.y) || w !== this.last.w || h !== this.last.h ||
+    // WebGL 用著色器移動燈光，底圖只有天色。省電版才需要在畫布上跟著人和窗戶挖洞。
+    if (fresh || swapped || (!rich && night > 0 && (this.stations?.moved(view.x, view.y) || w !== this.last.w || h !== this.last.h ||
         Math.abs(x - this.last.x) > 8 || Math.abs(y - this.last.y) > 8))) {
       this.last = { x, y, w, h };
       const g = this.frame.getContext('2d')!, size = this.frame.width;
@@ -146,16 +159,19 @@ export class Outdoors {
     // 遠景蓋住街道時，屋窗也要跟著藏起來。
     const horizon = this.horizon;
     const edge = horizon && horizon.depth >= 0 ? horizon.y - (cam.height - h) / 2 + view.y + horizon.displayHeight * .75 : -Infinity;
-    for (const [img, owner] of this.pools) {
+    // 日出熄燈一次就夠，新掛的路燈本來就透明。
+    if (lamps > 0 || this.lampsOn) for (const [img, owner] of this.pools) {
       const visible = Math.max(0, Math.min(1, (img.y - edge) / 32));
-      img.setAlpha(lamps * .71 * visible * (owner?.alpha ?? 1));
+      const alpha = lamps * .71 * visible * (owner?.alpha ?? 1);
+      if (img.alpha !== alpha) img.setAlpha(alpha);
     }
+    this.lampsOn = lamps > 0;
     if (rich && dim) {
       // 光落在牆腳前的地上，不是停在窗子的高度
       const lit: Lamp[] = lamps > .01 ? [...this.pools.keys()].filter(i => i.alpha > .02).map(i => ({ x: i.x, y: i.y + i.displayHeight * .55, r: 52 + i.displayWidth * 1.05, k: Math.min(1, i.alpha * 1.5) })) : [];
       rich.cast(this.bodies, lit, lamps);
       if (night > .02) lit.push({ x: party.x, y: party.y - 8, r: 165, k: .95 });
-      rich.update(lit, night, lamps, party, this.still);
+      rich.update(lit, night, lamps, party, this.still, fresh || swapped);
     } else rich?.hide();
     if (!rich) this.rich?.hide();
     return lamps;

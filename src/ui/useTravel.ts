@@ -93,8 +93,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const halt = () => trips.current?.cancel();
   useEffect(() => {
     hold.on = overlay !== null || wait !== null || where === 'title';
-    // 地圖被蓋住時停下來；戰鬥和開打前那一下照常，換地方的時候也要動
-    world?.cover(where !== 'title' && wait === null && overlay !== null && overlay.kind !== 'battle' && overlay.kind !== 'meet');
+    // 封面與面板蓋住地圖時停下來，換場、戰鬥和開打前那一下照常。
+    world?.cover(wait === null && (where === 'title' || (overlay !== null && overlay.kind !== 'battle' && overlay.kind !== 'meet')));
   }, [world, overlay, wait, where]);
 
   /** 走動時每 6 秒記一次位置；離開頁面時立刻寫入 */

@@ -241,6 +241,7 @@ export class KingdomScene extends Phaser.Scene {
     this.shadows = new Shadows(this, () => this.daylight.light);
     for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.shadows.track(body, 'team');
     this.country = new Country(this, realm, planOf(data), data.tales, data.marks, still, data.dpr, this.party, this.shadows, this.stock);
+    this.daylight.scenery = this.country.scenery;
     this.turn++;
     const paths = this.country.paths;
     [x, y] = paths.restore([x, y]);
@@ -435,7 +436,7 @@ export class KingdomScene extends Phaser.Scene {
     const {night,dawn,dusk}=this.daylight.light;
     // 清晨保住朝陽色，逆光仍要看得清樹幹與草層。入夜不減照明對比。
     this.daylight.veil = (1-.32*dawn-.14*dusk)*(1 - .9 * clouds * (1 - Math.max(0, Math.min(1, (night - .45) / .5))));
-    this.daylight.update(delta, this.party, hold.on);
+    this.daylight.update(delta, this.party, hold.on, sky);
     this.ridges(dt,hold.on);
     this.clouds?.update(dt, hold.on || sky.still, this.daylight.light, Math.min(1, sky.fog * 1.25), clouds);
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt, this.party.steps);
@@ -518,7 +519,7 @@ export class KingdomScene extends Phaser.Scene {
             g.fillStyle(0xf1fff8,alpha).fillEllipse(x+1,y-12+phase*12,1.8,3.4);
           });
       }
-      if (!still) this.sunflecks.draw(this.litter.clear(), t-this.halted/1000, this.daylight.light, this.sky, (sun.term??'first')==='first', this.country.feet);
+      if (!still) this.sunflecks.draw(this.litter.clear(), t-this.halted/1000, this.daylight.light, this.sky, (sun.term??'first')==='first', this.country.feet, this.daylight.shafts);
       if (!still) this.signs.draw(this.litter,realm,view,t-this.halted/1000,this.sky,this.country.relief.lift);
     }
     if (still) return;
