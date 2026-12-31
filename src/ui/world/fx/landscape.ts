@@ -6,7 +6,7 @@ import { FieldGrade } from '../../../../assets/map/daylight/grade.ts';
 import { SunBeams } from '../../../../assets/map/daylight/beams.ts';
 import { Reflection } from '../../../../assets/map/daylight/reflection.ts';
 import type { Light } from '../../../../assets/map/daylight/sun.ts';
-import { rich, lively } from './level.ts';
+import { able, rich, lively } from './level.ts';
 
 type Image = Phaser.GameObjects.Image;
 export type Visit = (image: Image, tree: boolean) => void;
@@ -98,7 +98,7 @@ export class Landscape {
   constructor(private scene: Phaser.Scene, private still: boolean, private town?: Zone) {
     const camera = scene.cameras.main;
     this.grade = new FieldGrade(camera, town?.ground === 'snow' ? .45 : town ? .75 : 1);
-    this.near = new NearField(camera.worldView, still ? undefined : town ? 'town' : 'field');
+    this.near = new NearField(camera.worldView, still || !able(scene) ? undefined : town ? 'town' : 'field');
     this.beams = new SunBeams(scene);
   }
 

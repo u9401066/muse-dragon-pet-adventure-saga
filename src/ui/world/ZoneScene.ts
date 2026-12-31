@@ -385,7 +385,7 @@ export class ZoneScene extends Phaser.Scene {
     const cam = this.cameras.main;
     const offset = this.northView ? northOffset(at[1], cam.height / cam.zoom, below()) : room ? 0 : 35;
     cam.startFollow(this.party, false, 0.14, 0.14, 0, offset);
-    cam.centerOn(at[0], at[1] - (this.northView ? offset : 0));
+    cam.centerOn(at[0], at[1] - (this.northView && offset > 35 ? offset : 0));
     if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
     const resize = () => this.frame(W, H, !!room);
     this.scale.on('resize', resize);
@@ -1078,7 +1078,7 @@ export class ZoneScene extends Phaser.Scene {
       }
     }
     party.moveTo(p.x, p.y, dt, held);
-    if (this.northView) {
+    if (this.northView && (p.y < 10 * TILE || this.cameras.main.followOffset.y !== 35)) {
       const cam = this.cameras.main, offset = northOffset(p.y, cam.height / cam.zoom, below());
       if (cam.followOffset.y !== offset) cam.setFollowOffset(cam.followOffset.x, offset);
     }

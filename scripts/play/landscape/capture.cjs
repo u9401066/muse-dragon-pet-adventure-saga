@@ -3,6 +3,7 @@
 // OUT=/tmp/ten MODE=canvas node scripts/play/landscape/capture.cjs 01 02
 // OUT=/tmp/north MODE=webgl NORTH=1 node scripts/play/landscape/capture.cjs 02
 // OUT=/tmp/trees MODE=webgl FOREST=1 node scripts/play/landscape/capture.cjs 01
+// OUT=/tmp/laps MODE=canvas DPR=2 LAPS=1 node scripts/play/landscape/capture.cjs 02
 // 不填編號時跑全部十景。NORTH 與 FOREST 僅替換指定的 QA 取景，不寫回 scenes.json。
 // 不同批次請用不同 OUT。HUD=both|game|clean，RICH=full|auto|plain，REDUCED=0|1，
 // DPR=1|2，VIDEO=1 加錄過程（需要 Playwright ffmpeg），CHROMIUM 可改用本機瀏覽器。
@@ -61,6 +62,8 @@ function attach() {
     if (!node) continue;
     const read = node.memoizedProps?.read;
     if (typeof read === 'function' && read()?.walk?.world) {
+      // 幀距測試途中只取實際位置，避免每次折返都要列舉畫面上的樹和人物。
+      window.xHere = () => read().walk.world.zoneScene.party.x;
       window.readLandscape = () => {
         const {walk,overlay} = read(), {world} = walk, outside = walk.where === 'kingdom';
         const active = outside ? world.kingdomScene : world.zoneScene;
@@ -137,6 +140,28 @@ function finish() {
     max:round(times.at(-1)),over50:times.filter(t=>t>50).length,longTasks:a.observer ? a.tasks.length : null};
 }
 
+// 在石磨鎮南岸的同一段路量來回，避免主機較忙時按相同秒數卻只走了一半。
+async function laps(page,data) {
+  data.variant='laps';
+  data.start=await page.evaluate(()=>window.readLandscape());
+  data.renderer=data.start.renderer;
+  const step=async right=>{
+    const key=right?'ArrowRight':'ArrowLeft';
+    await page.keyboard.down(key);
+    try {
+      await page.waitForFunction(positive=>positive?window.xHere()>=185:window.xHere()<=130,right,{timeout:6000});
+    } finally { await page.keyboard.up(key); }
+    await page.waitForTimeout(80);
+  };
+  for(let n=0;n<4;n++)await step(n%2===0);
+  await page.evaluate(begin);
+  for(let n=0;n<12;n++)await step(n%2===0);
+  data.metrics=await page.evaluate(finish);
+  data.end=await page.evaluate(()=>window.readLandscape());
+  assert.equal(data.renderer,MODE);
+  assert(data.end?.zone==='millstone' && !data.end.overlay && data.metrics.frames>1,'沒有完成南岸折返');
+}
+
 async function walk(page, scene, data) {
   await page.clock.setFixedTime(new Date(fixed));
   await page.addInitScript(({save,rich,reduced}) => {
@@ -164,6 +189,7 @@ async function walk(page, scene, data) {
   await press(page.locator('.ribbon .shut'));
   await page.locator('button.cog').first().waitFor();
   await page.waitForTimeout(1100);
+  if(process.env.LAPS==='1')return laps(page,data);
   const shot = async label => {
     data[label] = await page.evaluate(()=>window.readLandscape());
     const snap = (suffix,style) => page.screenshot({path:file(scene.id+'-'+label+suffix+'.jpg'),quality:93,style});
@@ -229,6 +255,7 @@ async function main(ids) {
   assert(['full','auto','plain'].includes(RICH) && ['0','1'].includes(REDUCED),'RICH 或 REDUCED 無效');
   const jobs = ids.length ? [...new Set(ids)].map(id=>scenes.find(s=>s.id===id)) : scenes;
   assert(jobs.every(Boolean),'景點請填 01 到 10');
+  if(process.env.LAPS==='1') assert(jobs.length===1 && jobs[0].id==='02' && process.env.NORTH!=='1','折返請單獨指定 02 南岸');
   fs.mkdirSync(OUT,{recursive:true});
   const browser = await require('playwright').chromium.launch({executablePath:CHROMIUM,
     ignoreDefaultArgs:process.env.SHARED_MEMORY==='1' ? ['--disable-dev-shm-usage'] : [],
