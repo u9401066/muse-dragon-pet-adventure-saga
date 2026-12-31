@@ -188,7 +188,9 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
     img.visible = shade.visible = fade > 0;
     img.alpha = fog*smooth(fade);
     shade.alpha = shadow*img.alpha;
-    const visible = awake && !hold.on && img.alpha >= .8 &&
+    // 背景事件會被手札忽略，不可在切到別頁的最後一幀用掉這次初見。
+    const hidden=typeof document!=='undefined' && document.hidden;
+    const visible = awake && !hold.on && !hidden && img.alpha >= .8 &&
         img.x-g.w/2 >= view.x && img.x+g.w/2 <= view.right && img.y-g.h >= view.y && img.y <= view.bottom &&
         Math.hypot(x-party.x,g.y-party.y) <= 3*SCALE;
     if (highlight && visible!==observed) {
@@ -200,7 +202,7 @@ export function watchAnimal(img:Image, shade:Image, g:Member, still:boolean, loa
       seen = visible ? seen + dt : 0;
       if (seen >= sightMs) emit('sighting',key,x/SCALE,g.y/SCALE,highlight);
     }
-    if (still || hold.on || !img.alpha || (typeof document!=='undefined' && document.hidden)) return;
+    if (still || hold.on || hidden || !img.alpha) return;
     // 共用扣掉暫停的時間，即使同伴在鄰磚、稍晚才取得圖片，仍依序跟進。
     if (x<view.x-40 || x>view.right+40 || y<view.y-40 || y>view.bottom+40) return;
     // 將快慢差逐步積進相位。突然下雨、換潮或停步時，腳不會跳回上一拍。

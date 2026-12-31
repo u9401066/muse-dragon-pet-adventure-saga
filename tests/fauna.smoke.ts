@@ -1,3 +1,4 @@
+import { lend, giveBack } from './kit/borrow.ts';
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dimensions } from '../scripts/webp.ts';
@@ -170,6 +171,14 @@ test('原地入夜，鳥影淡去、石虎現身；畫外、霧中、暫停時�
     await walk(20,.3);
     expect(loads).toEqual(['magpie']);
     expect(sightings).toEqual([]);
+    try{
+      await walk(5);
+      lend('document',{hidden:true});
+      await walk(1);
+      expect(sightings).toEqual([]);
+    }finally{
+      giveBack();
+    }
     await walk(10);
     expect(sightings).toEqual(['magpie 575 798']);
     sun.now = 23;
@@ -399,5 +408,13 @@ test('三十種動物都接進環境作息，附近警戒只傳一回，鄰居�
     local.remove(herd[0]);
     local.step(400,view,{x,y},false);
     expect(herd[1]!.alarm).toBe(0);
+    sun.now=6.1;
+    const leaf=local.add({key:'tea-leafhopper',x,y},.86)!;
+    const swallow=local.add({key:'swallow',x:x+SCALE,y,flock:{seed:.49}},.1)!;
+    local.step(600,view,{x,y},false);
+    expect(leaf.alarm).toBe(.87);
+    local.remove(swallow);
+    local.step(800,view,{x,y},false);
+    expect(leaf.alarm).toBe(0);
   }finally{sun.now=hour;sun.term=term;}
 });

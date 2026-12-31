@@ -86,9 +86,10 @@ export class Neighbours {
   private last?:Point;
   private readonly near:Resident[]=[];
   constructor(private readonly realm?:Realm){}
-  add(home:Point & {key:string},seed:number){
+  add(home:Point & {key:string;flock?:{seed:number}},seed:number){
     if(!Object.hasOwn(ways,home.key))return;
-    const local=new Resident(home as Home,seed);
+    // 群飛共用起床時間。跟隨者另有步伐延遲，不能重抽作息。
+    const local=new Resident(home as Home,home.flock?.seed??seed);
     this.residents.add(local);
     this.next=0;
     return local;
