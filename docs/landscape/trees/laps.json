@@ -1,0 +1,158 @@
+[
+  {
+    "build": "1/1 09:50・e38c0eb",
+    "mode": "canvas",
+    "clock": "native",
+    "dpr": 2,
+    "from": [
+      130,
+      799
+    ],
+    "to": [
+      115.72,
+      799
+    ],
+    "ms": 8108.5,
+    "frames": 302,
+    "p95": 33.4,
+    "max": 216.7,
+    "over50": 8,
+    "longTasks": 7,
+    "slowest": {
+      "step": 0.8,
+      "draw": 13.8,
+      "other": 202.1,
+      "key": "keydown ArrowLeft"
+    }
+  },
+  {
+    "build": "1/1 09:54・be28c78",
+    "mode": "canvas",
+    "clock": "native",
+    "dpr": 2,
+    "from": [
+      130,
+      799
+    ],
+    "to": [
+      122.9,
+      799
+    ],
+    "ms": 7515.5,
+    "frames": 271,
+    "p95": 49.9,
+    "max": 166.6,
+    "over50": 3,
+    "longTasks": 4,
+    "slowest": {
+      "step": 1.4,
+      "draw": 89.3,
+      "other": 75.9,
+      "key": "keydown ArrowLeft"
+    }
+  },
+  {
+    "build": "1/1 09:54・be28c78",
+    "mode": "canvas",
+    "clock": "native",
+    "dpr": 2,
+    "from": [
+      130,
+      799
+    ],
+    "to": [
+      124.44,
+      799
+    ],
+    "ms": 7540.4,
+    "frames": 285,
+    "p95": 50,
+    "max": 133.3,
+    "over50": 11,
+    "longTasks": 9,
+    "slowest": {
+      "step": 2.2,
+      "draw": 11.5,
+      "other": 119.6,
+      "key": "keyup ArrowRight"
+    }
+  },
+  {
+    "build": "1/1 09:50・e38c0eb",
+    "mode": "canvas",
+    "clock": "native",
+    "dpr": 2,
+    "from": [
+      130,
+      799
+    ],
+    "to": [
+      125.69,
+      799
+    ],
+    "ms": 8578.8,
+    "frames": 270,
+    "p95": 50,
+    "max": 316.8,
+    "over50": 13,
+    "longTasks": 13,
+    "slowest": {
+      "step": 28.6,
+      "draw": 56.1,
+      "other": 232.1,
+      "key": "keydown ArrowRight"
+    }
+  },
+  {
+    "build": "1/1 09:50・e38c0eb",
+    "mode": "canvas",
+    "clock": "native",
+    "dpr": 2,
+    "from": [
+      130,
+      799
+    ],
+    "to": [
+      119.82,
+      799
+    ],
+    "ms": 8491.6,
+    "frames": 247,
+    "p95": 50.1,
+    "max": 233.3,
+    "over50": 17,
+    "longTasks": 15,
+    "slowest": {
+      "step": 1,
+      "draw": 7.5,
+      "other": 224.8,
+      "key": "keydown ArrowLeft"
+    }
+  },
+  {
+    "build": "1/1 09:54・be28c78",
+    "mode": "canvas",
+    "clock": "native",
+    "dpr": 2,
+    "from": [
+      130,
+      799
+    ],
+    "to": [
+      123.08,
+      799
+    ],
+    "ms": 7732.1,
+    "frames": 243,
+    "p95": 50,
+    "max": 150,
+    "over50": 10,
+    "longTasks": 6,
+    "slowest": {
+      "step": 30.3,
+      "draw": 31.4,
+      "other": 88.3,
+      "key": "keydown ArrowRight"
+    }
+  }
+]

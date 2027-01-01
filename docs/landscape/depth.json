@@ -1,13 +1,13 @@
 {
-  "build": "1/1 08:00・34f6cec",
+  "build": "1/1 09:54・be28c78",
   "north": {
-    "ground": 10.82,
-    "ridge": 9.35,
-    "vista": 1.73
+    "ground": 18.36,
+    "ridge": 15.86,
+    "vista": 2.94
   },
   "reduced": {
-    "ground": 58.93,
-    "ridge": 58.93,
+    "ground": 58.92,
+    "ridge": 58.92,
     "vista": 0
   },
   "webglTrees": [
@@ -16,7 +16,7 @@
   ],
   "melt": {
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -24,10 +24,10 @@
       460.13
     ],
     "to": [
-      620.91,
+      620.74,
       460.13
     ],
-    "movement": 75.54,
+    "movement": 59.01,
     "party": [
       [
         "player",
@@ -41,20 +41,20 @@
       ]
     ],
     "timing": {
-      "ms": 630.1,
-      "frames": 34,
-      "p95": 33.3,
-      "max": 33.3,
+      "ms": 662.5,
+      "frames": 28,
+      "p95": 33.4,
+      "max": 49.9,
       "over50": 0,
-      "longTasks": 0
+      "longTasks": 1
     }
   },
   "shots": {
-    "depth-04-start.jpg": "f6d6df5d2c80a2cb6b245f2af7e58308825d43ce68324c504a0904ccd0379768",
-    "depth-04-end.jpg": "c3f4186113ba3e9a98b4d9ca5f5910e7d4422159e599a92a944de0d3df25705d",
-    "depth-02-start.jpg": "8a8fe4ab431dd07c60d766e94d9859c4e920582430688f25f9b0ad3911aa3c78",
-    "depth-02-end.jpg": "06abdfc9761aa1da5d9c78f8b8ff3434a4ff6eb1dac0bd04a8411521b402a0a2",
-    "depth-01-start.jpg": "e9e43c6df7bd3bbac969d4b758b15944f9cc9d31d746e40611cba13472614b79",
-    "depth-01-end.jpg": "88b8ea675a3d039af427ea8680cb7bd2192db6b73f1d92a81ee6cb3d36259ad8"
+    "depth-04-start.jpg": "af450c71e18e47a80be4473d54f8430fb8039bbe3c7e0fd9eafc7eea77ce449e",
+    "depth-04-end.jpg": "7942db610e99a21ee30df8f315a27bdd3fd5a37ff028eebf77e835e9c1ae3a23",
+    "depth-02-start.jpg": "000540d6ae07fc70916e14d3c9f0f488b21fcc474625321e6a32451e0969526a",
+    "depth-02-end.jpg": "e2a5abe58203205e578c99d920a8a0b513cf480e2cc5be1fd7d5398baa0a1902",
+    "depth-01-start.jpg": "0167f19c97f69a87f5b6937f88c58636de88797aa1d5e65194ce9bbe66e85f0a",
+    "depth-01-end.jpg": "c2f4d05dc8663fc7738659188fe6f77187f788ef80e30601450a845b2c0b6121"
   }
 }

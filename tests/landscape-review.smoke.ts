@@ -81,7 +81,10 @@ test('林地及北街獨立取景，未改寫十景資料', () => {
   expect(viewpoint(list[1]!, {FOREST:'1'})).toBe(list[1]!);
   const melt = viewpoint(list[3]!, {MELT:'1'});
   expect(melt.variant).toBe('melt');
-  for (const scene of [forest,north,melt]) {
+  const trees = [0,1,8].map(i=>viewpoint(list[i]!, {CANOPY:'1'}));
+  expect(trees.every(s=>s.variant==='canopy')).toBe(true);
+  expect(()=>viewpoint(list[2]!, {CANOPY:'1'})).toThrow();
+  for (const scene of [forest,north,melt,...trees]) {
     const save = parseSave(fixture(scene)), at = save.player.mapPos!.at;
     expect(scene.at).toEqual(scene.zone === 'kingdom' ? standing(save, at).at : safePosition(zoneById(scene.zone), at));
     expect(scene.at).not.toEqual(list.find(row => row.id === scene.id)!.at);
@@ -102,6 +105,12 @@ test('實景不得拿空畫面、少旅伴或走錯方向的紀錄代替', () =>
   };
   const d={scene,variant:'plate',ok:true,errors:[],renderer:'canvas',start:shot(50),end:shot(100),metrics:{frames:18,p95:33}};
   expect(checkWalk(scene,d).movement).toBe(50);
+  const canopy = {...d,variant:'canopy',scene:{...scene,variant:'canopy'}};
+  const layers={trees:[{key:'town-camphor',size:[120,131],alpha:1}]};
+  const grove={...canopy,start:{...d.start,layers},end:{...d.end,layers}};
+  expect(checkWalk(grove.scene,grove).movement).toBe(50);
+  expect(()=>checkWalk(grove.scene,{...grove,end:d.end})).toThrow();
+  expect(()=>checkWalk(scene,grove)).toThrow();
   for (const x of [50,25]) expect(()=>checkWalk(scene,{...d,end:shot(x)})).toThrow();
   d.end.party.sylvie.visible=false;
   expect(()=>checkWalk(scene,d)).toThrow();

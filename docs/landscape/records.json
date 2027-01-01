@@ -1,15 +1,15 @@
 [
   {
     "id": "01",
-    "source": "0bafcdd9d14af14a23751292b5ea5defdf31f8c44da7ab2daba6c68a43e71817",
+    "source": "d1aa95d55336e4a6412d3cb773aad39cf40dede70ee7ba42000efb5c9a87e93e",
     "shots": {
-      "start": "4ada2716ff080e67b65865ec627875b63222db834675e60ada01de74c1edfd49",
-      "end": "d3d751fed2818352819705d2679815ed3b461b092281a52c940beac065b40b1b",
-      "start-clean": "ff24edec3c53a7aff26a84e45d2f61d54ffcaf471c9dffe6aa5ff91dd0797127",
-      "end-clean": "1af782d61aea8c760361c8af678b467b4eb2d97bac6774d3eab7272789cfbfa7"
+      "start": "a0a9df054b0de01a8cc81d51d8e78785dabf1db145781c0324fa698a4802697a",
+      "end": "53a22a43bbbfccd90f1f363eed89ecc6595bb2674f8f9368ba2e5e8566ad1239",
+      "start-clean": "ab6bebb864f55e99302021fdedf3f5c80899a162f0749afe1649e358bc1f4e4d",
+      "end-clean": "83f9fc39add419f573ab50f0fa68dbb40c8bb8c9336b30ddb7ef97257020179b"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -18,41 +18,41 @@
     ],
     "to": [
       598.64,
-      829.62
+      829.9
     ],
-    "movement": 38.25,
+    "movement": 24.48,
     "party": [
       [
         "player",
         "party-kingdom-sylvie-side",
-        "pet-pause-kingdom"
+        "party-kingdom-dragon-side"
       ],
       [
         "player-back",
-        "party-kingdom-sylvie-back",
+        "party-kingdom-sylvie-side",
         "party-kingdom-dragon-back"
       ]
     ],
     "timing": {
-      "ms": 812.3,
-      "frames": 32,
-      "p95": 66.6,
-      "max": 66.7,
-      "over50": 2,
+      "ms": 762.2,
+      "frames": 21,
+      "p95": 83.4,
+      "max": 166.7,
+      "over50": 4,
       "longTasks": 3
     }
   },
   {
     "id": "02",
-    "source": "8c76d49979a12a5aefc9fc07892e6a45c8918aca9ad17c6a451cffa915e5868f",
+    "source": "c9114311be11fba4c95f4589dea5eb159e59ac8ae26d10acd06713fac553511b",
     "shots": {
-      "start": "063a756b617fc46ef3b3c92e62ddea441f8f147bac318ca5c1f430b564aff2a2",
-      "end": "6de82ce1b9d99c613c4ce89576143bde14474f454ae027f505d1fdb49b5fbd22",
-      "start-clean": "0a5e00b347eed93c3f35aa93e42e6732482d6d4e373df44b0a39cce8c2b6ad5b",
-      "end-clean": "288d0d75ea47e3486e75f4905e8ddeeee6db9ef70af5099ed3439d37e9fb9f92"
+      "start": "bf069940661d2dd53adec6b199684f245ea9ecdef4807be04c4caeeb6c125602",
+      "end": "2a1e3f7373dc7b20283500762d9dc5729e274ad27dd57cd7b6087e6e88682e29",
+      "start-clean": "035e36a48d9a89cff5230f85206984dfb4f212fd2ebd9ffc1f3d6315cd6b00b5",
+      "end-clean": "e18c975c0922aa77fb99e0feccc7e9806c0c5ccdf047ce3e2627f34b5f115a1b"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -60,10 +60,10 @@
       799
     ],
     "to": [
-      204.08,
+      202.87,
       799
     ],
-    "movement": 73.72,
+    "movement": 72.23,
     "party": [
       [
         "player",
@@ -73,29 +73,29 @@
       [
         "player-side",
         "party-zone-sylvie-side",
-        "party-zone-dragon-side"
+        "party-zone-dragon-side~drawn~walk"
       ]
     ],
     "timing": {
-      "ms": 617.9,
+      "ms": 598,
       "frames": 34,
       "p95": 33.3,
-      "max": 33.3,
+      "max": 33.4,
       "over50": 0,
       "longTasks": 0
     }
   },
   {
     "id": "03",
-    "source": "a4b7bb881b294fe24bcacf240825bbf690419eaa92166c3e807319ec605f1111",
+    "source": "a6ccd1406db01a93002227c96634700354f04280f646fae72b35f4df323791df",
     "shots": {
-      "start": "87b978cda02345bdce236cb283b9891c8762c6849471f1e3da4835f0b62bb471",
-      "end": "6ba22317c195d3b75e8197a035cde814d4ecb55676f18cb4fe44de71fc2bcf14",
-      "start-clean": "2f7c673b39c1dc3968b61b0f603322ab35a39af1757ba1b7cd03a757a193c70d",
-      "end-clean": "cba493edde570d64aaf09301196bcb661e6d6aede75a600e7bcb55281f0b5199"
+      "start": "2a60ccb38c4e4f9a51620f01c06710339a161395ff2a14a59c06afd9d82d8795",
+      "end": "fa5f77e9be1f5ef4ee0e5dab4745d620153580afcbbe2eb5ac88bc79e8d31474",
+      "start-clean": "d783dbf91b56986bf1a2b5e507f46d99765ac74954bcadc95321012086ad7dd6",
+      "end-clean": "97fdf031b90242aebc215a7773e96377589e4077dafd1c0c36f07c7c2795fc91"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -104,14 +104,14 @@
     ],
     "to": [
       746,
-      377.67
+      382.13
     ],
-    "movement": 83.87,
+    "movement": 77.89,
     "party": [
       [
         "player",
         "party-zone-sylvie-side",
-        "pet-pause-zone"
+        "party-zone-dragon-side"
       ],
       [
         "player-back",
@@ -120,9 +120,9 @@
       ]
     ],
     "timing": {
-      "ms": 554.4,
-      "frames": 28,
-      "p95": 33.4,
+      "ms": 557.5,
+      "frames": 31,
+      "p95": 33.3,
       "max": 33.4,
       "over50": 0,
       "longTasks": 0
@@ -130,15 +130,15 @@
   },
   {
     "id": "04",
-    "source": "a3ae7ed4ea1a06dbf73fa858a9047eddbd705b2818e6585211abcd6af24503f1",
+    "source": "ec1ae45238c5499b38f66725f8ac312e85998131068e145565c023ec35267891",
     "shots": {
-      "start": "ca4fb5156a74c78c26239fbe2282b88bb442927d5b5a4c691ee91d3acfeb710f",
-      "end": "6e607efc94b520949eb59ed4dd43fc32daf17b08ba25a29fc51cb5fc7d06cd44",
-      "start-clean": "482e794c9497623a0a813eccfb2439c06004a432972dfd0c7a13d27b454e162b",
-      "end-clean": "a691ca4d34871a06b304524771bc040dd58b3b9bcf710fb731af65cfb8e51a2b"
+      "start": "af0f934e847a160ec924a2572fe577b4f8983f1d67d69bfc6b34444ca9185346",
+      "end": "30bb302aedb55b6047f20cb98e27528ce7fb4a996a501b1c49f26e286df36ba0",
+      "start-clean": "2b7e48e49b4593eab6a80adccd8cc4b6977ee76b1d8a31791eb45d070f7bf463",
+      "end-clean": "a344f3ceced9590e7fb595a6f8c34de200e05823c207e255c6b19c7abf1c6148"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -147,9 +147,9 @@
     ],
     "to": [
       639.88,
-      403.96
+      404.06
     ],
-    "movement": 42.02,
+    "movement": 37.25,
     "party": [
       [
         "player",
@@ -163,25 +163,25 @@
       ]
     ],
     "timing": {
-      "ms": 580.4,
-      "frames": 33,
-      "p95": 33.3,
-      "max": 33.3,
+      "ms": 593.6,
+      "frames": 31,
+      "p95": 33.4,
+      "max": 50,
       "over50": 0,
       "longTasks": 0
     }
   },
   {
     "id": "05",
-    "source": "4b0689f974a0070bfcaf9bbf9112bc4d6c6fceeb0c409f54150d7a6a36973e82",
+    "source": "4fafdc888d22561e2bd0788479313b49bb334d697d23a8de689a4cc51ea72546",
     "shots": {
-      "start": "807681c73580e915b351d6e3469158f04949c6673ce23a539a6bd07b4a324f43",
-      "end": "d71af52eed8a8f620ac2fc96bbe5683563ce700b0b8ebd1a18aac271d79f9e51",
-      "start-clean": "2dc3d1eeca41bc9246619628aceacd84e0672ee154979ce0c06b0815845d3a3c",
-      "end-clean": "cff0a7eaa843470ffb960b9fe93d506be166ca9c6aa63ed5455474102dc71f95"
+      "start": "aaecedbb231bfedcda5df80a24e8d9caf28cec7bf2ad35d824fe4b9c5a27cd9b",
+      "end": "845508301e91c00c3838e1188ae336b824d2be70e8e2e537b3f3867c2d7946cd",
+      "start-clean": "759f3cd78a40c0e59bee662b49811916f81c716191074be9bcfec1185e92e4d9",
+      "end-clean": "889fc484df30487c7f9ce749229b0bb158b74a4cf46b556fcd983592770f5930"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -190,9 +190,9 @@
     ],
     "to": [
       727,
-      452.2
+      403.1
     ],
-    "movement": 13.43,
+    "movement": 73.45,
     "party": [
       [
         "player",
@@ -201,30 +201,30 @@
       ],
       [
         "player-back",
-        "party-zone-sylvie-side",
-        "party-zone-dragon-side"
+        "party-zone-sylvie-back",
+        "party-zone-dragon-back"
       ]
     ],
     "timing": {
-      "ms": 1257.5,
-      "frames": 9,
-      "p95": 516.6,
-      "max": 516.6,
+      "ms": 712.2,
+      "frames": 31,
+      "p95": 50.1,
+      "max": 116.6,
       "over50": 2,
-      "longTasks": 3
+      "longTasks": 2
     }
   },
   {
     "id": "06",
-    "source": "9295960817c0460281d67f47fe27082c678f6afa927eb862acfc2e78cbc3d57c",
+    "source": "6a0bf25990308bdebf1bc1a191e09b3b25d88c105cff019e9ef59ca82dd830f4",
     "shots": {
-      "start": "d3ca87b153468098b9e86c2fbd36cf29a21e5a82c6d70cd90324c0a4e930d19a",
-      "end": "6a958017ff08144bccdf0df98b0c408654aa52f234378fae73f9abcd3219242d",
-      "start-clean": "1e83f248c02550007920c64d2567a351682ffda5704fc233de09dd2ab4d40d00",
-      "end-clean": "b051b9aec9d29cac0a12fe9d81627c2bc95d5981293cb899328aba76d07ca06c"
+      "start": "eba5e3494706bfe454cfddd159740f445a8f894faa877b898e7fbfe8185e42a0",
+      "end": "665fbc443a5836bed4c65cc3425cfd6538455544f7d29909ed1d3c21b51872e7",
+      "start-clean": "6b6ac55c1bb16208cc87309c25d71954f604b97d898e3696930683fb8c655164",
+      "end-clean": "084a1897ced651214c1e52f09142b109dbdb7612dde3a316eed6f0295bd89af7"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -232,10 +232,10 @@
       1038.3
     ],
     "to": [
-      231.44,
+      231.12,
       1038.3
     ],
-    "movement": 26.55,
+    "movement": 41.77,
     "party": [
       [
         "player",
@@ -249,25 +249,25 @@
       ]
     ],
     "timing": {
-      "ms": 896.8,
-      "frames": 28,
-      "p95": 83.4,
-      "max": 366.6,
-      "over50": 2,
-      "longTasks": 2
+      "ms": 841,
+      "frames": 42,
+      "p95": 33.4,
+      "max": 33.5,
+      "over50": 0,
+      "longTasks": 0
     }
   },
   {
     "id": "07",
-    "source": "cb23af9316d98dbd70b3e271673d75e7632de87cc2eb5eb5c7eb65c312951c9d",
+    "source": "6f2a20d605f7b888862b0a23fff22fd26fb07a780d931328a9c66f137318f3ad",
     "shots": {
-      "start": "74223ff9a3cf5bec755e15bcfc187a8de4da54f976eef80ecb882528910462b1",
-      "end": "f44743a456c066b532d6f947a48a8360292ef04f34ee80e0e736323a96e789e8",
-      "start-clean": "4d435577467c8430280d0d9db2f09650ca9b1302dda8bdd7305cff910a4b9ab4",
-      "end-clean": "f40a8a57c495cba19742f3639e7c0d1ae4af3b01ba0e6fa8e183af30db5299e0"
+      "start": "a471107bbc8a75b72ccb482c2ceeeeab6ca03d7a3dc0859232b6533b99d1c7ab",
+      "end": "d6d3816b32fcd3ee01fe027568425e1b7c2cc294168c59687cdb0bf62ca8a0fd",
+      "start-clean": "0bcb97efe874e00856a770356d8a676384f7dbf39abb6bfd5cc82c53069a7b98",
+      "end-clean": "5d1decb8476afeb1f4bbfe67d17005c3320137d414bf1c0c5ccb1b15ce5692f3"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -276,7 +276,7 @@
     ],
     "to": [
       470,
-      869.61
+      869.58
     ],
     "movement": 18.35,
     "party": [
@@ -292,25 +292,25 @@
       ]
     ],
     "timing": {
-      "ms": 578.1,
-      "frames": 32,
-      "p95": 33.4,
-      "max": 33.4,
+      "ms": 586.1,
+      "frames": 28,
+      "p95": 49.9,
+      "max": 50,
       "over50": 0,
-      "longTasks": 0
+      "longTasks": 1
     }
   },
   {
     "id": "08",
-    "source": "d681a72a76b0a6494fee533c1bcebf0f9fa6e7f3b575ece3483e1c3f8d036e0e",
+    "source": "7aa98ce84b0975189c0f994f51e0bb52dc39ad42d37c4e6f485cd8627d18665d",
     "shots": {
-      "start": "b5ab52c8496436111433cd1fadf5904e3333cc058fe40b518a18fcb314339495",
-      "end": "54fab2643fa5c90e63780f31dc5e568a9c6d1c6063a8c03ec1aa357cbccbd702",
-      "start-clean": "3919011d0a5f325a77c30d37d4938896ef282995f5063519004c22853629e2e7",
-      "end-clean": "40da44b232ff4676daeed672194e8496a7f05cf439a762a19b423ead8bc55ffe"
+      "start": "98872bfb7c5d701958df85b362138415c65d7b6e569d001095b0f378a4514ca3",
+      "end": "030ea2d221250a1893b08c9e6df3bb1af6570c26d8640ea8618352175ac3e632",
+      "start-clean": "cb3d24f7b8d5a51adab98b4ae9411a37a2ebf283382f59787399f029a0c663c7",
+      "end-clean": "02d7a5e4a821f270b9247c9c8303748c3df5e4b727c1f93802bd6c5224ae3cb6"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -319,9 +319,9 @@
     ],
     "to": [
       453.9,
-      445.65
+      445.68
     ],
-    "movement": 44.99,
+    "movement": 44.06,
     "party": [
       [
         "player",
@@ -335,25 +335,25 @@
       ]
     ],
     "timing": {
-      "ms": 731,
-      "frames": 44,
-      "p95": 16.8,
-      "max": 16.8,
+      "ms": 741.7,
+      "frames": 40,
+      "p95": 33.4,
+      "max": 33.4,
       "over50": 0,
       "longTasks": 0
     }
   },
   {
     "id": "09",
-    "source": "03fd2975b61d25f2b2cc13581c7ef7fdf49481a84ee775e022c8ce5a32d6b8aa",
+    "source": "a94b24269847600942c0a87d0e2e9df264fdc5b3553cd7cb351ca7dac4fad5ac",
     "shots": {
-      "start": "40f4e3836342dd15835595336f1869b18a19ef57beb7d310d442980619410bb0",
-      "end": "ead47d4e64ddd3b4d4a94e364291c36680e6b39f4b8445cf80b26ca7ce678791",
-      "start-clean": "2faf75e61d729c5972bb276339ed4a5322f0a556c26db4a4284f1a76aa481851",
-      "end-clean": "5600d1673059c91a3ee7eb0a1298ca8c87a64911813ca486e31f879be39fc848"
+      "start": "5251944f456e6c7f2b86ed8ea8dcc9d15f8bc859ab6b976fea6dfb52c9cd9077",
+      "end": "576bfd0fa263cb5f5497254c2d2ff5d3aa76633cbfb30817dd32248baa5bca8d",
+      "start-clean": "fb91401cb82aaa6cbb851f80d9454b75fd59869d13ae09316bce4a0248747f3c",
+      "end-clean": "fb929edc93bede99a9b7f701df0666c3d6982f518d052ca24296934ad14bfbe3"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -361,10 +361,10 @@
       1130
     ],
     "to": [
-      766.67,
-      1129.06
+      766.64,
+      1128.88
     ],
-    "movement": 3.15,
+    "movement": 3.69,
     "party": [
       [
         "player",
@@ -378,25 +378,25 @@
       ]
     ],
     "timing": {
-      "ms": 963,
-      "frames": 37,
-      "p95": 83.3,
-      "max": 116.6,
+      "ms": 1005.8,
+      "frames": 43,
+      "p95": 50,
+      "max": 66.7,
       "over50": 2,
-      "longTasks": 3
+      "longTasks": 0
     }
   },
   {
     "id": "10",
-    "source": "5a1af4b795404c961092ee9658a2d4f2eab70aef0bba642f6a74897c1f60b34d",
+    "source": "69d111c751c62609db0596321b8847768826716819213e73cdd451d25920cc99",
     "shots": {
-      "start": "7aa77d10fd6a8d01df55e8508b11f1dc56c9b3b8282270a8c244556ebde80344",
-      "end": "f1cf852604adec2429f01e4a2f20efd805795f1aaf6e3e60b660192ca5dddad2",
-      "start-clean": "769e5085d2d42801ff48bb0c987c36905996b7b57247dd602f1634464404d87b",
-      "end-clean": "92e740eb0a7a2c5a6694d5e6ffe2b4d50fb59e8c24a0a71a0ee3d4ba240e3694"
+      "start": "a179ff0f6290145fcf6e299e06341ad20580fa34ff028f672299d38e8a2a3fff",
+      "end": "e674ac169382a65d88d59f613001891b65b9b41dca0b6f12e0a6869d9895bc13",
+      "start-clean": "0c34afd05f7ce7e91bdd0c0e8b4c6cdd0a9f83d0b6baa47667b2ca2d27b376de",
+      "end-clean": "66e4a20ab3c5b223d183ba25b57fc00b0c8538089ca784e20fcdbde8222df9f3"
     },
     "renderer": "canvas",
-    "build": "1/1 08:00・34f6cec",
+    "build": "1/1 09:54・be28c78",
     "clock": "native",
     "dpr": 1,
     "from": [
@@ -405,9 +405,9 @@
     ],
     "to": [
       947,
-      1090.07
+      1087.82
     ],
-    "movement": 95.46,
+    "movement": 97.64,
     "party": [
       [
         "player",
@@ -421,10 +421,10 @@
       ]
     ],
     "timing": {
-      "ms": 797.3,
-      "frames": 44,
-      "p95": 33.3,
-      "max": 33.4,
+      "ms": 777.7,
+      "frames": 47,
+      "p95": 16.8,
+      "max": 16.8,
       "over50": 0,
       "longTasks": 0
     }

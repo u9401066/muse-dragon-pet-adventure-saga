@@ -27,9 +27,9 @@ export const world = [
   {
     id: 'vegetation', name: '棲地、林下植被與路肩',
     role: '依降雨、海拔與林線混合棲地，讓樹冠、攀藤、附生蕨、林下植物與路肩沿林隙和水岸分布。',
-    entries: ['src/engine/landform/ecology.ts', 'assets/map/road051/mix.ts', 'assets/maps/grounding/understory.ts', 'assets/maps/grounding/companions.ts', 'assets/maps/grounding/climbers.ts', 'assets/map/road051/transition.ts', 'src/ui/world/land.ts', 'src/ui/world/vegetation.ts', 'src/ui/world/riparian.ts'],
-    checks: ['tests/ecology.smoke.ts', 'assets/map/road051/mix.smoke.ts', 'assets/map/road051/sediment.smoke.ts', 'assets/maps/grounding/understory.smoke.ts', 'assets/maps/grounding/companions.smoke.ts', 'assets/map/road051/meadow.smoke.ts', 'assets/map/road051/verge.smoke.ts', 'assets/map/road051/flora.smoke.ts'],
-    tools: ['assets/ref/resolution083/wild/continuity.ts', 'assets/ref/resolution083/wild/montane.ts', 'assets/ref/resolution083/wild/sediments.ts', 'assets/ref/resolution083/forest/census.ts', 'assets/ref/resolution083/forest/mosaic.ts', 'assets/ref/resolution083/forest/audit.ts'],
+    entries: ['src/engine/landform/ecology.ts', 'assets/map/road051/mix.ts', 'assets/maps/grounding/understory.ts', 'assets/maps/grounding/companions.ts', 'assets/maps/grounding/climbers.ts', 'assets/map/road051/transition.ts', 'src/ui/world/land.ts', 'src/ui/world/vegetation.ts', 'src/ui/world/riparian.ts', 'src/ui/world/tree-scale.ts'],
+    checks: ['tests/ecology.smoke.ts', 'assets/map/road051/mix.smoke.ts', 'assets/map/road051/sediment.smoke.ts', 'assets/maps/grounding/understory.smoke.ts', 'assets/maps/grounding/companions.smoke.ts', 'assets/map/road051/meadow.smoke.ts', 'assets/map/road051/verge.smoke.ts', 'assets/map/road051/flora.smoke.ts', 'assets/maps/turns/window.smoke.ts', 'assets/map/horizon/terrain.smoke.ts'],
+    tools: ['assets/ref/resolution083/wild/continuity.ts', 'assets/ref/resolution083/wild/montane.ts', 'assets/ref/resolution083/wild/sediments.ts', 'assets/ref/resolution083/forest/census.ts', 'assets/ref/resolution083/forest/mosaic.ts', 'assets/ref/resolution083/forest/audit.ts', 'scripts/tree-scale.ts'],
     next: '林相表列的是地圖上的樹位。要再看近景裡的藤莖是否貼樹、樹冠是否重複，以及人物走過時的遮擋。',
   },
   {

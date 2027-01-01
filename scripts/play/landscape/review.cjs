@@ -52,6 +52,11 @@ function checkWalk(scene,data) {
     assert.equal(s.renderer,data.renderer);
     assert.equal(s.reducedMotion,false);
     assert.equal(s.rich,'full');
+    if(scene.variant==='canopy') {
+      assert(s.layers?.trees?.some(t=>/^(land|town)-/.test(t.key) && t.alpha>0 &&
+        t.size?.length===2 && t.size.every(n=>Number.isFinite(n) && n>0)),
+        id+' 樹木取景缺少可見的近樹');
+    }
     for (const who of ['hero','sylvie','dragon']) {
       const person = s.party[who], [x,y] = person.screen;
       assert(person.visible && person.texture && !person.texture.startsWith('__') &&
@@ -184,6 +189,27 @@ function traceLaps(data) {
 }
 
 function main(action,to) {
+  if(action==='canopy') {
+    assert(to,'請指定樹木實拍資料夾');
+    const {viewpoint}=require('./capture.cjs');
+    const photos=new Set();
+    const rows=scenes.filter(s=>['01','02','09'].includes(s.id)).map(s=>{
+      const scene=viewpoint(s,{CANOPY:'1'});
+      const data=json(path.join(to,s.id+'.json'));
+      const walk=checkWalk(scene,data);
+      assert(walk.clock==='native' && walk.build,s.id+' 請使用原生時鐘和網站建置');
+      const heights=['start','end'].map(key=>{
+        photos.add(hash(path.join(to,filename(s.id,key+'-clean'))));
+        const heights=data[key].layers.trees.filter(t=>t.alpha>0).map(t=>t.size[1]);
+        return {count:heights.length,tallest:Math.max(...heights)};
+      });
+      return {id:s.id,build:walk.build,renderer:walk.renderer,movement:walk.movement,heights};
+    });
+    assert(photos.size===6,'三處林緣的前後照片不可重複');
+    assert(new Set(rows.map(r=>r.build)).size===1,'三處林緣必須使用同一建置');
+    console.log(JSON.stringify(rows,null,2));
+    return;
+  }
   if(action==='trace') {
     for(const file of process.argv.slice(3)) console.log(file,traceLaps(json(file)));
     return;
@@ -208,7 +234,7 @@ function main(action,to) {
     if (process.argv.includes('--save')) saveDepth(files,m>=0 ? process.argv[m+1] : null);
     return;
   }
-  assert(['record','check','html'].includes(action),'用法為 record 資料夾、check、depth 北街.json 樹林.json 減少動態.json 或 html 輸出檔');
+  assert(['record','check','html'].includes(action),'用法為 record 資料夾、check、canopy 資料夾、depth 北街.json 樹林.json 減少動態.json 或 html 輸出檔');
   const rows=compare(json(registry));
   console.log('已核對 '+rows.length+' 張原畫和 '+rows.length*4+' 張實拍。');
   if(action==='record')return;
