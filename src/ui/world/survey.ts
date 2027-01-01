@@ -73,7 +73,7 @@ const STAND_IN: Readonly<Record<string, string>> = {
 };
 
 /** 樹冠、路邊物件及路肩之間保留空隙。 */
-function roomyWithoutRoad(realm: Realm, x: number, y: number, w: number, h: number) {
+export function roomyWithoutRoad(realm: Realm, x: number, y: number, w: number, h: number) {
   // 寬樹冠裡可能穿過整條小徑。先用外接圓排除遠離路面的物件，再查近路的格點。
   const reach = Math.hypot(w,h)/(2*S)+.21;
   if (realm.verge(x/S,(y-h/2)/S,reach)>=reach) return true;

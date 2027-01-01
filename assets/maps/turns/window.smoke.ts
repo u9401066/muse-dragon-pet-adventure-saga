@@ -32,6 +32,7 @@ import { canopy, caption, nearby, sweep } from './window.ts';
 import { framing } from '../station-fit/frame.ts';
 import { SCALE } from '../../../src/engine/realm.ts';
 import { realm } from '../../../src/ui/realm.ts';
+import { FIELD_TREE_HEIGHT } from '../../../src/ui/world/tree-scale.ts';
 
 test('轉角留著當前畫面，讀檔跳到另一地不繪製兩地之間的圖塊', () => {
   const previous = { x: 0, y: 0, width: 390, height: 760 };
@@ -47,7 +48,7 @@ test('長明城進出北門及折返，左右樹梢與畫面下緣的樹冠在�
       const x=u*SCALE,y=v*SCALE, frame=framing(x,y,w,h,gate);
       const box=sweep(x-frame.dx,y-frame.dy,w/frame.zoom,h/frame.zoom);
       const trees=canopy(box,260,512);
-      for (const a of [box.left-260,box.right+260]) for (const b of [box.top-110,box.bottom+265]) {
+      for (const a of [box.left-FIELD_TREE_HEIGHT,box.right+FIELD_TREE_HEIGHT]) for (const b of [box.top-212,box.bottom+FIELD_TREE_HEIGHT+21]) {
         const key = Math.floor(a/512)+'/'+Math.floor(b/512);
         expect(trees).toContain(key);
       }

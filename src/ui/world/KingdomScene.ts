@@ -146,7 +146,8 @@ export class KingdomScene extends Phaser.Scene {
         for (const g of plants) {
           if (animalArt[g.key]) continue;
           const pick=picks.get(g);
-          const form=pick && alternative(g.key,stock.term,winterCrown(g.key,g.x,g.y,stock.term),pick.slot);
+          // 榕樹先借整株備圖，再由近景佇列合成，不預載不會掛上去的另一款整樹。
+          const form=g.key!=='banyan' && pick && alternative(g.key,stock.term,winterCrown(g.key,g.x,g.y,stock.term),pick.slot);
           if (!form) tree(g,lowPlant(g.key));
           else {
             void landArt.tree(form);

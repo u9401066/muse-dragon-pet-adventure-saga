@@ -28,6 +28,9 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(src\/ui\/world\/(tree-scale|banyan|country|survey)|scripts\/tree-scale|assets\/maps\/turns\/window|assets\/map\/millstone\/contact)/,
+    label: '全境樹木尺度與視野', tests: ['./assets/maps/turns/window.smoke.ts','./assets/map/road051/town-trees.smoke.ts',
+      './assets/map/horizon/terrain.smoke.ts','./assets/ref/resolution083/forest/pilot/live.smoke.ts','./assets/ref/resolution083/wild/frame.smoke.ts'] },
   { pattern: /^(scripts\/play\/landscape\/|docs\/landscape\/|tests\/landscape-review)/, label: '十景實拍與原畫對照', tests: ['./tests/landscape-review.smoke.ts'] },
   { pattern: /^(assets\/map\/(streets\/facades|millstone\/streets)|src\/ui\/world\/backdrop)/, label: '街屋接地與前後排', tests: ['./assets/map/streets/facades.smoke.ts'] },
   { pattern: /^src\/ui\/world\/school-brook/, label: '環形谷溪線', tests: ['./assets/map/height074/network.smoke.ts', './tests/ecology.smoke.ts'] },

@@ -15,7 +15,7 @@ import { asleep, halted, type Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
 import { StreetLight } from '../../../assets/map/living049/light.ts';
 import { furnishings } from '../../../assets/map/rooms069/plan.ts';
-import { fixedFoot, roomFeet } from '../../../assets/map/millstone/contact.ts';
+import { fixedFoot, roomFeet, scaledTree } from '../../../assets/map/millstone/contact.ts';
 import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
 import { dressRoom } from '../../../assets/map/rooms069/mount.ts';
 import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
@@ -445,7 +445,10 @@ export class ZoneScene extends Phaser.Scene {
         const source = this.textures.get(plain).getSourceImage() as HTMLImageElement;
         // 積了雪的城，樹石也積著雪
         const key = map.ground === 'snow' && frosty(map.id, shape.id) ? this.props.make(plain + '~frost', () => frosted(source)) : plain;
-        const img=this.stand(key, shape.x, shape.y, shape.width/source.width, .96, front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6, true).setFlipX(shape.flip);
+        const tree = scaledTree(map, shape, source, 'street');
+        // 重心跟著偏冠修正，遮擋順序仍用原本的落腳深度。
+        const under = front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6;
+        const img=this.stand(key, tree.x, tree.y, tree.width/source.width, .96, under + tree.y - shape.y, true).setFlipX(shape.flip);
         const kind=townSpecies(shape.id);
         if (kind || t === 'T') this.canopies.add(img);
         if(kind){

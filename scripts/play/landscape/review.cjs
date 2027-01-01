@@ -24,11 +24,13 @@ function fingerprint(scene) {
     ...['fx/air-depth','fx/clouds','fx/fog','fx/crown','fx/landscape','fx/perspective','fx/level',
       ...(scene.zone==='kingdom' ? ['country','KingdomScene','ridgeline'] : ['ZoneScene'])].map(p=>'src/ui/world/'+p+'.ts')];
   // 連同驗收存檔和地表筆刷。改了季節、遠屋或溪岸也要重新核對相應實景。
-  files.push('scripts/play/landscape/capture.cjs','assets/maps/turns/frustum.ts','assets/map/route-depth/shadows.ts');
+  files.push('scripts/play/landscape/capture.cjs','assets/maps/turns/frustum.ts','assets/map/route-depth/shadows.ts',
+    'src/ui/world/tree-scale.ts');
   if (scene.zone!=='kingdom') files.push('src/content/maps/'+scene.zone+'.json',
-    'src/ui/world/backdrop.ts','assets/map/streets/facades.ts','assets/map/millstone/streets.ts');
+    'src/ui/world/backdrop.ts','assets/map/streets/facades.ts','assets/map/millstone/streets.ts','assets/map/millstone/contact.ts');
   else files.push('src/ui/world/land.ts','assets/map/route-depth/crown-shade.ts',
     'assets/maps/grounding/forest.ts','assets/maps/grounding/scatter.ts',
+    'src/ui/world/banyan.ts','src/ui/world/survey.ts','assets/maps/turns/window.ts',
     'assets/map/daylight/drifts.ts','assets/map/road051/worn-earth.ts','assets/map/road051/meadow.ts');
   if(scene.id==='09')files.push('src/ui/world/school-brook.ts','src/ui/world/riverbed.ts',
     'src/engine/landform/school-wash.ts');

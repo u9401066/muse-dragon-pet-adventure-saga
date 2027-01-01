@@ -4,6 +4,7 @@
 // OUT=/tmp/north MODE=webgl NORTH=1 node scripts/play/landscape/capture.cjs 02
 // OUT=/tmp/trees MODE=webgl FOREST=1 node scripts/play/landscape/capture.cjs 01
 // OUT=/tmp/melt MODE=canvas MELT=1 node scripts/play/landscape/capture.cjs 04
+// OUT=/tmp/trees MODE=canvas CANOPY=1 node scripts/play/landscape/capture.cjs 01 02 09
 // OUT=/tmp/laps MODE=canvas DPR=2 LAPS=1 node scripts/play/landscape/capture.cjs 02
 // TRACE=1 記錄折返各階段。CLOCK=fixed 只供舊測試對照，會替換計時器與動畫排程。
 // 不填編號時跑全部十景。NORTH 與 FOREST 僅替換指定的 QA 取景，不寫回 scenes.json。
@@ -24,6 +25,16 @@ const skyLabel = {dawn:'清晨',day:'白天',dusk:'黃昏',night:'夜晚'};
 const file = name => path.join(OUT, name);
 
 function viewpoint(scene, options = process.env) {
+  if(options.CANOPY==='1'){
+    const site={
+      '01':[[525.53,777.05],'林間土路','ArrowUp'],
+      '02':[[208,942],'石磨鎮南側林緣','ArrowRight'],
+      '09':[[547.53,864.01],'斜坡路旁的樟榕林','ArrowUp'],
+    }[scene.id];
+    assert(site,'樹高對照請指定 01、02 或 09');
+    return {...scene,at:site[0],place:site[1],key:site[2],variant:'canopy',sky:'day',ms:630,
+      check:'沿路檢查樹高、腳點、遮擋及樹影的變化',gap:'林緣取景只用來複核樹木比例。'};
+  }
   if (scene.id==='04' && options.MELT==='1') return {...scene,variant:'melt',
     at:[620.04,460.13],key:'ArrowRight',ms:580,place:'北倉運糧道融雪帶',
     check:'積雪深淺沿坡面連續變化，兩條車轍和前方植被仍清晰',
@@ -105,6 +116,17 @@ function attach() {
           vista:outside ? null : layer('vista-'+walk.zone.id),
           ridge:layer(outside ? 'kingdom-ridges' : 'ridge-'+walk.zone.id),
         };
+        // 比對實際進到相機的近樹。以地圖像素比較，不受各地區相機倍率影響。
+        const trees=[];
+        for (const img of drawn) {
+          if (!img.visible || img.alpha<=0 || !(outside ? img.data?.values?.canopy :
+              active.canopies?.has(img) && /^town-(camphor|cypress|rain-tree|fern-tree|taiwania|fir|pine)\b/.test(img.texture?.key))) continue;
+          const b=img.getBounds();
+          if(b.right<=view.x || b.x>=view.right || b.bottom<=view.y || b.y>=view.bottom)continue;
+          trees.push({key:img.texture.key,at:pt(img),size:pt({x:img.displayWidth,y:img.displayHeight}),
+            alpha:Math.round(img.alpha*100)/100});
+        }
+        layers.trees=trees;
         // 林地取景故意落在樟樹和主角同一排，檢查串流後的實際出圖順序。
         const tree = outside && objects.find(img=>img.texture?.key==='land-south-camphor' && drawn.has(img));
         if (tree) layers.camphor = {x:tree.x,depth:tree.depth,hero:party.hero.depth,

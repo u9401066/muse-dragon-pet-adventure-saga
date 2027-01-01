@@ -3,6 +3,7 @@ import { dressTree } from '../../../assets/maps/grounding/climbers.ts';
 import { Nursery, treeSeed, landmarkSeed } from '../../../assets/maps/grounding/nursery.ts';
 import { SceneryPassage } from '../../../assets/maps/turns/passage.ts';
 import { banyanAt, Banyans } from './banyan.ts';
+import { FIELD_TREE_HEIGHT, treeScale } from './tree-scale.ts';
 import { bedding, crowns, species, alternative, formRoot, fitForm, formsFor } from '../../../assets/maps/grounding/community.ts';
 import { forestFoot, lowSize, mountForest, mountLow, rootOf, ROOTS, UNDER } from '../../../assets/maps/grounding/forest.ts';
 import { BridgeViews } from '../../../assets/map/crossings070/craft.ts';
@@ -28,7 +29,7 @@ import { SeasonGround, SeasonFoliage, type Foliage } from '../../../assets/map/d
 import { TileDraft, groundKeys, groundPlan, nextFrame } from '../../../assets/map/kingdom048/draft.ts';
 import { fixedCanvas, EdgeWork } from '../../../assets/map/kingdom048/edge.ts';
 import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
-import { lowPlant } from '../../../assets/maps/turns/roadside.ts';
+import { lowPlant, nativeSpan, obscures } from '../../../assets/maps/turns/roadside.ts';
 import { canopy, caption, nearby, smooth, sweep } from '../../../assets/maps/turns/window.ts';
 import { type Relief, reliefWeight } from '../../../assets/map/route-depth/relief.ts';
 import { CAST } from '../../../assets/map/route-depth/thin.ts';
@@ -48,7 +49,7 @@ import { landArt } from './land-images.ts';
 import { loadImage } from './figures.ts';
 import { type Ground, TILE, type Art, type Growth } from './land.ts';
 import { loadSheet, mount } from './sheet.ts';
-import { fixturePicture, hangPicture, idOf, nursery, wayside, type Fixture, type Mark, type Stock, type Survey, type Tale } from './survey.ts';
+import { fixturePicture, hangPicture, idOf, nursery, roomyWithoutRoad, wayside, type Fixture, type Mark, type Stock, type Survey, type Tale } from './survey.ts';
 import { sound } from '../audio.ts';
 import { Neighbours } from './neighbours.ts';
 import { animalArt, watchAnimal } from './fauna.ts';
@@ -96,8 +97,53 @@ export function ceiling(left: number, right: number, top: number, boxes: Iterabl
   return y;
 }
 
-/** 樹和岩石最高畫多高（像素）。和 assets/maps/turns/window.ts 的 canopy 往下多看的一樣 */
-const TALLEST = 244;
+/** 只讓新增的樹冠避開門口、路牌和住民。榕樹八款幹根和備圖最遠一側都在樹高的 62% 內。 */
+export function fieldRoom(g: Growth, fixtures: readonly Fixture[], side = .62) {
+  let h = FIELD_TREE_HEIGHT;
+  for (const f of fixtures) {
+    if (g.y < f.y - 12 || g.y > f.y + h + 62) continue;
+    // 跟勘地用同一條淨空線，只有碰到地標的樹冠才逐步收回。
+    const covers = (height: number) => obscures({...g, w: 2 * side * height, h: height}, f);
+    if (!covers(h)) continue;
+    let lo = 0, hi = h;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) / 2;
+      if (covers(mid)) hi = mid; else lo = mid;
+    }
+    h = lo;
+  }
+  return h;
+}
+
+// 留在原勘地範圍內的樹已經驗過路肩。只有伸出去的樹冠才用最寬一側重查，
+// 遇到彎道就退回勘地範圍，不逐個高度重查整條路。
+function besideRoad(realm: Realm, g: Growth, h: number, side: number) {
+  const safe = Math.min(g.h, g.w / (2*side));
+  return h <= safe || roomyWithoutRoad(realm, g.x, g.y, 2*side*h, h) ? h : safe;
+}
+
+export function fieldBanyan(g: Growth, fixtures: readonly Fixture[], realm: Realm) {
+  const tree = banyanAt(g, fieldRoom(g, fixtures));
+  const height = besideRoad(realm, g, tree.h, .62);
+  return height === tree.h ? tree : banyanAt(g, height);
+}
+
+/** 從實際樹根等比放大，勘地與碰撞仍使用原本的 g。整株榕樹備圖沿用合成圖的高度。 */
+export function fieldForm(g: Growth, art: Art, shown: string, fixtures: readonly Fixture[], banyanHeight?: number, realm?: Realm) {
+  const kind = species(g.key), img = art[shown] ?? art[g.key]!;
+  const base = fitForm(g, img, shown);
+  // 這兩款季節圖的長寬比與常態不同，換葉時維持原株高度。
+  const bare = (shown === 'form-leaf' || shown === 'fir-snow') && art[kind];
+  const original = bare ? fitForm(g, bare, kind) : base;
+  // 原款欒樹的夏葉最寬，冷杉則是無雪時最寬。路牌旁四季預留同一側寬。
+  const side = shown === 'form-leaf' || shown === 'rain-tree' || shown === 'rain-tree-winter'
+    ? .56 : (original.w / 2 + Math.abs(original.x - g.x)) / original.h;
+  const target = banyanHeight ?? Math.max(Math.min(original.h, g.w / (2 * side)), Math.min(fieldRoom(g, fixtures, side),
+    nativeSpan(original.h * treeScale(kind, original.h, 'field'), img.height)));
+  const h = realm && banyanHeight === undefined && target > original.h ? besideRoad(realm, g, target, side) : target;
+  const k = h / base.h;
+  return {x:g.x + (base.x - g.x) * k, w:base.w * k, h, foot:base.foot};
+}
 
 export class Country {
   readonly plan: Survey;
@@ -285,6 +331,8 @@ export class Country {
       return id;
     };
     const layout = this.plan.sow(key, this.fixtures);
+    const top = Number(key.split('/')[1]) * TILE;
+    const nearby = this.fixtures.filter(f => f.y >= top - FIELD_TREE_HEIGHT - 62 && f.y <= top + TILE + 12);
     const forms = formsFor(layout,sun.term,TILE);
     const foliage:Foliage=new Map();
     const scatter=new Scatter();
@@ -333,7 +381,7 @@ export class Country {
         return animal;
       }
       const choice = forms.get(g);
-      const plan=g.key==='banyan' ? banyanAt(g) : undefined;
+      const plan=g.key==='banyan' ? fieldBanyan(g,nearby,this.realm) : undefined;
       const free=plan && this.banyans.reserve(plan);
       if(free)release.push(free);
       const banyan=free ? plan : undefined;
@@ -347,9 +395,10 @@ export class Country {
       }
       const low = lowPlant(g.key), id = cached ? borrow(cached.id) : texture(variant && form ? form : g.key, g.x, g.y, low);
       if (!id) return;
-      const shown = choice && !cached ? (variant ? form! : id.slice('land-'.length)) : undefined;
-      const {x,w,h,foot:origin} = cached ?? (shown ? fitForm(g,variant ?? this.art[shown] ?? this.art[g.key]!,shown) : {x:g.x,w:g.w,h:g.h,foot:.97});
       const isTree = !low && !!crowns[species(g.key)];
+      const source = id.slice('land-'.length);
+      const shown = isTree && !cached ? (this.art[source] ? source : g.key) : undefined;
+      const {x,w,h,foot:origin} = cached ?? (shown ? fieldForm(g,this.art,shown,nearby,plan?.h,this.realm) : {x:g.x,w:g.w,h:g.h,foot:.97});
       const tree = scene.add.image(x, y, id).setOrigin(0.5, origin).setDepth(isTree ? crownDepth(g.y) : g.y).setFlipX(g.flip).setDisplaySize(w,h);
       if (!this.still && !plan && (choice || low || /^(fir|camphor|rain-tree|fern-tree|cypress)/.test(g.key))) {
         foliage.set(g.x+'/'+g.y,{image:tree,source:id});
@@ -657,8 +706,8 @@ export class Country {
   feet = (): Image[] => { const v = this.scene.cameras.main.worldView; return [...this.groves.values()].flatMap((g) => g.images.filter((i) => i.depth > 0 && i.visible && i.displayWidth > 34 && Math.abs(i.x - v.centerX) < v.width / 2 + 60 && i.y > v.y && i.y < v.bottom + 40)); };
   /** 可能蓋住這個人的樹和岩石：根在他腳邊到前面一棵樹高的那幾塊地裡，再加上另外立的大樹 */
   private *standing({ x, depth }: { x: number; depth: number }): Generator<Image> {
-    const reach = this.span / 2;
-    for (let j = Math.floor(depth / TILE); j <= Math.floor((depth + TALLEST) / TILE); j++) for (let i = Math.floor((x - reach) / TILE); i <= Math.floor((x + reach) / TILE); i++)
+    const reach = Math.max(this.span, FIELD_TREE_HEIGHT);
+    for (let j = Math.floor(depth / TILE); j <= Math.floor((depth + FIELD_TREE_HEIGHT) / TILE); j++) for (let i = Math.floor((x - reach) / TILE); i <= Math.floor((x + reach) / TILE); i++)
       for (const g of this.groves.get(`${i}/${j}`)?.images ?? []) if (g.depth > 0 && !this.animals.has(g)) yield g;
     for (const [f, { img }] of this.built) if (this.woody(f)) yield img;
   }

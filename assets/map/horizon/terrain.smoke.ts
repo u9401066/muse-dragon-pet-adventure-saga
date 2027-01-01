@@ -3,12 +3,17 @@ import { pace, rich, setRich } from '../../../src/ui/world/fx/level.ts';
 import { mountVista, northOffset } from './vista.ts';
 import { townTrees } from '../../ref/resolution083/forest/towns.ts';
 import { readFileSync } from 'node:fs';
-import { DRIFT, hillsOf, onRoute, openings, passes, PASS, ridgeSpacing, ridgeWidth, RISE, traverse } from './foothills.ts';
+import { DRIFT, hillsOf, onRoute, openings, passes, PASS, ridgeSpacing, ridgeWidth, RISE, shadeBounds, streetShadow, traverse } from './foothills.ts';
 import { expect, test } from 'bun:test';
 import { files } from '../../../src/content/maps/index.ts';
 import { zoneSchema } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
-import { sceneryKeys, towns } from '../millstone/scenery.ts';
+import { sceneryKeys, scenerySheets, townKey, towns } from '../millstone/scenery.ts';
+import { dimensions } from '../../../scripts/webp.ts';
+import { scaledTree, streetRoot } from '../millstone/contact.ts';
+import { cleared } from '../streets/index.ts';
+import { fringe } from '../verge/fringe.ts';
+import { townSpecies } from './grove.ts';
 import { BED, NORTH, SIDE, SKYLINE, SOUTH, outcrop, outskirts } from './terrain.ts';
 import { vistas } from './vistas.ts';
 
@@ -149,6 +154,84 @@ test('各鎮北緣的坡道對齊出入口，河口與海面不長出陸路', ()
     }
   }
   expect(count).toBe(15);
+});
+
+test('各城街樹與郊林按原圖放大，偏冠翻面仍對準原根心，路旁留白且雙倍畫質足夠', () => {
+  const sizes = new Map<string, [number, number]>(), grown = {street:0, outskirts:0};
+  const noop = () => {};
+  const ink = {beginPath:noop, ellipse:noop, fill:noop, fillRect:noop, moveTo:noop,
+    quadraticCurveTo:noop, stroke:noop, createLinearGradient:() => ({addColorStop:noop})} as unknown as CanvasRenderingContext2D;
+  for (const file of files) {
+    const zone = zoneSchema.parse(file), map = cleared(zone);
+    const check = (shape: Parameters<typeof scaledTree>[1], layer: 'street' | 'outskirts') => {
+      if (!townSpecies(shape.id)) return shape;
+      const key = townKey('town-'+shape.id, zone.ground === 'snow');
+      if (!sizes.has(key)) sizes.set(key, dimensions(readFileSync(scenerySheets[key]!.url!))!);
+      const [width, height] = sizes.get(key)!;
+      const tree = scaledTree(layer === 'street' ? map : zone, shape, {width,height}, layer);
+      const [, , center, bottom] = streetRoot(shape.id);
+      const extra = tree.width - shape.width;
+      expect(tree.x + (center-.5)*extra*(shape.flip ? -1 : 1)).toBeCloseTo(shape.x, 6);
+      expect(tree.y + (bottom-.96)*extra*height/width).toBeCloseTo(shape.y, 6);
+      expect(tree.width*2).toBeLessThanOrEqual(width);
+      if (extra > 1) grown[layer]++;
+      if (extra > 0 && layer === 'street') {
+        const covered = map.objects.filter(({at:[c,r],size:[w,h]=[1,1]}) => {
+          const x = (c+w/2)*TILE, y = (r+h)*TILE - 3;
+          return Math.abs(x-tree.x) < tree.width/2 && y < shape.y-6 && y > tree.y - .96*tree.width*height/width;
+        });
+        expect(covered.map(o => o.id), map.id).toEqual([]);
+      }
+      return tree;
+    };
+    for (const [r,row] of map.rows.entries()) for (const [c,t] of [...row].entries()) {
+      if (t !== 'T' && t !== '#') continue;
+      const tree = check(outcrop(map,c,r)!, 'street');
+      if (/[=:B]/.test(row[c-1] ?? '')) expect(tree.x - tree.width/2).toBeGreaterThanOrEqual(c*TILE - 6.001);
+      if (/[=:B]/.test(row[c+1] ?? '')) expect(tree.x + tree.width/2).toBeLessThanOrEqual((c+1)*TILE + 6.001);
+    }
+    fringe(ink, zone, BED, SOUTH, noop, (id,x,y,width,foot,flip) => {
+      if (foot === .96) check({id,x,y,width,flip}, 'outskirts');
+    }, SIDE);
+  }
+  expect(grown.street).toBeGreaterThan(2000);
+  expect(grown.outskirts).toBeGreaterThan(8000);
+});
+
+test('城邊街樹的斜影從根心落下，晴天與雪地都不在舊地圖邊界切斷', () => {
+  const sizes = new Map<string,[number,number]>();
+  let outside = 0;
+  for (const file of files) for (const winter of [false,true]) {
+    const zone = zoneSchema.parse(file);
+    if (winter) zone.ground = 'snow';
+    const map = cleared(zone), box = shadeBounds(map);
+    const w = map.rows[0]!.length*TILE, h = map.rows.length*TILE;
+    expect(box.x).toBeGreaterThanOrEqual(-SIDE*TILE);
+    expect(box.x + box.width).toBeLessThanOrEqual(w + SIDE*TILE);
+    expect(box.y + box.height).toBeLessThanOrEqual(h + SOUTH*TILE);
+    for (const [r,row] of map.rows.entries()) for (const [c,t] of [...row].entries()) {
+      if (t !== 'T' && t !== '#') continue;
+      const shape = outcrop(map,c,r)!;
+      if (!towns[map.id]!.trees.some(id=>id===shape.id)) continue;
+      const key = townKey('town-'+shape.id, map.ground==='snow');
+      if (!sizes.has(key)) sizes.set(key, dimensions(readFileSync(scenerySheets[key]!.url!))!);
+      const [width,height] = sizes.get(key)!;
+      const tree = scaledTree(map,shape,{width,height},'street'), tall = tree.width*height/width;
+      const [a,,lean,fall,x,y] = streetShadow(tree,tall);
+      const [,,center,bottom] = streetRoot(tree.id), dy = (bottom-.96)*tall;
+      expect(x+a*(center-.5)*tree.width+lean*dy).toBeCloseTo(tree.x+(tree.flip?-1:1)*(center-.5)*tree.width,6);
+      expect(y+fall*dy).toBeCloseTo(tree.y+dy,6);
+      for (const v of [-.96*tall,.04*tall]) {
+        const left=x+lean*v-tree.width/2, right=left+tree.width, row=y+fall*v;
+        expect(left).toBeGreaterThanOrEqual(box.x+4);
+        expect(right).toBeLessThanOrEqual(box.x+box.width-4);
+        expect(row).toBeGreaterThanOrEqual(box.y+4);
+        expect(row).toBeLessThanOrEqual(box.y+box.height-4);
+        if (left<0 || right>w || row>h) outside++;
+      }
+    }
+  }
+  expect(outside).toBeGreaterThan(0);
 });
 
 test('城邊的高樹和岩壁不連排重複，草地正前方換成矮林和低石', () => {

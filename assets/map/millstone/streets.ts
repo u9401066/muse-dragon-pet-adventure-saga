@@ -3,7 +3,7 @@ import { indoorOffsets, indoorProps } from '../interior/sheet.ts';
 import { paintDistrict } from './district.ts';
 import { dryBed } from '../paths049/dry-bed.ts';
 import { paintContact } from '../../maps/grounding/contact.ts';
-import { fixedFoot, streetRoot, townFeet } from './contact.ts';
+import { fixedFoot, scaledTree, streetRoot, townFeet } from './contact.ts';
 import { drawCourts } from './footings.ts';
 import { craft } from '../town-life/craft.ts';
 import { layout } from '../town-life/layout.ts';
@@ -77,6 +77,10 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     const id = townKey('town-' + key, snow);
     if (!textures.exists(id)) return;
     const plain = textures.get(id).getSourceImage() as HTMLImageElement, img = !snow ? plain : frosty(zone.id, key) ? frosted(plain) : key.startsWith('bank-') ? frosted(plain, 'plot') : plain;
+    if (col !== undefined && row !== undefined && foot === .96) {
+      const tree = scaledTree(zone, {id:key,x,y,width,flip}, img, 'outskirts');
+      x = tree.x; y = tree.y; width = tree.width;
+    }
     const height = width * img.height / img.width;
     if (!here(x-width, y-foot*height-width, width*2, height+width*2)) return;
     g.save(); g.translate(x,y); if (flip) g.scale(-1,1);

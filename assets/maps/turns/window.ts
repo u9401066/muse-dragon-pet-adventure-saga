@@ -1,3 +1,5 @@
+import { FIELD_TREE_HEIGHT } from '../../../src/ui/world/tree-scale.ts';
+
 interface Rect { x: number; y: number; width: number; height: number }
 interface Window { left: number; top: number; right: number; bottom: number }
 export interface Extent { x: number; y: number; width?: number; gate?: { width: number; height: number } }
@@ -25,9 +27,10 @@ export function sweep(x: number, y: number, w: number, h: number, view?: Rect): 
 /** 樹是從樹根往上長。下方要先備好整棵樹，兩側要算樹冠和斜照日影。
  * 只掛立牌，毋須為了路邊的一截樹枝多做一圈地板貼圖。 */
 export function canopy(box: Window, span: number, tile: number, extra = 0) {
-  const x = Math.max(span, 220) + 64 + extra;
+  const x = Math.max(span, FIELD_TREE_HEIGHT) + 64 + extra;
   const first = Math.floor((box.left - x) / tile), last = Math.floor((box.right + x) / tile);
-  const top = Math.floor((box.top - 174 - extra) / tile), bottom = Math.floor((box.bottom + 244 + 21 + 64 + extra) / tile);
+  // 低角度日光下，最長的斜影也可能從上方一磚投進畫面。
+  const top = Math.floor((box.top - 216 - extra) / tile), bottom = Math.floor((box.bottom + FIELD_TREE_HEIGHT + 21 + 64 + extra) / tile);
   const out: string[] = [];
   for (let j = top; j <= bottom; j++) for (let i = first; i <= last; i++) out.push(i + '/' + j);
   return out;
