@@ -77,16 +77,16 @@ function roadside(still = false) {
     setAlpha() { return this; } setOrigin() { return this; } setDepth() { return this; } setRotation() { return this; }
     destroy() { this.active = false; }
   }
-  const images: Figure[] = [];
+  const images: Figure[] = [], labels: Figure[] = [];
   const scene = {
     events, game: { loop: { delta: 40, actualFps: 50 } },
     cameras: { main: { zoom: 1, worldView: { width: 390, left: 0, top: 0, right: 390, bottom: 844 } } },
     textures: { exists: (k: string) => keys.has(k), remove: (k: string) => keys.delete(k), addSpriteSheet: (k: string) => keys.add(k) },
-    add: { image: () => { const img = new Figure(); images.push(img); return img; } },
+    add: { text: () => { const tag = new Figure(); labels.push(tag); return tag; }, image: () => { const img = new Figure(); images.push(img); return img; } },
   } as unknown as Stage['scene'];
   const b = { nest: { key: 'road' }, kind: { id: 'stone-ox' }, mood: 'wander', x: 2, y: 3, dx: 0, dy: 0 };
   const wild = {
-    step: () => [], homes: [], thanks: [], near: () => null, roam: { bodies: [b], willing: () => false },
+    step: () => [], homes: [], walkingHome: () => false, thanks: [], near: () => null, roam: { bodies: [b], willing: () => false },
     kind: (id: string) => foes.find(f => f.id === id)!, gait: (id: string) => roamers.find(f => f.id === id)!.gait,
   } as unknown as ConstructorParameters<typeof Herd>[0];
   let mounted: () => void;
@@ -97,8 +97,26 @@ function roadside(still = false) {
     herd.update({ x: 5, y: 9, dt: 40, left: 0, guided: false, held, sky: { fog: 0 } as never });
   };
   const close = () => events.emit('shutdown');
-  return { keys, images, b, step, close, wild, shown };
+  return { keys, images, labels, b, step, close, wild, shown };
 }
+
+test('懸浮者的名牌留在最高點上方，抬起和落下都不壓到字', async () => {
+  const { keys, images, labels, wild, step, close } = roadside();
+  try {
+    for (const { id } of roamers.filter(k => k.gait === 'float')) {
+      keys.add('map-' + id + '-restored');
+      wild.homes = [{ id, at: [4,7] }];
+      step(); await Promise.resolve(); step();
+      const img = images.at(-2)!, tag = labels.at(-1)!, y = tag.y;
+      expect(tag.visible).toBe(true);
+      for (let n = 0; n < 80; n++) {
+        step();
+        expect(tag.y).toBe(y);
+        expect(img.y - img.displayHeight - tag.y).toBeGreaterThanOrEqual(6);
+      }
+    }
+  } finally { close(); }
+});
 
 test('三十五種走到鏡頭前都用戰鬥原畫，踩上坡面、停步與暫停時不換圖、不借步態備圖', async () => {
   const loads: string[] = [];

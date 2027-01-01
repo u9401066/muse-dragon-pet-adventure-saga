@@ -230,7 +230,10 @@ export class Herd {
     else a.ring?.update(px, py, look.y * S - 2, false, false, 0);
     if (look.name) {
       a.tag ??= lettered(this.stage.scene.add.text(0, 0, gentleName(id, info.name), { fontFamily: mapFont('kai'), fontStyle: '700', fontSize: '15px', color: '#fff8e4', stroke: '#3a2412', strokeThickness: 4, resolution: 2 }).setOrigin(0.5, 1));
-      a.tag.setPosition(px, py - a.tall - 6).setDepth(90000).setVisible(true).setAlpha(a.shown);
+      // 按整段動作可能到達的高度留白。懸浮者的名牌不壓住上緣，也不跟著上下晃。
+      const reserve = gait.up + (still || (kind !== 'float' && kind !== 'swim') ? 0 : gait.bob);
+      const tilt = img.displayWidth * .5 * (.14 + gait.lean);
+      a.tag.setPosition(px, py - a.tall - reserve - tilt - 6).setDepth(90000).setVisible(true).setAlpha(a.shown);
     } else a.tag?.setVisible(false);
   }
   private gaitOf(id: string): keyof typeof GAIT { return this.wild.gait(id); }

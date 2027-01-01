@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洛恩野外圖鑑 · 失名者實拍對照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#122623;color:#ffefd3;font:16px/1.6 "Noto Sans CJK TC","PingFang TC",sans-serif}
+main{margin:auto;width:min(100%,1100px);padding:30px 5%}small,.muted{color:#b6cec1}h1{font:600 clamp(25px,5vw,40px) serif;margin:6px 0 12px}
+p{margin:8px 0 16px}button,select{font:inherit;min-height:44px;background:#203c35;border:1px solid #4c6658;color:inherit;border-radius:7px;cursor:pointer;padding:4px 12px}button[aria-pressed=true],button:hover{background:#f5d18d;color:#132a23}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;align-items:center}select{min-width:0;flex:1}section{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px auto 20px}figure{margin:0;min-width:0}figcaption{margin-bottom:8px;text-align:center;font-weight:bold;color:#efd09b}
+article{position:relative;overflow:hidden;border-radius:7px;aspect-ratio:1.22;background:#233832}
+article img{position:absolute;width:191.18%;top:-147.6%;left:-63.24%}
+section.full{max-width:792px}.full article{aspect-ratio:390/844}.full img{inset:0;width:100%}
+footer{border-top:1px solid #4e645c;padding-top:12px;margin-top:26px;font-size:.87em;color:#afc9b8}#name{font-size:1.25em;font-weight:bold}
+@media(max-width:560px){main{padding:20px 14px}button{padding:4px 8px}section{gap:6px}body{font-size:14px}#zoom{width:100%}section.full{grid-template-columns:1fr;max-width:390px}nav{gap:6px;margin:12px 0}}
+</style>
+<main>
+<small>洛恩王國　／　大地圖美術複驗</small>
+<h1>野外的失名者</h1>
+<p id="summary"></p>
+<nav><button id="prev">上一隻</button><select id="pick" aria-label="選擇失名者"></select><button id="next">下一隻</button><button id="zoom" aria-pressed="false">看完整手機畫面</button></nav>
+<div aria-live="polite"><div id="name"></div><span class="muted" id="meta"></span></div>
+<section id="pair"><figure><figcaption id="before"></figcaption><article><img id="a"></article></figure><figure><figcaption>調整後 · 原畫</figcaption><article><img id="b"></article></figure></section>
+<p class="muted">用左右方向鍵換下一組。切換完整畫面可對照孩子、希爾薇和小龍的身高。兩張都取自遊戲，局部放大只方便看細節。</p>
+<footer id="credit"></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const get=id=>document.getElementById(id);
+const n=data.list.length,changed=data.list.filter(r=>r.model).length;
+get('summary').textContent='逐一比對 '+n+' 種。舊版有 '+changed+' 種使用模型步行圖，其餘 '+(n-changed)+' 種沿用原畫。';
+get('credit').textContent='手機視窗 390 × 844 · '+data.mode+' · 左圖 '+data.old+' · 右圖 '+data.fresh+'。用測試存檔在大道與鏡湖排演，固定視角、地點與朝向。位置供比對造型，不代表棲地或出現機率。';
+const pick=get('pick');
+data.list.forEach((r,i)=>pick.add(new Option(String(i+1).padStart(2,'0')+'　'+r.name,i)));
+function show(index){
+  const i=(index+n)%n,r=data.list[i];pick.selectedIndex=i;
+  get('name').textContent=r.name+'　'+(i+1)+' / '+n;
+  get('meta').textContent=[r.wet?'鏡湖出水口':'長明城外大道',r.gait,'設定高度 '+r.meters+' 公尺'].join('　·　');
+  get('before').textContent=r.model?'調整前 · 模型步行圖':'調整前 · 原畫';
+  ['a','b'].forEach((key,j)=>{get(key).src=r.pics[j];get(key).alt=r.name+(j?'調整後':'調整前')});
+}
+get('prev').onclick=()=>show(pick.selectedIndex-1);
+get('next').onclick=()=>show(pick.selectedIndex+1);
+pick.onchange=()=>show(pick.selectedIndex);
+get('zoom').onclick=()=>{
+  const full=get('pair').classList.toggle('full');
+  get('zoom').textContent=full?'看局部對照':'看完整手機畫面';
+  get('zoom').setAttribute('aria-pressed',String(full));
+};
+document.addEventListener('keydown',e=>{
+  if(e.target===pick)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft')show(pick.selectedIndex+(e.key==='ArrowRight'?1:-1));
+});
+show(0);
+</script>
+</html>
