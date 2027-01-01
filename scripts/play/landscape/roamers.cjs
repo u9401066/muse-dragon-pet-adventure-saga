@@ -161,3 +161,4 @@ async function main(ids){
   }
 }
 if(require.main===module)main(process.argv.slice(2)).catch(e=>{console.error(e);process.exitCode=1});
+module.exports={open,from};

@@ -15,6 +15,7 @@
 | [developer-kit.md](developer-kit.md) | 開發清冊、模組反查、地景和美術複驗與發版順序 |
 | [洛恩十景](landscape/README.md) 🔒 | 概念原畫與實景對照、重拍步驟、視差驗證和石磨鎮折返測試 |
 | [野外失名者與林蔭實拍](landscape/layers.md) 🔒 | 35 種失名者、復名名牌、樹木分件與街景複驗 |
+| [野外分肢動畫與實景對照](landscape/motion.md) 🔒 | 三十五種失名者的關節、四向實拍、手機借圖上限與重驗指令 |
 | [樹木比例與地景翻新計畫](landscape/trees.md) 🔒 | 三處林緣實景、全境樹高、分批翻新與複驗方式 |
 | [muse-schedule.patch](muse-schedule.patch) | Muse 工作排程的獨立修正與測試，未套用 |
 | [ROADMAP.md](../ROADMAP.md) | 先做什麼、做到什麼算完成 |
