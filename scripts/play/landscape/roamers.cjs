@@ -85,7 +85,9 @@ async function shoot(p,water,rows){
     if(home) assert(info.gap>=5,id+' 名牌與角色距離不足 '+info.gap);
     if(home) await p.screenshot({path:file(id+'.jpg'),quality:92,clip:{x:128,y:230,width:206,height:165}});
     else await snap(p,id);
-    if(!home && process.env.MOTION==='1'){
+    if(!home && process.env.MOTION==='parts'){
+      await require('./roamer-motion.cjs')(p,id,info,file);
+    }else if(!home && process.env.MOTION==='1'){
       // 在鏡頭內向右走、再折返。每一步都要保留正確圖名與腳影。
       const steps=await p.evaluate(async id=>{
         const h=window.readHerd(),a=h.actors.get('qa:'+id),body=window.wilds.roam.bodies.get('qa:');
@@ -127,7 +129,7 @@ async function encounter(p){
     if(!a?.img.visible || a.img.alpha<.95 || !h.stage.scene.cameras.main.renderList.includes(a.img))return;
     return {id,key:a.img.texture.key,at:window.wilds.here};
   },id,{timeout:3500}).then(h=>h.jsonValue());
-  assert.equal(shot.key,'map-'+id+'-blank');
+  assert(['map-'+id+'-blank','map-motion-'+id].includes(shot.key));
   await snap(p,'meeting');
   console.log('實際走近',shot);
   return shot;

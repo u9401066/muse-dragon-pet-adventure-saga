@@ -42,7 +42,7 @@ const RULES: Rule[] = [
   { pattern: /^(assets\/map\/(relief080|route-depth)|src\/ui\/world\/(land\.|range|ridgeline|gorge|country|KingdomScene|riverbed|tarn))/, label: '山谷投影', tests: ['./assets/map/relief080/range.smoke.ts','./assets/map/route-depth/depth.smoke.ts'] },
   { pattern: /^(src\/ui\/(nature\/|cleft-posts|realm\.)|tests\/nature-comparisons)/, label: '沿途對照', tests: ['./tests/nature-comparisons.smoke.ts'] },
   { pattern: /^(src\/(engine\/landform\/(channel|river)|ui\/world\/(land\.|land-art|district|shoals|foreshore|tides|meander|gorge|habitat-cycle|habitat-signs|fauna|guests|neighbours|country|riverbed))|assets\/map\/(fauna08[37]|relief080)|tests\/(fauna|channel))/, label: '河段與野生動物', tests: ['./tests/fauna.smoke.ts','./tests/channel.smoke.ts'] },
-  { pattern: /^(assets\/map\/roam\/|src\/ui\/world\/(roam-walk|herd)\.)/, label: '失名者的野外步態與圖幅', tests: ['./assets/map/roam/sheet.smoke.ts'] },
+  { pattern: /^(assets\/(map\/roam|map\/field-motion|ref\/field-motion)\/|src\/ui\/world\/(roam-walk|herd)\.)/, label: '失名者的野外步態與圖幅', tests: ['./assets/map/roam/sheet.smoke.ts'] },
   { pattern: /^(scripts\/crag-grid|src\/(engine\/(realm\.|landform\/)|content\/maps\/kingdom-(crags|shape|terrain))|tests\/foothold)/, label: '站得住、走得回去', tests: ['./tests/foothold.smoke.ts'] },
   { pattern: /^(src\/engine\/landform\/|assets\/map\/height074\/)/, label: '定稿的山水與重要視線', tests: ['./assets/map/height074/incision.smoke.ts', './assets/map/height074/lookout.smoke.ts'] },
   { pattern: /^(src\/(engine\/landform\/school|ui\/school-posts)|assets\/map\/height074\/network)/, label: '環形谷的水溝與南哨', tests: ['./assets/map/height074/network.smoke.ts'] },

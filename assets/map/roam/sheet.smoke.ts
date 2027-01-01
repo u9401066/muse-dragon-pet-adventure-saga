@@ -9,10 +9,32 @@ import { FOES } from '../../../src/ui/battle-art.ts';
 import * as figures from '../../../src/ui/world/figures.ts';
 import { Herd, type Stage } from '../../../src/ui/world/herd.ts';
 import { mapPixels, PER_METER } from '../../../src/ui/world/foe-map.ts';
-import { borrowWalk, Footfall } from '../../../src/ui/world/roam-walk.ts';
+import { borrowMotion, borrowWalk, Footfall } from '../../../src/ui/world/roam-walk.ts';
+import { setRich } from '../../../src/ui/world/fx/level.ts';
+import { motionSheets } from '../field-motion/sheet.ts';
+import { createHash } from 'node:crypto';
 import { roamSheets } from './sheet.ts';
 
 afterEach(giveBack);
+const catalog = readFileSync('assets/ref/field-motion/motion-index.ndjson', 'utf8').trim().split('\n').map(s => JSON.parse(s) as { id:string; w:number; h:number; tall:number; bytes:number; sha256:string; joints:string[][] });
+afterEach(() => { setRich('auto'); });
+
+test('分肢圖集、清冊、試作名單與打包路徑相符', () => {
+  expect([...motionSheets.keys()]).toEqual(['straw-guard','lost-courier-horse','windless-griffin']);
+  expect(catalog.map(c => c.id)).toEqual([...motionSheets.keys()]);
+  for (const c of catalog) {
+    const { url, w, h, tall } = motionSheets.get(c.id)!;
+    const bytes = readFileSync(url);
+    expect([w,h,tall,bytes.length]).toEqual([c.w,c.h,c.tall,c.bytes]);
+    expect(bytes.length).toBeLessThanOrEqual(250000);
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(c.sha256);
+    expect(dimensions(bytes)).toEqual([8*w,3*h]);
+    expect(8*w).toBeLessThanOrEqual(2048);
+    expect(w*h*24).toBeLessThanOrEqual(1440000);
+    expect(c.joints).toHaveLength(3);
+    expect(c.joints.every(parts => parts.length >= 2)).toBe(true);
+  }
+});
 
 test('備圖名單與圖幅一致，原本懸浮、跳動與游泳的八種保留既有演出', () => {
   const other = new Set(['parchment-wyvern', 'grain-measure', 'loose-page', 'fog-bell', 'chest-mimic', 'prow-siren', 'ink-wraith', 'lamp-moth']);
@@ -97,7 +119,7 @@ function roadside(still = false) {
     herd.update({ x: 5, y: 9, dt: 40, left: 0, guided: false, held, sky: { fog: 0 } as never });
   };
   const close = () => events.emit('shutdown');
-  return { keys, images, labels, b, step, close, wild, shown };
+  return { keys, images, labels, b, step, close, wild, shown, textures: scene.textures };
 }
 
 test('懸浮者的名牌留在最高點上方，抬起和落下都不壓到字', async () => {
@@ -118,10 +140,11 @@ test('懸浮者的名牌留在最高點上方，抬起和落下都不壓到字',
   } finally { close(); }
 });
 
-test('三十五種走到鏡頭前都用戰鬥原畫，踩上坡面、停步與暫停時不換圖、不借步態備圖', async () => {
+test('省電時三十五種走到鏡頭前都用戰鬥原畫，踩上坡面、停步與暫停時不換圖、不借步態備圖', async () => {
+  setRich('plain');
   const loads: string[] = [];
   swap(figures, 'loadImage', async (url: string) => { loads.push(url); throw Error('不應該下載'); });
-  const { keys, images, b, step, close } = roadside();
+  const { keys, images, b, step, close, textures } = roadside();
   try {
     expect(roamers.length).toBe(35);
     for (const { id, gait } of roamers) {
@@ -151,6 +174,59 @@ test('三十五種走到鏡頭前都用戰鬥原畫，踩上坡面、停步與�
     expect(loads).toEqual([]);
   } finally { close(); }
   expect(images.every(i => !i.active)).toBe(true);
+});
+
+test('移動才取分肢圖，暫停凍結，走回來翻面，切省電還原，退出歸還', async () => {
+  const id = 'straw-guard', sheet = motionSheets.get(id)!, key = 'map-motion-' + id;
+  const loads: string[] = [];
+  swap(figures, 'loadImage', async (url: string) => {
+    loads.push(url);
+    return { width: sheet.w*8, height: sheet.h*3 };
+  });
+  const { keys, images, b, step, close, textures } = roadside();
+  try {
+    b.kind = { id }; keys.add('map-' + id + '-blank');
+    step(); await Promise.resolve(); step();
+    expect(loads).toEqual([]);
+    step(.04);
+    const same = borrowMotion(textures, id)!;
+    await same.ready; same.release(); step(.1);
+    const img = images[0]!, frame = img.frame.name;
+    expect(img.texture.key).toBe(key);
+    expect(frame).toBeGreaterThan(0);
+    expect(img.flipX).toBe(true);
+    step(0,true);
+    expect(img.frame.name).toBe(frame);
+    step(-.1); expect(img.flipX).toBe(false);
+    step(); expect(img.frame.name).toBe(0);
+    setRich('plain'); step(.1);
+    expect(keys.has(key)).toBe(false);
+    expect(img.texture.key).toBe('map-' + id + '-blank');
+    expect(loads).toEqual([sheet.url]);
+  } finally { close(); }
+});
+
+test('分肢借圖限制張數，過期、尺寸不合都不掛上', async () => {
+  const live = new Set<string>();
+  const textures = { exists: (k:string) => live.has(k), remove: (k:string) => live.delete(k),
+    addSpriteSheet: (k:string) => live.add(k) } as unknown as Parameters<typeof borrowMotion>[0];
+  const load = async (url:string) => {
+    const sheet = [...motionSheets.values()].find(s => s.url===url)!;
+    return { width: sheet.w*8, height: sheet.h*3 } as HTMLImageElement;
+  };
+  const id = 'straw-guard', old = borrowMotion(textures,id,load)!;
+  old.release();
+  const leases = [id,'lost-courier-horse','windless-griffin'].map(k=>borrowMotion(textures,k,load)!);
+  expect(borrowWalk(textures,'stone-ox',load)).toBeUndefined();
+  const other = borrowMotion(textures,id,load)!;
+  expect(other.ready).toBe(leases[0]!.ready);
+  expect(await old.ready).toBeNull();
+  await Promise.all(leases.map(l=>l.ready)); expect(live.size).toBe(3);
+  for(const l of leases)l.release();
+  expect(live.size).toBe(1);
+  other.release(); expect(live.size).toBe(0);
+  const bad = borrowMotion(textures,id,async()=>({width:1,height:1}) as HTMLImageElement)!;
+  expect(await bad.ready).toBeNull(); bad.release();
 });
 
 test('原畫失敗才借步態圖，原畫補到就歸還。減少動態不借步態圖', async () => {

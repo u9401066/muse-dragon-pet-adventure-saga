@@ -11,7 +11,8 @@ import type { Weather } from '../../engine/weather.ts';
 import { foeSkin } from '../battle-art.ts';
 import type { Thanks, Wilds } from '../roaming.ts';
 import { foeOnMap, foeReady, PER_METER, scaleOf } from './foe-map.ts';
-import { borrowWalk, Footfall } from './roam-walk.ts';
+import { borrowMotion, borrowWalk, Footfall } from './roam-walk.ts';
+import { lively, rich } from './fx/level.ts';
 import { Halo } from './halo.ts';
 import { lettered, mapFont } from './lettering.ts';
 import { ABOVE_DECK, brow, covers, deck, emit } from './link.ts';
@@ -44,6 +45,7 @@ export interface Scout { x: number; y: number; dt: number; held: boolean; guided
 interface Actor {
   walk: Footfall; rise: number; lean: number; span: number;
   release?: () => void; retry?: () => void;
+  art?: string; motion?: ReturnType<typeof borrowMotion>; ready?: string; retryAt?: number;
   img: Phaser.GameObjects.Image; shade: Phaser.GameObjects.Image; ring: Halo | null; tag: Phaser.GameObjects.Text | null;
   id: string; pose: Pose; tall: number; shown: number; phase: number; live: boolean;
   /** 停掉「被樹擋住也看得見」 */ off: () => void;
@@ -64,6 +66,7 @@ export class Herd {
   private taught: { key: string; g: Phaser.GameObjects.Graphics } | null = null;
   private slow = false; private lag = 0; private clock = 0;
   private settle = 0;
+  private nextSheet = 0;
   private off: () => void;
 
   constructor(private wild: Wilds, private stage: Stage) {
@@ -198,9 +201,13 @@ export class Herd {
     if (!a.img.active || a.img.texture.key === '__DEFAULT') return;
     const kind = this.gaitOf(id), gait = GAIT[kind], px = look.x * S, py = look.y * S - lift(px, look.y * S), { img, shade } = a;
     a.shown = Math.min(1, a.shown + this.stage.scene.game.loop.delta / 1000 / FADE);
-    a.walk.advance(look.x, look.y, moving, look.face, look.down ?? 0);
+    if (this.settle) a.walk.advance(look.x, look.y, moving, look.face, look.down ?? 0);
+    if (a.art) this.animate(a, moving && !asleep, info.height);
     // 備圖朝右，原畫朝左。接近正上、正下時留住面向，避免轉彎時連續翻面。
-    if (a.release) {
+    if (a.motion && img.texture.key === a.ready) {
+      if (Number(img.frame.name) !== a.walk.poseFrame) img.setFrame(a.walk.poseFrame);
+      img.setFlipX(a.walk.mirror(a.motion.sheet.right));
+    } else if (a.release) {
       if (Number(img.frame.name) !== a.walk.frame) img.setFrame(a.walk.frame);
       img.setFlipX(a.walk.flip);
     } else if (Math.abs(look.face) > Math.max(.0001, Math.abs(look.down ?? 0) * .13)) img.setFlipX(look.face > 0);
@@ -211,7 +218,7 @@ export class Herd {
         const swell = Math.sin(this.clock * (kind === 'float' ? 2.1 : 2.6) + a.phase);
         rise = swell * gait.bob * (moving ? 1 : .58);
         lean = a.release ? 0 : (.6 * swell + .4 * stride) * gait.lean;
-      } else if (!a.release && moving) {
+      } else if (!a.release && moving && (!a.ready || kind === 'hop')) {
         rise = kind === 'hop' ? a.walk.jump * gait.bob : stride * stride * Math.min(a.tall * .034, gait.bob);
         lean = stride * gait.lean;
       }
@@ -237,6 +244,39 @@ export class Herd {
     } else a.tag?.setVisible(false);
   }
   private gaitOf(id: string): keyof typeof GAIT { return this.wild.gait(id); }
+  /** 走起來才借圖。停步保留方向。暫停時完成的下載等繼續走才掛上。 */
+  private animate(a: Actor, moving: boolean, meters: number): void {
+    const { scene, still } = this.stage, { img } = a;
+    if (still || !lively()) {
+      if (!a.motion) return;
+      if (img.texture.key === a.ready) {
+        a.off();
+        img.setTexture(a.art!).setOrigin(.5, .97).setScale(scaleOf(meters, img.height));
+        a.off = this.stage.watch(img, Math.min(35, img.displayWidth * .3));
+      }
+      a.motion.release(); delete a.motion; delete a.ready;
+      return;
+    }
+    if (!this.settle) return;
+    if (a.motion) {
+      if (!a.ready || img.texture.key === a.ready || !moving) return;
+      const { h, tall } = a.motion.sheet;
+      a.off();
+      img.setTexture(a.ready, a.walk.poseFrame).setOrigin(.5, 1 - 5 / h).setScale(scaleOf(meters, tall));
+      a.off = this.stage.watch(img, Math.min(35, img.displayWidth * .3));
+      return;
+    }
+    if (!moving || (this.slow && rich() !== 'full') || this.clock < Math.max(this.nextSheet, a.retryAt ?? 0)) return;
+    const loan = borrowMotion(scene.textures, a.id);
+    if (!loan) { a.retryAt = this.clock + .7; return; }
+    this.nextSheet = this.clock + .18;
+    a.motion = loan;
+    void loan.ready.then(key => {
+      if (a.motion !== loan || !img.active) return;
+      if (key) a.ready = key;
+      else { loan.release(); delete a.motion; a.retryAt = this.clock + 30; }
+    });
+  }
   private make(id: string, pose: Pose, { x, y }: Look, meters: number): Actor {
     const { scene } = this.stage, tall = meters * PER_METER;
     const img = scene.add.image(x * S, y * S, '__DEFAULT').setVisible(false).setOrigin(0.5, 0.97), shade = footShade(scene, 40).setVisible(false);
@@ -251,6 +291,7 @@ export class Herd {
         img.setTexture(key, 0).setOrigin(.5, 1 - 5 / h).setScale(scaleOf(meters, pixels));
       } else {
         img.setTexture(key).setOrigin(.5, .97).setScale(scaleOf(meters, img.height));
+        if (pose === 'blank' && skin === id) a.art = key;
         a.release?.(); delete a.release; delete a.retry;
       }
       a.off = this.stage.watch(img, Math.min(35, img.displayWidth * 0.3));
@@ -304,7 +345,7 @@ export class Herd {
     if (low === this.slow) { this.lag = 0; return; }
     if ((this.lag += dt) > (this.slow ? SLOW.back : SLOW.after)) { this.slow = low; this.lag = 0; }
   }
-  private drop(a: Actor): void { a.off(); a.img.destroy(); a.release?.(); a.shade.destroy(); a.ring?.destroy(); a.tag?.destroy(); }
+  private drop(a: Actor): void { a.off(); a.img.destroy(); a.motion?.release(); a.release?.(); a.shade.destroy(); a.ring?.destroy(); a.tag?.destroy(); }
   private clear(): void { for (const a of this.actors.values()) this.drop(a); this.actors.clear(); }
   private close(): void {
     this.off(); this.clear(); for (const r of this.rings) r.g.destroy(); this.rings = []; this.taught?.g.destroy(); this.taught = null;
