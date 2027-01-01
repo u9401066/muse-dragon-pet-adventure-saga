@@ -61,6 +61,8 @@ import { bakeAhead, giveBack, raise } from './backdrop.ts';
 import { type Board, partKey, Slabs, spread } from './board.ts';
 import { Passers } from './passers.ts';
 import { cleared } from '../../../assets/map/streets/index.ts';
+import { StreetBases } from '../../../assets/map/streets/facades.ts';
+import { PER_METER } from '../../../assets/map/scale.ts';
 import { drawRoom, groundLayers, type Tiles } from './ground.ts';
 import { INK } from './ink.ts';
 import { PLOT } from '../../engine/plots.ts';
@@ -108,7 +110,7 @@ interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: 
 // 借用失名者立牌的角色轉身時沿用當前貼圖，不能由走路畫格換回舊模樣。
 const face: typeof turnFigure = (img, who, dx, dy, frame, still) => turnFigure(img, mapFacing(img, who), dx, dy, frame, still);
 /** 人走到後面會變半透明的立牌 */
-interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean; faded: number }
+interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean; faded: number; wall?: boolean }
 
 const TREES = ['oak', 'oak', 'pine', 'oak', 'birch', 'oak', 'pine'] as const;
 /** 上方提示列佔去的高度，與下方底部列加行動按鈕佔去的高度 */
@@ -146,6 +148,7 @@ export class ZoneScene extends Phaser.Scene {
   private residents: Resident[] = [];
   private passers: Passers | null = null;
   private covers: Cover[] = [];
+  private readonly streetBases = new StreetBases();
   private readonly canopies = new WeakSet<Phaser.GameObjects.Image>();
   private sight: Phaser.GameObjects.Image[] = [];
   private gates: Gate[] = [];
@@ -391,6 +394,7 @@ export class ZoneScene extends Phaser.Scene {
     this.scale.on('resize', resize);
     this.events.once('shutdown', () => {
       const { wanted } = this;
+      this.streetBases.finish();
       this.nursery?.clear(); this.nursery=null;
       this.stopWalk();
       this.wanted = wanted;
@@ -474,7 +478,10 @@ export class ZoneScene extends Phaser.Scene {
   private stand(key: string, x: number, y: number, scale: number, foot: number, under: number, wild = false): Phaser.GameObjects.Image {
     const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale).setDepth(y - under), w = img.displayWidth, h = img.displayHeight;
     if (!wild && h >= 38) this.sunShadows?.track(img, under === 8 ? 'house' : h > 80 ? 'tree' : 'verge');
-    if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
+    if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({
+      img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under,
+      hide: false, faded: wild ? .18 : .38, wall: !wild && !this.d.room && under === 8 && h > 90,
+    });
     (wild ? this.wintry : this.tinted).push(img);
     return img;
   }
@@ -1104,7 +1111,12 @@ export class ZoneScene extends Phaser.Scene {
     for (const c of this.covers) {
       const goal = c.hide ? c.faded : 1, now = c.img.alpha;
       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
+      if (c.img.alpha < 1 && !this.d.room) {
+        const tree = this.canopies.has(c.img);
+        if (tree || c.wall) this.streetBases.show(c.img, tree);
+      }
     }
+    this.streetBases.finish();
     const sky = this.sky?.update(time, held || document.hidden, party, this.clearings, this.blank?.image), halt = !!sky?.now.still;
     if (this.daylight) this.daylight.halted = halt;
     this.air.update(sky?.time ?? time, dt, this.daylight?.update(delta, party, held, sky?.now), sky?.now);
@@ -1119,10 +1131,13 @@ export class ZoneScene extends Phaser.Scene {
     this.tick = 0;
     const view = this.cameras.main.worldView;
     for (const c of this.covers) {
-      const covers = (who: Phaser.GameObjects.Image) => who.visible && who.y < c.b &&
+      // 舊的輪廓只試腳上 8～30 像素。枝梢或簷口只碰到頭時，再試一次肩膀到頭頂。
+      const covers = (who: Phaser.GameObjects.Image, height: number) => who.visible && who.depth < c.b &&
         who.y > c.t - (this.d.room ? 0 : 12) && who.x + 12 > c.l && who.x - 12 < c.r &&
-        (!!this.d.room || overlaps(c.img, who));
-      c.hide = covers(party.hero) || covers(party.dragon) || covers(party.guide);
+        (!!this.d.room || overlaps(c.img, who) || (height > 30 && (c.wall || this.canopies.has(c.img)) &&
+          overlaps(c.img, { x: who.x, y: who.y - height + 30, visible: true, depth: who.depth })));
+      c.hide = covers(party.hero, 1.35 * PER_METER) || covers(party.dragon, (this.d.big > 1 ? 1.5 : .7) * PER_METER) ||
+        covers(party.guide, 1.6 * PER_METER);
       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
       const pad = Math.max(80, c.img.displayHeight * .35);
       c.img.visible = c.r > view.x - pad && c.l < view.right + pad && c.b > view.y - pad && c.t < view.bottom + pad;

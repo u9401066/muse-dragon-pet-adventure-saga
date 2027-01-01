@@ -1,5 +1,7 @@
 import { giants } from './exploration.ts';
 import type Phaser from 'phaser';
+import { sun, type Light } from '../../../assets/map/daylight/sun.ts';
+import type { Weather } from '../../engine/weather.ts';
 import { annualRain, habitatElevation as metres } from '../../engine/landform/ecology.ts';
 import { sample, SCALE as S, type Realm } from '../../engine/realm.ts';
 import type { Art } from './land.ts';
@@ -8,6 +10,28 @@ import { strata } from './range.ts';
 
 const clamp = (a:number) => Math.min(1, Math.max(0,a));
 const cell = 24;
+
+// 視點後退八格，三條稜線距離分別是十二、六又四分之一、二又四分之三公里。
+// 寬度、投影位置和橫移用同一個倍率。橫握時整幅等比縮入天際帶。
+const ridges = [48,25,11].map(distance=>({distance,scale:8/(8+distance)}));
+
+// 用一張小畫布疊出不規則的霧尾。雲絮有長有短，邊界留白，橫移時不切斷。
+function vapour() {
+  const sheet=document.createElement('canvas');
+  sheet.width=144; sheet.height=40;
+  const g=sheet.getContext('2d')!;
+  for(let i=0;i<22;i++){
+    g.save();
+    g.translate(72+(sample(i,1,27)-.5)*84,21+(sample(i,2,27)-.5)*13);
+    g.scale(13+sample(i,3,27)*16,4+sample(i,4,27)*8);
+    const cloud=g.createRadialGradient(0,0,0,0,0,1);
+    cloud.addColorStop(0,'#f5f9ffe0'); cloud.addColorStop(1,'#e0edfa00');
+    g.fillStyle=cloud;
+    g.fillRect(-1,-1,2,2);
+    g.restore();
+  }
+  return sheet;
+}
 
 // 霧林帶以上向北看。三道山脊各取不同距離，留出足夠的雲谷深度。
 export function outlook(x:number,y:number) {
@@ -30,22 +54,30 @@ export function opening(r:Realm,x:number,y:number){
 export function ridgeline(scene:Phaser.Scene, r:Realm, art:Art, still:boolean) {
   const cam=scene.cameras.main, key='kingdom-ridges';
   let tex:Phaser.Textures.CanvasTexture, view:Phaser.GameObjects.Image;
-  let lastX=-1, lastY=-1, lastWidth=0, lastHeight=0, tick=0, clock=0;
+  let lastX=-1, lastY=-1, lastWidth=0, lastHeight=0, tick=0, wind=0;
+  let clouds:HTMLCanvasElement|undefined, lastHaze=-1, lastGlow=-1;
+  let term=sun.term, story=sun.story;
   const mask=document.createElement('canvas'), pen=mask.getContext('2d')!;
   scene.events.once('shutdown',()=>{ if(tex) scene.textures.remove(key); });
 
-  return (dt:number,held:boolean) => {
+  return (dt:number,held:boolean,weather:Weather,light:Light) => {
     const { centerX:X, centerY:Y, width:w, height:H }=cam.worldView;
     if (!w || !H) return;
     const h=Math.min(H*.365,310), x=X/S, y=Y/S;
     const {z,weight,mist}=outlook(x,y);
     if (!weight) { view?.setVisible(false); return; }
     const quiet=still || !lively();
-    if (!held && !quiet) clock+=dt/1000;
+    const {fog,cloud,snow}=weather;
+    const haze=clamp(.18+.4*mist+.52*fog+.2*snow+.14*cloud);
+    const glow=(light.dawn-light.dusk)*(1-.8*cloud);
+    const airChanged=Math.abs(lastHaze-haze)>.05 || Math.abs(lastGlow-glow)>.05 || term!==sun.term || story!==sun.story;
+    const breeze=!held && !quiet && !weather.still && weather.wind.force>0 && weather.wind.dx!==0;
+    if (breeze) wind+=weather.wind.dx*weather.wind.force*dt*.026;
     tick+=dt;
     const moved=Math.abs(lastX-X)+Math.abs(lastY-Y)>3 || lastWidth!==w || lastHeight!==H;
-    if (view?.visible && (moved ? tick<(quiet?130:66) : held || quiet || tick<250)) return;
+    if (view?.visible && (moved ? tick<(quiet?130:66) : (!breeze && !airChanged) || tick<250)) return;
     tick=0;
+    lastHaze=haze; lastGlow=glow; term=sun.term; story=sun.story;
     if(!tex){
       tex=scene.textures.createCanvas(key,512,192)!;
       // 讓遠方碎石與芒草隱入霧裡，人物、樹、路標、建物與晝夜色層永遠在前。
@@ -57,46 +89,54 @@ export function ridgeline(scene:Phaser.Scene, r:Realm, art:Art, still:boolean) {
     g.save();
     g.scale(tex.width/w,tex.height/h);
     const sky=g.createLinearGradient(0,0,0,h);
-    sky.addColorStop(0,'#719bad'); sky.addColorStop(.49,'#e7e8d8'); sky.addColorStop(1,'#879f99');
+    sky.addColorStop(0,'#6493b0'); sky.addColorStop(.27,'#e1eced'); sky.addColorStop(1,'#8396a1');
     g.fillStyle=sky; g.fillRect(0,0,w,h);
 
-    // 越遠的稜線，同一段路在畫面上移動得越短。兩個相鄰緯帶交疊，換岩色時不跳格。
-    for(let layer=0;layer<3;layer++){
-      const scale=[.13,.29,.54][layer]!, shift=still?0:X*scale;
-      const step=145+layer*56, north=y-[48,25,11][layer]!;
+    clouds??=vapour();
+    for(let layer=0;layer<ridges.length;layer++){
+      const {scale,distance}=ridges[layer]!, north=y-distance;
+      const k=scale*h/310, shift=still?0:X*k;
+      const step=S*22*k, width=S*49*k, base=h*(.056+1.84*scale);
+      const b=Math.floor(north/16)*16, mix=(north-b)/16;
       for(let i=Math.floor((shift-w/2)/step)-1;i<=Math.ceil((shift+w/2)/step)+1;i++){
-        const u=(i*step+(sample(i,layer,401)-.5)*step*.55);
-        const a=still?x+u/S/scale:u/S/scale;
+        const u=i*step+(sample(i,layer,401)-.5)*step*.48;
+        const left=u-shift+(w-width)/2;
+        if(left+width<=0 || left>=w)continue;
+        const a=still?x+u/S/k:u/S/k;
+        // 同一張圖在三層都依原比例縮放。高差只讓整片山脈升降，保留雪槽寬度。
         const rise=Math.tanh((metres(a,north)-z)/930);
-        const size=h*(.34+.067*layer+.15*rise+.14*sample(i,layer,411));
-        const foot=h*(.58+.22*layer+.055*sample(i,layer,412));
-        const b=Math.floor(north/16)*16, mix=(north-b)/16;
-        const draw=(v:number,alpha:number)=>{
-          const img=art[strata(a,v)];
+        const foot=base+width*(.024*(sample(i,layer,412)-.5)-.035*rise);
+        const draw=(img:HTMLImageElement|undefined,alpha:number)=>{
           if (!img?.naturalWidth) return;
+          const size=width*img.naturalHeight/img.naturalWidth;
           g.globalAlpha=alpha;
-          g.drawImage(img,u-shift+w/2-step*1.18,foot-size,step*2.36,size);
+          g.drawImage(img,left,foot-size,width,size);
         };
-        draw(b,1);
-        draw(b+16,mix);
+        const first=art[strata(a,b)], second=art[strata(a,b+16)];
+        draw(first,1);
+        if(first!==second)draw(second,first?.naturalWidth?mix:1);
       }
       g.globalAlpha=1;
-      // 逆光使遠排泛青，雲帶貼著山腰，迎風坡聚起較厚的水氣。
+      // 遠山偏藍，霧聚在山腰下緣。晨光從東面照進山隙，黃昏改從西面入射。
       if(layer<2){
-        g.fillStyle=layer?'#91b4be50':'#acc8d699';
+        g.globalAlpha=(layer?.13:.33)+.23*haze;
+        g.fillStyle=layer?'#9eb9cb':'#b1cddb';
         g.fillRect(0,0,w,h);
+        if(glow){
+          const rim=g.createLinearGradient(glow>0?w:0,0,glow>0?0:w,h*.4);
+          rim.addColorStop(0,glow>0?'#fff4cc':'#ffae77'); rim.addColorStop(1,'#ffd39a00');
+          g.globalAlpha=Math.abs(glow)*.38;
+          g.fillStyle=rim; g.fillRect(0,0,w,h);
+        }
       }
-      const drift=clock*(5+layer*2)-shift;
-      for(let i=Math.floor(-drift/67)-3;i<(w-drift)/67+3;i++){
-        g.save();
-        g.translate(i*67+drift,h*(.49+layer*.18+.1*sample(i,layer,28)));
-        g.scale(107+sample(i,layer,26)*83,h*(.075+.112*sample(i,layer,25)));
-        const cloud=g.createRadialGradient(0,0,0,0,0,1);
-        cloud.addColorStop(0,'#f6faf5'); cloud.addColorStop(1,'#edf4f700');
-        g.fillStyle=cloud; g.globalAlpha=.18+.42*mist;
-        g.fillRect(-1,-1,2,2);
-        g.restore();
+      const drift=wind*k-shift+w/2, spacing=76+layer*32;
+      for(let i=Math.floor(-drift/spacing)-1;i<=(w-drift)/spacing+2;i++){
+        const wide=spacing*(2.4+sample(i,layer,26)*1.4);
+        const tall=h*(.08+.042*layer+.12*sample(i,layer,25));
+        g.globalAlpha=(.3+.56*haze)*(.65+.35*sample(i,layer,21));
+        g.drawImage(clouds,i*spacing+drift-wide/2,base-h*(.03+.078*sample(i,layer,28))-tall/2,wide,tall);
       }
+      g.globalAlpha=1;
     }
 
     // 低解析度遮罩固定在地圖格心，底部順著谷地起伏淡出。原地看雲不用重算路口。

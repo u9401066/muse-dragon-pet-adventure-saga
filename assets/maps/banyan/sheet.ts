@@ -73,10 +73,10 @@ export const urls:Readonly<Record<string,string>>={
 export const stems = [
   {"file":"stems-0.webp","name":"彎單幹","x":168,"y":232,"w":249,"h":280,"root":[241,292,499]},
   {"file":"stems-1.webp","name":"雙股纏幹","x":171,"y":232,"w":276,"h":280,"root":[268,309,499]},
-  {"file":"stems-2.webp","name":"老樹洞","x":168,"y":232,"w":279,"h":280,"root":[271,307,499]},
+  {"file":"stems-2.webp","name":"苔痕直幹","x":168,"y":232,"w":279,"h":280,"root":[271,307,499]},
   {"file":"stems-3.webp","name":"側生柱根","x":156,"y":232,"w":286,"h":280,"root":[278,299,499]},
   {"file":"stems-4.webp","name":"山蘇偏幹","x":169,"y":232,"w":246,"h":280,"root":[238,292,499]},
-  {"file":"stems-5.webp","name":"垂根合幹","x":191,"y":232,"w":253,"h":280,"root":[245,317,499]},
+  {"file":"stems-5.webp","name":"氣根纏幹","x":191,"y":232,"w":253,"h":280,"root":[245,317,499]},
   {"file":"stems-6.webp","name":"雙拱柱根","x":184,"y":232,"w":263,"h":280,"root":[255,315,499]},
   {"file":"stems-7.webp","name":"盤瘤鬚根","x":190,"y":232,"w":254,"h":280,"root":[246,317,499]}
 ] as const;
@@ -86,7 +86,7 @@ export const tops = [
   {"file":"tops-2.webp","name":"開缺雙冠","x":132,"y":57,"w":356,"h":248},
   {"file":"tops-3.webp","name":"橫傘","x":97,"y":99,"w":426,"h":205},
   {"file":"tops-4.webp","name":"左側探枝","x":117,"y":61,"w":374,"h":242},
-  {"file":"tops-5.webp","name":"高頂","x":192,"y":56,"w":239,"h":243},
+  {"file":"tops-5.webp","name":"越枝密冠","x":170,"y":24,"w":283,"h":275},
   {"file":"tops-6.webp","name":"雙層平頂","x":107,"y":156,"w":410,"h":146},
   {"file":"tops-7.webp","name":"三岔垂鬚","x":113,"y":87,"w":395,"h":215}
 ] as const;

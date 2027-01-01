@@ -27,13 +27,22 @@ export function projectCrown(quad: Float32Array, img: Image, camera: Camera) {
   if (!lively() || camera.rotation || !view.width || img.flipY || img.isCropped || img.frame.trimmed ||
       p < .85 || p > 1 || img.displayHeight < 56) return;
   const side = Math.max(-1, Math.min(1, (img.x - view.centerX) * 2 / view.width));
-  const top = side * Math.min(3.5, (img.displayHeight - 56) * .07) * camera.zoom;
+  // 高樹離眼睛較近。南北走時只讓高處枝梢略微伸縮，邊界與折返都依當前鏡頭計算。
+  const h = img.displayHeight;
+  const vertical = view.height ? Math.max(-1, Math.min(1, (img.y - view.centerY) * 2 / view.height)) : 0;
+  const top = side * Math.min(8, (h - 56) * .07, 3.5 + (h - 106) * .02) * camera.zoom;
+  const rise = vertical * Math.min(4, Math.max(0, h - 100) * .017) * camera.zoom;
   // 原點通常在圖高 96% 處，沿原點插值後位移恰為零，根下的透明留白也一起算。
   const base = top * (1 - 1/p);
   quad[0] = quad[0]! + top;
   quad[6] = quad[6]! + top;
   quad[2] = quad[2]! + base;
   quad[4] = quad[4]! + base;
+  const foot = rise * (1 - 1/p);
+  quad[1] = quad[1]! + rise;
+  quad[7] = quad[7]! + rise;
+  quad[3] = quad[3]! + foot;
+  quad[5] = quad[5]! + foot;
 }
 
 /** 共用原批次、色彩與紋理。非主鏡頭、容器及 Canvas 保持原投影。 */

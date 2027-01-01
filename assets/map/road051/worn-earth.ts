@@ -20,17 +20,44 @@ const half = HALF.road*SCALE;
 const width = 72, height = 48, kinds = 6;
 let prints: HTMLCanvasElement | undefined;
 const beds = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+
+// 林蔭下的排水溝沿車道延伸。靠路一側露出削過的紅土，溝底混有細礫、濕葉和短短的反光。
+// 和砂石共用圖集，增加一列 432 × 48，約 81 KiB。每筆的兩端收尖，接在下一筆泥色裡。
+function ditch(g:Paint, j:number) {
+  const bend=sample(j,7,751)*3-1.5;
+  for (const [y,h,ink] of [[0,8,'#362b1e80'],[-3,4,'#ad774ba6'],[-4,1,'#f6d284cb'],
+    [0,4,'#33281fe3'],[1,2,'#394b3ceb'],[3,1,'#8191458c']] as const) {
+    g.fillStyle=ink;
+    g.beginPath(); g.moveTo(-17,y);
+    g.quadraticCurveTo(1,bend+y-h*1.5,17,y);
+    g.quadraticCurveTo(2,bend+y+h*1.5,-17,y); g.fill();
+  }
+  for (let i=0;i<22;i++) {
+    const t=(k:number)=>sample(j,i,762+k);
+    const x=(t(0)+t(1)-1)*14, y=(t(2)-.46)*12;
+    const r=.5+t(3)*1.8;
+    g.fillStyle='#291a12c0';
+    g.beginPath(); g.ellipse(x+.4,y+.5,r,r*.47,t(4)-.5,0,7); g.fill();
+    g.fillStyle=t(5)<.36?'#b1813d':t(6)>.5?'#958775':'#697031';
+    g.beginPath(); g.ellipse(x,y,r,r*.47,t(4)-.5,0,7); g.fill();
+    g.fillStyle='#f2d196ae'; g.fillRect(x-r*.7,y-r*.38,r,.6);
+  }
+  g.fillStyle='#b5d6c89b';
+  g.fillRect(-8+sample(j,2,752)*10,.7+bend*.5,1+sample(j,3,752)*6,.8);
+}
+
 function brushes() {
   if (prints) return prints;
   const page = document.createElement('canvas');
   page.width = width*kinds;
-  page.height = height*3;
+  page.height = height*4;
   const g = page.getContext('2d')!;
-  for (let row=0;row<3;row++) for (let j=0;j<kinds;j++) {
+  for (let row=0;row<4;row++) for (let j=0;j<kinds;j++) {
     const sod = row===1, rut = row===2;
     g.save();
     g.translate((j+.5)*width,(row+.5)*height);
     g.scale(2,2);
+    if (row===3) { ditch(g,j); g.restore(); continue; }
     // 壓實的細泥、落葉下的腐植土和草根下的陰影。
     g.save();
     g.scale(17,rut?9:11);
@@ -202,6 +229,8 @@ export function wornEarth(g:Paint, r:Realm, view:Verge, rows:readonly Rut[]) {
     const center=wheel+(t(7)-.5)*5;
     const mix=clamp(.36*cover+.72*patch+.18*belt);
     const turf=clear*tuft;
+    // 從兩側地形差估排水方向。近乎平坦時讓水順著路旁原有的低窪處流。
+    const slope=inland ? (habitatElevation(u+nx,v+ny)-habitatElevation(u-nx,v-ny))/16 : 0;
     // 不規則泥斑橫過整條路，再用車輪壓出的淺色邊緣把轍痕接回來。
     chips??=soilChips(humus);
     g.globalAlpha=clear*(.018+.085*mix)*(1-snow);
@@ -224,16 +253,28 @@ export function wornEarth(g:Paint, r:Realm, view:Verge, rows:readonly Rut[]) {
       g.globalAlpha=clear*green*(.08+.32*mix)*(.45+t(j+1));
       g.drawImage(chips,pick(j)*96,0,96,72,-24,edge-h/2,48,h);
       stamp(0,pick(j+4),0,edge,34,24+t(j+5)*16,clear*(.18+.19*cover)*(.46+t(j+1))*(1-snow));
+      if (inland && green>.1) {
+        const hollow=driftAt(x+nx*side*half,y+ny*side*half);
+        const runoff=clamp(.18+.58*wet+.38*shade+hollow-.8-side*slope);
+        const rim=half+2+4*hollow;
+        const a=x+nx*side*rim,b=y+ny*side*rim;
+        if (runoff>.08 && !view.use.byDitch(a,b) && r.verge(a/SCALE,b/SCALE,1)>.02) {
+          g.save(); g.scale(1,side);
+          stamp(3,pick(j+30),0,rim,26+5*t(j+5),15+7*runoff,clear*green*runoff*(.62+.34*t(j)));
+          g.restore();
+        }
+      }
       if (cover>.12 && t(j+6)<cover+.23) {
         stamp(1,pick(j+7),0,edge+side*4,29,11+t(j+8)*16,clear*cover);
         if (litter?.naturalWidth && t(j+9)<.60) {
           g.save();
-          g.translate(0,edge+side*4);
+          g.translate(0,edge-side*3);
           // 腐葉沿地面，從腐葉冒出的細蕨仍朝上，不跟車輪轉。
           g.transform(ny,nx,-nx,ny,0,0);
-          g.globalAlpha=clear*cover*.91;
+          g.globalAlpha=clear*cover;
           const row=z>1900?2:site.bank>.42?3:shade>.52?0:1;
-          g.drawImage(litter,floor(t(j)*3)*256,row*128,256,128,-17,-12,34,17);
+          const w=33+14*shade;
+          g.drawImage(litter,floor(t(j)*3)*256,row*128,256,128,-w/2,-w*.35,w,w/2);
           g.restore();
         }
       }

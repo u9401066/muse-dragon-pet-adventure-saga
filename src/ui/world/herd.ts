@@ -1,6 +1,6 @@
 /**
  * 大地圖上畫失名者：影子、腳邊的紅圈、面向哪一邊、抬頭時的光圈，住下來的那一隻，還有道謝離開。
- * 有步態圖時按實際位移踏步。安心顯示、靜態、未載好時沿用立牌。牠在哪裡、想做什麼都照 roaming.ts 給的，這裡不決定。
+ * 用戰鬥原畫，依實際位移表現重心與腳影。牠在哪裡、想做什麼都照 roaming.ts 給的，這裡不決定。
  */
 import type Phaser from 'phaser';
 import { onGentle } from '../../../assets/gentle/mode.ts';
@@ -10,7 +10,7 @@ import { SCALE as S } from '../../engine/realm.ts';
 import type { Weather } from '../../engine/weather.ts';
 import { foeSkin } from '../battle-art.ts';
 import type { Thanks, Wilds } from '../roaming.ts';
-import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
+import { foeOnMap, foeReady, PER_METER, scaleOf } from './foe-map.ts';
 import { borrowWalk, Footfall } from './roam-walk.ts';
 import { Halo } from './halo.ts';
 import { lettered, mapFont } from './lettering.ts';
@@ -19,10 +19,10 @@ import { LAYER, type Spot } from './skies.ts';
 import { footShade } from './walker.ts';
 
 type Pose = 'blank' | 'restored';
-/** 走路的樣子：每秒晃幾下、晃多高（像素）、平常離地多高、左右歪多少 */
+/** 各自的重心起伏上限、離地高度和傾角。走路的小傢伙還要按身高收小。 */
 const GAIT = {
-  walk: { beat: 7, bob: 3, up: 0, lean: 0.02 }, hop: { beat: 6, bob: 13, up: 0, lean: 0.04 }, float: { beat: 2.4, bob: 4, up: 9, lean: 0.03 },
-  swim: { beat: 3, bob: 2, up: 0, lean: 0.05 }, heave: { beat: 3.2, bob: 2, up: 0, lean: 0.09 },
+  walk: { bob: 2, up: 0, lean: .024 }, hop: { bob: 11, up: 0, lean: .058 }, float: { bob: 4, up: 9, lean: .03 },
+  swim: { bob: 1.5, up: 0, lean: .043 }, heave: { bob: 2, up: 0, lean: .075 },
 } as const;
 const FADE = 0.3, RING = 0.8;
 /** 道謝：先點頭幾秒，再走幾秒就淡掉；每秒走幾單位 */
@@ -41,7 +41,13 @@ const SLOW = { fps: 24, after: 3, back: 20 };
 export interface Stage { scene: Phaser.Scene; still: boolean; /** 山坡把腳底抬高多少（像素） */ lift: (x: number, y: number) => number; dpr: number; /** 被大樹擋住時，輪廓也看得見（country.ts）。回傳的函式用來停掉 */ watch: (body: Phaser.GameObjects.Image, reach: number) => () => void }
 /** 這一格孩子在哪裡、在做什麼 */
 export interface Scout { x: number; y: number; dt: number; held: boolean; guided: boolean; left: number; sky: Weather }
-interface Actor { walk?: Footfall; release?: () => void; img: Phaser.GameObjects.Image; shade: Phaser.GameObjects.Image; ring: Halo | null; tag: Phaser.GameObjects.Text | null; id: string; pose: Pose; tall: number; shown: number; phase: number; live: boolean; /** 停掉「被樹擋住也看得見」 */ off: () => void }
+interface Actor {
+  walk: Footfall; rise: number; lean: number; span: number;
+  release?: () => void; retry?: () => void;
+  img: Phaser.GameObjects.Image; shade: Phaser.GameObjects.Image; ring: Halo | null; tag: Phaser.GameObjects.Text | null;
+  id: string; pose: Pose; tall: number; shown: number; phase: number; live: boolean;
+  /** 停掉「被樹擋住也看得見」 */ off: () => void;
+}
 /** 畫一隻要知道的事 */
 interface Look { key: string; id: string; pose: Pose; x: number; y: number; /** 往右是正的；0 就維持原來的面向 */ face: number; down?: number; moving: boolean; red: number; asleep?: boolean; nod?: number; alpha?: number; name?: boolean }
 
@@ -57,6 +63,7 @@ export class Herd {
   /** 整本書第一次教怎麼躲的那一隻：頭上有箭頭、腳邊的圈畫在樹的前面，一眼就知道說的是誰 */
   private taught: { key: string; g: Phaser.GameObjects.Graphics } | null = null;
   private slow = false; private lag = 0; private clock = 0;
+  private settle = 0;
   private off: () => void;
 
   constructor(private wild: Wilds, private stage: Stage) {
@@ -73,7 +80,9 @@ export class Herd {
 
   update({ x, y, dt, held, guided, left, sky }: Scout): void {
     const { wild, stage: { scene, dpr, lift } } = this, secs = Math.min(dt, 50) / 1000, was = this.last ?? { x, y }, jump = Math.hypot(x - was.x, y - was.y) > 3;
-    this.last = { x, y }; this.clock += secs; this.foggy = sky.fog > .01;
+    this.last = { x, y }; this.foggy = sky.fog > .01;
+    if (!held) this.clock += secs;
+    this.settle = held ? 0 : 1 - Math.exp(-secs * 26);
     this.strain(secs, held);
     const { left: l, right: r, top: t, bottom: b, width } = scene.cameras.main.worldView;
     if (!width) return;
@@ -185,22 +194,38 @@ export class Herd {
     let a = this.actors.get(key);
     if (!a) this.actors.set(key, (a = this.make(id, pose, look, info.height)));
     a.live = true;
+    a.retry?.();
     if (!a.img.active || a.img.texture.key === '__DEFAULT') return;
-    const gait = GAIT[this.gaitOf(id)], px = look.x * S, rise = lift(px, look.y * S), py = look.y * S - rise, { img, shade } = a;
+    const kind = this.gaitOf(id), gait = GAIT[kind], px = look.x * S, py = look.y * S - lift(px, look.y * S), { img, shade } = a;
     a.shown = Math.min(1, a.shown + this.stage.scene.game.loop.delta / 1000 / FADE);
-    const t = this.clock * gait.beat + a.phase, step = still || (a.walk && this.gaitOf(id) !== 'float') ? 0 : moving ? (this.gaitOf(id) === 'float' ? Math.sin(t) : Math.abs(Math.sin(t))) * gait.bob : this.gaitOf(id) === 'float' ? Math.sin(t * 0.6) * gait.bob * 0.6 : 0;
-    // 點頭：往前傾一下再站直
-    const bow = nod < 1 ? Math.sin(nod * Math.PI) * 0.14 : 0;
-    // 立牌面向左；往右走就翻過來
-    if (a.walk) {
-      a.walk.advance(look.x, look.y, moving, look.face, look.down ?? 0);
+    a.walk.advance(look.x, look.y, moving, look.face, look.down ?? 0);
+    // 備圖朝右，原畫朝左。接近正上、正下時留住面向，避免轉彎時連續翻面。
+    if (a.release) {
       if (Number(img.frame.name) !== a.walk.frame) img.setFrame(a.walk.frame);
       img.setFlipX(a.walk.flip);
-    } else if (Math.abs(look.face) > 1e-4) img.setFlipX(look.face > 0);
-    img.setPosition(px, py - gait.up - step).setDepth(look.y * S)
-      .setRotation(asleep ? (img.flipX ? 0.1 : -0.1) : (img.flipX ? 1 : -1) * bow + (moving && !still && !a.walk ? Math.sin(t) * gait.lean : 0))
+    } else if (Math.abs(look.face) > Math.max(.0001, Math.abs(look.down ?? 0) * .13)) img.setFlipX(look.face > 0);
+    let rise = 0, lean = 0;
+    if (!still && !asleep) {
+      const stride = a.walk.stride;
+      if (kind === 'float' || kind === 'swim') {
+        const swell = Math.sin(this.clock * (kind === 'float' ? 2.1 : 2.6) + a.phase);
+        rise = swell * gait.bob * (moving ? 1 : .58);
+        lean = a.release ? 0 : (.6 * swell + .4 * stride) * gait.lean;
+      } else if (!a.release && moving) {
+        rise = kind === 'hop' ? a.walk.jump * gait.bob : stride * stride * Math.min(a.tall * .034, gait.bob);
+        lean = stride * gait.lean;
+      }
+    }
+    // 收步時平順落地，腳影留在原坡面，離地時收窄變淡。角色圖保持原來的比例。
+    a.rise += (rise - a.rise) * this.settle;
+    a.lean += (lean - a.lean) * this.settle;
+    const bow = !still && nod < 1 ? Math.sin(nod * Math.PI) * .14 : 0;
+    const altitude = gait.up + a.rise, air = Math.min(.48, Math.max(0, altitude) / 36);
+    img.setPosition(px, py - altitude).setDepth(look.y * S)
+      .setRotation(asleep ? (img.flipX ? 0.1 : -0.1) : (img.flipX ? 1 : -1) * bow + a.lean)
       .setAlpha(a.shown * (look.alpha ?? 1) * (asleep ? 0.72 : 1)).setVisible(true);
-    shade.setPosition(px, py + 1).setDepth(look.y * S - 1.5).setAlpha(a.shown * (look.alpha ?? 1) * (look.red === 1 ? 1 : 0.75) * (1 - step / 40)).setVisible(true);
+    shade.setPosition(px, py + 1).setDepth(look.y * S - 1.5).setDisplaySize(a.span * (1 - .45 * air), a.span * (.3 - .13 * air))
+      .setAlpha(a.shown * (look.alpha ?? 1) * (look.red === 1 ? 1 : .75) * (1 - air)).setVisible(true);
     if (look.red) (a.ring ??= new Halo(this.stage.scene, 'foe', Math.max(46, Math.min(96, img.displayWidth * 0.95)), still)).update(px, py - 1, look.y * S - 2, look.red === 1, true, 0, a.shown * look.red);
     else a.ring?.update(px, py, look.y * S - 2, false, false, 0);
     if (look.name) {
@@ -212,31 +237,41 @@ export class Herd {
   private make(id: string, pose: Pose, { x, y }: Look, meters: number): Actor {
     const { scene } = this.stage, tall = meters * PER_METER;
     const img = scene.add.image(x * S, y * S, '__DEFAULT').setVisible(false).setOrigin(0.5, 0.97), shade = footShade(scene, 40).setVisible(false);
-    const a: Actor = { img, shade, ring: null, tag: null, id, pose, tall, shown: 0, phase: (x * 7 + y * 3) % 6, live: true, off: () => undefined };
+    const a: Actor = { img, shade, walk: Footfall.forBody(id, x, y), rise: 0, lean: 0, span: 0,
+      ring: null, tag: null, id, pose, tall, shown: 0, phase: (x * 7 + y * 3) % 6, live: true, off: () => undefined };
     const skin = foeSkin(id, 'kingdom');
-    const borrow = pose === 'blank' && skin === id && !this.stage.still && !this.slow ? borrowWalk(scene.textures, id) : undefined;
-    const show = (key: string | null, steps: boolean) => {
-      if (!key || !img.active || !scene.textures.exists(key) || a.walk) return;
+    const show = (key: string, borrow?: ReturnType<typeof borrowWalk>) => {
+      if (!img.active || !scene.textures.exists(key)) return;
       a.off();
-      if (steps && borrow) {
-        const { h, tall: pixels, cycle } = borrow.sheet;
-        a.walk = new Footfall(x, y, cycle);
+      if (borrow) {
+        const { h, tall: pixels } = borrow.sheet;
         img.setTexture(key, 0).setOrigin(.5, 1 - 5 / h).setScale(scaleOf(meters, pixels));
-      } else img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(meters, img.height));
+      } else {
+        img.setTexture(key).setOrigin(.5, .97).setScale(scaleOf(meters, img.height));
+        a.release?.(); delete a.release; delete a.retry;
+      }
       a.off = this.stage.watch(img, Math.min(35, img.displayWidth * 0.3));
-      const span = Math.min(tall * 1.45, Math.max(30, img.displayWidth * .8));
-      shade.setDisplaySize(span, span * .3);
+      a.span = Math.min(tall * 1.45, Math.max(30, img.displayWidth * .8));
     };
-    if (borrow) {
+    // 和迎戰共用同一次縮圖請求。只有失敗時才另借步態圖，重試成功就歸還。
+    void foeOnMap(scene.textures, skin, pose).then(key => {
+      if (!img.active) return;
+      if (key && scene.textures.exists(key)) return show(key);
+      if (pose !== 'blank' || skin !== id) return;
+      a.retry = () => {
+        const ready = foeReady(scene.textures, id, pose);
+        if (ready) show(ready);
+      };
+      if (this.stage.still || this.slow) return;
+      const borrow = borrowWalk(scene.textures, id);
+      if (!borrow) return;
       a.release = borrow.release;
-      // 授予迎戰前須已載好戰鬥縮圖，慢連線時也能先看清對手。
-      void foeOnMap(scene.textures, skin, pose).then(key => show(key, false));
-      void borrow.ready.then(key => {
-        if (!img.active) return;
-        if (key) show(key, true);
-        else borrow.release();
+      void borrow.ready.then(backup => {
+        if (!img.active || a.release !== borrow.release) return;
+        if (backup) show(backup, borrow);
+        else { borrow.release(); delete a.release; }
       });
-    } else void foeOnMap(scene.textures, skin, pose).then(key => show(key, false));
+    });
     return a;
   }
 

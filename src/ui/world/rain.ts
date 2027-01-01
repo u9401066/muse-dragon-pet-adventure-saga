@@ -19,31 +19,31 @@ export class RiverLayer implements Freshet {
 
   get water() { return this.local; }
 
-  paint: Freshet['paint'] = ({x,y,dx,dy,length,half}, water) => {
+  paint: Freshet['paint'] = ({x,y,dx,dy,length,half,start,end}, water) => {
     const d=Math.hypot(x-this.party.x,y-this.party.y);
     if (d<this.distance) { this.distance=d; this.local=water; }
     const { level, flood }=water, g=this.g;
     this.flood=flood;
-    // 豐水時主槽變寬；山洪夾帶泥沙。每筆的尖端藏進前後河段，避免彎處出現方角。
-    const n=sample(x,y,127), l=length*.5, tip=l+Math.min(l*.7,half*.48);
-    const w=half*(.26+.54*level+.08*n), u=-dy*w, v=dx*w;
+    // 豐水時主槽變寬。兩岸隨上、下游共同斷面收放，分汊的兩道窄流沿自己的方向走。
+    const n=sample(x,y,127), l=length*.5;
+    const w=half*(.30+.54*level), u=(start?.[0]??-dy)*w, v=(start?.[1]??dx)*w;
+    const p=(end?.[0]??-dy)*w, q=(end?.[1]??dx)*w;
     const a=x-dx*l, b=y-dy*l, c=x+dx*l, e=y+dy*l;
     const ribbon=(tone:number, alpha:number) => {
-      g.fillStyle(tone,alpha).beginPath().moveTo(x-tip*dx,y-tip*dy)
-        .lineTo(a-u,b-v).lineTo(c-u,e-v).lineTo(x+tip*dx,y+tip*dy)
-        .lineTo(c+u,e+v).lineTo(a+u,b+v).closePath().fillPath();
+      g.fillStyle(tone,alpha).beginPath().moveTo(a-u,b-v).lineTo(c-p,e-q)
+        .lineTo(c+p,e+q).lineTo(a+u,b+v).closePath().fillPath();
     };
-    ribbon(0x0c505e,.13+.16*level);
+    ribbon(0x0c505e,.075+.12*level);
     if (flood>.01) {
       // 濁水帶灰綠，兩側留一線反光，中間按河段的流向拉出長紋。
       ribbon(0x536d60,.73*flood);
       g.lineStyle(1.5,0xc7e3d5,.48*flood).beginPath();
       for (const side of [-.92,.92]) {
-        g.moveTo(a+u*side,b+v*side).lineTo(c+u*side,e+v*side);
+        g.moveTo(a+u*side,b+v*side).lineTo(c+p*side,e+q*side);
       }
       const shift=.6*(n-.5);
       g.moveTo(x-dx*l*.74+u*shift,y-dy*l*.74+v*shift)
-       .lineTo(x+dx*l*.66+u*(shift+.08),y+dy*l*.66+v*(shift+.08)).strokePath();
+       .lineTo(x+dx*l*.66+p*(shift+.08),y+dy*l*.66+q*(shift+.08)).strokePath();
     }
     // 枯水時靠岸的碎礫露出水面，位置固定，隨水漲逐漸隱沒。
     if (level<.63) {

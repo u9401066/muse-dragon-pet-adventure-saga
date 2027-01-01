@@ -1,4 +1,4 @@
-/** 失名者在視野裡才借圖。獨立於戰鬥預載，切換安心顯示時可直接歸還。 */
+/** 失名者的步幅和備圖。讀取步幅不下載圖，只有原畫失敗時才借用三向步態。 */
 import type Phaser from 'phaser';
 import { roamSheets } from '../../../assets/map/roam/sheet.ts';
 import { loadImage } from './figures.ts';
@@ -6,7 +6,7 @@ import { loadImage } from './figures.ts';
 type Textures = Phaser.Textures.TextureManager;
 type Loan = { users: number; ready: Promise<string | null> };
 const stacks = new WeakMap<Textures, Map<string, Loan>>();
-// 最多三張，每張最多 144 萬像素。名額不足時沿用戰鬥縮圖。
+// 最多三張，每張最多 144 萬像素。
 export function borrowWalk(textures: Textures, id: string, load = loadImage) {
   const sheet = roamSheets.get(id);
   if (!sheet) return;
@@ -40,6 +40,12 @@ export class Footfall {
   flip = false;
   frame = 0;
   constructor(private x: number, private y: number, private cycle: number) {}
+  static forBody(id: string, x: number, y: number) {
+    return new Footfall(x, y, roamSheets.get(id)?.cycle ?? .62);
+  }
+  /** 一個週期左右腳各落地一次。跳躍只有一次起落，前後各留一小段著地。 */
+  get stride() { return Math.sin(this.phase * 2 * Math.PI); }
+  get jump() { return Math.max(0, 1 - ((this.phase - .5) / .4) ** 2); }
   /** 一步跟著走過的距離。斜走時讓方向留點餘裕，停住或切開選單不會原地踏步。 */
   advance(x: number, y: number, moving: boolean, face: number, down: number) {
     const dx = x - this.x, dy = y - this.y, distance = Math.hypot(dx, dy);

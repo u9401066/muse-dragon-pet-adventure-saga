@@ -84,7 +84,9 @@ test('林地及北街獨立取景，未改寫十景資料', () => {
   const trees = [0,1,8].map(i=>viewpoint(list[i]!, {CANOPY:'1'}));
   expect(trees.every(s=>s.variant==='canopy')).toBe(true);
   expect(()=>viewpoint(list[2]!, {CANOPY:'1'})).toThrow();
-  for (const scene of [forest,north,melt,...trees]) {
+  const grove=viewpoint(list[0]!,{GROVE:'1'});
+  expect(grove.variant).toBe('grove');
+  for (const scene of [forest,north,melt,grove,...trees]) {
     const save = parseSave(fixture(scene)), at = save.player.mapPos!.at;
     expect(scene.at).toEqual(scene.zone === 'kingdom' ? standing(save, at).at : safePosition(zoneById(scene.zone), at));
     expect(scene.at).not.toEqual(list.find(row => row.id === scene.id)!.at);

@@ -2,6 +2,7 @@ export { paintTarn } from './tarn.ts';
 import { channels, creekHalf, feeders } from '../../engine/landform/streams.ts';
 import { tributaries } from '../../engine/landform/tributaries.ts';
 import { habitatElevation } from '../../engine/landform/ecology.ts';
+import { curve } from './meander.ts';
 import type { Art } from './land.ts';
 import { HALF, Lines, sample, SCALE as S, type Realm } from '../../engine/realm.ts';
 
@@ -95,16 +96,37 @@ export function bankOpening(r:Realm,x:number,y:number,pad:number,own?:Realm['riv
   return !!arm && (own!==feeders || arm.line!==index) && arm.d<tributaries[arm.line]!.half+d;
 }
 
+// 每條走過的河只存一列轉向強度。按實際里程在測點間內插，長河段也能漸變。
+const bends=new WeakMap<Lines['lines'][number],Float32Array>();
+function curvature(path:Lines['lines'][number],i:number,x:number,y:number) {
+  let turns=bends.get(path);
+  if(!turns) {
+    turns=new Float32Array(path.length);
+    for(let j=1;j<path.length-1;j++) {
+      const bend=curve(path[Math.max(0,j-2)]!,path[j]!,path[Math.min(j+2,path.length-1)]!);
+      turns[j]=bend.side*Math.min(1,bend.turn*3);
+    }
+    bends.set(path,turns);
+  }
+  const [a,b]=path[i]!, [u,v]=path[i+1]!;
+  const t=Math.min(1,Math.hypot(x/S-a,y/S-b)/(Math.hypot(u-a,v-b)||1));
+  return turns[i]!*(1-t)+turns[i+1]!*t;
+}
+
 /** 依河心弧長取樣。世界座標決定砂洲、淺灘和明暗，分塊畫時不能在接縫換亂數。 */
-export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:number,half:number,lake=false,slope?:number,own?:Realm['rivers'],index?:number) {
+export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:number,half:number,lake=false,slope?:number,own?:Realm['rivers'],index?:number,segment?:number) {
   const dx=-sin(a),dy=cos(a),small=half<32;
+  const bend=!lake && own && index!==undefined && segment!==undefined
+    ? curvature(own.lines[index]!,segment,x,y) : 0;
   const current=lake?0:slope===undefined?flowAt(x/S,y/S,a):Math.max(0,Math.min(1,(slope-.012)/.042));
   const elevation=habitatElevation(x/S,y/S);
-  const deep=.23*half*sin(n*.27)+.09*half*sin(n*.82);
+  const deep=half*(.12*sin(n*.27)+.05*sin(n*.82)-.29*bend);
   wash(x+dx*deep,y+dy*deep,half*.82,half*.83,elevation>900?'#0d3655':'#123d50',.32+.28*current);
   for(const sign of [-1,1]) {
     const t=(k:number)=>sample(n,sign,164+k);
-    const edge=half+sin(n*.38+sign)*2+3*t(2)-1.5;
+    const inside=Math.max(0,bend*sign), outside=Math.max(0,-bend*sign);
+    const bar=inside*(.74+.20*sin(n*.22)+.06*t(0));
+    const edge=half*(1-.21*bar)+sin(n*.38+sign)*2+3*t(2)-1.5;
     const u=x+sign*dx*edge,v=y+sign*dy*edge;
     if(lake && r.isLake(u/S,v/S))continue;
     if(own && bankOpening(r,u,v,small?14:23,own,index)) {
@@ -118,20 +140,23 @@ export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:
     }
     if(r.verge(u/S,v/S,1.6)<.4)continue;
     const rise=habitatElevation(x/S+sign*dx*3,y/S+sign*dy*3)-elevation;
-    const ledge=Math.min(1,Math.max(0,(rise-14)/84));
+    const ledge=Math.min(1,Math.max(.88*outside,(rise-14)/84));
     if(ledge>.05) {
       // 陡岸投影落在水面內側，坡腳留窄窄的亮邊。岩壁立牌另由 riparian 依腳點排序。
       wash(u-sign*dx*half*.25,v-sign*dy*half*.25,half*.53,half*.56,'#092435',.62*ledge);
       wash(u,v,27,20,'#322e2c',.66*ledge);
     }
     const inlet=.45+.35*sin(n*.37+sign)+.2*t(1);
-    const dist=sign*half*inlet*.38;
+    const dist=sign*half*(inlet*.38+.18*bar);
     wash(u-dx*dist,v-dy*dist,small?11:24,small?11:23,elevation>900?'#a1e9ec':t(4)<.6?'#9ecdb1':'#73b9ac',.55-.41*ledge);
     wash(u,v,16+inlet*10,14+inlet*9,elevation>1700?'#585d64':t(5)<.45?'#5b6533':'#a48d57',.62-.4*ledge);
-    if(t(6)<.17)continue;
+    if(t(6)<.17+.31*outside-.17*inside)continue;
     const size=(small ? .52 : .74)+inlet*.37;
-    g.save();g.translate(u,v);g.rotate(a+t(7)*.35-.175);g.scale(size,size);
-    g.drawImage(gravel(Math.floor(t(8)*8)),-32,-16,64,32);
+    g.save();g.translate(u,v);g.rotate(a+t(7)*.28-.14);
+    // 沖積灘往下游拖長，外彎露出窄岩腳。湖邊砂礫聚散，留出草泥間的水色。
+    const spread=lake ? .49+.77*inlet : 1+.72*bar-.45*outside;
+    g.scale(size*(1+.22*bar),size*spread);
+    g.drawImage(gravel(Math.floor(t(8)*8)),-32+6*bar,-16,64,32);
     g.restore();
   }
   if(lake) return;
@@ -139,9 +164,9 @@ export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:
   g.save(); g.translate(x,y);g.rotate(a);
   if(current>0 && r.verge(x/S,y/S,2)>.95)riffle(g,n,half,current);
   for(let i=0;i<(small?3:7);i++){
-    const v=(sample(n,i,274)-.5)*half*1.55;
+    const v=(sample(n,i,274)-.5)*half*1.19+deep*.78;
     const u=(sample(n,i,275)-.5)*22, l=3+sample(n,i,276)*12;
-    g.beginPath();g.moveTo(u-l/2,v);g.quadraticCurveTo(u,v+sin(n+i)*2,u+l/2,v);
+    g.beginPath();g.moveTo(u-l/2,v);g.quadraticCurveTo(u,v+sin(n+i)*1.2,u+l/2,v+bend*1.6);
     g.lineWidth=.6+sample(n,i,277)*.75;
     g.strokeStyle=sample(n,i,278)<.4?'#183b4682':'#ecffed72';g.stroke();
   }
@@ -168,6 +193,31 @@ export function mouth(g:CanvasRenderingContext2D, path:readonly (readonly [numbe
     blend.addColorStop(1,'#66a3a400');
     g.fillStyle=blend;g.globalAlpha=offset>1 ? .64 : 1;
     g.fillRect(-1,-1,2,2);g.restore();
+  }
+  if(!sea) {
+    // 鏡湖出流沿本地負 x 軸，水流從寬湖收束。軟邊水色穿過原本筆直的交界，
+    // 碎浪從兩側的淺灘匯入主槽，留下透得出湖底的空隙。
+    g.save();g.scale(h,h);
+    const pool=g.createRadialGradient(-.62,.08,0,-.62,.08,1.53);
+    pool.addColorStop(0,'#195469ed');pool.addColorStop(.59,'#26687599');pool.addColorStop(1,'#31797900');
+    g.scale(1.65,.62);g.fillStyle=pool;g.fillRect(-2.2,-1.5,3.2,3.2);
+    g.restore();
+    for(const side of [-1,1]){
+      for(let j=0;j<5;j++){
+        const t=(k:number)=>sample(j,side,877+k);
+        const x=h*(.19-j*.58),y=side*h*(.81+.08*t(1)+.09*sin(j+side));
+        g.save();g.translate(x,y);g.rotate(side*(j===0?.55:.15*t(2)));
+        g.drawImage(gravel(Math.floor(8*t(3))),-21,-11,42,22);
+        g.restore();
+      }
+      for(let j=0;j<11;j++){
+        const u=h*(sample(j,side,231)*2.8-1.38),v=side*h*(.42+sample(j,side,233)*.21);
+        const len=12+22*sample(j,side,234);
+        g.beginPath();g.moveTo(u,v*(1+.21*u/h));
+        g.quadraticCurveTo(u-len*.48,v*.92,u-len,v*.83);
+        g.strokeStyle=j%3?'#d2efda78':'#193e4998';g.lineWidth=.7+sample(j,side,235);g.stroke();
+      }
+    }
   }
   g.lineWidth=1;
   for(let n=0;n<34;n++) {

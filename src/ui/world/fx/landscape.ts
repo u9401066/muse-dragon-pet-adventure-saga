@@ -58,12 +58,14 @@ export class NearField {
   private take: Visit = (img, tree) => {
     if (!img.active || !img.visible || img.displayHeight < 32) return;
     const { x, y, right, bottom } = this.view;
-    if (img.x < x - 190 || img.x > right + 190 || img.y < y - 190 || img.y > bottom + 190) return;
+    const margin = tree ? Math.max(190, img.displayWidth * .65) : 190;
+    if (img.x < x - margin || img.x > right + margin || img.y < y - 190 ||
+        img.y > bottom + (tree ? Math.max(190, img.displayHeight) : 190)) return;
     // 只在近景緩衝帶掛節點。進城不用掃整座城的樹種，掛上後交給繪圖節點逐格投影。
     if (tree && this.site) bindCrown(img, this.site);
     this.banks.push(img);
     if (!tree || img.displayHeight < 60) return;
-    const pad = Math.min(175, img.displayWidth * .65);
+    const pad = img.displayWidth * .65;
     if (img.x > x - pad && img.x < right + pad && img.y > y - 54 && img.y < bottom + img.displayHeight)
       this.trees.push(img);
   };

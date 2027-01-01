@@ -211,7 +211,15 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   for (const o of zone.objects) {
     if (o.kind!=='building'||!o.size) continue;
     const [a,b]=o.size, x=(o.at[0]+a*.5)*T, y=(o.at[1]+b)*T;
-    if (!fixedFoot(zone,o,false)) wash(x+9,y,a*T*.63,19,snow?'#38435c8c':'#30221bc9');
+    if (art.houses[o.id] === 'great-gate') {
+      // 南門中間兩格可通行。石塔各自接地，門洞深處側牆較暗，兩端接回街面。
+      const shade = snow ? '#38435c8c' : '#231d27a6';
+      for (const side of [-1,1]) {
+        wash(x + side * 2.52*T, y, 1.7*T, 19, shade);
+        wash(x + side * 1.07*T, y - 1.38*T, .79*T, 1.87*T, shade);
+      }
+      wash(x, y - 1.46*T, 1.9*T, 2.12*T, snow ? '#33416061' : '#261e3152');
+    } else if (!fixedFoot(zone,o,false)) wash(x+9,y,a*T*.63,19,snow?'#38435c8c':'#30221bc9');
     if (!snow) for (const edge of [-1,1]) stamp(art.edges[0]!,x+edge*(a*T*.48),y+5,22,.95,edge===1);
   }
   // 背景房屋的地基：屋前踩實的泥土，牆腳壓一道短影，牆角長草。

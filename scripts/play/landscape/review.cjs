@@ -25,10 +25,13 @@ function fingerprint(scene) {
       ...(scene.zone==='kingdom' ? ['country','KingdomScene','ridgeline'] : ['ZoneScene'])].map(p=>'src/ui/world/'+p+'.ts')];
   // 連同驗收存檔和地表筆刷。改了季節、遠屋或溪岸也要重新核對相應實景。
   files.push('scripts/play/landscape/capture.cjs','assets/maps/turns/frustum.ts','assets/map/route-depth/shadows.ts',
-    'src/ui/world/tree-scale.ts');
+    'src/ui/world/tree-scale.ts','assets/map/daylight/beams.ts');
   if (scene.zone!=='kingdom') files.push('src/content/maps/'+scene.zone+'.json',
     'src/ui/world/backdrop.ts','assets/map/streets/facades.ts','assets/map/millstone/streets.ts','assets/map/millstone/contact.ts');
   else files.push('src/ui/world/land.ts','assets/map/route-depth/crown-shade.ts',
+    'src/ui/world/range.ts','src/ui/world/rain.ts','src/ui/world/bridge-contact.ts',
+    'assets/map/road051/shoulder.ts','assets/map/kingdom048/current.ts','assets/maps/grounding/community.ts',
+    ...fs.readdirSync(path.join(root,'assets/maps/banyan')).sort().filter(n=>/\.webp$|^sheet\.ts$/.test(n)).map(n=>'assets/maps/banyan/'+n),
     'assets/maps/grounding/forest.ts','assets/maps/grounding/scatter.ts',
     'src/ui/world/banyan.ts','src/ui/world/survey.ts','assets/maps/turns/window.ts',
     'assets/map/daylight/drifts.ts','assets/map/road051/worn-earth.ts','assets/map/road051/meadow.ts');
@@ -52,6 +55,10 @@ function checkWalk(scene,data) {
     assert.equal(s.renderer,data.renderer);
     assert.equal(s.reducedMotion,false);
     assert.equal(s.rich,'full');
+    if(scene.variant==='grove') {
+      assert(s.layers.trees.some(t=>t.key.startsWith('land-banyan-233-')), '未拍到梯田邊的纏幹榕樹');
+      assert(s.layers.shade.length && s.layers.shade.every(t=>t.alpha<=.39 && t.width<=400),'缺少樹蔭或陰影過重');
+    }
     if(scene.variant==='canopy') {
       assert(s.layers?.trees?.some(t=>/^(land|town)-/.test(t.key) && t.alpha>0 &&
         t.size?.length===2 && t.size.every(n=>Number.isFinite(n) && n>0)),

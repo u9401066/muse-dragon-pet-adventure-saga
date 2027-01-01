@@ -4,6 +4,7 @@
 // OUT=/tmp/north MODE=webgl NORTH=1 node scripts/play/landscape/capture.cjs 02
 // OUT=/tmp/trees MODE=webgl FOREST=1 node scripts/play/landscape/capture.cjs 01
 // OUT=/tmp/melt MODE=canvas MELT=1 node scripts/play/landscape/capture.cjs 04
+// OUT=/tmp/grove MODE=canvas GROVE=1 node scripts/play/landscape/capture.cjs 01
 // OUT=/tmp/trees MODE=canvas CANOPY=1 node scripts/play/landscape/capture.cjs 01 02 09
 // OUT=/tmp/laps MODE=canvas DPR=2 LAPS=1 node scripts/play/landscape/capture.cjs 02
 // TRACE=1 記錄折返各階段。CLOCK=fixed 只供舊測試對照，會替換計時器與動畫排程。
@@ -25,6 +26,10 @@ const skyLabel = {dawn:'清晨',day:'白天',dusk:'黃昏',night:'夜晚'};
 const file = name => path.join(OUT, name);
 
 function viewpoint(scene, options = process.env) {
+  if (scene.id==='01' && options.GROVE==='1') return {...scene,variant:'grove',
+    at:[597.62,841.97],key:'ArrowDown',ms:1500,place:'三燈港大道東側梯田',
+    check:'樹蔭不蓋住樹身，走近下一棵榕樹時看樹梢、枝幹與根腳是否接合',
+    gap:'以路旁梯田、經緯分及四株榕樹定位。時刻與存檔進度可能不同。'};
   if(options.CANOPY==='1'){
     const site={
       '01':[[525.53,777.05],'林間土路','ArrowUp'],
@@ -83,6 +88,7 @@ function attach() {
     if (typeof read === 'function' && read()?.walk?.world) {
       // 幀距測試途中只取實際位置，避免每次折返都要列舉畫面上的樹和人物。
       window.xHere = () => read().walk.world.zoneScene.party.x;
+      window.readHerd = () => read().walk.world.kingdomScene?.herd;
       window.phaserEvents = () => read().walk.world.game.events;
       window.readLandscape = () => {
         const {walk,overlay} = read(), {world} = walk, outside = walk.where === 'kingdom';
@@ -113,6 +119,8 @@ function attach() {
           if (b.right>view.x && b.x<view.right && b.bottom>view.y && b.y<view.bottom) crown.visible++;
         }
         const layers = {crown,
+          shade:[...drawn].filter(img=>img.texture?.key==='dappled-crown' && img.alpha>0 && img.visible)
+            .map(img=>({at:pt(img),alpha:img.alpha,width:img.displayWidth})),
           vista:outside ? null : layer('vista-'+walk.zone.id),
           ridge:layer(outside ? 'kingdom-ridges' : 'ridge-'+walk.zone.id),
         };

@@ -3,14 +3,14 @@ import { ledgeIndex } from '../../../src/engine/landform/channel.ts';
 import { tributaries } from '../../../src/engine/landform/tributaries.ts';
 import { channels, creekHalf, feeders, outletChannel } from '../../../src/engine/landform/streams.ts';
 import { reachAt, streams } from '../../../src/engine/landform/river.ts';
-import { HALF, SCALE, sample, type Lines, type Realm } from '../../../src/engine/realm.ts';
+import { HALF, SCALE, sample, type Lines, type Pt, type Realm } from '../../../src/engine/realm.ts';
 import { stopped } from '../daylight/weather.ts';
 import { catchment, type Water, type Weather } from './runoff.ts';
 import { spans } from './segments.ts';
 
 type Block = ReturnType<typeof spans>[number];
 type View = { x: number; y: number; right: number; bottom: number };
-type Bed = { x:number; y:number; dx:number; dy:number; length:number; half:number };
+type Bed = { x:number; y:number; dx:number; dy:number; length:number; half:number; start?:Pt; end?:Pt };
 export type Freshet = { clock: Weather; still?: boolean; paint: (bed:Bed, water:Water)=>void };
 type Crest = {
   x: number; y: number; dx: number; dy: number; radius: number;
@@ -19,6 +19,15 @@ type Crest = {
 export type PaintCurrent = (crest: Crest, x: number, y: number, light: number) => void;
 
 const { hypot, min, sin, PI } = Math;
+
+// 兩段水色共用接點法線，避免彎道每隔一段疊出深色菱形。支流頭尾漸窄。
+// 急轉處兩支單位向量相消，主槽跟著收窄。只在建立河段快取時量一次。
+function normal(path:readonly Pt[], i:number):Pt {
+  const [x,y]=path[i]!, [a,b]=path[i-1]??path[i]!, [u,v]=path[i+1]??path[i]!;
+  const l=hypot(x-a,y-b)||1, r=hypot(u-x,v-y)||1;
+  const scale=.47+.06*sample(x*SCALE,y*SCALE,127);
+  return [((b-y)/l+(y-v)/r)*scale,((x-a)/l+(u-x)/r)*scale];
+}
 
 /** 浪花只在兩個河心點間順流移動，彎道不切過岸邊。白蝕邊界和橋面額外留白。 */
 function sweep(world: Realm, block: Block, lines: Lines) {
@@ -49,7 +58,8 @@ function sweep(world: Realm, block: Block, lines: Lines) {
     const core=section && !creek ? min(half*.74, 13+section.width*.34) : half;
     // 建立河段快取時就把洲頭和洲尾的水色及浪尖分到兩槽，保留原有的兩道浪。
     const divided=split?.has(i), waves:Crest[]=[];
-    if(!divided) rows.push({x:x*SCALE,y:y*SCALE,dx,dy,length:len*SCALE,half,waves});
+    if(!divided) rows.push({x:x*SCALE,y:y*SCALE,dx,dy,length:len*SCALE,half,waves,
+      start:normal(path,i-1),end:normal(path,i)});
     for (let k=0;k<(creek ? 1 : 2);k++) {
       const seed = sample(i,line,k+9);
       const offset = divided ? (k?1:-1)*36 : core*(creek ? .42*(seed-.5) : (k ? 1 : -1)*(.07+.48*seed));

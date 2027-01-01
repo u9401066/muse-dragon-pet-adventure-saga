@@ -438,7 +438,7 @@ export class KingdomScene extends Phaser.Scene {
     // 清晨保住朝陽色，逆光仍要看得清樹幹與草層。入夜不減照明對比。
     this.daylight.veil = (1-.32*dawn-.14*dusk)*(1 - .9 * clouds * (1 - Math.max(0, Math.min(1, (night - .45) / .5))));
     this.daylight.update(delta, this.party, hold.on, sky);
-    this.ridges(dt,hold.on);
+    this.ridges(dt,hold.on,sky,this.daylight.light);
     this.clouds?.update(dt, hold.on || sky.still, this.daylight.light, Math.min(1, sky.fog * 1.25), clouds);
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt, this.party.steps);
     if (!sea && this.party.steps.landed) { emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }

@@ -14,7 +14,7 @@ test('長明城東樟樹晚於孩子載入時，同排仍畫在身後，往北�
 });
 
 const tree = (p = .96) => ({
-  x:80, y:811, depth:805, displayHeight:104, originY:p, frame:{ trimmed:false },
+  x:80, y:811, depth:805, displayWidth:84, displayHeight:104, originY:p, frame:{ trimmed:false },
   texture:{ key:'town-camphor~bare-tree-1-7' }, customRenderNodes:{},
 }) as unknown as Phaser.GameObjects.Image;
 const view = (centerX: number, zoom = 2) => ({
@@ -39,6 +39,29 @@ test('石磨鎮樟樹在鏡頭左右移動與折返時樹根保持原地，左�
       }
     }
     expect([img.x,img.y,img.depth,img.originY]).toEqual([80,811,805,p]);
+  }
+});
+
+test('林間的高樹在南北折返時比幼樹有更深的視差，根部兩軸位置不變', () => {
+  setRich('full');
+  for (const sign of [1,-1]) {
+    const camera = view(80-195*sign,1);
+    Object.assign(camera.worldView,{height:844,centerY:811-422*sign});
+    let x=0, y=0;
+    for(const displayHeight of [104,200,560]){
+      const img=Object.assign(tree(.96),{displayHeight});
+      const q=corners();
+      projectCrown(q,img,camera);
+      expect(q[0]!*sign).toBeGreaterThan(x);
+      expect(q[1]!*sign).toBeGreaterThan(y);
+      x=q[0]!*sign; y=q[1]!*sign;
+      expect(x).toBeLessThanOrEqual(8);
+      expect(y).toBeLessThanOrEqual(4);
+      expect(q[0]!*.04 + q[2]!*.96).toBeCloseTo(0,4);
+      expect(q[1]!*.04 + q[3]!*.96).toBeCloseTo(192,4);
+      expect(q[1]).toBe(q[7]);
+      expect(q[3]).toBe(q[5]);
+    }
   }
 });
 

@@ -1,4 +1,5 @@
 import { roadVisits } from '../../../src/content/road-visits.ts';
+import { PER_METER } from '../scale.ts';
 import { HALF, SCALE, sample, type Realm } from '../../../src/engine/realm.ts';
 import type { Look } from '../../../src/ui/world/land-art.ts';
 import { trailMargins, turnSpace } from './tread.ts';
@@ -12,6 +13,9 @@ type Row = Rut & { edges: readonly [Edge, Edge] };
 type Edge = Point & { rise: number };
 const sides = [-1, 1] as const;
 const half = HALF.road * SCALE;
+// 近景沿用人物立牌的尺。車軸兩輪心相距 1.2 公尺，整車跟著路彎偏移。
+// 王國一格 48 像素所代表的 250 公尺旅距只用來定位，不能拿來量車寬。
+const axle = PER_METER * 1.2;
 
 // 一次製成可平鋪的細砂。大塊壓實的土、碎土和細礫共用世界座標，換磚不移位。
 let grit: CanvasPattern | undefined;
@@ -98,7 +102,7 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
     // 沿用同一對輪心。每個里程只量一次轉彎餘裕與兩側偏移，供路線和泥土共用。
     const wheel=9*drift(n,0,17,111)-4.5;
     const p: Row = { ...step, edges: [edge(step, -1), edge(step, 1)], wheel, wear:wear(x,y),
-      left:wheel-14-4*drift(n,-1,12,77), right:wheel+14+4*drift(n,1,12,77) };
+      left:wheel-axle/2, right:wheel+axle/2 };
     steps.push(p);
     // 同方向繞行的四邊形相疊，讓岔路共用一個土面，不在交會處多疊一層暗色。
     if (previous && n === previous.n + 1 && Math.hypot(x - previous.x, y - previous.y) < 13) {
@@ -123,10 +127,12 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
           line.moveTo(previous!.x + previous!.nx * (u + shift), previous!.y + previous!.ny * (u + shift));
           line.lineTo(x + p.nx * (v + shift), y + p.ny * (v + shift));
         };
-        if (depth > .23) mark(tracks, 0);
-        if (depth > .42) mark(groove, -.76);
-        if (depth > .51) mark(lip, .94);
-        if (depth > .82) mark(groove, 2.38);
+        // 車轍受光面朝左上，同一條路反向鋪設也不會把亮邊換到另一側。
+        const light = p.nx*.65+p.ny;
+        if (depth > .26) mark(tracks, 0);
+        if (depth > .39) mark(groove, -light);
+        if (depth > .49) mark(lip, light*1.6);
+        if (depth > .84) mark(groove, -light*2.7);
       }
     }
     previous = p;
@@ -144,8 +150,8 @@ export function shoulders(g: Brush, realm: Realm, look: (x: number, y: number, t
   function dress() {
     if (!steps.length && !paths.length) return;
     g.save();
-    for (const [line, width, ink] of [[tracks, 9, '#8e542419'], [tracks, 3.6, '#71432021'],
-      [groove, 1.05, '#4c2c1e41'], [lip, .86, '#ffeab95d']] as const) {
+    for (const [line, width, ink] of [[tracks, 10, '#995e291c'], [tracks, 4.4, '#75402438'],
+      [groove, 1.35, '#48251b60'], [lip, 1.2, '#ffe4a880']] as const) {
       g.lineWidth = width; g.strokeStyle = ink; g.stroke(line);
     }
     g.strokeStyle = gravel(g);
@@ -216,7 +222,7 @@ export function wheelTrace(g:Brush,X:number,Y:number,tile:number) {
   g.lineCap='round';
   for (const side of sides) {
     const trail=new Path2D();
-    const d=side*15;
+    const d=side*axle/2;
     trail.moveTo(dx*.56+d,dy+85);
     trail.bezierCurveTo(dx*.56+d,dy+41,d-12,dy+38,d,-10);
     trail.quadraticCurveTo(d+4,-34,d+25,-59);

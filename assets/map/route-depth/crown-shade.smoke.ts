@@ -20,6 +20,15 @@ test('低角度的光也要接到巨木根心，針葉樹旁保留更多地面',
   }
 });
 
+test('正午梯田邊的榕樹只投下接近冠幅的淡影，林隙留給草色', () => {
+  for(const h of [120,148,181]){
+    const w=h*624/542;
+    const s=crownShade(0,0,w,h,.5,daylight(12));
+    expect(s.width).toBeLessThanOrEqual(w);
+    expect(s.alpha).toBeLessThan(.30);
+  }
+});
+
 test('樹影跟著日頭轉，正午對齊偏心樹冠，入夜收起', () => {
   const cast = (hour:number, origin=.5) => crownShade(70,90,220,300,origin,daylight(hour));
   expect(cast(7).x).toBeLessThan(cast(12).x);

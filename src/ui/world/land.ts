@@ -488,22 +488,24 @@ export class Ground {
       h.fillStyle=texture('ground-snow','#e1e6ed');h.fillRect(x0,y0,full,full);h.restore();
       g.save();g.globalAlpha=.94;g.drawImage(this.layer,x0,y0);g.restore();
     }
+    // 預畫下一季時，雪槽、山壁與坡腳跟地面用同一條雪線。
+    const snowAt=(u:number,v:number,z:number)=>snowCover(u,v,z,white,lyingAt(pins,u,v));
     if(snowy) this.grid(X,Y,54,100,(x,y,t)=>{
       const u=x/S,v=y/S, z=habitatElevation(u,v);
-      const strength=snowCover(u,v,z,white,lyingAt(pins,u,v));
+      const strength=snowAt(u,v,z);
       if(!strength)return;
       const w=18+30*t(5);
       wash(x,y+2,w,16,'#667890',.22*strength);
       wash(x,y-3,w,15,'#fafbfe',.42*strength);
     });
-    if(hillshade(g,this.mask,realm,X,Y,TILE)) escarpment(g,this.mask,this.layer,this.art,X,Y,TILE);
+    if(hillshade(g,this.mask,realm,X,Y,TILE,snowAt)) escarpment(g,this.mask,this.layer,this.art,X,Y,TILE,snowAt);
     yield;
     this.grid(X,Y,116,150,(x,y,t)=>{
       const u=x/S, v=y/S, bank=uphill(realm,u,v);
       if(!bank || !this.open(u,v,.45) || cultivated(fields,x,y))return;
-      shelf(g,this.art,x,y,bank.width,bank.height,bank.angle,t(3)<.5);
+      shelf(g,this.art,x,y,bank.width,bank.height,bank.angle,t(3)<.5,snowAt);
     });
-    cleftRim(g,this.art,X,Y,TILE);
+    cleftRim(g,this.art,X,Y,TILE,snowAt);
     // 樹下的暗色腐植土與落葉跟地形一起投影，跨磚仍在同一處。
     for(const {root:[a,b],key,size,aspect} of giants) {
       const x=a*S,y=b*S;
@@ -598,7 +600,7 @@ export class Ground {
         line(p,'#3a2c204a',w+11); line(p,'#936d49ad',w+7); line(p,'#ddc795a8',w+4);
         line(p,'#558e86',w); line(p,'#17545d4a',w*.73);
       }
-      this.along(channels,X,Y,17,(x,y,n,a,k)=>shallows(g,realm,wash,x,y,n,a,creekHalf[k]!*S,false,undefined,channels,k));
+      this.along(channels,X,Y,17,(x,y,n,a,k,j)=>shallows(g,realm,wash,x,y,n,a,creekHalf[k]!*S,false,undefined,channels,k,j));
     };
     // 在岸邊裁掉伸入海中的河床，保留濁水散入海中的顏色。畫布隨這塊地磚獨立保存。
     if(wet) {
@@ -614,7 +616,7 @@ export class Ground {
         line(p,'#42362248',w+12); line(p,'#92785298',w+8); line(p,'#dec898ad',w+4);
         line(p,'#6eaaa2',w); line(p,'#316e7680',w*.68);
       }
-      this.along(feeders,X,Y,20,(x,y,n,a,k)=>shallows(g,realm,wash,x,y,n,a,tributaries[k]!.half*S,false,undefined,feeders,k));
+      this.along(feeders,X,Y,20,(x,y,n,a,k,j)=>shallows(g,realm,wash,x,y,n,a,tributaries[k]!.half*S,false,undefined,feeders,k,j));
     }
     if (realm.rivers.near(cx, cy, 12)) {
       const w = HALF.river * S * 2, river = strokes(realm.rivers, X, Y, 150), lake = realm.rivers.lines.at(-1)!, pond = new Path2D();
@@ -643,7 +645,7 @@ export class Ground {
       }
       this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
       yield;
-      this.along(realm.rivers,X,Y,20,(x,y,n,a,k,j)=>shallows(g,realm,wash,x,y,n,a,w/2,k===4,reachAt(k,j)?.slope,realm.rivers,k));
+      this.along(realm.rivers,X,Y,20,(x,y,n,a,k,j)=>shallows(g,realm,wash,x,y,n,a,w/2,k===4,reachAt(k,j)?.slope,realm.rivers,k,j));
       yield;
       this.along(realm.rivers,X,Y,20,(x,y,n,a,k,j)=>riverEdge(g,realm,this.art,wash,x,y,n,a,k,j));
       paintBends(g,realm,this.art,X,Y,TILE);

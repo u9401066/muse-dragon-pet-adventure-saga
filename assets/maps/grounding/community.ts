@@ -2,7 +2,7 @@ import { sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
 import { approaches } from '../../../src/engine/creeks.ts';
 import { tarnBank, tarnCenter } from '../../../src/engine/landform/alpine.ts';
 import { habitatMix, terrainSlope } from '../../map/road051/mix.ts';
-import { annualRain, sedimentAt, type Habitat } from '../../../src/engine/landform/ecology.ts';
+import { annualRain, habitatElevation, sedimentAt, type Habitat } from '../../../src/engine/landform/ecology.ts';
 import type { Growth } from '../../../src/ui/world/land.ts';
 import type { Term } from '../../map/daylight/calendar.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
@@ -217,7 +217,13 @@ export function bedding(r:Realm,key:string,at:Habitat['id']|'snow',x:number,y:nu
   if(span<32)return;
   if(!dryForest(r,x,y,.625*span))return;
   const row=key==='fir'||key==='juniper'||at==='scrub'?2:litterRow(patch,sample(a,b,716),key);
-  return {row,col:col??Math.floor(sample(a,b,714)*3),span};
+  // 大坡採同一份棲地高程，平地改看腳邊土丘。坡下積葉朝低處翻面，
+  // 以根心為軸略微順坡，保留立葉朝上與原本的 5/8 淨空半徑。
+  const east=steep>.12 ? (habitatElevation(u-4,v)-habitatElevation(u+4,v))/100
+    : contour(x-28,y)-contour(x+28,y);
+  const fall=Math.abs(east)<.12?0:Math.sign(east);
+  const tilt=fall*patch.exposure*(.08+.06*damp);
+  return {row,col:col??Math.floor(sample(a,b,714)*3),span,fall,tilt};
 }
 
 // 先鋪林床再畫田地、水面和車道。用同一片地表的混合權重，沒有沿道路另造的一排樹。

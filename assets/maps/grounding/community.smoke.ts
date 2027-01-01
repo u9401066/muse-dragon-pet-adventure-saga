@@ -3,7 +3,7 @@ import { treeSeed, landmarkSeed } from './nursery.ts';
 import { roadCrowns } from './road-crowns.ts';
 import { LandImages, landPack } from '../../../src/ui/world/district.ts';
 import { footprints, shapes } from './variants.ts';
-import { rootOf } from './forest.ts';
+import { forestFoot, rootOf } from './forest.ts';
 import { habitatMix } from '../../map/road051/mix.ts';
 import { TILE } from '../../../src/ui/world/land.ts';
 import { inspect } from '../../ref/resolution083/wild/survey.ts';
@@ -11,7 +11,7 @@ import { sun } from '../../map/daylight/sun.ts';
 import { expect,test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { dimensions } from '../../../scripts/webp.ts';
-import { habitatAt, habitats } from '../../../src/engine/landform/ecology.ts';
+import { habitatAt, habitatElevation, habitats } from '../../../src/engine/landform/ecology.ts';
 import { approaches } from '../../../src/engine/creeks.ts';
 import { tarnCenter } from '../../../src/engine/landform/alpine.ts';
 import { inCreek } from '../../../src/engine/landform/streams.ts';
@@ -131,6 +131,17 @@ test('低地、霧林、河畔與林線沿用實際樹位混生，整片林床�
     const {world,plan,fixtures}=inspect();
     sun.term='first';
     const pools=approaches(world).filter(p=>!p.ditch).flatMap(p=>p.bed);
+    const slopes=new Set<number>();
+    const scene={
+      textures:{get:()=>({has:()=>true})},
+      add:{image:(x:number,y:number)=>({
+        x,y,originX:0,originY:0,rotation:0,flipX:false,
+        setOrigin(u:number,v:number){this.originX=u;this.originY=v;return this;},
+        setScale(){return this;},setDepth(){return this;},
+        setFlipX(on:boolean){this.flipX=on;return this;},
+        setRotation(r:number){this.rotation=r;return this;},
+      })},
+    } as unknown as Parameters<typeof forestFoot>[0];
     const visit=(i:number,j:number)=>{
       const rows=[0,0,0,0],widths=new Set<number>();
       for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++){
@@ -141,6 +152,15 @@ test('低地、霧林、河畔與林線沿用實際樹位混生，整片林床�
           const u=tree.x/SCALE,v=tree.y/SCALE;
           const bed=bedding(world,tree.key,habitatAt(world,u,v).id,tree.x,tree.y,w,h,col);
           if(!bed)continue;
+          const mat=forestFoot(scene,tree.x,tree.y,w,'tree','grass',tree.flip,bed);
+          expect([mat.x,mat.y,mat.originX,mat.originY]).toEqual([tree.x,tree.y,.5,.75]);
+          expect(Math.abs(mat.rotation)).toBeLessThanOrEqual(.14);
+          const drop=habitatElevation(u-4,v)-habitatElevation(u+4,v);
+          if(Math.abs(drop)>60){
+            slopes.add(Math.sign(drop));
+            expect(mat.flipX).toBe(drop<0);
+            expect(mat.rotation*drop*(habitatElevation(u,v-4)-habitatElevation(u,v+4))).toBeGreaterThanOrEqual(0);
+          }
           const radius=Math.hypot(bed.span/2,bed.span*.375)/SCALE;
           expect(world.verge(u,v)).toBeGreaterThanOrEqual(radius+10/SCALE);
           expect(world.dryLand(u,v,radius)&&!inCreek(u,v,radius)).toBeTrue();
@@ -162,6 +182,7 @@ test('低地、霧林、河畔與林線沿用實際樹位混生，整片林床�
     visit(79,86); // 故事溪汊的水線在主河之外。
     const high=visit(55,21);
     expect(high[2]!).toBeGreaterThan(high[0]!+high[1]!+high[3]!);
+    expect(slopes.size).toBe(2);
     // 西岸出湖口有溪流，另取東岸剛離開湖面的一點。
     const u=tarnCenter[0]+4.2,v=tarnCenter[1];
     expect(world.isLake(u,v)).toBeFalse();

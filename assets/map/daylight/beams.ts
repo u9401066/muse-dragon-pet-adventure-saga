@@ -114,16 +114,16 @@ export class SunBeams {
       // 依樹腳決定透光的枝梢，鏡頭移動、地磚換頁都不重新抽位置。
       const seed = sample(tree.x, tree.y, 511), sway = Math.sin(this.seconds * .81 + seed * 21);
       const w = tree.displayWidth, h = tree.displayHeight, span = Math.min(176, w * .31 + h * .46);
-      const x = tree.x + w * (.5 - tree.originX + (seed > .5 ? .23 : -.23) + sway * .012);
+      const x = tree.x + w * (.5 - tree.originX + (seed > .5 ? .14 : -.14) + sway * .012);
       const y = tree.y - h * (tree.originY - .18);
       // 上午從東邊照來，越過中天後逐漸轉向西側，和樹影沿同一方向移動。
       const dy = tree.y - y + h * (.08 + seed * .1);
-      const dx = h * (.26 + .59 * light.side) + span * .019 * sway;
+      const dx = Math.min(h, w) * (.05 + .34 * light.side) + span * .019 * sway;
       const alpha = lit * slot.gain * tree.alpha * (.92 + .08 * sway);
       shaft.setVisible(true).setPosition(x, y).setRotation(-Math.atan2(dx, dy))
         .setDisplaySize(span, Math.hypot(dx, dy)).setFlipX(seed > .5).setAlpha(.36 * alpha);
       flecks.setVisible(true).setPosition(x + dx, y + dy).setRotation((seed - .5) * .6)
-        .setDisplaySize(span * 1.24, span * .57).setFlipX(seed > .5).setAlpha(.39 * alpha);
+        .setDisplaySize(span, span * .50).setFlipX(seed > .5).setAlpha(Math.min(.17, .055 + h * .00038) * alpha);
     }
   }
 }

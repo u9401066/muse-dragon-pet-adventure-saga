@@ -11,6 +11,7 @@ import { approaches, storySite } from '../../../src/engine/creeks.ts';
 import { crossingLayers } from './layer.ts';
 import { bridgeEnd, ordinate } from './span.ts';
 import { drySeat } from '../../../src/ui/world/bridge-contact.ts';
+import { PER_METER } from '../scale.ts';
 
 test('路口主景先對齊圖稿，首批溪岸、帶路與顯示位置共用同一個落點',()=>{
   const fork=forks080.find(f=>f.id==='w3-uphill-water')!;
@@ -143,6 +144,7 @@ test('每個橋渡的兩端都落在乾岸，轉彎照著橋板，岸邊泥色�
   const channel=(x:number,y:number)=>streams.some(t=>t.line.near(x,y,t.half+2/SCALE));
   const sites=reaches.filter(b=>b.drain===undefined);
   expect(sites).toHaveLength(57);
+  let wings=0;
   for(const b of sites)for(const end of [-1,1]){
     const foot=bridgeEnd(b,end), seat=drySeat(world,foot,channel);
     expect(seat,b.id).toBeDefined();
@@ -151,12 +153,24 @@ test('每個橋渡的兩端都落在乾岸，轉彎照著橋板，岸邊泥色�
     if(b.kind==='ferry')expect(foot.width).toBe(48);
     if(b.kind==='ford'||b.kind==='broken')expect(foot.width).toBe(24);
     if(b.kind==='wood'||b.kind==='stone'||b.kind==='pile'||b.kind==='causeway'){
+      expect(foot.width).toBe(b.lane+14);
+      expect(b.lane/PER_METER).toBeGreaterThanOrEqual(1.5);
       const v=(foot.y-b.at[1]*SCALE)*Math.cos(b.angle)-(foot.x-b.at[0]*SCALE)*Math.sin(b.angle);
       expect(v,b.id).toBeCloseTo(ordinate(b,end*b.beam/2));
+    }else expect(seat!.wings).toHaveLength(0);
+    for(const {side,length} of seat!.wings){
+      wings++;
+      const c=Math.cos(foot.angle),s=Math.sin(foot.angle);
+      for(let d=0;d<=length;d+=4){
+        const v=side*(foot.width/2+d*.24);
+        const x=(foot.x+c*d+s*v)/SCALE,y=(foot.y+s*d-c*v)/SCALE;
+        expect(world.dryGround(x,y)&&!channel(x,y),b.id).toBeTrue();
+      }
     }
     for(const v of [-seat!.left,0,seat!.right]){
       const x=(foot.x+Math.sin(foot.angle)*v)/SCALE, y=(foot.y-Math.cos(foot.angle)*v)/SCALE;
       expect(world.dryGround(x,y)&&!channel(x,y),b.id).toBeTrue();
     }
   }
+  expect(wings).toBeGreaterThan(0);
 });
