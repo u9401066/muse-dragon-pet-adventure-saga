@@ -19,8 +19,9 @@ afterEach(giveBack);
 const catalog = readFileSync('assets/ref/field-motion/motion-index.ndjson', 'utf8').trim().split('\n').map(s => JSON.parse(s) as { id:string; w:number; h:number; tall:number; bytes:number; sha256:string; joints:string[][] });
 afterEach(() => { setRich('auto'); });
 
-test('分肢圖集、清冊、試作名單與打包路徑相符', () => {
-  expect([...motionSheets.keys()]).toEqual(['straw-guard','lost-courier-horse','windless-griffin']);
+test('分肢圖集、清冊、全體野外名單與打包路徑相符', () => {
+  expect([...motionSheets.keys()]).toEqual(roamers.map(r=>r.id));
+  expect(new Set(catalog.map(c=>c.sha256)).size).toBe(roamers.length);
   expect(catalog.map(c => c.id)).toEqual([...motionSheets.keys()]);
   for (const c of catalog) {
     const { url, w, h, tall } = motionSheets.get(c.id)!;
@@ -204,6 +205,29 @@ test('移動才取分肢圖，暫停凍結，走回來翻面，切省電還原�
     expect(img.texture.key).toBe('map-' + id + '-blank');
     expect(loads).toEqual([sheet.url]);
   } finally { close(); }
+});
+
+test('每種都能翻面、朝前後走，斜向保持穩定，步幅一圈剛好八格', () => {
+  for (const { id } of roamers) {
+    const feet=Footfall.forBody(id,0,0), step=(roamSheets.get(id)?.cycle??.62)/8;
+    const right=motionSheets.get(id)!.right;
+    const frames = new Set<number>();
+    for (let i=0; i<8; i++) {
+      feet.advance((i+.5)*step,0,true,1,0);
+      frames.add(feet.poseFrame);
+      expect(feet.mirror(right)).toBe(!right);
+    }
+    expect([...frames]).toEqual([0,1,2,3,4,5,6,7]);
+    feet.advance(0,0,true,-1,0);
+    expect(feet.mirror(right)).toBe(right);
+    feet.advance(0,step,true,0,1);
+    feet.advance(step,step*2,true,1,1);
+    expect(Math.floor(feet.poseFrame/8)).toBe(1);
+    expect(feet.mirror(right)).toBe(false);
+    feet.advance(step,0,true,0,-1);
+    feet.advance(step,0,false,0,0);
+    expect(feet.poseFrame).toBe(16);
+  }
 });
 
 test('分肢借圖限制張數，過期、尺寸不合都不掛上', async () => {

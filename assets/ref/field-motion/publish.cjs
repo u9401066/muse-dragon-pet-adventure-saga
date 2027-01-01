@@ -8,13 +8,15 @@ const target=path.resolve(__dirname,'../../map/field-motion');
 const book=path.join(__dirname,'motion-index.ndjson');
 const old=fs.existsSync(book)?fs.readFileSync(book,'utf8').trim().split('\n').map(s=>JSON.parse(s)):[];
 const rows=[],imports=[],lines=[];
-const ids=process.argv.slice(2);
+const check=process.argv[2]==='--check';
+const ids=check?[]:process.argv.slice(2);
+const stale=[];
+const foes=require('../../../src/content/foes.json').foes;
 fs.mkdirSync(target,{recursive:true});
 for(const {id} of roamers){
   const name=pilot[id]??id, recipe=path.join(__dirname,name+'.cjs');
   const last=old.find(r=>r.id===id);
-  if(!fs.existsSync(recipe)&&!last&&!ids.includes(id))continue;
-  if(ids.length&&!ids.includes(id)&&!last)continue;
+  assert(fs.existsSync(recipe),id+' 沒有分件檔');
   const src=require(recipe);
   assert.equal(src.id,id);
   const asset='walk-'+id+'.webp';
@@ -23,18 +25,28 @@ for(const {id} of roamers){
     hash.update(fs.readFileSync(path.resolve(__dirname,f)));
   const source=hash.digest('hex');
   let meta=last;
-  if(!ids.length||ids.includes(id)){
+  const meters=foes.find(f=>f.id===id).height;
+  if(!check&&(!ids.length||ids.includes(id))){
     meta=JSON.parse(execFileSync(process.execPath,[path.join(__dirname,'bake.cjs'),name],{encoding:'utf8'}));
     meta.source=source;
     meta.sha256=createHash('sha256').update(fs.readFileSync(path.join(target,asset))).digest('hex');
     console.log(id,meta.bytes,meta.w,meta.h);
   }
-  assert.equal(meta.source,source,id+' 請重算');
+  if(!meta || meta.source!==source || (meta.meters!==undefined && meta.meters!==meters) ||
+    meta.sha256!==createHash('sha256').update(fs.readFileSync(path.join(target,asset))).digest('hex')){
+    stale.push(id);continue;
+  }
+  meta.meters=meters;
   const {w,h,tall}=meta, key='s'+rows.length;
   imports.push("import "+key+" from './"+asset+"';");
   lines.push("  ['"+id+"', { url: "+key+", w: "+w+", h: "+h+", tall: "+tall+", right: "+!!src.right+" }],");
   rows.push(meta);
 }
+assert(!stale.length,'請重算 '+stale.join(' '));
 for(const id of ids)assert(rows.some(r=>r.id===id),id);
-fs.writeFileSync(book,rows.map(c=>JSON.stringify(c)).join('\n')+'\n');
-fs.writeFileSync(path.join(target,'sheet.ts'),['/** 由 assets/ref/field-motion/publish.cjs 產生，依側、正、背各八格。 */',...imports,'','export const motionSheets = new Map<string, { url: string; w: number; h: number; tall: number; right: boolean }>([',...lines,']);',''].join('\n'));
+function output(file,content){
+  if(check)assert(fs.readFileSync(file,'utf8')===content,file+' 清冊與圖集不同步');
+  else fs.writeFileSync(file,content);
+}
+output(book,rows.map(c=>JSON.stringify(c)).join('\n')+'\n');
+output(path.join(target,'sheet.ts'),['/** 由 assets/ref/field-motion/publish.cjs 產生，依側、正、背各八格。 */',...imports,'','export const motionSheets = new Map<string, { url: string; w: number; h: number; tall: number; right: boolean }>([',...lines,']);',''].join('\n'));

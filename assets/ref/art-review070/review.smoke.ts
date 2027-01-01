@@ -2,6 +2,14 @@ import { test,expect } from 'bun:test';
 import { mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join,dirname } from 'node:path';
+import { motions } from './motion.ts';
+
+test('野外分肢照三向八格取圖，格子尺寸改變會攔下',()=>{
+  const file='assets/map/field-motion/walk-straw-guard.webp';
+  const check=(width:number)=>motions([{file,sha:'a',context:'b',dim:[width,504]}],new Map())[0]!;
+  expect(check(1360)).toMatchObject({columns:8,rows:3,frames:8,paths:[file,file,file],alert:''});
+  expect(check(1368).alert).toContain('分格');
+});
 
 test('未變更不重審。改台詞只重查該頁，人物有改則整組重查，舊簽核失效',()=>{
   const dir=mkdtempSync(join(tmpdir(),'qa070-'));

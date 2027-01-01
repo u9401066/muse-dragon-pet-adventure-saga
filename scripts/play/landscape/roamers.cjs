@@ -8,6 +8,7 @@ const {trial,scout}=require('../wild.cjs');
 const {roamers}=require('../../../src/content/haunts.json');
 const {foes}=require('../../../src/content/foes.json');
 const {OUT='field-foes',GAME='http://localhost:4180',MODE='canvas',EXPECT='art',CHROMIUM}=process.env;
+const motion=['1','parts'].includes(process.env.MOTION);
 const home=process.env.HOME_POSE==='1'; // 復名後在家，另存一冊，擷取人物、腳點和名牌。
 const file=n=>path.join(OUT,n);
 const sets=new Set(fs.readdirSync(path.join(__dirname,'../../../assets/map/roam')).filter(f=>f.endsWith('.webp')).map(f=>f.slice(0,-5)));
@@ -85,32 +86,14 @@ async function shoot(p,water,rows){
     if(home) assert(info.gap>=5,id+' 名牌與角色距離不足 '+info.gap);
     if(home) await p.screenshot({path:file(id+'.jpg'),quality:92,clip:{x:128,y:230,width:206,height:165}});
     else await snap(p,id);
-    if(!home && process.env.MOTION==='parts'){
+    if(!home && motion){
       await require('./roamer-motion.cjs')(p,id,info,file);
-    }else if(!home && process.env.MOTION==='1'){
-      // 在鏡頭內向右走、再折返。每一步都要保留正確圖名與腳影。
-      const steps=await p.evaluate(async id=>{
-        const h=window.readHerd(),a=h.actors.get('qa:'+id),body=window.wilds.roam.bodies.get('qa:');
-        const initial=body.x;
-        body.mood='wander';
-        const points=[];
-        for(const dist of [.09,.20,.28,.14,0]){
-          body.dx=initial+dist-body.x;
-          body.x=initial+dist;
-          await new Promise(resolve=>h.stage.scene.game.events.once('postrender',resolve));
-          points.push({x:a.img.x,mirror:a.img.flipX,shade:a.shade.x,key:a.img.texture.key,
-            backup:h.stage.scene.textures.exists('roam-steps-'+id)});
-        }
-        return points;
-      },id);
-      assert(steps.every(t=>t.x===t.shade && t.key===key && !t.backup),id+' 走動時換了圖或腳影偏移');
-      assert(steps[2].x-steps[4].x>12 && steps[2].mirror!==steps[4].mirror,id+' 沒有轉身');
-      info.moved=true;
     }
     console.log(id,key);
     report.shots.push({id,name:foe.friend,gait:r.gait,meters:foe.height,site,...info});
     await p.evaluate(()=>{window.wilds.roam.bodies.clear();window.wilds.homes=[];});
     await p.waitForFunction(()=>![...window.readHerd().actors.keys()].some(k=>k.startsWith('qa:')||k.startsWith('home:')));
+    if(motion)assert.equal(await p.evaluate(id=>window.readHerd().stage.scene.textures.exists('map-motion-'+id),id),false,id+' 離場沒有歸還');
   }
 }
 // 另一路由遊戲排住處和行走。測試網址縮短等待，不代替一般遇敵率量測。
@@ -134,11 +117,11 @@ async function encounter(p){
   console.log('實際走近',shot);
   return shot;
 }
-const report={mode:MODE,home,expected:EXPECT,shots:[],errors:[]};
+const report={mode:MODE,home,expected:EXPECT,requests:[],shots:[],errors:[]};
 async function main(ids){
   assert(['art','steps'].includes(EXPECT)&&['webgl','canvas'].includes(MODE));
   assert(!home||EXPECT==='art');
-  assert(process.env.MOTION!=='1'||!home&&EXPECT==='art');
+  assert(!motion||!home&&EXPECT==='art');
   fs.mkdirSync(OUT,{recursive:true});
   const jobs=ids.length?roamers.filter(r=>ids.includes(r.id)):roamers;
   assert.equal(jobs.length,ids.length||roamers.length);
@@ -149,6 +132,10 @@ async function main(ids){
       '--disk-cache-size=500000','--disable-gpu-shader-disk-cache','--disable-accelerated-2d-canvas','--disable-gpu-rasterization']});
   const make=async()=>{
     const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+    if(motion)p.on('request',request=>{
+      const asset=decodeURIComponent(request.url()).match(/\/walk-([^/?]+)\.webp/);
+      if(asset)report.requests.push(asset[1]);
+    });
     p.on('pageerror',e=>report.errors.push(String(e)));
     return p;
   };

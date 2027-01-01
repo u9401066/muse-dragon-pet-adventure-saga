@@ -91,13 +91,29 @@ function render(art,layers,parts){
     assert([dx,dy,angle,...pivot].every(Number.isFinite),part.name);
     const x=pivot[0]*w/1000,y=pivot[1]*h/1000;
     ctx.translate(x+dx*w/1000,y+dy*h/1000);
-    ctx.rotate(angle*Math.PI/180);ctx.translate(-x,-y);
+    // 側看的輪圈在畫面上是斜橢圓。在圓面轉動後投影回原輪圈，軸心和地面不變。
+    if(part.wheel){
+      const [aspect,shear]=part.wheel;
+      ctx.transform(aspect,0,shear,1,0,0);
+      ctx.rotate(angle*Math.PI/180);
+      ctx.transform(1/aspect,0,-shear/aspect,1,0,0);
+    }else ctx.rotate(angle*Math.PI/180);
+    ctx.translate(-x,-y);
   };
   ctx.translate(pad,pad);
   for(const p of [{name:'body',z:0},...parts].sort((a,b)=>(a.z??1)-(b.z??1))){
     if(p.hidden)continue;
     ctx.save();
     if(p.name!=='body')joint(p,0);
+    if(p.wheel){
+      // 被輪叉遮住的輪緣，以對側木輪補齊後才疊回原畫。
+      const [x,y]=p.pivot;
+      ctx.save();
+      ctx.translate(2*x*w/1000,2*y*h/1000);
+      ctx.rotate(Math.PI);
+      ctx.drawImage(layers.get(p.name).image,0,0);
+      ctx.restore();
+    }
     ctx.drawImage(layers.get(p.name).image,0,0);
     ctx.restore();
   }
@@ -117,12 +133,13 @@ async function bake(recipe,proof){
       const pose=rig(view,i/frames);
       assert.deepEqual(pose.map(p=>p.name),joints.at(-1));
       const p=render(art,layers,pose);
+      p.base/=recipe.heightScale?.[view]??1;
       p.cx+=((recipe.anchorX?.[view]??500)-500)*art.width/1000;
       poses.push(p);
     }
   }
   const aspect=Math.max(...poses.map(p=>Math.max(p.cx-p.x,p.x+p.cw-p.cx)*2/p.base));
-  const tall=Math.min(Math.round(Math.max(108,feet*2.65)),Math.floor(246/aspect));
+  const tall=Math.min(recipe.maxTall??Infinity,Math.round(Math.max(108,feet*2.65)),Math.floor(246/aspect));
   const w=multiple(tall*aspect+8),h=multiple(Math.max(...poses.map(p=>p.ch/p.base*tall))+10);
   assert(w*frames<=2048 && h*views.length<=2048);
   const atlas=createCanvas(w*frames,h*3);

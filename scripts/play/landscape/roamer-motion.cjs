@@ -1,10 +1,10 @@
 // 實機繪製路徑，固定世界座標排演。每次都等大地圖畫出該方向才取景。
 const assert=require('node:assert/strict');
 module.exports=async function inspect(p,id,info,file){
-  await p.evaluate(()=>{
+  await p.evaluate(id=>{
     const b=window.wilds.roam.bodies.get('qa:');
-    b.mood='wander'; b.dx=.05;b.x+=b.dx;
-  });
+    b.mood='wander'; b.dx=window.readHerd().actors.get('qa:'+id).walk.cycle*.295;b.x+=b.dx;
+  },id);
   const key='map-motion-'+id;
   await p.waitForFunction(({id,key})=>window.readHerd().actors.get('qa:'+id)?.img.texture.key===key,{id,key},{timeout:8000});
   const headings=[];
@@ -12,7 +12,7 @@ module.exports=async function inspect(p,id,info,file){
     const samples=await p.evaluate(async({id,dx,dy})=>{
       const h=window.readHerd(),a=h.actors.get('qa:'+id),b=window.wilds.roam.bodies.get('qa:');
       const data=[];
-      for(let n=0;n<5;n++){
+      for(let n=0;n<8;n++){
         b.dx=dx*a.walk.cycle/8;b.dy=dy*a.walk.cycle/8;
         b.x+=b.dx;b.y+=b.dy;
         await new Promise(ok=>h.stage.scene.game.events.once('postrender',ok));
@@ -25,7 +25,7 @@ module.exports=async function inspect(p,id,info,file){
       return data;
     },{id,dx,dy});
     assert(samples.every(s=>s.shade && s.shown && s.key===key && Math.floor(s.frame/8)===row),id+' '+dir+' '+JSON.stringify(samples));
-    assert(new Set(samples.map(s=>s.frame)).size>=4,id+' 步態停住');
+    assert(new Set(samples.map(s=>s.frame)).size===8,id+' 步態停住');
     const last=samples.at(-1);
     assert(row===0||!last.mirror);
     const x=Math.min(190,Math.max(0,Math.round(last.px-100))),y=Math.min(680,Math.max(0,Math.round(last.py-125)));

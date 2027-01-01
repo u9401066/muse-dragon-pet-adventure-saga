@@ -11,21 +11,28 @@ export function motions(entries: Source[], old: Map<string,Mark>) {
   // 隊伍依速度與縱向投影調步幅。鎮民用 folk066/step.ts 換算步距，兩者分開複審。
   const party=['assets/map/party/frames/play.ts','assets/map/party/frames/files.ts','src/ui/world/gait-clock.ts'].map(code);
   const folk=['atlas','originals','step','travel'].map(f=>code('assets/map/folk066/'+f+'.ts'));
+  const field=['assets/map/scale.ts','src/ui/world/herd.ts','src/ui/world/roam-walk.ts','src/ui/world/foe-map.ts'].map(code);
+  const sheets=code('assets/map/field-motion/sheet.ts')?.split('\n')??[];
   const groups=new Map<string,Source[]>();
   for(const e of entries) {
     const key=/^assets\/map\/party\/frames\/[^/]+\/[^/]+-(front|back|side)\.webp$/.test(e.file)
-      ?dirname(e.file):/^assets\/map\/folk066\/[^/]+\.webp$/.test(e.file)?e.file:null;
+      ?dirname(e.file):/^assets\/map\/(folk066\/|field-motion\/walk-)[^/]+\.webp$/.test(e.file)?e.file:null;
     if(key) groups.set(key,[...(groups.get(key)??[]),e]);
   }
   return [...groups].map(([file,parts])=>{
-    const npc=file.endsWith('.webp'),columns=npc?6:4,rows=npc?3:2;
+    const single=file.endsWith('.webp'),wild=file.startsWith('assets/map/field-motion/');
+    const columns=wild?8:single?6:4,rows=single?3:2;
     const sha=digest(parts.map(e=>[e.file,e.sha]));
-    const context=digest([shared,npc?folk:party,columns,rows,parts.map(e=>e.context)]);
+    const id=basename(file,'.webp').slice(5);
+    const spec=sheets.find(s=>s.includes("['"+id+"',"))?.replace(/url: s\d+/, 'url');
+    const context=digest([wild?field:shared,wild?spec:single?folk:party,columns,rows,parts.map(e=>e.context)]);
     const last=old.get(file);
     const state=!last?'new':last.sha!==sha?'image-changed':last.context!==context?'context-changed':last.status;
-    const paths=['side','front','back'].map(dir=>npc?file:parts.find(p=>p.file.endsWith('-'+dir+'.webp'))?.file);
-    const alert=paths.some(p=>!p)||parts.some(p=>!p.dim||p.dim[0]!%columns||p.dim[1]!%rows||(!npc&&(p.dim[0]!==1024||p.dim[1]!==512)))?'方向或分格異常':'';
-    return {file,sha,context,state,alert,parts:parts.map(p=>p.file),paths,columns,rows,frames:npc?6:8,name:basename(file,'.webp'),note:last?.note};
+    const paths=['side','front','back'].map(dir=>single?file:parts.find(p=>p.file.endsWith('-'+dir+'.webp'))?.file);
+    const alert=paths.some(p=>!p)||parts.some(p=>!p.dim||p.dim[0]!%columns||p.dim[1]!%rows||
+      (!single&&(p.dim[0]!==1024||p.dim[1]!==512))||
+      (wild&&!spec?.includes('w: '+p.dim[0]!/columns+', h: '+p.dim[1]!/rows+',')))?'方向或分格異常':'';
+    return {file,sha,context,state,alert,parts:parts.map(p=>p.file),paths,columns,rows,frames:single?columns:8,name:basename(file,'.webp'),note:last?.note};
   });
 }
 
