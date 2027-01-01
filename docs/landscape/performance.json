@@ -81,5 +81,385 @@
       "over50": 6,
       "longTasks": 3
     }
-  ]
+  ],
+  "current": {
+    "environment": "Linux Chromium，Canvas。每輪重新啟動，暖身與距離同上。fixed 重現舊測試，native 採原生動畫時間。＋代表本機修改中的建置。",
+    "metric": "毫秒。peak 為最長的相鄰動畫回呼間隔，step 和 draw 是與 Phaser 更新及繪製區間重疊的時間。other 包括等待排程及瀏覽器其他工作。",
+    "rows": [
+      {
+        "stage": "基準版沿用舊時鐘",
+        "build": "1/1 07:43・1d6fcc0",
+        "clock": "fixed",
+        "run": 1,
+        "ms": 8867,
+        "frames": 229,
+        "p95": 65,
+        "max": 232,
+        "over50": 30,
+        "longTasks": 7,
+        "peak": {
+          "max": 232,
+          "step": 139,
+          "draw": 38,
+          "other": 55,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 1
+        }
+      },
+      {
+        "stage": "基準版沿用舊時鐘",
+        "build": "1/1 07:43・1d6fcc0",
+        "clock": "fixed",
+        "run": 2,
+        "ms": 8808,
+        "frames": 262,
+        "p95": 53,
+        "max": 335,
+        "over50": 15,
+        "longTasks": 7,
+        "peak": {
+          "max": 335,
+          "step": 17,
+          "draw": 202,
+          "other": 116,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 2
+        }
+      },
+      {
+        "stage": "基準版沿用舊時鐘",
+        "build": "1/1 07:43・1d6fcc0",
+        "clock": "fixed",
+        "run": 3,
+        "ms": 8482,
+        "frames": 272,
+        "p95": 41,
+        "max": 320,
+        "over50": 7,
+        "longTasks": 7,
+        "peak": {
+          "max": 320,
+          "step": 102,
+          "draw": 36,
+          "other": 182,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 1
+        }
+      },
+      {
+        "stage": "基準版另錄瀏覽器追蹤",
+        "build": "1/1 07:43・1d6fcc0",
+        "clock": "fixed",
+        "run": 1,
+        "ms": 8919,
+        "frames": 248,
+        "p95": 44,
+        "max": 360,
+        "over50": 8,
+        "longTasks": 3,
+        "peak": {
+          "max": 360,
+          "step": 3,
+          "draw": 140,
+          "other": 217,
+          "key": "keydown ArrowRight",
+          "longAnimationFrames": 2
+        }
+      },
+      {
+        "stage": "基準版另錄瀏覽器追蹤",
+        "build": "1/1 07:43・1d6fcc0",
+        "clock": "fixed",
+        "run": 2,
+        "ms": 7707.3,
+        "frames": 249,
+        "p95": 50,
+        "max": 83.3,
+        "over50": 10,
+        "longTasks": 6,
+        "peak": {
+          "max": 83.3,
+          "step": 1.1,
+          "draw": 66.1,
+          "other": 16.1,
+          "key": "keydown ArrowRight",
+          "longAnimationFrames": 1
+        }
+      },
+      {
+        "stage": "原分支",
+        "build": "1/1 07:43・1d6fcc0",
+        "clock": "native",
+        "run": 1,
+        "ms": 7596.6,
+        "frames": 267,
+        "p95": 50,
+        "max": 66.7,
+        "over50": 5,
+        "longTasks": 2,
+        "peak": {
+          "max": 66.7,
+          "step": 2.4,
+          "draw": 32.9,
+          "other": 31.4,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 0
+        }
+      },
+      {
+        "stage": "原分支",
+        "build": "1/1 07:43・1d6fcc0",
+        "clock": "native",
+        "run": 2,
+        "ms": 7412.2,
+        "frames": 332,
+        "p95": 33.4,
+        "max": 116.7,
+        "over50": 3,
+        "longTasks": 2,
+        "peak": {
+          "max": 116.7,
+          "step": 0.8,
+          "draw": 7,
+          "other": 108.9,
+          "key": "keydown ArrowRight",
+          "longAnimationFrames": 0
+        }
+      },
+      {
+        "stage": "原分支",
+        "build": "1/1 07:43・1d6fcc0",
+        "clock": "native",
+        "run": 3,
+        "ms": 7519.2,
+        "frames": 337,
+        "p95": 33.4,
+        "max": 50,
+        "over50": 0,
+        "longTasks": 0,
+        "peak": {
+          "max": 50,
+          "step": 1.4,
+          "draw": 17.5,
+          "other": 31.1,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 0
+        }
+      },
+      {
+        "stage": "地景整合，地面未裁切",
+        "build": "1/1 07:49・1d6fcc0＋",
+        "clock": "native",
+        "run": 1,
+        "ms": 7775.4,
+        "frames": 309,
+        "p95": 33.4,
+        "max": 266.6,
+        "over50": 8,
+        "longTasks": 5,
+        "peak": {
+          "max": 266.6,
+          "step": 1.2,
+          "draw": 125.7,
+          "other": 139.7,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 1
+        }
+      },
+      {
+        "stage": "地景整合，地面未裁切",
+        "build": "1/1 07:49・1d6fcc0＋",
+        "clock": "native",
+        "run": 2,
+        "ms": 7617,
+        "frames": 271,
+        "p95": 50,
+        "max": 149.9,
+        "over50": 12,
+        "longTasks": 9,
+        "peak": {
+          "max": 149.9,
+          "step": 0.5,
+          "draw": 103.7,
+          "other": 45.7,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 1
+        }
+      },
+      {
+        "stage": "地景整合，地面未裁切",
+        "build": "1/1 07:49・1d6fcc0＋",
+        "clock": "native",
+        "run": 3,
+        "ms": 7571.3,
+        "frames": 313,
+        "p95": 49.9,
+        "max": 116.7,
+        "over50": 7,
+        "longTasks": 7,
+        "peak": {
+          "max": 116.7,
+          "step": 1.1,
+          "draw": 10.7,
+          "other": 104.9,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 0
+        }
+      },
+      {
+        "stage": "試行裁切",
+        "build": "1/1 07:52・1d6fcc0＋",
+        "clock": "native",
+        "run": 1,
+        "ms": 8318,
+        "frames": 295,
+        "p95": 50,
+        "max": 283.3,
+        "over50": 7,
+        "longTasks": 4,
+        "peak": {
+          "max": 283.3,
+          "step": 108.4,
+          "draw": 116.7,
+          "other": 58.2,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 1
+        }
+      },
+      {
+        "stage": "試行裁切",
+        "build": "1/1 07:52・1d6fcc0＋",
+        "clock": "native",
+        "run": 2,
+        "ms": 7516.6,
+        "frames": 302,
+        "p95": 33.4,
+        "max": 200,
+        "over50": 4,
+        "longTasks": 4,
+        "peak": {
+          "max": 200,
+          "step": 3.8,
+          "draw": 19.2,
+          "other": 177,
+          "key": "keydown ArrowRight",
+          "longAnimationFrames": 0
+        }
+      },
+      {
+        "stage": "試行裁切",
+        "build": "1/1 07:52・1d6fcc0＋",
+        "clock": "native",
+        "run": 3,
+        "ms": 8032.2,
+        "frames": 265,
+        "p95": 50,
+        "max": 166.6,
+        "over50": 11,
+        "longTasks": 12,
+        "peak": {
+          "max": 166.6,
+          "step": 1,
+          "draw": 25.6,
+          "other": 140,
+          "key": "keydown ArrowLeft",
+          "longAnimationFrames": 0
+        }
+      },
+      {
+        "stage": "本次提交",
+        "build": "1/1 08:00・34f6cec",
+        "clock": "native",
+        "run": 1,
+        "ms": 7917,
+        "frames": 277,
+        "p95": 49.9,
+        "max": 216.7,
+        "over50": 7,
+        "longTasks": 6,
+        "peak": {
+          "max": 216.7,
+          "step": 1.6,
+          "draw": 179.5,
+          "other": 35.6,
+          "key": "keyup ArrowRight",
+          "longAnimationFrames": 1
+        }
+      },
+      {
+        "stage": "本次提交",
+        "build": "1/1 08:00・34f6cec",
+        "clock": "native",
+        "run": 2,
+        "ms": 7711.2,
+        "frames": 320,
+        "p95": 33.4,
+        "max": 183.3,
+        "over50": 7,
+        "longTasks": 4,
+        "peak": {
+          "max": 183.3,
+          "step": 0.9,
+          "draw": 99.1,
+          "other": 83.3,
+          "key": "keyup ArrowRight",
+          "longAnimationFrames": 1
+        }
+      },
+      {
+        "stage": "本次提交",
+        "build": "1/1 08:00・34f6cec",
+        "clock": "native",
+        "run": 3,
+        "ms": 8540.9,
+        "frames": 304,
+        "p95": 50,
+        "max": 266.7,
+        "over50": 15,
+        "longTasks": 9,
+        "peak": {
+          "max": 266.7,
+          "step": 1.1,
+          "draw": 181.8,
+          "other": 83.8,
+          "key": "keydown ArrowRight",
+          "longAnimationFrames": 1
+        }
+      }
+    ],
+    "pixelComparison": {
+      "build": "1/1 08:00・34f6cec",
+      "description": "石磨鎮兩張地面圖。original 與 crop 是交給繪圖函式的來源矩形總面積。用同一鏡頭分別畫完整與裁切的地面並比較 RGBA，diff 是不同的通道數。",
+      "frames": [
+        {
+          "at": [
+            130,
+            799
+          ],
+          "w": 780,
+          "h": 1688,
+          "parts": 2,
+          "visible": 1316640,
+          "max": 0,
+          "diff": 0,
+          "crop": 1360364,
+          "original": 9115392
+        },
+        {
+          "at": [
+            169.35,
+            799
+          ],
+          "w": 780,
+          "h": 1688,
+          "parts": 2,
+          "visible": 1316640,
+          "max": 0,
+          "diff": 0,
+          "crop": 1362073,
+          "original": 9115392
+        }
+      ]
+    }
+  }
 }

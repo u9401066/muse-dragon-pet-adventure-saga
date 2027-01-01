@@ -94,8 +94,16 @@ function show(i=pos){
  set('hud',hud?'隱藏介面':'顯示介面');
  set('metric',(row.renderer==='webgl'?'WebGL':'Canvas')+' 實拍　·　鏡頭移動 '+row.movement+' 像素　·　三位旅伴入鏡。'+(hud?'保留操作介面。':'隱藏網頁介面，保留場景內的文字與互動圈。'));
  get('more').hidden=!row.extra;get('hud').hidden=more;
- on(get('more'),more);set('more',more?'回原取景':'視差實測');
- if(more){
+ on(get('more'),more);set('more',more?'回原取景':row.id==='04'?'融雪帶':'視差實測');
+ if(more && row.id==='04'){
+   const {melt}=row.extra.values;
+   get('field').src=row.extra.frames[phase==='end'?1:0];get('field').alt='北倉運糧道融雪帶'+label;
+   set('place','北倉運糧道 · Canvas 補充取景');set('phase','融雪帶 · '+label);
+   set('check','沿著車轍看路肩，找出雪下還看得見的土色、石塊和草根。');
+   set('note','同一條運糧道往低處走，積雪逐漸變薄。對照走動前後，看看草根有沒有跟著鏡頭滑動。');
+   set('gap','這裡離雪槽還有一段路，用來檢查坡腳的積雪邊界。');
+   set('metric','冬季地表 · 鏡頭移動 '+melt.movement+' 像素 · 隱藏網頁介面。');
+ }else if(more){
    const {north,reduced,webglTrees}=row.extra.values;
    const town=row.id==='02',index=phase==='end'?1:0;
    const place=town?'石磨鎮北街':'長明城東側林地';

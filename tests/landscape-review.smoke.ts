@@ -110,6 +110,25 @@ test('實景不得拿空畫面、少旅伴或走錯方向的紀錄代替', () =>
   expect(()=>checkWalk(scene,d)).toThrow();
 });
 
+test('只下雪的夏季、不同版的實拍或同版雪槽，都不能當成融雪帶', () => {
+  const {checkMelt}=require('../scripts/play/landscape/review.cjs');
+  const scene=viewpoint(list[3]!,{MELT:'1'});
+  const frame=(x:number)=>{
+    const person=(texture:string)=>({visible:true,texture,at:[x,100],screen:[100,200]});
+    return {sky:'故事裡是冬天的白天。這裡正在下雪。',zone:scene.zone,renderer:'canvas',rich:'full',
+      reducedMotion:false,overlay:null,camera:{x,y:100},
+      party:{hero:person('player'),sylvie:person('party-sylvie'),dragon:person('dragon')}};
+  };
+  const d={ok:true,scene,errors:[],build:'A',variant:'melt',clock:'native',renderer:'canvas',
+    start:frame(5),end:frame(25),metrics:{frames:12,p95:33}};
+  expect(checkMelt(d,'A').movement).toBe(20);
+  expect(()=>checkMelt(d,'B')).toThrow();
+  expect(()=>checkMelt({...d,variant:'plate',scene:list[3]},'A')).toThrow();
+  expect(()=>checkWalk(list[3]!,d)).toThrow();
+  d.end.sky='故事裡是夏天的白天。這裡正在下雪。';
+  expect(()=>checkMelt(d,'A')).toThrow();
+});
+
 test('北街視差有遠近次序，減少動態回原位，林地必須真有樹在畫面上', () => {
   const sample = (variant:string,reducedMotion=false) => {
     const frame = (x:number) => ({

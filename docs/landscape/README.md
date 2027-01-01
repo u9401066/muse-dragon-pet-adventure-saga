@@ -19,10 +19,17 @@
 
 ## 這次怎麼看
 
-- 十景各拍走動前後，兩次各保留有介面與隱藏介面的照片。隱藏介面時保留畫布內的人名、互動圈和對話。畫面中的「檢查」來自測試模式。拍攝時鎖定遊戲日期，天色與天候依取景個別設定。這些照片及原畫都不會包進遊戲。
+- 十景各拍走動前後，兩次各保留有介面與隱藏介面的照片。隱藏介面時保留畫布內的人名、互動圈和對話。畫面中的「檢查」來自測試模式。拍攝時使用瀏覽器原生時鐘，依取景設定天色與天候。北倉要用第五學年冬季的進度，單獨指定降雪只會改變天氣。這些照片及原畫都不會包進遊戲。
 - 十景使用 390 × 844 的 Chromium 手機視窗與 Canvas。另拍兩處 WebGL，分別看[長明城東樹根](field/depth-01-start.jpg)與[石磨鎮北街遠景](field/depth-02-end.jpg)。[視差紀錄](depth.json)保留實測位移，另測減少動態。SwiftShader 使用處理器模擬繪圖，測試機上的短程幀距不能換算成手機耗電、溫度或持續幀率。
 - [技術紀錄](records.json)記錄建置、座標、貼圖、幀距和檔案指紋。[目視紀錄](notes.json)逐景說明下一次可改之處。三個角色在視窗內仍可能互相遮住，請開原尺寸照片檢查。水下古城、拱門等構想以實際進度為準。
 - 原畫、取景設定、直接關聯的地圖、視差程式或實拍變更時，執行 check 會要求重新核對。指紋範圍見 review.cjs 的 fingerprint。替換其他貼圖、調整光照或重排建物時，仍須人工決定重拍範圍。
+
+## 四處近看
+
+- **北倉運糧道**　看雪槽外側的[融雪帶](field/depth-04-start.jpg)。薄雪之間會露出原來的芒草、碎石和土色。沿路肩檢查兩道車轍是否接得上，切到相鄰地磚時草根不該換位置。
+- **環形谷南口**　溪線有六段明流和三段潛流。走到水面縮窄處，應先露出淺色礫石，再接乾溪床。水道依原本的地勢和下滲點繪製，西岸車道和東岸哨樓的位置不變。
+- **石磨鎮北街**　遠屋下半部疊入山嵐，近屋保留屋角的亮邊、簷下的陰影和牆腳短影。站在門前看腳點與門檻。陰影在製作地面或載入街屋時畫好。
+- **長明城東林地**　樹冠對應林床的落葉、蕨和碎光。只替夠高的樹投影，至多共用十個影子物件和一張貼圖。來回走時看樹根，留意樹蔭是否跨過路面蓋住人物。
 
 ## 重拍與驗收
 
@@ -32,20 +39,21 @@
 export GAME=http://127.0.0.1:4180/
 tool=scripts/play/landscape
 OUT=/tmp/ten MODE=canvas node "$tool/capture.cjs"
+OUT=/tmp/melt MODE=canvas HUD=clean MELT=1 node "$tool/capture.cjs" 04
 OUT=/tmp/webgl MODE=webgl HUD=game FOREST=1 NORTH=1 node "$tool/capture.cjs" 01 02
 OUT=/tmp/still MODE=canvas HUD=game REDUCED=1 NORTH=1 node "$tool/capture.cjs" 02
 OUT=/tmp/plain MODE=canvas HUD=game RICH=plain NORTH=1 node "$tool/capture.cjs" 02
-node "$tool/review.cjs" depth /tmp/webgl/02.json /tmp/webgl/01.json /tmp/still/02.json
+node "$tool/review.cjs" depth /tmp/webgl/02.json /tmp/webgl/01.json /tmp/still/02.json --melt /tmp/melt/04.json
 ```
 
 檢查每個畫面的旅伴、遮擋、樹根與地面接點、紋理和邊緣。確定要更新清冊時才執行下面兩個寫入動作，並同步修訂 notes.json。程式不會自動核發美術通過標記。
 
 ```sh
 node "$tool/review.cjs" record /tmp/ten
-node "$tool/review.cjs" depth /tmp/webgl/02.json /tmp/webgl/01.json /tmp/still/02.json --save
+node "$tool/review.cjs" depth /tmp/webgl/02.json /tmp/webgl/01.json /tmp/still/02.json --melt /tmp/melt/04.json --save
 ```
 
-已有清冊可直接核對或輸出單檔圖冊。圖冊可離線切換地點、前後畫面及操作介面。第 01、02 景另有視差實測按鈕。
+已有清冊可直接核對或輸出單檔圖冊。圖冊可離線切換地點、前後畫面及操作介面。第 01、02 景另有視差實測，第 04 景可切換融雪帶。
 
 ```sh
 node scripts/play/landscape/review.cjs check
@@ -54,21 +62,27 @@ node scripts/play/landscape/review.cjs html /tmp/lorne.html
 
 ## 手機幀距複驗
 
-先結束其他測試，分別把 GAME 指向基準版與開發版，用不同 OUT 存結果。這項測量不產生截圖。石磨鎮磨坊南岸從 x 130 往右走到 185 再折返，以實際位置為準，先暖身兩趟，接著六趟記錄動畫幀距和長工作。等候轉向時也計入。建議一併在實機測量持續遊玩時的溫度與電量。
+清空同機的其他測試，分別把 GAME 指向基準版與開發版，用不同 OUT 存結果。石磨鎮磨坊南岸從 x 130 往右走到 185 再折返，先暖身兩趟，接著六趟記錄動畫幀距和長工作。等待轉向也計入。TRACE 只在驗收時收集 Phaser 更新、繪製、按鍵和瀏覽器長動畫幀，各次請重新開啟瀏覽器。
 
 ```sh
-OUT=/tmp/laps MODE=canvas DPR=2 LAPS=1 node scripts/play/landscape/capture.cjs 02
+OUT=/tmp/laps MODE=canvas DPR=2 LAPS=1 TRACE=1 node scripts/play/landscape/capture.cjs 02
+node scripts/play/landscape/review.cjs trace /tmp/laps/02.json
 ```
 
-[本批折返紀錄](performance.json)採同一主機的 Chromium、Canvas 和兩倍像素密度。每輪各量六趟，單位為毫秒。最初兩組交換先後順序，接著連跑兩輪調整後的版本。每次都重新開啟瀏覽器。
+[折返紀錄](performance.json)保留上一輪的原始數值，本批詳見 current。上次的 351 毫秒只留下整輪摘要，無法還原那一幀。舊測試固定日期時也接管了動畫回呼和高精度時鐘。以 CLOCK=fixed 複測，三輪最高 335 毫秒。另開瀏覽器追蹤的一輪出現 360 毫秒，其中 Phaser 更新佔 3 毫秒、繪製佔 140 毫秒，其餘 217 毫秒。瀏覽器也錄到一次約 139 毫秒的 Canvas 畫面提交，這些計時可能重疊，不能直接相加。
 
-| 測試內容 | 第 95 百分位幀距 | 最長幀 | 超過 50 毫秒的幀數 |
+本次改用原生時鐘，以下用同一台主機的 Chromium、Canvas、390 × 844 視窗和兩倍像素密度。每欄依輪次列值。前三輪基準與未裁切組交錯測量。最後一列是實拍用的 1/1 08:00・34f6cec。
+
+| 測試內容 | 第 95 百分位幀距（毫秒） | 最長幀（毫秒） | 超過 50 毫秒的幀數 |
 | --- | --- | --- | --- |
-| 0.8.11 | 51、44 | 255、112 | 15、6 |
-| 第一版視差 | 58、69 | 369、284 | 26、30 |
-| Canvas 跳過樹冠節點，南側街道沿用原本的取景 | 43、37 | 205、351 | 5、6 |
+| 原分支 1d6fcc0c | 50、33.4、33.4 | 66.7、116.7、50 | 5、3、0 |
+| 地景整合，地面未裁切 | 33.4、50、49.9 | 266.6、149.9、116.7 | 8、12、7 |
+| 試行裁切 | 50、33.4、50 | 283.3、200、166.6 | 7、4、11 |
+| 本次提交 | 49.9、33.4、50 | 216.7、183.3、266.7 | 7、7、15 |
 
-調整後兩輪較少出現長幀，仍有 351 毫秒的單幀尖峰需要追查。兩輪不足以排除測試主機負載波動。實機請分開跑 WebGL 與 Canvas，記錄裝置、室溫、畫質模式和持續時間，並檢查進出城鎮、有無樹蔭與切回前景的差異。
+追蹤時曾量到單張地面圖的繪製耗時約 69 毫秒。現在以原解析度取出可見範圍，四周多留八像素，鏡頭震動或旋轉時回到完整繪製。石磨鎮行走前後，用同一鏡頭分別重畫兩張地面圖，780 × 1688 畫布的 RGBA 逐一比較都相同，來源矩形總面積縮小約 85%。這個百分比只描述送入 Canvas 的矩形面積。各輪仍有長幀，還不能認定耗時或耗電同步降低。
+
+請在實機分別驗證 WebGL 與 Canvas，記錄裝置、室溫、畫質模式、遊玩時間、電量與溫度。先跑磨坊南岸，再看轉向、切回前景、進出有樹蔭的城鎮，逐幀比對更新、繪製與其餘等待時間。
 
 ### 重拍紀錄
 

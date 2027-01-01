@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {createHash} = require('node:crypto');
-const scenes = require('./scenes.json');
+const scenes = JSON.parse(fs.readFileSync(path.join(__dirname,'scenes.json'),'utf8'));
 const root = path.resolve(__dirname, '../../..');
 const book = path.join(root,'docs/landscape');
 const read = p => fs.readFileSync(p);
@@ -39,11 +39,12 @@ function checkWalk(scene,data) {
   const id = scene.id;
   assert(data.ok && !data.errors.length, id+' 實拍錯誤 '+data.errors.join('、'));
   assert.deepEqual(data.scene,scene,id+' 取景資料不同');
-  assert.equal(data.variant,'plate',id+' 專項測試不得代替原景');
+  assert.equal(data.variant,scene.variant??'plate',id+' 專項測試不得代替原景');
   assert(data.renderer==='webgl' || data.renderer==='canvas');
   assert(data.metrics.frames>=2 && Number.isFinite(data.metrics.p95),id+' 幀距樣本不足');
   const [a,b] = [data.start,data.end];
   for (const s of [a,b]) {
+    if(id==='04') assert(s.sky?.includes('冬天') && s.sky.includes('下雪'),'北倉須在冬季進度取景並核對降雪');
     assert.equal(s.zone,scene.zone);
     assert.equal(s.overlay,null);
     assert.equal(s.renderer,data.renderer);
@@ -94,19 +95,34 @@ function checkDepth(north,forest,calm) {
 
 // 獨立的移動取景。十景中的水車和城南大道仍保留原本的位置。
 const example = (id,when) => 'depth-'+id+'-'+when+'.jpg';
-function saveDepth(files) {
+function checkMelt(data,build) {
+  const scene=require('./capture.cjs').viewpoint(scenes.find(s=>s.id==='04'),{MELT:'1'});
+  assert(data.variant==='melt' && data.build===build && data.clock==='native' && data.renderer==='canvas',
+    '融雪帶須與十景同版，使用原生動畫排程及 Canvas');
+  return checkWalk(scene,data);
+}
+function saveDepth(files,meltFile) {
   const [north,forest,calm]=files.map(json);
   assert([north,forest,calm].every(data=>data.clock==='native'),'請用原生動畫排程重拍視差');
   const values=checkDepth(north,forest,calm);
   assert(north.renderer==='webgl' && north.build && north.build===forest.build && north.build===calm.build,
     '北街與林地請用同一版 WebGL，減少動態另拍同版');
-  const shots={};
+  assert(meltFile,'請用 --melt 指定同版融雪帶 04.json');
+  const melt=checkMelt(json(meltFile),north.build);
+  const shots={}, sources=[];
+  for(const when of ['start','end']) {
+    const name=example('04',when),source=path.join(path.dirname(meltFile),filename('04',when+'-clean'));
+    shots[name]=hash(source);
+    sources.push([name,source]);
+  }
   for(const [index,id] of ['02','01'].entries()) for(const when of ['start','end']) {
     const name=example(id,when),source=path.join(path.dirname(files[index]),filename(id,when));
     shots[name]=hash(source);
-    fs.copyFileSync(source,path.join(field,name));
+    sources.push([name,source]);
   }
-  fs.writeFileSync(proof,JSON.stringify({build:north.build,...values,shots},null,2)+'\n');
+  assert.equal(new Set(Object.values(shots)).size,6,'補充取景有重複照片');
+  for(const [name,source] of sources) fs.copyFileSync(source,path.join(field,name));
+  fs.writeFileSync(proof,JSON.stringify({build:north.build,...values,melt,shots},null,2)+'\n');
 }
 
 function inspect(dir,scene) {
@@ -185,7 +201,9 @@ function main(action,to) {
     const [north,forest,calm]=process.argv.slice(3);
     const files=[north,forest,calm];
     console.log(checkDepth(...files.map(json)));
-    if (process.argv.includes('--save')) saveDepth(files);
+    const m=process.argv.indexOf('--melt');
+    if(m>=0) console.log('融雪帶移動',checkMelt(json(process.argv[m+1]),json(north).build).movement);
+    if (process.argv.includes('--save')) saveDepth(files,m>=0 ? process.argv[m+1] : null);
     return;
   }
   assert(['record','check','html'].includes(action),'用法為 record 資料夾、check、depth 北街.json 樹林.json 減少動態.json 或 html 輸出檔');
@@ -194,19 +212,21 @@ function main(action,to) {
   if(action==='record')return;
   const depth=json(proof);
   assert(rows.every(row=>row.build===depth.build),'視差實拍版本不同，請重新執行 depth');
-  for(const id of ['01','02']) for (const when of ['start','end']) {
+  assert(depth.melt?.build===depth.build && depth.melt.movement>1,'請重新核對融雪帶');
+  for(const id of ['01','02','04']) for (const when of ['start','end']) {
     const name=example(id,when);
     assert.equal(hash(path.join(field,name)),depth.shots[name],name+' 請重新核對視差實拍');
   }
+  console.log('已核對北街、林地及融雪帶共 6 張補充實拍。');
   if(action!=='html')return;
   assert(to,'請指定輸出檔');
   const url=(file,ext)=>'data:image/'+ext+';base64,'+read(file).toString('base64');
   const notes=json(path.join(book,'notes.json'));
   const data=rows.map(r=>({...r,note:notes[r.id],art:url(plate(r.id),'webp'),
-    extra:['01','02'].includes(r.id) ? {values:depth,frames:['start','end'].map(k=>url(path.join(field,example(r.id,k)),'jpeg'))} : null,
+    extra:['01','02','04'].includes(r.id) ? {values:depth,frames:['start','end'].map(k=>url(path.join(field,example(r.id,k)),'jpeg'))} : null,
     field:Object.fromEntries(keys.map(k=>[k,url(path.join(field,filename(r.id,k)),'jpeg')]))}));
   const template=read(path.join(__dirname,'compare.html')).toString();
   fs.writeFileSync(to,template.replace('/*PLATES*/',()=>JSON.stringify(data).replaceAll('<','\\u003c')));
 }
 if(require.main===module)main(process.argv[2]||'check',process.argv[3]);
-module.exports={checkWalk,checkDepth,traceLaps};
+module.exports={checkWalk,checkDepth,checkMelt,traceLaps};
