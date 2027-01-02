@@ -11,6 +11,7 @@ import { Herd, type Stage } from '../../../src/ui/world/herd.ts';
 import { mapPixels, PER_METER } from '../../../src/ui/world/foe-map.ts';
 import { borrowMotion, borrowWalk, Footfall } from '../../../src/ui/world/roam-walk.ts';
 import { setRich } from '../../../src/ui/world/fx/level.ts';
+import { covers } from '../../../src/ui/world/link.ts';
 import { motionSheets } from '../field-motion/sheet.ts';
 import { createHash } from 'node:crypto';
 import { roamSheets } from './sheet.ts';
@@ -89,15 +90,15 @@ function roadside(still = false) {
   const events = new EventEmitter(), keys = new Set(['foot-shade']);
   class Figure {
     active = true; visible = false; height = 200; displayWidth = 0; displayHeight = 0;
-    texture = { key: '__DEFAULT' }; frame = { name: 0 }; y = 0; flipX = false;
+    texture = { key: '__DEFAULT' }; frame = { name: 0 }; x = 0; y = 0; depth = 0; flipX = false;
     setTexture(key: string, frame = 0) { this.texture.key = key; return this.setFrame(frame); }
     setFrame(frame: number) { this.frame.name = frame; return this; }
-    setPosition(_: number, y: number) { this.y = y; return this; }
+    setPosition(x: number, y: number) { this.x = x; this.y = y; return this; }
     setDisplaySize(w: number, h: number) { this.displayWidth = w; this.displayHeight = h; return this; }
     setScale(scale: number) { return this.setDisplaySize(210 * scale, this.height * scale); }
     setVisible(on: boolean) { this.visible = on; return this; }
     setFlipX(on: boolean) { this.flipX = on; return this; }
-    setAlpha() { return this; } setOrigin() { return this; } setDepth() { return this; } setRotation() { return this; }
+    setAlpha() { return this; } setOrigin() { return this; } setDepth(n: number) { this.depth=n; return this; } setRotation() { return this; }
     destroy() { this.active = false; }
   }
   const images: Figure[] = [], labels: Figure[] = [];
@@ -105,7 +106,7 @@ function roadside(still = false) {
     events, game: { loop: { delta: 40, actualFps: 50 } },
     cameras: { main: { zoom: 1, worldView: { width: 390, left: 0, top: 0, right: 390, bottom: 844 } } },
     textures: { exists: (k: string) => keys.has(k), remove: (k: string) => keys.delete(k), addSpriteSheet: (k: string) => keys.add(k) },
-    add: { text: () => { const tag = new Figure(); labels.push(tag); return tag; }, image: () => { const img = new Figure(); images.push(img); return img; } },
+    add: { text: () => { const tag = new Figure().setDisplaySize(68,22); labels.push(tag); return tag; }, image: () => { const img = new Figure(); images.push(img); return img; } },
   } as unknown as Stage['scene'];
   const b = { nest: { key: 'road' }, kind: { id: 'stone-ox' }, mood: 'wander', x: 2, y: 3, dx: 0, dy: 0 };
   const wild = {
@@ -122,6 +123,31 @@ function roadside(still = false) {
   const close = () => events.emit('shutdown');
   return { keys, images, labels, b, step, close, wild, shown, textures: scene.textures };
 }
+
+test('木頭鴨與酒杯小妖靠近才顯名，名牌避讓介面和孩子，離開後釋放', async () => {
+  const mask = {} as Element;
+  for (const id of ['decoy-duck','tankard-imp']) {
+    const {keys,b,step,close,labels,images}=roadside(true);
+    try {
+      keys.add('map-'+id+'-blank'); b.kind={id}; b.x=5;
+      step(); await Promise.resolve();
+      for(let i=0;i<8;i++)step();
+      expect(labels.length).toBe(0);
+      b.y=6; step();
+      const tag=labels[0]!;
+      expect(tag.visible).toBe(true);
+      expect(tag.y).toBeLessThan(images[0]!.y-images[0]!.displayHeight);
+      covers.set(mask,{left:100,right:300,top:100,bottom:300});
+      step(); expect(tag.visible).toBe(false);
+      covers.delete(mask);
+      b.y=10; step(); expect(tag.visible).toBe(false);
+      b.y=6; step(); expect(tag.visible).toBe(true);
+      b.y=3; step(); expect(tag.visible).toBe(false);
+      expect(labels).toHaveLength(1);
+    } finally { covers.delete(mask); close(); }
+    expect(labels[0]!.active).toBe(false);
+  }
+});
 
 test('懸浮者的名牌留在最高點上方，抬起和落下都不壓到字', async () => {
   const { keys, images, labels, wild, step, close } = roadside();

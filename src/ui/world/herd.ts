@@ -15,7 +15,7 @@ import { borrowMotion, borrowWalk, Footfall } from './roam-walk.ts';
 import { lively, rich } from './fx/level.ts';
 import { Halo } from './halo.ts';
 import { lettered, mapFont } from './lettering.ts';
-import { ABOVE_DECK, brow, covers, deck, emit } from './link.ts';
+import { ABOVE_DECK, brow, buttons, covers, deck, emit } from './link.ts';
 import { LAYER, type Spot } from './skies.ts';
 import { footShade } from './walker.ts';
 
@@ -32,6 +32,8 @@ const BOW = 1.1, LEAVE = 7, STEP = 1.25;
 const HOMEWARD = 20;
 /** 名牌、輕鈴：走近幾單位 */
 const HAIL = 4;
+// 依畫面上的身高照顧小型生物。保留設定比例，只加深腳下接觸處和就近顯示名字。
+const SMALL = 26;
 /** 從任務列下面露出幾單位，才算看得到牠：腳剛過任務列的時候，身體還在後面 */
 const BARE = 0.7;
 /** 不會開打的時候，孩子走到幾單位內牠點個頭 */
@@ -67,6 +69,7 @@ export class Herd {
   private slow = false; private lag = 0; private clock = 0;
   private settle = 0;
   private nextSheet = 0;
+  private small: Actor | undefined;
   private off: () => void;
 
   constructor(private wild: Wilds, private stage: Stage) {
@@ -112,7 +115,36 @@ export class Herd {
     this.residents(x, y, view, held);
     this.farewell(secs, x, y, view, held);
     for (const [key, a] of this.actors) if (!a.live) { this.drop(a); this.actors.delete(key); }
+    this.smallTag(x, y, px);
     this.ripple(secs);
+  }
+
+  /** 只標最近的一隻。邊界前後留半步，避免兩隻交錯時名牌來回跳。 */
+  private smallTag(x: number, y: number, px: number): void {
+    const { scene, lift } = this.stage;
+    const view = scene.cameras.main.worldView;
+    let chosen: Actor | undefined, best = HAIL;
+    for (const a of this.actors.values()) {
+      if (a.tall > SMALL || a.pose !== 'blank' || !a.img.visible || a.shown < .6 || (this.taught && this.actors.get(this.taught.key) === a)) continue;
+      const d = Math.hypot(a.img.x / S - x, a.img.depth / S - y) - (this.small === a ? .5 : 0);
+      if (d >= best) continue;
+      chosen = a; best = d;
+    }
+    this.small = chosen;
+    if (!chosen) return;
+    const a = chosen, cx = a.img.x, cy = a.img.depth - lift(cx, a.img.depth) - a.tall - 10;
+    const tag = this.label(a, this.wild.kind(a.id).name);
+    const half = tag.displayWidth / 2 + 3, top = cy - tag.displayHeight - 3;
+    const left = (cx - half - view.left) / px, right = (cx + half - view.left) / px;
+    const above = (top - view.top) / px, below = (cy - view.top) / px;
+    if (left < 0 || right > view.width / px || above < brow.height || below > (view.bottom - view.top) / px - deck.height) return;
+    for (const group of [covers, buttons]) for (const p of group.values()) {
+      if (right > p.left && left < p.right && below > p.top && above < p.bottom) return;
+    }
+    // 孩子跟上牠時不要讓字蓋住頭盔。
+    const feet = y * S - lift(x * S, y * S);
+    if (Math.abs(cx - x * S) < half + 18 && top < feet && cy > feet - 58) return;
+    tag.setPosition(cx, cy).setDepth(90000).setVisible(true).setAlpha(a.shown);
   }
 
   /** 醒著的那幾隻，和跟在旁邊看的 */
@@ -232,16 +264,21 @@ export class Herd {
       .setRotation(asleep ? (img.flipX ? 0.1 : -0.1) : (img.flipX ? 1 : -1) * bow + a.lean)
       .setAlpha(a.shown * (look.alpha ?? 1) * (asleep ? 0.72 : 1)).setVisible(true);
     shade.setPosition(px, py + 1).setDepth(look.y * S - 1.5).setDisplaySize(a.span * (1 - .45 * air), a.span * (.3 - .13 * air))
-      .setAlpha(a.shown * (look.alpha ?? 1) * (look.red === 1 ? 1 : .75) * (1 - air)).setVisible(true);
+      .setAlpha(a.shown * (look.alpha ?? 1) * (look.red === 1 || a.tall <= SMALL ? 1 : .75) * (1 - air)).setVisible(true);
     if (look.red) (a.ring ??= new Halo(this.stage.scene, 'foe', Math.max(46, Math.min(96, img.displayWidth * 0.95)), still)).update(px, py - 1, look.y * S - 2, look.red === 1, true, 0, a.shown * look.red);
     else a.ring?.update(px, py, look.y * S - 2, false, false, 0);
     if (look.name) {
-      a.tag ??= lettered(this.stage.scene.add.text(0, 0, gentleName(id, info.name), { fontFamily: mapFont('kai'), fontStyle: '700', fontSize: '15px', color: '#fff8e4', stroke: '#3a2412', strokeThickness: 4, resolution: 2 }).setOrigin(0.5, 1));
+      const tag = this.label(a, info.name);
       // 按整段動作可能到達的高度留白。懸浮者的名牌不壓住上緣，也不跟著上下晃。
       const reserve = gait.up + (still || (kind !== 'float' && kind !== 'swim') ? 0 : gait.bob);
       const tilt = img.displayWidth * .5 * (.14 + gait.lean);
-      a.tag.setPosition(px, py - a.tall - reserve - tilt - 6).setDepth(90000).setVisible(true).setAlpha(a.shown);
+      tag.setPosition(px, py - a.tall - reserve - tilt - 6).setDepth(90000).setVisible(true).setAlpha(a.shown);
     } else a.tag?.setVisible(false);
+  }
+  private label(a: Actor, name: string) {
+    return a.tag ??= lettered(this.stage.scene.add.text(0, 0, gentleName(a.id, name), {
+      fontFamily: mapFont('kai'), fontStyle: '700', fontSize: '15px', color: '#fff8e4', stroke: '#3a2412', strokeThickness: 4, resolution: 2,
+    }).setOrigin(.5, 1).setVisible(false));
   }
   private gaitOf(id: string): keyof typeof GAIT { return this.wild.gait(id); }
   /** 走起來才借圖。停步保留方向。暫停時完成的下載等繼續走才掛上。 */
@@ -346,7 +383,7 @@ export class Herd {
     if ((this.lag += dt) > (this.slow ? SLOW.back : SLOW.after)) { this.slow = low; this.lag = 0; }
   }
   private drop(a: Actor): void { a.off(); a.img.destroy(); a.motion?.release(); a.release?.(); a.shade.destroy(); a.ring?.destroy(); a.tag?.destroy(); }
-  private clear(): void { for (const a of this.actors.values()) this.drop(a); this.actors.clear(); }
+  private clear(): void { this.small = undefined; for (const a of this.actors.values()) this.drop(a); this.actors.clear(); }
   private close(): void {
     this.off(); this.clear(); for (const r of this.rings) r.g.destroy(); this.rings = []; this.taught?.g.destroy(); this.taught = null;
     this.wild.thanks.length = 0; this.wild.picture = null;
