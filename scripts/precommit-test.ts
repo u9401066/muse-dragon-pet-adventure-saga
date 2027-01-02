@@ -28,13 +28,21 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { pattern: /^(src\/ui\/world\/(tree-scale|banyan|country|survey)|scripts\/tree-scale|assets\/maps\/turns\/window|assets\/map\/millstone\/contact)/,
+    label: '全境樹木尺度與視野', tests: ['./assets/maps/turns/window.smoke.ts','./assets/map/road051/town-trees.smoke.ts',
+      './assets/map/horizon/terrain.smoke.ts','./assets/ref/resolution083/forest/pilot/live.smoke.ts','./assets/ref/resolution083/wild/frame.smoke.ts'] },
+  { pattern: /^(scripts\/play\/landscape\/|docs\/landscape\/|tests\/landscape-review)/, label: '十景實拍與原畫對照', tests: ['./tests/landscape-review.smoke.ts'] },
+  { pattern: /^(assets\/map\/(streets\/facades|millstone\/streets)|src\/ui\/world\/backdrop)/, label: '街屋接地與前後排', tests: ['./assets/map/streets/facades.smoke.ts'] },
+  { pattern: /^src\/ui\/world\/school-brook/, label: '環形谷溪線', tests: ['./assets/map/height074/network.smoke.ts', './tests/ecology.smoke.ts'] },
+  { pattern: /^assets\/map\/route-depth\/crown-shade/, label: '樹冠投影', tests: ['./assets/map/route-depth/crown-shade.smoke.ts'] },
+  { pattern: /^assets\/maps\/turns\/frustum/, label: '城鎮地面取景', tests: ['./assets/maps/turns/window.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(glade|aloft|country|ZoneScene|resident-labels)\.|assets\/map\/sightline\/view|tests\/sightline-map)/, label: '擋住人的樹與名字讓位', tests: ['./tests/sightline-map.smoke.ts'] },
   { pattern: /^(docs\/roads080\/|assets\/map\/(span080|crossings070)\/|src\/ui\/world\/(district|land\.|land-art))/, label: '新路橋涵與路口', tests: ['./assets/map/crossings070/span.smoke.ts','./assets/map/span080/drain/drain.smoke.ts','./assets/map/span080/forks/forks.smoke.ts'] },
   { pattern: /^(src\/ui\/world\/(props|ZoneScene)|assets\/map\/road051\/town-trees)/, label: '城鎮樹木載入', tests: ['./assets/map/road051/town-trees.smoke.ts'] },
   { pattern: /^(assets\/map\/(relief080|route-depth)|src\/ui\/world\/(land\.|range|ridgeline|gorge|country|KingdomScene|riverbed|tarn))/, label: '山谷投影', tests: ['./assets/map/relief080/range.smoke.ts','./assets/map/route-depth/depth.smoke.ts'] },
   { pattern: /^(src\/ui\/(nature\/|cleft-posts|realm\.)|tests\/nature-comparisons)/, label: '沿途對照', tests: ['./tests/nature-comparisons.smoke.ts'] },
   { pattern: /^(src\/(engine\/landform\/(channel|river)|ui\/world\/(land\.|land-art|district|shoals|foreshore|tides|meander|gorge|habitat-cycle|habitat-signs|fauna|guests|neighbours|country|riverbed))|assets\/map\/(fauna08[37]|relief080)|tests\/(fauna|channel))/, label: '河段與野生動物', tests: ['./tests/fauna.smoke.ts','./tests/channel.smoke.ts'] },
-  { pattern: /^(assets\/map\/roam\/|src\/ui\/world\/(roam-walk|herd)\.)/, label: '失名者的野外步態與圖幅', tests: ['./assets/map/roam/sheet.smoke.ts'] },
+  { pattern: /^(assets\/(map\/roam|map\/field-motion|ref\/field-motion)\/|src\/ui\/world\/(roam-walk|herd)\.)/, label: '失名者的野外步態與圖幅', tests: ['./assets/map/roam/sheet.smoke.ts'] },
   { pattern: /^(scripts\/crag-grid|src\/(engine\/(realm\.|landform\/)|content\/maps\/kingdom-(crags|shape|terrain))|tests\/foothold)/, label: '站得住、走得回去', tests: ['./tests/foothold.smoke.ts'] },
   { pattern: /^(src\/engine\/landform\/|assets\/map\/height074\/)/, label: '定稿的山水與重要視線', tests: ['./assets/map/height074/incision.smoke.ts', './assets/map/height074/lookout.smoke.ts'] },
   { pattern: /^(src\/(engine\/landform\/school|ui\/school-posts)|assets\/map\/height074\/network)/, label: '環形谷的水溝與南哨', tests: ['./assets/map/height074/network.smoke.ts'] },

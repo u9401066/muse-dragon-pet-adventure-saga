@@ -1,0 +1,12 @@
+[
+  {"id":"01","title":"榕樹下的車轍","place":"長明城南往三燈港的大道","zone":"kingdom","at":[598.64,830.43],"sky":"dawn","weather":"dry","key":"ArrowUp","ms":720,"check":"彎道輪跡、田埂、樹根與路肩的接地","gap":"依南行大道取景，沿途林相由遊戲配置，無法保證有同一株榕樹。"},
+  {"id":"02","title":"水車轉過石橋","place":"石磨鎮磨坊南岸","zone":"millstone","at":[130,799],"sky":"day","weather":"dry","key":"ArrowRight","ms":560,"check":"磨坊水車、岸邊樹、溪流與通往石橋的路","gap":"實景磨坊在橋西側，窄螢幕從水車往右走才接近橋頭。"},
+  {"id":"03","title":"礦街的最後一車","place":"七井礦場三號坑口","zone":"seven-wells","at":[746,444],"sky":"dusk","weather":"rain","key":"ArrowUp","ms":520,"check":"坑口木架、雨線和濕石街道","gap":"以降雨中的坑口代替雨歇場景，礦車和坡巷構圖尚待比對。"},
+  {"id":"04","title":"雪道上的糧車","place":"北倉鎮通往無聲穀窖的雪槽","zone":"kingdom","at":[639.88,404.84],"sky":"day","weather":"snow","key":"ArrowUp","ms":540,"check":"雪崩坡腳、道路傾斜處與遠山","gap":"固定降雪觀察積雪邊緣，無法重現晴晨糧車隊與全鎮遠景。"},
+  {"id":"05","title":"聽見山口的風","place":"風切高原風鈴哨塔前","zone":"chime-watch","at":[727,465],"sky":"dusk","weather":"wind","key":"ArrowUp","ms":630,"check":"塔身、旗幟、坡草和風向","gap":"從塔前石階看哨塔，雲海受取景範圍限制。"},
+  {"id":"06","title":"水面下的輪廓","place":"鏡湖西側天然出湖口南岸","zone":"kingdom","at":[232,1038.3],"sky":"dawn","weather":"dry","key":"ArrowLeft","ms":780,"check":"湖面水紋和出水口銜接，岸線保持固定","gap":"湖心島和古城預留點相距數十格，水下遺跡尚未實裝。"},
+  {"id":"07","title":"港燈亮起來了","place":"三燈港燈柱與棧橋","zone":"three-lamps-harbor","at":[470,888],"sky":"night","weather":"dry","key":"ArrowUp","ms":540,"check":"燈柱、木樁與海面反光的相對位置","gap":"採夜間既有棧橋，潮位由引擎決定。"},
+  {"id":"08","title":"杉影裡的瀑布","place":"銀脊山區第一道岩檻東岸（替代取景）","zone":"kingdom","at":[453.9,446.6],"sky":"day","weather":"dry","key":"ArrowUp","ms":700,"check":"實際河谷落差、河床和岸邊植被","gap":"南部高山霧林是提案，改取現有北部約一千四百七十公尺高的落水岩檻，不視為南部森林實景。"},
+  {"id":"09","title":"古龍留下的校場","place":"環形谷南口溪谷西岸","zone":"kingdom","at":[766.8,1130],"sky":"day","weather":"dry","key":"ArrowUp","ms":920,"check":"沿南口車道進谷，檢查溪岸、崖腳和路肩","gap":"古拱與龍骨為概念構想，遊戲視窗看不到整座環壁。"},
+  {"id":"10","title":"下城點燈以前","place":"長明城南門市集","zone":"everlight-market","at":[947,1186],"sky":"dusk","weather":"dry","key":"ArrowUp","ms":750,"check":"街邊燈火、攤棚和屋簷遮擋","gap":"以南門市集的街景代替畫中拱橋，現場沒有同一座拱橋。"}
+]

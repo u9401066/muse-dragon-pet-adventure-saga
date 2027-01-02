@@ -3,14 +3,17 @@ import { TILE } from '../../../../src/ui/world/land.ts';
 import { sun } from '../../../map/daylight/sun.ts';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { fixturePicture, Stock } from '../../../../src/ui/world/survey.ts';
+import { fixturePicture, roomyWithoutRoad, Stock } from '../../../../src/ui/world/survey.ts';
 import { localArt } from '../../../../src/ui/world/district.ts';
 import { SCALE } from '../../../../src/engine/realm.ts';
 import { joinery } from '../../../map/crossings070/craft.ts';
 import { expect, test } from 'bun:test';
 import { deckLayout, deckScale } from '../../../map/crossings070/deck.ts';
-import { formKey, sourceHeight, species } from '../../../maps/grounding/community.ts';
-import { nativeSpan } from '../../../maps/turns/roadside.ts';
+import { fitForm, formKey, formRoot, formsFor, sourceHeight, species } from '../../../maps/grounding/community.ts';
+import { shapes } from '../../../maps/grounding/variants.ts';
+import { nativeSpan, obscures } from '../../../maps/turns/roadside.ts';
+import { fieldBanyan, fieldForm } from '../../../../src/ui/world/country.ts';
+import { banyanAt } from '../../../../src/ui/world/banyan.ts';
 import { sizes } from '../../../maps/station-fit/sizes.ts';
 import { roadFile } from '../../../../src/ui/road/art.ts';
 import { clearTown } from '../../../map/millstone/sheet.ts';
@@ -48,7 +51,7 @@ test('退霧後的東橋、晚鐘號和回頭礁沿用舊落點、腳底與遠�
   expect(memory.get(true)!+memory.get(false)!).toBeLessThan(472*2*(400+264)*4);
 });
 
-test('林地原畫重製後仍沿用舊樹高與佔地，欒樹冬季不會疊上秋果', () => {
+test('林地原畫重製後勘地仍沿用舊樹高與佔地，欒樹冬季不會疊上秋果', () => {
   for (const [key,oldW,oldH] of [
     ['fir',208,228], ['red-cypress',260,294], ['rain-tree',324,320], ['rain-tree-winter',324,320],
     ['cypress',305,324], ['fern-tree',323,324], ['banyan',312,271], ['fir-snow',260,324],
@@ -64,6 +67,61 @@ test('林地原畫重製後仍沿用舊樹高與佔地，欒樹冬季不會疊�
   expect(formKey('rain-tree','summer')).toBe('form-rain-tree');
   expect(formKey('fir-snow','winter')).toBe('form-snow');
   expect(size(clearTown['town-fir-snow']!)).toEqual(size(roadFile('fir-snow')));
+});
+
+test('野外換季與鏡像共用樹根和路牌淨空，近看不超過原圖解析度', () => {
+  const {plan:{art}}=inspect();
+  for (const [key,list] of Object.entries(shapes)) {
+    if (key==='banyan') continue; // 另驗合成樹與整株備圖。
+    const seed=art[key]!, h=key==='juniper'?70:key==='fir'?170:230;
+    for (const flip of [false,true]) for (const shape of list) {
+      const g={key,x:1000,y:800,w:h*seed.width/seed.height,h,flip};
+      const sign={key:'way-post',url:'',width:48,x:g.x+g.w/2+48,y:g.y-80};
+      const first=fieldForm(g,art,shape.art,[sign]);
+      const base=fitForm(g,art[shape.art]!,shape.art);
+      const open=fieldForm(g,art,shape.art,[]);
+      if(key==='juniper')expect(open.h).toBeCloseTo(base.h,8);
+      else if(key!=='fern-tree')expect(open.h).toBeGreaterThan(base.h);
+      for (const shown of [shape.art,shape.green,shape.winter]) if(shown) {
+        const view=fieldForm(g,art,shown,[sign]),img=art[shown]!;
+        const [,center,foot]=formRoot(shown)!;
+        expect(view.h).toBeCloseTo(first.h,8);
+        expect(view.foot).toBe(foot);
+        expect(view.x+(center-.5)*(flip?-1:1)*view.w).toBeCloseTo(g.x,8);
+        expect(view.w/view.h).toBeCloseTo(img.width/img.height,8);
+        expect(view.h*1.28).toBeLessThanOrEqual(img.height);
+        expect(obscures({...g,...view},sign)).toBeFalse();
+      }
+    }
+  }
+});
+
+test('山路內彎的樟樹、扁柏和合成榕讓出路肩，備圖也不越線', () => {
+  const saved = sun.term;
+  try {
+    sun.term = 'first';
+    const {world,plan,fixtures} = inspect();
+    for (const [tile,key,x,y] of [
+      ['36/96','camphor',391.1984,1029.1162],
+      ['60/42','cypress',645.3323,457.8878],
+      ['72/78','banyan',768.1852,833.8905],
+    ] as const) {
+      const layout = plan.sow(tile, fixtures);
+      const g = layout.find(t => t.key === key && Math.hypot(t.x-x*SCALE,t.y-y*SCALE) < 1)!;
+      const old = {...g};
+      const form = formKey(key, sun.term, formsFor(layout, sun.term, TILE).get(g)!.slot)!;
+      const open = key === 'banyan' ? banyanAt(g) : fieldForm(g,plan.art,form,fixtures);
+      const tree = key === 'banyan' ? fieldBanyan(g,fixtures,world) : fieldForm(g,plan.art,form,fixtures,undefined,world);
+      expect(tree.h).toBeLessThan(open.h);
+      expect(roomyWithoutRoad(world,tree.x,g.y,tree.w*.86,tree.h*.92)).toBeTrue();
+      if (key === 'banyan') {
+        const fallback = fieldForm(g,plan.art,key,fixtures,tree.h,world);
+        expect(fallback.h).toBe(tree.h);
+        expect(roomyWithoutRoad(world,fallback.x,g.y,fallback.w*.86,fallback.h*.92)).toBeTrue();
+      }
+      expect(g).toEqual(old);
+    }
+  } finally { sun.term = saved; }
 });
 
 test('四季逐件核對實際原檔，只有同址的老信差與天氣牌能共用同一幅畫', () => {

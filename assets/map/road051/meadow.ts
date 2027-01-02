@@ -225,7 +225,9 @@ export function paintMeadow(g: Brush, r: Realm, X: number, Y: number, tile: numb
       if (row===0 && col%4===1 && t(24)>(1-bare)*(1-shade)*(1.3-drift)) col--;
       const tall = span*(.49 + t(9)*.22)*(cane ? 1-.26*high : 1);
       brush ??= brushes(density);
-      const alpha = (.73 + t(10)*.25) * (1-snow) * (1-.2*shade);
+      // 融雪時，露出來的枯葉要壓得住底下的青色草皮。上層仍由風積雪逐片覆蓋。
+      const leaves = (1-snow)*(row===1 ? 1+.76*snow : 1);
+      const alpha = (.73 + t(10)*.25) * leaves * (1-.2*shade);
       g.globalAlpha = alpha;
       g.drawImage(brush, col*width*density, row*height*density, width*density, height*density,
         x-span/2, y-tall*.56, span, tall);

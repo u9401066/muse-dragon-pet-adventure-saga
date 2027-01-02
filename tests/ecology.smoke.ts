@@ -5,6 +5,8 @@ import { habitats, habitatAt, habitatElevation, annualRain, weatherTerrain, type
 import { heights } from '../src/engine/landform/index.ts';
 import { climate } from '../src/engine/landform/climate.ts';
 import { inCreek } from '../src/engine/landform/streams.ts';
+import { schoolGate } from '../src/engine/landform/school.ts';
+import { onSchoolBrook } from '../src/ui/world/school-brook.ts';
 import { SCALE, type Pt } from '../src/engine/realm.ts';
 import { kingdom } from '../src/ui/content.ts';
 import { realm, roadPages, roadTraces } from '../src/ui/realm.ts';
@@ -87,6 +89,21 @@ test('逐線取樣大路與小徑，植株避開溪水和路面，換磚重建�
   expect(tile(arena)).toEqual(tile(arena));
   for (const item of tile(arena))
     if (Math.hypot(item.x/SCALE-770,item.y/SCALE-1100)<5.6) expect(item.h).toBeLessThanOrEqual(50);
+});
+
+test('環形谷南口換磚時，路肩草叢與散生百合避開溪床',()=>{
+  const {ground}=scatterer();
+  const west=Math.floor(schoolGate[0]*SCALE/TILE),north=Math.floor(schoolGate[1]*SCALE/TILE);
+  let banks=0;
+  for(let i=west;i<=west+1;i++)for(let j=north;j<=north+1;j++){
+    for(const plant of ground.scatter(i,j)){
+      const x=plant.x/SCALE,y=plant.y/SCALE;
+      if(!['lily','fern','reed','tea'].includes(plant.key) || !onSchoolBrook(x,y,2))continue;
+      expect(onSchoolBrook(x,y,.4)).toBeFalse();
+      banks++;
+    }
+  }
+  expect(banks).toBeGreaterThan(0);
 });
 
 test('城外田界留在乾岸，讓開大道、小徑、舊田、見聞牌與任務痕跡',()=>{

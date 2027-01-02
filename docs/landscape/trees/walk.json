@@ -1,0 +1,50 @@
+[
+  {
+    "id": "01",
+    "build": "1/1 09:54・be28c78",
+    "renderer": "canvas",
+    "movement": 29.3,
+    "heights": [
+      {
+        "count": 17,
+        "tallest": 293.51
+      },
+      {
+        "count": 17,
+        "tallest": 293.51
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "build": "1/1 09:54・be28c78",
+    "renderer": "canvas",
+    "movement": 79.13,
+    "heights": [
+      {
+        "count": 3,
+        "tallest": 141.2
+      },
+      {
+        "count": 3,
+        "tallest": 141.2
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "build": "1/1 09:54・be28c78",
+    "renderer": "canvas",
+    "movement": 31.92,
+    "heights": [
+      {
+        "count": 14,
+        "tallest": 275.48
+      },
+      {
+        "count": 13,
+        "tallest": 275.48
+      }
+    ]
+  }
+]

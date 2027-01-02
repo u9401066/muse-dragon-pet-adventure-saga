@@ -5,6 +5,33 @@ type Camera = Phaser.Cameras.Scene2D.Camera;
 type Object2D = Phaser.GameObjects.GameObject;
 type Image = Phaser.GameObjects.Image;
 
+// 城鎮地面以左上角為原點。直立手機上每張可能有四百多萬像素，
+// Canvas 只取鏡頭內的原圖，兩邊另留八像素做雙線性取樣。繪完立即還原。
+type Draw = (r: Phaser.Renderer.Canvas.CanvasRenderer, img: Image, cam: Camera,
+  parent?: Phaser.GameObjects.Components.TransformMatrix) => void;
+export function frameFloor(img: Image) {
+  const floor = img as Image & {renderCanvas?: Draw};
+  const draw = floor.renderCanvas;
+  if (!draw || !('currentContext' in img.scene.sys.renderer)) return img;
+  floor.renderCanvas = function(r, source, cam, parent) {
+    const v = cam.worldView;
+    if (parent || cam !== source.scene.cameras.main || cam.disableCull || cam.roundPixels ||
+        cam.shakeEffect.isRunning || ('rotation' in cam && cam.rotation) || cam.originX !== .5 || cam.originY !== .5 ||
+        source.scrollFactorX !== 1 || source.scrollFactorY !== 1 ||
+        !v.width || !v.height || source.isCropped || source.flipX || source.flipY ||
+        source.rotation || source.originX || source.originY || source.scaleX <= 0 || source.scaleY <= 0)
+      return draw.call(this,r,source,cam,parent);
+    const x = Math.max(0, Math.floor((v.x-source.x)/source.scaleX)-8);
+    const y = Math.max(0, Math.floor((v.y-source.y)/source.scaleY)-8);
+    const endX = Math.min(source.width, Math.ceil((v.x+v.width-source.x)/source.scaleX)+8);
+    const endY = Math.min(source.height, Math.ceil((v.y+v.height-source.y)/source.scaleY)+8);
+    if (x>=endX || y>=endY) return;
+    source.setCrop(x,y,endX-x,endY-y);
+    try { draw.call(this,r,source,cam,parent); } finally { source.setCrop(); }
+  };
+  return img;
+}
+
 /**
  * 等 Phaser 完成跟隨與拉近，才用這一幀的視野篩選。不要動原物件的 visible，
  * 影子、碰撞、帶路、地名與動物仍用同一批物件，鏡頭回頭也不用等下一次補磚。
@@ -23,6 +50,10 @@ export function clipScenery(scene:Scene) {
     for(const child of list){
       if(child.type==='Image' && !child.parentContainer){
         const image=child as Image;
+        // 北側長卷的水平位置由視差決定，垂直方向仍與城鎮同速。
+        if(image.scrollFactorY===1 && image.originY===0 && image.scaleY>0 && !image.rotation &&
+           !image.flipY && !image.isCropped && !image.mask && !image.filters &&
+           (image.y>bottom || image.y+image.displayHeight<top))continue;
         if(image.scrollFactorX===1 && image.scrollFactorY===1 && image.scaleX>0 && image.scaleY>0 &&
             image.originX>=0 && image.originX<=1 && image.originY>=0 && image.originY<=1 &&
             !image.isCropped && !image.mask && !image.filters){

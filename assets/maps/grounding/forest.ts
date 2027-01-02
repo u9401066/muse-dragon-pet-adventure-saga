@@ -1,5 +1,6 @@
 import { footprints } from './variants.ts';
 import type Phaser from 'phaser';
+import { sample } from '../../../src/engine/realm.ts';
 import { fixedCanvas } from '../../map/kingdom048/edge.ts';
 import { paintContact, type Surface } from './contact.ts';
 
@@ -62,6 +63,33 @@ const layers = ['tree', 'stone', 'grass', 'prop'] as const;
 const soils = ['grass', 'sand', 'stone', 'soil', 'snow', 'wet'] as const;
 const W = 100, H = 36, ROOT = 56;
 const BW=208,BH=104,top=H*layers.length;
+// 圖格右邊是坡下。積葉、苔痕從主根分岔，坡上留空透出底土。只在建立圖集時畫。
+function forestMat(ctx:CanvasRenderingContext2D,x:number,y:number,row:number,col:number){
+  const moss=row===3, earth=['#564226','#805524','#5d4932','#405027'][row]!;
+  const seed=row*3+col;
+  ctx.save();
+  ctx.translate(x+BW*.5,y+BH*.75);
+  for(let i=0;i<4;i++){
+    const u=-34+i*32, v=-7+sample(seed,i,9)*13;
+    ctx.save();ctx.translate(u,v);ctx.scale(29+sample(seed,i,7)*10,10+sample(seed,i,8)*6);
+    const patch=ctx.createRadialGradient(0,0,0,0,0,1);
+    patch.addColorStop(0,earth+'86');patch.addColorStop(.54,earth+'48');patch.addColorStop(1,earth+'00');
+    ctx.fillStyle=patch;
+    ctx.fillRect(-1,-1,2,2);
+    ctx.restore();
+  }
+  // 路旁的薄葉留一點迎光邊。背陽溼地的苔斑較圓，松針則短而細。
+  for(let i=0;i<21;i++){
+    const t=(k:number)=>sample(seed,i,810+k);
+    const u=12+80*t(0), v=(i%3?12:-6)+8*(t(1)-.5)+3*Math.sin(u*.08+col);
+    const w=1.5+3*t(2),h=w*(moss?.55:row===2?.14:.33), angle=t(3)-.5;
+    ctx.fillStyle=moss?'#657338b8':t(4)<.4?'#795129c9':'#ac7c36bb';
+    ctx.beginPath();ctx.ellipse(u,v,w,h,angle,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=moss?'#c2ca77a3':'#e5c174a3';
+    ctx.fillRect(u-w*.7,v-h*.82,w,.8);
+  }
+  ctx.restore();
+}
 export function* mountForest(textures: Textures, litter?:HTMLImageElement): Generator<void> {
   if (textures.exists(ROOTS)) return;
   const canvas = document.createElement('canvas');
@@ -76,9 +104,10 @@ export function* mountForest(textures: Textures, litter?:HTMLImageElement): Gene
   if(litter) for(let row=0;row<4;row++){
     for(let col=0;col<3;col++){
       const x=col*BW,y=top+row*BH;
+      forestMat(ctx,x,y,row,col);
       ctx.drawImage(litter,col*256,row*128+(row===1?8:0),256,row===1?120:128,x+2,y+2,BW-4,BH-4);
       // 落葉也在樹根底下。腳點以下只剩四分之一格，收窄到外緣仍留兩像素。
-      paintContact(ctx,{x:x+BW*.5,y:y+BH*.75,width:BW*.41,kind:'tree',surface:row===3?'wet':'soil',seed:col+row});
+      paintContact(ctx,{x:x+BW*.5,y:y+BH*.75,width:BW*.41,kind:'tree',surface:row===3?'wet':'soil',seed:col+row,strength:.74});
     }
     yield;
   }
@@ -92,11 +121,12 @@ export function* mountForest(textures: Textures, litter?:HTMLImageElement): Gene
     atlas.add(kind + '/' + surface, 0, col*W, row*H, W, H);
 }
 export function forestFoot(scene: Phaser.Scene, x: number, y: number, width: number, kind: Kind, surface: Exclude<Surface,'wood'>, flip: boolean,
-    bed?:{row:number;col:number;span:number}) {
+    bed?:{row:number;col:number;span:number;fall?:number;tilt?:number}) {
   if(bed){
     const name='bed/'+bed.row+'/'+bed.col;
     if(scene.textures.get(ROOTS).has(name))
-      return scene.add.image(x,y,ROOTS,name).setOrigin(.5,.75).setScale(bed.span/BW).setFlipX(flip).setDepth(-5);
+      return scene.add.image(x,y,ROOTS,name).setOrigin(.5,.75).setScale(bed.span/BW)
+        .setFlipX(bed.fall?bed.fall<0:flip).setRotation(bed.tilt??0).setDepth(-5);
   }
   return scene.add.image(x, y, ROOTS, kind + '/' + surface).setScale(width / ROOT).setFlipX(flip).setDepth(-5);
 }

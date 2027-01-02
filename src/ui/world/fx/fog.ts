@@ -2,7 +2,8 @@
 import type Phaser from 'phaser';
 import type { Light } from '../../../../assets/map/daylight/sun.ts';
 import type { Height, Look } from '../skies.ts';
-import { able } from './level.ts';
+import { able, lively } from './level.ts';
+import { AirDepth } from './air-depth.ts';
 import { noise, paint, paintNow } from './paint.ts';
 
 const CELL = 5, SPOTS = 12;
@@ -23,6 +24,7 @@ uniform vec4 uSheet;
 uniform float uInk;
 uniform vec4 uView;
 uniform vec4 uDrift;
+uniform vec2 uAir;
 uniform vec3 uEye;
 uniform vec4 uGrid;
 uniform float uFrom;
@@ -41,7 +43,7 @@ void main () {
   vec2 tall = mix(vec2(1.0, 3.1), vec2(1.2, 1.7), uHill);
   vec3 a = texture2D(uNoise, (w * tall + uDrift.xy) / 1500.0).rgb;
   vec3 b = texture2D(uNoise, (w * tall + uDrift.xy * 1.9) / 560.0 + a.b * 0.13).rgb;
-  vec3 c = texture2D(uNoise, (w * vec2(1.0, 2.9) + uDrift.zw) / 1050.0 + vec2(b.b * 0.07, 0.37)).rgb;
+  vec3 c = texture2D(uNoise, ((w + uAir) * vec2(1.0, 2.9) + uDrift.zw) / 1050.0 + vec2(b.b * 0.07, 0.37)).rgb;
   vec3 d = texture2D(uNoise, (w * tall + uDrift.xy * 2.7) / 215.0 + b.b * 0.16).rgb;
   float bank = a.b * 0.50 + b.b * 0.34 + d.b * 0.16;
   // 比孩子低的地方，霧積得厚；高的地方露出來
@@ -89,6 +91,7 @@ export class Fog {
   readonly image: Phaser.GameObjects.Image;
   private view = [0, 0, 1, 1];
   private drift = [0, 0, 0, 0];
+  private air = new AirDepth();
   private eye = [0, 0, CLEAR];
   private data = new Array<number>(SPOTS * 4).fill(0);
   private lit: Tone = LIT.day; private shade: Tone = SHADE.day;
@@ -104,6 +107,7 @@ export class Fog {
     if (able(scene)) {
       this.shader = paint(scene, 'Fog', FRAG, ['uNoise', 'uLand', 'uPaper'], [noise(scene), (this.land = new Land(scene, key + '-land')).key, paper?.texture.key ?? key + '-land'], (set) => {
         set('uView', this.view); set('uDrift', this.drift); set('uEye', this.eye); set('uLit', this.lit); set('uShade', this.shade);
+        set('uAir', this.air.shift);
         set('uFog', this.k); set('uHill', this.hill); set('uSpot[0]', this.data); set('uGrid', this.land!.grid); set('uFrom', this.land!.from);
         set('uSheet', this.sheet); set('uInk', this.paper?.alpha ?? 0); set('uDeep', this.deep); set('uSnow', this.snow);
       }, 78, 169);
@@ -154,6 +158,7 @@ export class Fog {
     if (now && now === this.was) return;
     this.was = now;
     if (!shader) { this.sweep(w, h, n); image.setDisplaySize(w + 2, h + 2).setAlpha(this.k); return; }
+    this.air.place(v.x, v.y, w, h, !this.still && lively());
     const cw = Math.ceil(w / CELL), ch = Math.ceil(h / CELL);
     if (Math.abs(cw - shader.width) > 6 || Math.abs(ch - shader.height) > 6) shader.setSize(cw, ch);
     image.setDisplaySize(w + 2, h + 2);

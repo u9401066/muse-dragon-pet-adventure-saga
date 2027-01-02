@@ -16,6 +16,7 @@ import { roadSurface } from './surface.ts';
 import { storyBend } from './bends.ts';
 import { sun } from '../daylight/sun.ts';
 import { shoulders } from './shoulder.ts';
+import { PER_METER } from '../scale.ts';
 import { vergePlants } from './verge.ts';
 
 const r = realm();
@@ -159,7 +160,7 @@ test('糧車橋和林間岔路的泥砂筆觸沿里程接回，換磚時不挪�
     const seen:number[][]=[];
     let loc:number[]=[];
     const brush={
-      save(){},restore(){},
+      save(){},restore(){},scale(){},
       transform(_c:number,_s:number,nx:number,ny:number,x:number,y:number){
         loc=[x,y,nx,ny];
       },
@@ -187,4 +188,66 @@ test('糧車橋和林間岔路的泥砂筆觸沿里程接回，換磚時不挪�
     expect(marks(x,y,false)).toEqual(left);
     expect(marks(x-TILE,y,true)).toEqual(left);
   }
+  // 十景 01、09。量實際畫出的壓痕中心，保留車輪旁的泥砂與排水溝。
+  expect(2*HALF.road*S/PER_METER).toBeCloseTo(2.46);
+  for(const [a,b] of [[598.64,830.43],[766.8,1130]] as const){
+    const at=road.near(a,b,4)!.at;
+    const x=at[0]*S,y=at[1]*S-TILE/2;
+    const seam=marks(x,y,false);
+    expect(marks(x-TILE,y,true)).toEqual(seam);
+    const pair=new Map<string,number[]>();
+    let drains=0;
+    for(const mark of seam){
+      const [, , , , , top, , , , v, , h]=mark;
+      if(top===144)drains++;
+      if(top!==96)continue;
+      const key=mark[0]+'/'+mark[1];
+      pair.set(key,[...pair.get(key)??[],v!+h!/2]);
+    }
+    const both=[...pair.values()].filter(p=>p.length===2);
+    expect(both.length).toBeGreaterThan(0);
+    for(const [left,right] of both)expect((right!-left!)/PER_METER).toBeCloseTo(1.2);
+    expect(drains).toBeGreaterThan(0);
+  }
+});
+
+test('北倉雪槽的壓雪跨過四磚交點，融雪帶兩側深淺有別，夏季才露出原路面', () => {
+  const paint=new Proxy({createRadialGradient:()=>({addColorStop(){}})}, {
+    get:(obj,k)=>Reflect.get(obj,k) ?? (()=>{}),
+  });
+  lend('document',{createElement:()=>({getContext:()=>paint})});
+  const humus={naturalWidth:512,naturalHeight:512} as HTMLImageElement;
+  const snow=(X:number,Y:number,white:'summer'|'winter'='winter')=>{
+    const seen:{x:number;y:number;offset:number;alpha:number;ink:number;w:number;h:number}[]=[];
+    let x=0,y=0;
+    const brush={
+      save(){},restore(){},scale(){},globalAlpha:1,
+      transform(_c:number,_s:number,_nx:number,_ny:number,u:number,v:number){x=u;y=v;},
+      drawImage(sheet:HTMLCanvasElement,ink:number,_sy:number,_sw:number,sh:number,
+        _left:number,top:number,w:number,h:number){
+        // 壓雪是一排獨立的筆刷。泥土、碎石、草和車轍在另一張圖集。
+        if(sh===48 && sheet.height===sh) seen.push({x,y,offset:top+h/2,alpha:brush.globalAlpha,ink,w,h});
+      },
+    } as unknown as CanvasRenderingContext2D;
+    const verge=shoulders(brush,r,()=>LOOK[0]!,'',()=>{});
+    ground['along'](road,X,Y,10,verge.collect);
+    verge.grow({X,Y,tile:TILE,art:{'ground-humus':humus},road,trail,white,use:tileUse(r,X,Y),stamp(){}});
+    return seen;
+  };
+  const X=60*TILE,Y=38*TILE;
+  const atCorner=(x:number,y:number)=>snow(x,y).filter(p=>Math.hypot(p.x-X,p.y-Y)<32);
+  const marks=atCorner(X,Y);
+  expect(marks.some(p=>Math.abs(p.offset)<5)).toBeTrue();
+  expect(marks.some(p=>p.offset>35)).toBeTrue();
+  expect(marks.some(p=>p.offset< -35)).toBeTrue();
+  for(const x of [X-TILE,X]) for(const y of [Y-TILE,Y]) expect(atCorner(x,y)).toEqual(marks);
+  for(const {offset,w,h} of marks) {
+    expect(Math.hypot(Math.abs(offset)+h/2,w/2)).toBeLessThan(58);
+    if(Math.abs(offset)>5) expect(Math.abs(offset)-h/2).toBeGreaterThan(22);
+  }
+  expect(snow(X,Y,'summer')).toHaveLength(0);
+  const thaw=snow(620.04*S-TILE/2,460.13*S-TILE/2);
+  const banks=thaw.filter(p=>Math.abs(p.offset)>35);
+  expect(banks.some(p=>p.alpha>.4)).toBeTrue();
+  expect(banks.some(p=>p.alpha<.3)).toBeTrue();
 });

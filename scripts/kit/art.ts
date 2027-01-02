@@ -11,8 +11,8 @@ export const art = [
   {
     id: 'media-cache', name: '圖包、預讀與快取',
     role: '圖片與語音分開計算空間，跨區共用下載請求，依裝置與網路限制預讀。',
-    entries: ['src/ui/bundle.ts', 'assets/runtime/media.ts', 'assets/runtime/dialogue.ts', 'assets/runtime/road.ts', 'assets/runtime/monitor.ts'],
-    checks: ['assets/runtime/media.smoke.ts', 'assets/runtime/dialogue.smoke.ts', 'assets/runtime/road.smoke.ts', 'tests/packs.smoke.ts'],
+    entries: ['src/ui/bundle.ts', 'assets/runtime/media.ts', 'assets/runtime/dialogue.ts', 'assets/runtime/road.ts', 'assets/runtime/monitor.ts', 'src/ui/world/frame-trail.ts'],
+    checks: ['assets/runtime/media.smoke.ts', 'assets/runtime/dialogue.smoke.ts', 'assets/runtime/road.smoke.ts', 'assets/runtime/frame-trail.smoke.ts', 'tests/packs.smoke.ts'],
     tools: ['scripts/art-packs.ts', 'scripts/weight.ts'],
     next: '在低記憶體手機連續進出城鎮，分別量圖包、解碼後的圖片及顯示晶片的貼圖用量。',
   },

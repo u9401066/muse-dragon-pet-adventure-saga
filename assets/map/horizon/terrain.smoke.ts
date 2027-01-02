@@ -1,11 +1,19 @@
+import { EventEmitter } from 'node:events';
+import { pace, rich, setRich } from '../../../src/ui/world/fx/level.ts';
+import { mountVista, northOffset } from './vista.ts';
 import { townTrees } from '../../ref/resolution083/forest/towns.ts';
 import { readFileSync } from 'node:fs';
-import { DRIFT, hillsOf, onRoute, openings, passes, PASS, ridgeSpacing, ridgeWidth, RISE, traverse } from './foothills.ts';
+import { DRIFT, hillsOf, onRoute, openings, passes, PASS, ridgeSpacing, ridgeWidth, RISE, shadeBounds, streetShadow, traverse } from './foothills.ts';
 import { expect, test } from 'bun:test';
 import { files } from '../../../src/content/maps/index.ts';
 import { zoneSchema } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
-import { sceneryKeys, towns } from '../millstone/scenery.ts';
+import { sceneryKeys, scenerySheets, townKey, towns } from '../millstone/scenery.ts';
+import { dimensions } from '../../../scripts/webp.ts';
+import { scaledTree, streetRoot } from '../millstone/contact.ts';
+import { cleared } from '../streets/index.ts';
+import { fringe } from '../verge/fringe.ts';
+import { townSpecies } from './grove.ts';
 import { BED, NORTH, SIDE, SKYLINE, SOUTH, outcrop, outskirts } from './terrain.ts';
 import { vistas } from './vistas.ts';
 
@@ -148,6 +156,84 @@ test('各鎮北緣的坡道對齊出入口，河口與海面不長出陸路', ()
   expect(count).toBe(15);
 });
 
+test('各城街樹與郊林按原圖放大，偏冠翻面仍對準原根心，路旁留白且雙倍畫質足夠', () => {
+  const sizes = new Map<string, [number, number]>(), grown = {street:0, outskirts:0};
+  const noop = () => {};
+  const ink = {beginPath:noop, ellipse:noop, fill:noop, fillRect:noop, moveTo:noop,
+    quadraticCurveTo:noop, stroke:noop, createLinearGradient:() => ({addColorStop:noop})} as unknown as CanvasRenderingContext2D;
+  for (const file of files) {
+    const zone = zoneSchema.parse(file), map = cleared(zone);
+    const check = (shape: Parameters<typeof scaledTree>[1], layer: 'street' | 'outskirts') => {
+      if (!townSpecies(shape.id)) return shape;
+      const key = townKey('town-'+shape.id, zone.ground === 'snow');
+      if (!sizes.has(key)) sizes.set(key, dimensions(readFileSync(scenerySheets[key]!.url!))!);
+      const [width, height] = sizes.get(key)!;
+      const tree = scaledTree(layer === 'street' ? map : zone, shape, {width,height}, layer);
+      const [, , center, bottom] = streetRoot(shape.id);
+      const extra = tree.width - shape.width;
+      expect(tree.x + (center-.5)*extra*(shape.flip ? -1 : 1)).toBeCloseTo(shape.x, 6);
+      expect(tree.y + (bottom-.96)*extra*height/width).toBeCloseTo(shape.y, 6);
+      expect(tree.width*2).toBeLessThanOrEqual(width);
+      if (extra > 1) grown[layer]++;
+      if (extra > 0 && layer === 'street') {
+        const covered = map.objects.filter(({at:[c,r],size:[w,h]=[1,1]}) => {
+          const x = (c+w/2)*TILE, y = (r+h)*TILE - 3;
+          return Math.abs(x-tree.x) < tree.width/2 && y < shape.y-6 && y > tree.y - .96*tree.width*height/width;
+        });
+        expect(covered.map(o => o.id), map.id).toEqual([]);
+      }
+      return tree;
+    };
+    for (const [r,row] of map.rows.entries()) for (const [c,t] of [...row].entries()) {
+      if (t !== 'T' && t !== '#') continue;
+      const tree = check(outcrop(map,c,r)!, 'street');
+      if (/[=:B]/.test(row[c-1] ?? '')) expect(tree.x - tree.width/2).toBeGreaterThanOrEqual(c*TILE - 6.001);
+      if (/[=:B]/.test(row[c+1] ?? '')) expect(tree.x + tree.width/2).toBeLessThanOrEqual((c+1)*TILE + 6.001);
+    }
+    fringe(ink, zone, BED, SOUTH, noop, (id,x,y,width,foot,flip) => {
+      if (foot === .96) check({id,x,y,width,flip}, 'outskirts');
+    }, SIDE);
+  }
+  expect(grown.street).toBeGreaterThan(2000);
+  expect(grown.outskirts).toBeGreaterThan(8000);
+});
+
+test('城邊街樹的斜影從根心落下，晴天與雪地都不在舊地圖邊界切斷', () => {
+  const sizes = new Map<string,[number,number]>();
+  let outside = 0;
+  for (const file of files) for (const winter of [false,true]) {
+    const zone = zoneSchema.parse(file);
+    if (winter) zone.ground = 'snow';
+    const map = cleared(zone), box = shadeBounds(map);
+    const w = map.rows[0]!.length*TILE, h = map.rows.length*TILE;
+    expect(box.x).toBeGreaterThanOrEqual(-SIDE*TILE);
+    expect(box.x + box.width).toBeLessThanOrEqual(w + SIDE*TILE);
+    expect(box.y + box.height).toBeLessThanOrEqual(h + SOUTH*TILE);
+    for (const [r,row] of map.rows.entries()) for (const [c,t] of [...row].entries()) {
+      if (t !== 'T' && t !== '#') continue;
+      const shape = outcrop(map,c,r)!;
+      if (!towns[map.id]!.trees.some(id=>id===shape.id)) continue;
+      const key = townKey('town-'+shape.id, map.ground==='snow');
+      if (!sizes.has(key)) sizes.set(key, dimensions(readFileSync(scenerySheets[key]!.url!))!);
+      const [width,height] = sizes.get(key)!;
+      const tree = scaledTree(map,shape,{width,height},'street'), tall = tree.width*height/width;
+      const [a,,lean,fall,x,y] = streetShadow(tree,tall);
+      const [,,center,bottom] = streetRoot(tree.id), dy = (bottom-.96)*tall;
+      expect(x+a*(center-.5)*tree.width+lean*dy).toBeCloseTo(tree.x+(tree.flip?-1:1)*(center-.5)*tree.width,6);
+      expect(y+fall*dy).toBeCloseTo(tree.y+dy,6);
+      for (const v of [-.96*tall,.04*tall]) {
+        const left=x+lean*v-tree.width/2, right=left+tree.width, row=y+fall*v;
+        expect(left).toBeGreaterThanOrEqual(box.x+4);
+        expect(right).toBeLessThanOrEqual(box.x+box.width-4);
+        expect(row).toBeGreaterThanOrEqual(box.y+4);
+        expect(row).toBeLessThanOrEqual(box.y+box.height-4);
+        if (left<0 || right>w || row>h) outside++;
+      }
+    }
+  }
+  expect(outside).toBeGreaterThan(0);
+});
+
 test('城邊的高樹和岩壁不連排重複，草地正前方換成矮林和低石', () => {
   for (const file of files) {
     const z = zoneSchema.parse(file);
@@ -206,4 +292,163 @@ test('走遍城內、屋後、山稜和北口，重複烘圖不多算樹，城�
     recorded.push(...rows.map(r=>r.join('\t')));
   }
   expect(recorded).toEqual(table);
+});
+
+const northernZones = files.map(f => zoneSchema.parse(f));
+test('城北多看兩格，轉向及換大按鈕時保留腳下空間，向南走平順回到街景', () => {
+  expect(northOffset(120,844,150)).toBe(35 + 2*TILE);
+  expect(northOffset(120,390,150)).toBe(35);
+  for (const h of [568,640,844,915]) for (const below of [150,180]) {
+    let previous = 35;
+    for (let y = 10*TILE; y >= 0; y--) {
+      const offset = northOffset(y,h,below);
+      expect(offset).toBeGreaterThanOrEqual(previous);
+      expect(offset - previous).toBeLessThan(.43);
+      expect(h/2 + offset + 64).toBeLessThanOrEqual(h-below);
+      previous = offset;
+    }
+  }
+});
+
+/** 使用實際城鎮地圖和掛景流程，長卷已由進場流程備妥。 */
+function northernStreet(id: string, still = false) {
+  const zone = northernZones.find(z => z.id === id)!;
+  const events = new EventEmitter();
+  const worldView = {width: 390, centerX: 214, y: -337};
+  const camera = Object.assign(new EventEmitter(), { width: 780, worldView });
+  class Image {
+    width = 2172;
+    displayWidth = this.width;
+    displayHeight = 354;
+    constructor(public x: number, public y: number) {}
+    setOrigin() { return this; }
+    setDepth() { return this; }
+    setScrollFactor() { return this; }
+    setScale(k: number) { return this.setDisplaySize(this.width*k, 354*k); }
+    setDisplaySize(w: number, h: number) { this.displayWidth = w; this.displayHeight = h; return this; }
+  }
+  const frames = new Map<string,Image>();
+  const scene = {
+    cameras: { main: camera }, events, sys: {settings: {data: {still}}}, scale: {width: camera.width},
+    textures: {exists: (key: string) => !key.startsWith('town-sky-')},
+    add: { image(x: number, y: number, key: string) {
+      const img = new Image(x,y);
+      frames.set(key,img);
+      return img;
+    } },
+  };
+  const mount = () => mountVista(scene as unknown as Parameters<typeof mountVista>[0], zone, 2, {make() {}} as unknown as Parameters<typeof mountVista>[3]);
+  mount();
+  const follow = (x: number, top: number, tracking = true) => {
+    worldView.centerX = x;
+    worldView.y = top;
+    if (tracking) camera.emit('followupdate');
+    camera.emit('prerender');
+  };
+  return {events,camera,worldView,frames,follow,mount,sky: frames.get('vista-'+id)!, ridge: frames.get('ridge-'+id)};
+}
+
+test('石磨鎮向東走，山腳快過遠山，走回原處與進出屋子都不會累積位移或監聽', () => {
+  const {camera,events,sky,ridge,follow,mount} = northernStreet('millstone');
+  follow(214,-337);
+  const origin = [sky.x,sky.y,ridge!.x,ridge!.y];
+  follow(314,-337);
+  expect(origin[0]! - sky.x).toBeCloseTo(16);
+  const middle = 100 + origin[2]! - ridge!.x;
+  expect(middle).toBeGreaterThan(16);
+  expect(middle).toBeLessThan(100);
+  follow(314,-250);
+  expect(sky.y).toBeGreaterThan(origin[1]!);
+  expect(ridge!.y).toBe(origin[3]!);
+  follow(214,-337);
+  expect([sky.x,sky.y,ridge!.x,ridge!.y]).toEqual(origin);
+  for(let i=0;i<20;i++) {
+    expect(camera.listenerCount('followupdate')).toBe(1);
+    expect(camera.listenerCount('prerender')).toBe(1);
+    events.emit('shutdown');
+    expect(camera.listenerCount('followupdate')).toBe(0);
+    expect(camera.listenerCount('prerender')).toBe(0);
+    mount();
+  }
+  follow(314,-250);
+  expect([sky.x,sky.y,ridge!.x,ridge!.y]).toEqual(origin);
+});
+
+test('石磨鎮從南門進城、轉向與拉遠，長卷兩端不露底，山腳不越過街道', () => {
+  const {camera,worldView,sky,ridge,follow} = northernStreet('millstone');
+  const north = -NORTH*TILE, foot = -SKYLINE*TILE;
+  follow(384,400);
+  expect(sky.y + sky.displayHeight).toBeLessThanOrEqual(foot);
+  for (const w of [320,390,844,1086,1536]) for (const dpr of [1,1.5,2]) {
+    worldView.width = w;
+    camera.width = w*dpr;
+    for (const x of [0,384,768]) for (const top of [north,north+1,-337,-220,foot-1]) {
+      follow(x,top);
+      const left = sky.x - (camera.width-w)/2;
+      expect(left).toBeLessThanOrEqual(0);
+      expect(left + sky.displayWidth).toBeGreaterThanOrEqual(w);
+      expect(sky.y).toBeLessThanOrEqual(top);
+      expect(sky.y + sky.displayHeight).toBeLessThanOrEqual(foot);
+      expect(ridge!.x).toBeLessThanOrEqual(-SIDE*TILE);
+      expect(ridge!.x + ridge!.displayWidth).toBeGreaterThanOrEqual(768+SIDE*TILE);
+    }
+  }
+});
+
+test('全區從跟隨切到平移再切回來，兩層景物各自移動，山口道路留在原位', () => {
+  for (const zone of northernZones) {
+    const {sky, ridge, events, frames, follow} = northernStreet(zone.id);
+    const bends = [...frames].filter(([key]) => key.startsWith('north-bend-')).map(([,img]) => img);
+    const roads = passes(zone);
+    expect(bends.map(img => img.x)).toEqual(roads);
+    const width = zone.rows[0]!.length * TILE, mid = width / 2;
+    follow(mid-50,-337);
+    const x = sky.x, r = ridge?.x;
+    follow(mid+50,-337,false);
+    expect(x - sky.x).toBeCloseTo(16);
+    if (ridge) {
+      expect(ridge.x).toBeGreaterThan(r!);
+      expect(ridge.x - r!).toBeLessThan(2 * DRIFT);
+    } else expect(zone.id).toBe('evening-bell');
+    for (const edge of [0,width]) {
+      follow(edge,-320);
+      if (ridge) expect(Math.abs(ridge.x - traverse(edge,width,true))).toBeLessThanOrEqual(DRIFT);
+      expect(bends.map(img => img.x)).toEqual(roads);
+    }
+    follow(mid-50,-337);
+    expect(sky.x).toBe(x);
+    expect(ridge?.x).toBe(r);
+    events.emit('shutdown');
+  }
+});
+
+test('減少動態保留固定遠景，省電與自動降級不用重新進城', () => {
+  const original = rich();
+  try {
+    const fixed = northernStreet('millstone', true);
+    fixed.follow(214,-337);
+    const start = [fixed.sky.x, fixed.sky.y, fixed.ridge!.x];
+    fixed.follow(480,-230);
+    expect([fixed.sky.x, fixed.sky.y, fixed.ridge!.x]).toEqual(start);
+    fixed.events.emit('shutdown');
+    expect(fixed.camera.listenerCount('prerender')).toBe(0);
+    setRich('plain');
+    const quiet = northernStreet('millstone');
+    quiet.follow(214,-337);
+    const x = quiet.sky.x;
+    quiet.follow(314,-337);
+    expect(x - quiet.sky.x).toBeCloseTo(39);
+    const before = [quiet.sky.x, quiet.sky.y, quiet.ridge!.x];
+    setRich('auto');
+    quiet.follow(314,-337);
+    expect(quiet.sky.y).toBeGreaterThan(before[1]!);
+    for (let i=0;i<46;i++) pace(20);
+    quiet.follow(314,-337);
+    expect([quiet.sky.x,quiet.sky.y,quiet.ridge!.x]).toEqual(before);
+    setRich('full');
+    quiet.follow(314,-337);
+    expect(quiet.sky.y).toBeGreaterThan(before[1]!);
+    quiet.events.emit('shutdown');
+    expect(quiet.camera.listenerCount('followupdate')).toBe(0);
+  } finally { setRich(original); }
 });

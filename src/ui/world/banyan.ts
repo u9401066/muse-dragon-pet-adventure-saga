@@ -2,6 +2,7 @@ import { growTree } from '../../../assets/maps/grounding/growth.ts';
 import { treeSeed } from '../../../assets/maps/grounding/nursery.ts';
 import { boughs, front, stems, tops, urls } from '../../../assets/maps/banyan/sheet.ts';
 import { positions, stock } from './banyan-stock.ts';
+import { treeScale } from './tree-scale.ts';
 
 const W=624,H=542;
 type Site = {x:number;y:number;w:number;h:number;flip:boolean};
@@ -9,7 +10,7 @@ type Piece = {file:string;x:number;y:number;w:number;h:number};
 export type Banyan = ReturnType<typeof banyanAt>;
 
 // 勘過的路口共用一個樹號。野外以同一個座標取樣，載入次序、鏡頭與季節不參與。
-export function banyanAt(g:Site) {
+export function banyanAt(g:Site, room=Infinity) {
   const key=Math.round(g.y)*100000+Math.round(g.x);
   let n=Math.imul(key^(key>>>16),0x7feb352d);
   n=Math.imul(n^(n>>>15),0x846ca68b);
@@ -17,8 +18,9 @@ export function banyanAt(g:Site) {
   const [s,t,l,r,f]=stock[index]!;
   const parts:Piece[]=[stems[s]!,boughs[l]!,boughs[r]!,tops[t]!,front[f]!];
   const [span,cx,bottom]=stems[s]!.root;
-  // 不擴大勘地範圍。x 是畫布中心，翻轉後的根心仍然是通行模組使用的 g.x。
-  const k=Math.min(g.w/(W+2*Math.abs(cx-W/2)),g.h/H,.5);
+  // 先照勘地尺寸選取樹高，再從根心放大。翻轉後仍踩在通行模組使用的 g.x。
+  const base=Math.min(g.w/(W+2*Math.abs(cx-W/2)),g.h/H,.5);
+  const k=Math.max(base,Math.min(room/H,base*treeScale('banyan',H*base,'field')));
   const w=W*k,h=H*k,x=g.x-(cx-W/2)*(g.flip?-1:1)*k;
   const scale=k<=.25 ? .5 : k<=.375 ? .75 : 1;
   const width=Math.round(W*scale),height=Math.round(H*scale);

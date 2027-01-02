@@ -1,5 +1,8 @@
 import type Phaser from 'phaser';
-import { sample } from '../../../src/engine/realm.ts';
+import { sample, SCALE } from '../../../src/engine/realm.ts';
+import { habitatElevation } from '../../../src/engine/landform/ecology.ts';
+import { sun } from '../../map/daylight/sun.ts';
+import { snowOn } from '../../map/daylight/weather.ts';
 import { fixedCanvas } from '../../map/kingdom048/edge.ts';
 
 type Image=Phaser.GameObjects.Image;
@@ -15,8 +18,39 @@ export function specimen(x:number,y:number){
   return a*1048576+b;
 }
 
+// 芒草和碎石的原圖只帶泥地陰影。沿草根堆一點碎雪，石頂受光，
+// 背面保留窄陰影。限定在同一格的留白內，翻面或走過斜坡都跟著原物。
+function snowFoot(g:CanvasRenderingContext2D,c:Cell,foot:number,t:(n:number)=>number) {
+  const {w,h,site}=c,u=site.x/SCALE,v=site.y/SCALE;
+  const snow=snowOn(sun,u,v,habitatElevation(u,v));
+  if (!snow) return;
+  const reed=site.key==='reed';
+  g.save();
+  g.beginPath();g.rect(0,0,w,h);g.clip();
+  g.globalAlpha=snow;
+  g.fillStyle=reed?'#e2c19874':'#edefefca';
+  g.beginPath();g.ellipse(w*.47,foot*.27,w*.47,foot*.31,.17*(t(100)-.5),0,7);g.fill();
+  g.globalCompositeOperation='destination-over';
+  g.save();
+  g.translate(w*.5,foot);
+  g.scale(w*.5,h*.19);
+  const shadow=g.createRadialGradient(0,0,.1,0,0,1);
+  shadow.addColorStop(0,'#39404b99');shadow.addColorStop(.64,'#62687743');shadow.addColorStop(1,'#69718000');
+  g.fillStyle=shadow;g.fillRect(-1,-1,2,2);
+  g.restore();
+  // 雪只黏原本的草石輪廓。若把整排白點疊在透明腳點上，會像一個小底座。
+  g.globalCompositeOperation='source-atop';
+  for(let i=0;i<5;i++){
+    const x=w*(.18+i*.16),y=foot-h*(.04+.08*t(101+i));
+    const r=w*(.03+.07*t(110+i));
+    g.fillStyle=i%3 ? '#e5e6e787' : '#faf7edaa';
+    g.beginPath();g.ellipse(x,y,r,h*(.02+.028*t(120+i)),0,0,7);g.fill();
+  }
+  g.restore();
+}
+
 /** 低草按根部抽側芽，碎石另配小塊。動物保留身體和腳，背部的毛色、胸羽因個體有別。
- * 不改地圖格、腳點、標籤、陰影或碰撞。這一層只在長出地磚時合成。 */
+ * 不改地圖格、腳點、標籤或碰撞。這一層只在長出地磚時合成。 */
 function compose(g:CanvasRenderingContext2D,c:Cell){
   const {image,site,w,h,animal}=c;
   const pic=image.texture.getSourceImage() as HTMLCanvasElement|HTMLImageElement;
@@ -54,6 +88,7 @@ function compose(g:CanvasRenderingContext2D,c:Cell){
       (.025+.09*t(56+n))*w,(.025+.055*t(72+n))*h,t(81+n)*Math.PI,0,Math.PI*2);
     g.fill();
   }
+  if(site.key==='reed'||site.key==='rock-a'||site.key==='rock-b')snowFoot(g,c,foot,t);
   g.restore();
 }
 

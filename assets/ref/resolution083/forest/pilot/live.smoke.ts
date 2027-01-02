@@ -2,6 +2,8 @@ import {test,expect} from 'bun:test';
 import {readFileSync} from 'node:fs';
 import {basename} from 'node:path';
 import {banyanAt,Banyans} from '../../../../../src/ui/world/banyan.ts';
+import {fieldForm,fieldRoom} from '../../../../../src/ui/world/country.ts';
+import {inspect} from '../../wild/survey.ts';
 import {stock as live,positions} from '../../../../../src/ui/world/banyan-stock.ts';
 import {urls} from '../../../../maps/banyan/sheet.ts';
 import {stock} from './stock.ts';
@@ -28,13 +30,34 @@ test('正式分件、千株配方與沿線樹號符合畫單，鏡像仍以通�
     const plan=banyanAt(g),r=stock[index]!;
     expect(plan.index).toBe(index);
     expect(plan.parts).toEqual(layers(r).map(([p])=>p));
-    expect(plan.x).toBeCloseTo(fit(r,g).x,8);
+    const original=fit(r,g);
+    expect(plan.h).toBeGreaterThan(original.h);
+    expect((plan.x-g.x)/plan.h).toBeCloseTo((original.x-g.x)/original.h,8);
+    expect(plan.w/plan.h).toBeCloseTo(original.w/original.h,8);
+    expect(plan.height).toBeGreaterThanOrEqual(plan.h*1.28);
     expect(plan.x+(plan.root[1]-.5)*(g.flip?-1:1)*plan.w).toBeCloseTo(g.x,8);
     expect(plan.root[2]).toBe(plan.foot);
     expect(banyanAt({...g,flip:!g.flip}).id).toBe(plan.id);
   }
   const id=identity(site.x,site.y);
   expect(tree.index).toBe(positions.get(id)??hash(id)%stock.length);
+});
+
+test('榕樹備圖和合成圖等高，放大後仍讓開路牌，缺圖、折返與翻面不挪根',()=>{
+  const {plan:{art}}=inspect();
+  for (const flip of [false,true]){
+    const g={...site,key:'banyan',flip};
+    const sign={x:g.x,y:g.y-210,width:48,key:'way-post',url:''};
+    const plan=banyanAt(g,fieldRoom(g,[sign]));
+    const fallback=fieldForm(g,art,g.key,[sign],plan.h);
+    expect(plan.h).toBeLessThan(tree.h);
+    expect(plan.h).toBeLessThanOrEqual(210-24);
+    expect(plan.h).toBeGreaterThan(fit(stock[plan.index]!,g).h);
+    expect(fallback.h).toBe(plan.h);
+    expect(fallback.w).toBeCloseTo(plan.w,8);
+    expect(fallback.x+(.48-.5)*(flip?-1:1)*fallback.w).toBeCloseTo(g.x,8);
+    expect(plan.x+(plan.root[1]-.5)*(flip?-1:1)*plan.w).toBeCloseTo(g.x,8);
+  }
 });
 
 test('只借附近五件，兩磚共用、分幀合成，離開最後一塊才放手',async()=>{

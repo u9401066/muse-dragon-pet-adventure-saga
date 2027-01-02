@@ -57,6 +57,8 @@ import { fixturePicture, nursery, Stock, survey, tallOf, wayside, type Fixture, 
 import { Blank, CYCLE, Pace, Party } from './walker.ts';
 import type { Wilds } from '../roaming.ts';
 import type { Herd } from './herd.ts';
+import { SheetQueue } from './roam-walk.ts';
+import { trail } from './frame-trail.ts';
 
 const S = SCALE;
 const HEIGHT = { at: habitatElevation, unit: S };
@@ -146,7 +148,8 @@ export class KingdomScene extends Phaser.Scene {
         for (const g of plants) {
           if (animalArt[g.key]) continue;
           const pick=picks.get(g);
-          const form=pick && alternative(g.key,stock.term,winterCrown(g.key,g.x,g.y,stock.term),pick.slot);
+          // 榕樹先借整株備圖，再由近景佇列合成，不預載不會掛上去的另一款整樹。
+          const form=g.key!=='banyan' && pick && alternative(g.key,stock.term,winterCrown(g.key,g.x,g.y,stock.term),pick.slot);
           if (!form) tree(g,lowPlant(g.key));
           else {
             void landArt.tree(form);
@@ -221,6 +224,7 @@ export class KingdomScene extends Phaser.Scene {
   /** 帶路時閃躲失名者 */
   private detour = new Detour();
   private herd: Herd | null = null;
+  private readonly sheets = new SheetQueue();
   private boarding!: Boarding;
   private greeted = new Set<number>();
   constructor() { super('kingdom'); }
@@ -386,6 +390,7 @@ export class KingdomScene extends Phaser.Scene {
     for (let i = 1; i <= 8; i++) { const g = this.d.realm.ground(x + (stick.x / push) * i * 0.2, y + (stick.y / push) * i * 0.2); if (!paceOf(g)) return emit('blocked', g); }
   }
   override update(time: number, delta: number): void {
+    const waitingSince = this.sheets.pending ? performance.now() : 0;
     const { realm, still } = this.d, dt = Math.min(delta, 50), x = this.party.x / S, y = this.party.y / S, pushed = Math.hypot(stick.x, stick.y) > 0.12;
     if (hold.on) this.pace.stop();
     this.guide(dt, pushed);
@@ -426,7 +431,7 @@ export class KingdomScene extends Phaser.Scene {
     } else this.stalled = 0;
     this.shadows.strength = Math.max(.76,reliefWeight(realm, p.x * S, p.y * S)) * (1-.53*sky.cloud-.23*sky.fog);
     this.party.ringStrength = 1 - .62 * this.shadows.strength;
-    this.herd ??= this.d.wild?.()?.draw({ scene: this, still, lift: this.country.relief.lift, watch: this.country.watch, dpr: this.d.dpr }) ?? null;
+    this.herd ??= this.d.wild?.()?.draw({ scene: this, still, lift: this.country.relief.lift, watch: this.country.watch, dpr: this.d.dpr, sheets: this.sheets }) ?? null;
     this.herd?.update({ x: p.x, y: p.y, dt: delta, held: hold.on || document.hidden, guided: this.path.length > 0, left: this.left, sky });
     const ground = realm.ground(p.x, p.y), sea = ground === 'b';
     this.ferry.moveTo(p.x * S, p.y * S, dt, hold.on, sea, time);
@@ -437,7 +442,7 @@ export class KingdomScene extends Phaser.Scene {
     // 清晨保住朝陽色，逆光仍要看得清樹幹與草層。入夜不減照明對比。
     this.daylight.veil = (1-.32*dawn-.14*dusk)*(1 - .9 * clouds * (1 - Math.max(0, Math.min(1, (night - .45) / .5))));
     this.daylight.update(delta, this.party, hold.on, sky);
-    this.ridges(dt,hold.on);
+    this.ridges(dt,hold.on,sky,this.daylight.light);
     this.clouds?.update(dt, hold.on || sky.still, this.daylight.light, Math.min(1, sky.fog * 1.25), clouds);
     this.groundTrail?.update(this.party.x, this.party.y, ground, dt, this.party.steps);
     if (!sea && this.party.steps.landed) { emit('step', onBridge(realm,p.x*S,p.y*S)?.gate.material ?? (ground === '=' ? 'stone' : 'grass')); }
@@ -457,11 +462,19 @@ export class KingdomScene extends Phaser.Scene {
     const moved = this.framed.moved(this.cameras.main.worldView);
     if (!hold.on && !document.hidden) this.breathe(this.aired = time);
     else if (moved) { this.lastRipple = -Infinity; this.breathe(this.aired); }
-    if ((this.tick += dt) < 140) return;
+    if ((this.tick += dt) < 140) {
+      // 這格不補視野，而且地表沒上傳新圖才掛步態。更新已花半格時稍候。
+      if (waitingSince && !hold.on && !document.hidden && this.country.soilFrame !== this.game.loop.frame) {
+        this.sheets.step(time, performance.now() - waitingSince > 8 || delta > 34);
+      }
+      return;
+    }
     this.tick = 0;
     this.left = this.path.length ? this.remaining(p.x, p.y) : Infinity;
     const cam = this.cameras.main;
+    const began = trail ? performance.now() : 0;
     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
+    trail?.note('stream', began);
     this.biome = realm.biomeAt(p.x, p.y, 0.5);
     const found = nearestPlace(this.d.places, p.x, p.y, this.country.paths);
     if (found !== this.near) emit('place', (this.near = found));

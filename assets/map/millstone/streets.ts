@@ -3,7 +3,7 @@ import { indoorOffsets, indoorProps } from '../interior/sheet.ts';
 import { paintDistrict } from './district.ts';
 import { dryBed } from '../paths049/dry-bed.ts';
 import { paintContact } from '../../maps/grounding/contact.ts';
-import { fixedFoot, streetRoot, townFeet } from './contact.ts';
+import { fixedFoot, scaledTree, streetRoot, townFeet } from './contact.ts';
 import { drawCourts } from './footings.ts';
 import { craft } from '../town-life/craft.ts';
 import { layout } from '../town-life/layout.ts';
@@ -77,6 +77,10 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
     const id = townKey('town-' + key, snow);
     if (!textures.exists(id)) return;
     const plain = textures.get(id).getSourceImage() as HTMLImageElement, img = !snow ? plain : frosty(zone.id, key) ? frosted(plain) : key.startsWith('bank-') ? frosted(plain, 'plot') : plain;
+    if (col !== undefined && row !== undefined && foot === .96) {
+      const tree = scaledTree(zone, {id:key,x,y,width,flip}, img, 'outskirts');
+      x = tree.x; y = tree.y; width = tree.width;
+    }
     const height = width * img.height / img.width;
     if (!here(x-width, y-foot*height-width, width*2, height+width*2)) return;
     g.save(); g.translate(x,y); if (flip) g.scale(-1,1);
@@ -207,17 +211,34 @@ export function finishFloor<S extends Sheetlike>(el: S, zone: Zone, room: string
   for (const o of zone.objects) {
     if (o.kind!=='building'||!o.size) continue;
     const [a,b]=o.size, x=(o.at[0]+a*.5)*T, y=(o.at[1]+b)*T;
-    if (!fixedFoot(zone,o,false)) wash(x+9,y,a*T*.63,19,snow?'#38435c8c':'#30221bc9');
+    if (art.houses[o.id] === 'great-gate') {
+      // 南門中間兩格可通行。石塔各自接地，門洞深處側牆較暗，兩端接回街面。
+      const shade = snow ? '#38435c8c' : '#231d27a6';
+      for (const side of [-1,1]) {
+        wash(x + side * 2.52*T, y, 1.7*T, 19, shade);
+        wash(x + side * 1.07*T, y - 1.38*T, .79*T, 1.87*T, shade);
+      }
+      wash(x, y - 1.46*T, 1.9*T, 2.12*T, snow ? '#33416061' : '#261e3152');
+    } else if (!fixedFoot(zone,o,false)) wash(x+9,y,a*T*.63,19,snow?'#38435c8c':'#30221bc9');
     if (!snow) for (const edge of [-1,1]) stamp(art.edges[0]!,x+edge*(a*T*.48),y+5,22,.95,edge===1);
   }
   // 背景房屋的地基：屋前踩實的泥土，牆腳壓一道短影，牆角長草。
   const yard = low.find(id => id !== 'lily');
-  for (const { art: code, at: [c,r] } of streetOf(zone.id).houses) {
+  for (const { art: code, at: [c,r], flip } of streetOf(zone.id).houses) {
     const { size: [a,b], tall } = kindOf(code), x=(c+a/2)*T, y=(r+b)*T;
     if (!tall) continue;
-    if (tall > 2) wash(x,y+10,a*T*.52,24,snow?'#6153473d':'#6b4c2c66');
-    press({x, y, width:a*T*.84, kind:'house', surface:paved(c,r+b-1)?'stone':snow?'snow':'grass', seed:c*31+r},r+b-1);
-    if (!snow && yard) for (const edge of [-1,1]) stamp(yard,x+edge*a*T*.47,y+4,20+(c*5+r*3&7),.95,edge===1);
+    const edge = (dx: number, dy: number, width: number, strength = 1) =>
+      press({x:x+dx, y:y+dy, width, strength, kind:'house', surface:paved(c,r+b-1)?'stone':snow?'snow':'grass', seed:c*31+r+dx},r+b-1);
+    if (tall > 2) wash(x,y+10,a*T*.52,24,snow?'#63759842':'#6b4c2c66');
+    // 三戶連棟各壓一小段陰影。轉角那一面牆往後收，屋腳與牆角的草跟著翻面。
+    const corner = /^(city|ridge)\/side-[ab]$/.test(code), side = flip ? -1 : 1;
+    if (corner) {
+      edge(-side*17, 0, 60);
+      edge(side*27, -5, 39, .88);
+    } else if (code.includes('/row-')) {
+      for (const i of [-1,0,1]) edge(i*a*T/3, 0, a*T*.31);
+    } else edge(0, 0, a*T*.84);
+    if (!snow && yard) for (const dir of [-1,1]) stamp(yard,x+dir*a*T*.47,y+(corner&&dir===side?-4:4),20+(c*5+r*3&7),.95,dir===1);
   }
   if (zone.id === 'millstone' || zone.id === 'everlight') {
     // 在峭壁底下留下陰溼的土坡。幾叢臺灣百合和林下灌木順著坡腳長。

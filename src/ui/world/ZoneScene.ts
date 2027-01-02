@@ -1,4 +1,4 @@
-import { clipScenery } from '../../../assets/maps/turns/frustum.ts';
+import { clipScenery, frameFloor } from '../../../assets/maps/turns/frustum.ts';
 import { stopOf } from '../flow.ts';
 import { townCompanions } from '../../../assets/maps/grounding/companions.ts';
 import { paintClimbers, trunkFor } from '../../../assets/maps/grounding/climbers.ts';
@@ -15,7 +15,7 @@ import { asleep, halted, type Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
 import { StreetLight } from '../../../assets/map/living049/light.ts';
 import { furnishings } from '../../../assets/map/rooms069/plan.ts';
-import { fixedFoot, roomFeet } from '../../../assets/map/millstone/contact.ts';
+import { fixedFoot, roomFeet, scaledTree } from '../../../assets/map/millstone/contact.ts';
 import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
 import { dressRoom } from '../../../assets/map/rooms069/mount.ts';
 import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
@@ -38,7 +38,7 @@ import { townKey, towns } from '../../../assets/map/millstone/scenery.ts';
 import { finishFloor } from '../../../assets/map/millstone/streets.ts';
 import { StreetMotion } from '../../../assets/map/millstone/motion.ts';
 import { BED, NORTH, SIDE, SOUTH, outskirts, outcrop } from '../../../assets/map/horizon/terrain.ts';
-import { mountVista, paintVista } from '../../../assets/map/horizon/vista.ts';
+import { mountVista, northOffset, paintVista } from '../../../assets/map/horizon/vista.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { frosted, frosty, powder } from '../../../assets/map/verge/frost.ts';
 import { mountRoom } from '../../../assets/map/verge/room.ts';
@@ -61,6 +61,8 @@ import { bakeAhead, giveBack, raise } from './backdrop.ts';
 import { type Board, partKey, Slabs, spread } from './board.ts';
 import { Passers } from './passers.ts';
 import { cleared } from '../../../assets/map/streets/index.ts';
+import { StreetBases } from '../../../assets/map/streets/facades.ts';
+import { PER_METER } from '../../../assets/map/scale.ts';
 import { drawRoom, groundLayers, type Tiles } from './ground.ts';
 import { INK } from './ink.ts';
 import { PLOT } from '../../engine/plots.ts';
@@ -108,7 +110,7 @@ interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: 
 // 借用失名者立牌的角色轉身時沿用當前貼圖，不能由走路畫格換回舊模樣。
 const face: typeof turnFigure = (img, who, dx, dy, frame, still) => turnFigure(img, mapFacing(img, who), dx, dy, frame, still);
 /** 人走到後面會變半透明的立牌 */
-interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean; faded: number }
+interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean; faded: number; wall?: boolean }
 
 const TREES = ['oak', 'oak', 'pine', 'oak', 'birch', 'oak', 'pine'] as const;
 /** 上方提示列佔去的高度，與下方底部列加行動按鈕佔去的高度 */
@@ -134,6 +136,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 背景房屋的煙囪口 */
   private flues: Lights['chimneys'] = [];
   private daylight: Outdoors | null = null;
+  private northView = false;
   private localLight?: StreetLight;
   private motion: StreetMotion | null = null;
   private water: TownWater | null = null;
@@ -145,6 +148,7 @@ export class ZoneScene extends Phaser.Scene {
   private residents: Resident[] = [];
   private passers: Passers | null = null;
   private covers: Cover[] = [];
+  private readonly streetBases = new StreetBases();
   private readonly canopies = new WeakSet<Phaser.GameObjects.Image>();
   private sight: Phaser.GameObjects.Image[] = [];
   private gates: Gate[] = [];
@@ -260,7 +264,7 @@ export class ZoneScene extends Phaser.Scene {
       if (!slabs.done) for (const _ of this.finish(slabs, map)) { /* 沒有先備好，只好現在一次做完 */ }
       keys.forEach((k, i) => this.props.make(k, () => slabs.boards[i]!.sheets[0]!));
     }
-    parts.forEach((p, i) => this.wintry.push(this.add.image(p.x / scale - SIDE * TILE, p.y / scale - BED * TILE, keys[i]!).setOrigin(0).setScale(1 / scale).setDepth(-10)));
+    parts.forEach((p, i) => this.wintry.push(frameFloor(this.add.image(p.x / scale - SIDE * TILE, p.y / scale - BED * TILE, keys[i]!).setOrigin(0).setScale(1 / scale).setDepth(-10))));
   }
 
   create(data: ZoneInit): void {
@@ -372,17 +376,25 @@ export class ZoneScene extends Phaser.Scene {
       };
     }
     this.frame(W, H, !!room);
+    this.northView = false;
     if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());
-    else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
+    else if (this.daylight) {
+      const vista = mountVista(this, map, dpr, props);
+      this.daylight.setHorizon(vista);
+      this.northView = !!vista && !data.still;
+    }
     if (!room) giveBack(this, map);
     // 街上把人放低一點，留出上方的視野
-    this.cameras.main.startFollow(this.party, false, 0.14, 0.14, 0, room ? 0 : 35);
-    this.cameras.main.centerOn(at[0], at[1]);
+    const cam = this.cameras.main;
+    const offset = this.northView ? northOffset(at[1], cam.height / cam.zoom, below()) : room ? 0 : 35;
+    cam.startFollow(this.party, false, 0.14, 0.14, 0, offset);
+    cam.centerOn(at[0], at[1] - (this.northView && offset > 35 ? offset : 0));
     if (!data.still && (room || data.back) && !data.quiet) this.cameras.main.fadeIn(260, 18, 11, 6);
     const resize = () => this.frame(W, H, !!room);
     this.scale.on('resize', resize);
     this.events.once('shutdown', () => {
       const { wanted } = this;
+      this.streetBases.finish();
       this.nursery?.clear(); this.nursery=null;
       this.stopWalk();
       this.wanted = wanted;
@@ -437,7 +449,10 @@ export class ZoneScene extends Phaser.Scene {
         const source = this.textures.get(plain).getSourceImage() as HTMLImageElement;
         // 積了雪的城，樹石也積著雪
         const key = map.ground === 'snow' && frosty(map.id, shape.id) ? this.props.make(plain + '~frost', () => frosted(source)) : plain;
-        const img=this.stand(key, shape.x, shape.y, shape.width/source.width, .96, front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6, true).setFlipX(shape.flip);
+        const tree = scaledTree(map, shape, source, 'street');
+        // 重心跟著偏冠修正，遮擋順序仍用原本的落腳深度。
+        const under = front.has(`${c},${r}`) ? Math.max(6, shape.y - (r + 1) * TILE + 14) : 6;
+        const img=this.stand(key, tree.x, tree.y, tree.width/source.width, .96, under + tree.y - shape.y, true).setFlipX(shape.flip);
         const kind=townSpecies(shape.id);
         if (kind || t === 'T') this.canopies.add(img);
         if(kind){
@@ -463,7 +478,10 @@ export class ZoneScene extends Phaser.Scene {
   private stand(key: string, x: number, y: number, scale: number, foot: number, under: number, wild = false): Phaser.GameObjects.Image {
     const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale).setDepth(y - under), w = img.displayWidth, h = img.displayHeight;
     if (!wild && h >= 38) this.sunShadows?.track(img, under === 8 ? 'house' : h > 80 ? 'tree' : 'verge');
-    if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
+    if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({
+      img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under,
+      hide: false, faded: wild ? .18 : .38, wall: !wild && !this.d.room && under === 8 && h > 90,
+    });
     (wild ? this.wintry : this.tinted).push(img);
     return img;
   }
@@ -1070,6 +1088,10 @@ export class ZoneScene extends Phaser.Scene {
       }
     }
     party.moveTo(p.x, p.y, dt, held);
+    if (this.northView && (p.y < 10 * TILE || this.cameras.main.followOffset.y !== 35)) {
+      const cam = this.cameras.main, offset = northOffset(p.y, cam.height / cam.zoom, below());
+      if (cam.followOffset.y !== offset) cam.setFollowOffset(cam.followOffset.x, offset);
+    }
     if (party.steps.landed) emit('step', this.sole(p.x, p.y));
     this.groundTrail?.update(p.x, p.y, '', dt, party.steps);
     this.torch?.setPosition(p.x, p.y - 26);
@@ -1089,7 +1111,12 @@ export class ZoneScene extends Phaser.Scene {
     for (const c of this.covers) {
       const goal = c.hide ? c.faded : 1, now = c.img.alpha;
       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
+      if (c.img.alpha < 1 && !this.d.room) {
+        const tree = this.canopies.has(c.img);
+        if (tree || c.wall) this.streetBases.show(c.img, tree);
+      }
     }
+    this.streetBases.finish();
     const sky = this.sky?.update(time, held || document.hidden, party, this.clearings, this.blank?.image), halt = !!sky?.now.still;
     if (this.daylight) this.daylight.halted = halt;
     this.air.update(sky?.time ?? time, dt, this.daylight?.update(delta, party, held, sky?.now), sky?.now);
@@ -1104,10 +1131,13 @@ export class ZoneScene extends Phaser.Scene {
     this.tick = 0;
     const view = this.cameras.main.worldView;
     for (const c of this.covers) {
-      const covers = (who: Phaser.GameObjects.Image) => who.visible && who.y < c.b &&
+      // 舊的輪廓只試腳上 8～30 像素。枝梢或簷口只碰到頭時，再試一次肩膀到頭頂。
+      const covers = (who: Phaser.GameObjects.Image, height: number) => who.visible && who.depth < c.b &&
         who.y > c.t - (this.d.room ? 0 : 12) && who.x + 12 > c.l && who.x - 12 < c.r &&
-        (!!this.d.room || overlaps(c.img, who));
-      c.hide = covers(party.hero) || covers(party.dragon) || covers(party.guide);
+        (!!this.d.room || overlaps(c.img, who) || (height > 30 && (c.wall || this.canopies.has(c.img)) &&
+          overlaps(c.img, { x: who.x, y: who.y - height + 30, visible: true, depth: who.depth })));
+      c.hide = covers(party.hero, 1.35 * PER_METER) || covers(party.dragon, (this.d.big > 1 ? 1.5 : .7) * PER_METER) ||
+        covers(party.guide, 1.6 * PER_METER);
       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
       const pad = Math.max(80, c.img.displayHeight * .35);
       c.img.visible = c.r > view.x - pad && c.l < view.right + pad && c.b > view.y - pad && c.t < view.bottom + pad;

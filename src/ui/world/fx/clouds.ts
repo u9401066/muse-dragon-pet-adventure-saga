@@ -3,6 +3,7 @@ import type Phaser from 'phaser';
 import type { Light } from '../../../../assets/map/daylight/sun.ts';
 import { able, lively, rich } from './level.ts';
 import { noise, paint, paintNow } from './paint.ts';
+import { AirDepth } from './air-depth.ts';
 
 const CELL = 5;
 const FRAG = `
@@ -14,6 +15,7 @@ precision mediump float;
 #endif
 uniform sampler2D uNoise;
 uniform vec4 uView;
+uniform vec2 uAir;
 uniform float uTime;
 uniform float uSun;
 uniform float uRay;
@@ -25,7 +27,7 @@ void main () {
   float n = texture2D(uNoise, s).b * 0.84 + texture2D(uNoise, s * 2.7 + vec2(uTime * 0.004, 0.0)).b * 0.16;
   float shade = smoothstep(0.46, 0.64, n) * 0.36 * uSun;
   float ray = (1.0 - smoothstep(0.20, 0.46, n)) * uRay;
-  vec2 h = vec2(w.x / 1900.0 - uTime * 0.03, w.y / 620.0 + 0.31);
+  vec2 h = (w + uAir) / vec2(1900.0, 620.0) + vec2(-uTime * 0.03, 0.31);
   float veil = texture2D(uNoise, h).b * 0.62 + texture2D(uNoise, h * vec2(3.1, 2.3) + uTime * 0.008).b * 0.38;
   float haze = smoothstep(0.62, 0.92, veil) * 0.22 * (0.3 + 0.7 * uSun) * smoothstep(0.0, 0.25, abs(down - 0.55));
   // 陽光只加亮、不遮東西，透明度本來是 0。引擎會把 0 的點整個丟掉，那裡就照不到光，邊緣變成一格一格的方塊，所以至少留一點點
@@ -37,6 +39,7 @@ export class Clouds {
   private image: Phaser.GameObjects.Image;
   private shader: Phaser.GameObjects.Shader;
   private view = [0, 0, 1, 1];
+  private air = new AirDepth();
   private time = 0;
   private drawn = -1;
   private width = 0;
@@ -45,7 +48,10 @@ export class Clouds {
   static make(scene: Phaser.Scene, depth: number): Clouds | null { return able(scene) ? new Clouds(scene, depth) : null; }
   private constructor(private scene: Phaser.Scene, depth: number) {
     const key = 'fx-clouds';
-    this.shader = paint(scene, 'Clouds', FRAG, ['uNoise'], [noise(scene)], (set) => { set('uView', this.view); set('uTime', this.time); set('uSun', this.sun); set('uRay', this.ray); }, 78, 169);
+    this.shader = paint(scene, 'Clouds', FRAG, ['uNoise'], [noise(scene)], (set) => {
+      set('uView', this.view); set('uAir', this.air.shift); set('uTime', this.time);
+      set('uSun', this.sun); set('uRay', this.ray);
+    }, 78, 169);
     this.shader.setRenderToTexture(key);
     this.image = scene.add.image(0, 0, key).setScrollFactor(0).setDepth(depth);
     // 手機從背景回來、戰鬥結束或 WebGL 貼圖被收回時，鏡頭即使沒動也要補畫。
@@ -86,6 +92,7 @@ export class Clouds {
     this.image.setPosition(cam.width / 2, cam.height / 2).setDisplaySize(w + 2, h + 2);
     this.width = cam.width; this.height = cam.height;
     view[0] = v.x; view[1] = v.y; view[2] = w; view[3] = h;
+    this.air.place(v.x, v.y, w, h, on);
     this.sun = sun; this.ray = ray;
     paintNow(this.shader);
     this.drawn = this.time;

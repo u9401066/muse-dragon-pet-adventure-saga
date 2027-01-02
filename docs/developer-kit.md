@@ -15,6 +15,7 @@
 | 跑一組精選驗收 | `bun run kit --test vegetation` |
 | 看提交實際會挑的測試 | `bun run precommit --pick src/ui/world/land.ts` |
 | 重新核對生態見聞圖腳 | `bun run kit --habitats` |
+| 比對野外、街上和城外近樹的[顯示高度](landscape/trees.md) | `bun scripts/tree-scale.ts --all`，另加 `--winter` 檢查覆雪 |
 | 依已出版的提交查換圖與簽核 | `bun run kit --art 893e5c3d` |
 | 畫面之外的結構與依賴統計 | `bun run modules --review > /tmp/modules.json` |
 | 離線分工表及機器可讀清冊 | `bun run kit --html > /tmp/kit.html`、`bun run kit --json > /tmp/kit.json` |

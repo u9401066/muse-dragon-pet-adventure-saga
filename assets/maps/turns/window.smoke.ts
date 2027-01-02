@@ -1,10 +1,38 @@
 import type Phaser from 'phaser';
-import { clipScenery } from './frustum.ts';
+import { clipScenery, frameFloor } from './frustum.ts';
 import { expect, test } from 'bun:test';
+
+test('城鎮地板只交出視野內的原像素，搖晃、轉場或已有裁切就沿用原圖',()=>{
+  const worldView={x:14.25,y:820.8,width:390,height:844};
+  const camera={worldView,originX:.5,originY:.5,shakeEffect:{isRunning:false}};
+  const scene={sys:{renderer:{currentContext:{}}},cameras:{main:camera}};
+  let slice:number[]|undefined, fail=false;
+  const calls:(number[]|undefined)[]=[];
+  const img={x:-240,y:670,originX:0,originY:0,width:2496,height:1828,scaleX:.5,scaleY:.5,scrollFactorX:1,scrollFactorY:1,scene,
+    isCropped:false,setCrop(...rect:number[]){slice=rect.length?rect:undefined;this.isCropped=!!slice;},
+    renderCanvas(){calls.push(slice);if(fail)throw new Error('中斷');}};
+  frameFloor(img as unknown as Phaser.GameObjects.Image);
+  const paint=()=>Reflect.apply(img.renderCanvas,img,[{},img,camera]);
+  paint();
+  expect(calls.pop()).toEqual([500,293,797,1535]);
+  expect(img.isCropped).toBe(false);
+  worldView.x=1024;paint();
+  expect(calls).toHaveLength(0);
+  camera.shakeEffect.isRunning=true;paint();
+  expect(calls).toEqual([undefined]);
+  camera.shakeEffect.isRunning=false;worldView.x=0;
+  img.setCrop(1,2,3,4);paint();
+  expect(calls.pop()).toEqual([1,2,3,4]);
+  expect(img.isCropped).toBe(true);
+  img.setCrop();fail=true;
+  expect(paint).toThrow('中斷');
+  expect(img.isCropped).toBe(false);
+});
 import { canopy, caption, nearby, sweep } from './window.ts';
 import { framing } from '../station-fit/frame.ts';
 import { SCALE } from '../../../src/engine/realm.ts';
 import { realm } from '../../../src/ui/realm.ts';
+import { FIELD_TREE_HEIGHT } from '../../../src/ui/world/tree-scale.ts';
 
 test('轉角留著當前畫面，讀檔跳到另一地不繪製兩地之間的圖塊', () => {
   const previous = { x: 0, y: 0, width: 390, height: 760 };
@@ -20,7 +48,7 @@ test('長明城進出北門及折返，左右樹梢與畫面下緣的樹冠在�
       const x=u*SCALE,y=v*SCALE, frame=framing(x,y,w,h,gate);
       const box=sweep(x-frame.dx,y-frame.dy,w/frame.zoom,h/frame.zoom);
       const trees=canopy(box,260,512);
-      for (const a of [box.left-260,box.right+260]) for (const b of [box.top-110,box.bottom+265]) {
+      for (const a of [box.left-FIELD_TREE_HEIGHT,box.right+FIELD_TREE_HEIGHT]) for (const b of [box.top-212,box.bottom+FIELD_TREE_HEIGHT+21]) {
         const key = Math.floor(a/512)+'/'+Math.floor(b/512);
         expect(trees).toContain(key);
       }

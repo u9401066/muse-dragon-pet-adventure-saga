@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { crownNodes } from './crown.ts';
 
 // Phaser 只在第一次畫到這層時建立節點。沿用相機調色使用的暫存與取樣，
 // 不讀回深度、不另做全畫面的霧或模糊。介面和書頁都在畫布外面。
@@ -32,6 +33,7 @@ void main () {
 /** 走 Phaser 公開的 renderNodes 入口。由已載入 Phaser 的場景註冊，規則與測試不載入引擎。 */
 export function fieldNodes(phaser: typeof Phaser) {
   return {
+    ...crownNodes(phaser),
     [PERSPECTIVE]: class extends phaser.Renderer.WebGL.RenderNodes.BaseFilterShader {
       private rows = new Float32Array(12);
       constructor(manager: Phaser.Renderer.WebGL.RenderNodes.RenderNodeManager) {

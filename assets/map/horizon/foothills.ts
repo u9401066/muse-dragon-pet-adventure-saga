@@ -5,6 +5,7 @@ import { TILE } from '../../../src/engine/map.ts';
 import { partKey, swatch } from '../../../src/ui/world/board.ts';
 import { outcrop, outskirts } from './terrain.ts';
 import { edgesOf, townKey, towns } from '../millstone/scenery.ts';
+import { scaledTree, streetRoot } from '../millstone/contact.ts';
 import { frosted, frosty } from '../verge/frost.ts';
 import { cleared } from '../streets/index.ts';
 import { BED, SIDE, SKYLINE } from './bounds.ts';
@@ -166,39 +167,53 @@ export function openings(row: string) {
   }));
 }
 
+// 逐鎮量過晴天和積雪的投影，超出西、東、南界最多 71、134、46 像素。
+// 多留兩個遮罩像素給取樣，保持四的倍數，分磚時與舊地面的像素對齊。
+export const shadeBounds = (zone: Zone) => ({
+  x: -80, y: 0, width: zone.rows[0]!.length*TILE + 80 + 144, height: zone.rows.length*TILE + 56,
+});
+
+/** 以幹根落腳線為斜影的原點。翻面只改水平軸，投影方向仍朝右下。 */
+export function streetShadow(tree: ReturnType<typeof scaledTree>, height: number) {
+  const dy = (streetRoot(tree.id)[3] - .96) * height;
+  const lean = -.42, fall = -.19;
+  return [tree.flip ? -1 : 1, 0, lean, fall, tree.x - lean*dy, tree.y + (1-fall)*dy] as const;
+}
+
 /** 午後斜光和屋脊投影同向。用四分之一解析度合併枝葉輪廓，
  * 林緣疏密跟著原本的樹形走，兩株樹的陰影相疊也不會變成黑塊。 */
 export function canopyShade(g: CanvasRenderingContext2D, town: Zone, textures: Phaser.Textures.TextureManager) {
   const zone = cleared(town);
   const art = towns[zone.id];
   if (!art || !zone.rows.some(row => /[T#]/.test(row))) return;
-  const w = zone.rows[0]!.length * TILE, h = zone.rows.length * TILE;
+  const {x,y,width:w,height:h} = shadeBounds(zone);
   const mask = document.createElement('canvas');
   mask.width = w / 4;
   mask.height = h / 4;
   const ink = mask.getContext('2d')!;
   ink.scale(.25, .25);
+  ink.translate(-x, -y);
   for (const [r, row] of zone.rows.entries()) {
     for (let c = 0; c < row.length; c++) {
       if (row[c] !== '#' && row[c] !== 'T') continue;
-      const tree = outcrop(zone, c, r);
-      if (!tree || !art.trees.some(id => id === tree.id)) continue;
-      const src = picture(textures, tree.id, zone);
+      const shape = outcrop(zone, c, r);
+      if (!shape || !art.trees.some(id => id === shape.id)) continue;
+      const src = picture(textures, shape.id, zone);
       if (!src) continue;
+      const tree = scaledTree(zone, shape, src, 'street');
       const height = tree.width * src.height / src.width;
       ink.save();
-      ink.translate(tree.x, tree.y);
-      ink.transform(tree.flip ? -1 : 1, 0, -.42, -.19, 0, 0);
+      ink.transform(...streetShadow(tree,height));
       stampTree(ink,src,tree.width,height,.96,tree.id,zone.id,'street',c,r,.25);
       ink.restore();
     }
   }
   ink.globalCompositeOperation = 'source-in';
   ink.fillStyle = zone.ground === 'snow' ? '#3a4d7038' : '#17231c50';
-  ink.fillRect(0, 0, w, h);
+  ink.fillRect(x, y, w, h);
   g.save();
   g.imageSmoothingEnabled = true;
-  g.drawImage(mask, 0, 0, w, h);
+  g.drawImage(mask, x, y, w, h);
   g.restore();
 }
 
