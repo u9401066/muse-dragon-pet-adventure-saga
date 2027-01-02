@@ -11,7 +11,7 @@ import type { Weather } from '../../engine/weather.ts';
 import { foeSkin } from '../battle-art.ts';
 import type { Thanks, Wilds } from '../roaming.ts';
 import { foeOnMap, foeReady, PER_METER, scaleOf } from './foe-map.ts';
-import { borrowMotion, borrowWalk, Footfall } from './roam-walk.ts';
+import { borrowMotion, borrowWalk, Footfall, type SheetQueue } from './roam-walk.ts';
 import { lively, rich } from './fx/level.ts';
 import { Halo } from './halo.ts';
 import { lettered, mapFont } from './lettering.ts';
@@ -41,7 +41,7 @@ const GREET = 2;
 /** 慢到每秒幾格算吃力、連續幾秒才算、順幾秒才恢復 */
 const SLOW = { fps: 24, after: 3, back: 20 };
 
-export interface Stage { scene: Phaser.Scene; still: boolean; /** 山坡把腳底抬高多少（像素） */ lift: (x: number, y: number) => number; dpr: number; /** 被大樹擋住時，輪廓也看得見（country.ts）。回傳的函式用來停掉 */ watch: (body: Phaser.GameObjects.Image, reach: number) => () => void }
+export interface Stage { sheets?: SheetQueue; scene: Phaser.Scene; still: boolean; /** 山坡把腳底抬高多少（像素） */ lift: (x: number, y: number) => number; dpr: number; /** 被大樹擋住時，輪廓也看得見（country.ts）。回傳的函式用來停掉 */ watch: (body: Phaser.GameObjects.Image, reach: number) => () => void }
 /** 這一格孩子在哪裡、在做什麼 */
 export interface Scout { x: number; y: number; dt: number; held: boolean; guided: boolean; left: number; sky: Weather }
 interface Actor {
@@ -304,7 +304,7 @@ export class Herd {
       return;
     }
     if (!moving || (this.slow && rich() !== 'full') || this.clock < Math.max(this.nextSheet, a.retryAt ?? 0)) return;
-    const loan = borrowMotion(scene.textures, a.id);
+    const loan = borrowMotion(scene.textures, a.id, undefined, this.stage.sheets);
     if (!loan) { a.retryAt = this.clock + .7; return; }
     this.nextSheet = this.clock + .18;
     a.motion = loan;

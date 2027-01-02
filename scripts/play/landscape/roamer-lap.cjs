@@ -1,6 +1,12 @@
 // 不截圖。固定鏡頭、同一批角色、同一路徑。只在測第一組時延後借用分肢圖。
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const stats=process.env.STATS==='1';
+if(stats){
+  const url=new URL(process.env.GAME||'http://localhost:4180/');
+  for(const key of ['frameStats','assetStats'])url.searchParams.set(key,'1');
+  process.env.GAME=url.href;
+}
 const {open,from}=require('./roamers.cjs');
 const {roamers}=require('../../../src/content/haunts.json');
 const kinds=['straw-guard','lost-courier-horse','windless-griffin'].map(id=>roamers.find(k=>k.id===id));
@@ -49,14 +55,24 @@ async function sample(){
         return {n,ready,p50:ms[Math.floor(n*.5)],p95:ms[Math.floor(n*.95)],max:ms.at(-1),over50:ms.filter(v=>v>50).length};
       }
       await run(120);
+      window.museFrameTrail?.(true);
       const before=await run(180,'map-');
       if(before.ready!==null||cast.some(k=>k.actor().motion))throw Error('原畫基準已借圖');
       h.nextSheet=0;
       const start=await run(120);
       const after=await run(180,'map-motion-');
-      return {renderer:window.readLandscape().renderer,before,start,after};
+      const trace=window.museFrameTrail?.(),sheets=window.museAssetStats?.().kingdom?.steps;
+      w.roam.bodies.clear();
+      await frame();
+      return {renderer:window.readLandscape().renderer,before,start,after,trace,sheets,exit:window.museAssetStats?.().kingdom?.steps};
     },kinds);
     assert.equal(report.renderer,MODE);
+    if(stats){
+      assert.equal(report.sheets.sheets,3);
+      assert(report.sheets.bytes<=12*1024*1024);
+      assert.deepEqual(report.exit,{sheets:0,users:0,bytes:0});
+      for(const work of ['fetch','decode','mount'])assert.equal(report.trace.spans.filter(s=>s.work===work).length,3,work);
+    }
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify(report));
   }finally{await browser.close()}

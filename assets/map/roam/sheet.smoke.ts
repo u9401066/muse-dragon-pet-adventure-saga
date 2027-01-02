@@ -9,7 +9,7 @@ import { FOES } from '../../../src/ui/battle-art.ts';
 import * as figures from '../../../src/ui/world/figures.ts';
 import { Herd, type Stage } from '../../../src/ui/world/herd.ts';
 import { mapPixels, PER_METER } from '../../../src/ui/world/foe-map.ts';
-import { borrowMotion, borrowWalk, Footfall } from '../../../src/ui/world/roam-walk.ts';
+import { borrowMotion, borrowWalk, Footfall, sheetUsage, SheetQueue } from '../../../src/ui/world/roam-walk.ts';
 import { setRich } from '../../../src/ui/world/fx/level.ts';
 import { covers } from '../../../src/ui/world/link.ts';
 import { motionSheets } from '../field-motion/sheet.ts';
@@ -277,6 +277,45 @@ test('分肢借圖限制張數，過期、尺寸不合都不掛上', async () =>
   other.release(); expect(live.size).toBe(0);
   const bad = borrowMotion(textures,id,async()=>({width:1,height:1}) as HTMLImageElement)!;
   expect(await bad.ready).toBeNull(); bad.release();
+});
+
+test('三張同時載完分幀掛圖，取消排隊和解碼中的圖不會殘留，同行共用名額', async () => {
+  const queue=new SheetQueue(), live=new Set<string>();
+  const textures={exists:(k:string)=>live.has(k),addSpriteSheet:(k:string)=>live.add(k),remove:(k:string)=>live.delete(k)} as unknown as Stage['scene']['textures'];
+  const ids=['straw-guard','lost-courier-horse','windless-griffin'];
+  let resume!:()=>void;
+  const wait=new Promise<void>(ok=>{resume=ok;});
+  const load=async(url:string)=>{
+    const sheet=[...motionSheets.values()].find(m=>m.url===url)!;
+    return {width:sheet.w*8,height:sheet.h*3,decode:()=>wait} as HTMLImageElement;
+  };
+  const take=(id:string)=>borrowMotion(textures,id,load,queue)!;
+  const one=take(ids[0]!),two=take(ids[1]!),three=take(ids[2]!);
+  const mate=borrowMotion(textures,ids[0]!,load,queue)!;
+  expect(sheetUsage(textures).users).toBe(4);
+  await Promise.resolve();
+  expect(queue.pending).toBe(0);
+  resume(); await Promise.resolve();
+  expect(queue.pending).toBe(3);
+  one.release(); two.release();
+  expect(await two.ready).toBeNull();
+  expect(queue.pending).toBe(2);
+  queue.step(10,true);
+  expect(live.size).toBe(0);
+  queue.step(25,false);
+  expect(await mate.ready).toBe('map-motion-straw-guard');
+  queue.step(50,false);
+  expect(live.size).toBe(1);
+  for(const time of [125,165,205,245])queue.step(time,true);
+  expect(await three.ready).toBeTruthy();
+  expect(live.size).toBe(2);
+  mate.release(); three.release();
+  const old=borrowMotion(textures,ids[1]!,load,queue)!;
+  await Promise.resolve(); old.release();
+  expect(await old.ready).toBeNull();
+  expect(sheetUsage(textures)).toEqual({users:0,sheets:0,bytes:0});
+  expect(queue.pending).toBe(0);
+  expect(live.size).toBe(0);
 });
 
 test('原畫失敗才借步態圖，原畫補到就歸還。減少動態不借步態圖', async () => {

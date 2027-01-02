@@ -23,7 +23,8 @@ import { gentleBody } from '../../../assets/gentle/display.ts';
 import { ICON, LIFE } from '../art-list.ts';
 import { BattleImages } from '../../../assets/runtime/capacity/battle.ts';
 import { KingdomScene, type KingdomInit } from './KingdomScene.ts';
-import { attire, emit } from './link.ts';
+import { attire, emit, hold } from './link.ts';
+import { traceFrames } from './frame-trail.ts';
 import { REHEARSAL, Rehearsal, strikeRehearsal } from './rehearsal.ts';
 import { skyPack } from './skies.ts';
 import { partySheets, SHEETS, suitSheets, townSheets } from './props.ts';
@@ -88,6 +89,7 @@ export class World {
     });
     // 一格出錯就跳過去；一直出錯才請孩子重新打開
     guardLoop(game.loop as unknown as Loop, () => emit('lost'));
+    traceFrames(game, () => hold.on);
     await new Promise<void>((ok) => { if (game.isBooted && game.textures.exists('__WHITE')) ok(); else game.events.once('ready', () => ok()); });
     for (const [key, img] of images) if (img) game.textures.addImage(key, img);
     // 一批只用一張貼圖，和引擎在手機上的做法一樣。電腦上原本一批最多 16 張，用幾張就是不同的著色器，走到哪裡都可能現編一種

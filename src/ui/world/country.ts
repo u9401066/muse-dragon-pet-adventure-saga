@@ -21,6 +21,8 @@ import { aloft, fading } from './aloft.ts';
 import { brow, buttons, covers as panels, hold, jots, visibleWildlife } from './link.ts';
 import { Tides } from './tides.ts';
 import { trackKingdom } from '../../../assets/runtime/monitor.ts';
+import { trail } from './frame-trail.ts';
+import { sheetUsage } from './roam-walk.ts';
 import { outlook } from './ridgeline.ts';
 import { lettered, mapFont } from './lettering.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
@@ -162,6 +164,7 @@ export class Country {
   private sparse = new Map<string,Set<string>>();
   private tiles = new Map<string, Image>();
   private readonly edge = new EdgeWork();
+  soilFrame = -1;
   private readonly draft = new TileDraft((key, background) => this.lay(key, background));
   private area?: number;
   private lastView?: { x: number; y: number };
@@ -206,6 +209,7 @@ export class Country {
     // 地面烘焙只用原圖，樹石也等真正出現在視野附近才上傳。
     const untrack = trackKingdom(()=>({
       ...this.local.snapshot(), soilTiles:this.tiles.size, groves:this.groves.size,
+      steps:sheetUsage(scene.textures),
       pending:this.pending.size, banyans:this.banyans.snapshot(), growth:this.nursery.snapshot(),
       rawRGBA:Object.values(art).reduce((sum,img)=>sum+img.naturalWidth*img.naturalHeight*4,0)+this.banyans.snapshot().rawRGBA,
     }));
@@ -238,7 +242,10 @@ export class Country {
       }
       if(this.stale.has(key)) this.drop(key);
       if(missing.size)this.bare.set(key,missing);
+      const start = trail ? performance.now() : 0;
       this.plan.hang(scene.textures, key, kept);
+      this.soilFrame = scene.game.loop.frame;
+      trail?.note('soil', start);
     }
     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setScale(1 / this.ground.density).setDepth(-10);
     this.tiles.set(key, img);
